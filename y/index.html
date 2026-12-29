@@ -4366,14 +4366,17 @@
 
   <!-- Mobile Nav Drawer -->
   <div class="mobile-nav" id="mobile-drawer">
-    <a href="#" class="mobile-link">Home</a>
-    <a href="#about" class="mobile-link">About</a>
-    <a href="#events" class="mobile-link">Events</a>
-    <a href="/leaderboard" class="mobile-link">Leaderboard</a>
-    <a href="/news/" class="mobile-link">News</a>
-    <a href="#my-registrations" class="mobile-link">My Registrations</a>
-    <a href="/appeal" class="mobile-link">Go for Appeal</a>
-    <a href="javascript:void(0)" id="mobile-logout-btn">Logout</a>
+    <div class="mobile-nav-label">Menu</div>
+    <a href="#" class="mobile-link"><i class="fas fa-home" aria-hidden="true"></i><span>Home</span></a>
+    <a href="#about" class="mobile-link"><i class="fas fa-info-circle" aria-hidden="true"></i><span>About</span></a>
+    <a href="#events" class="mobile-link"><i class="fas fa-masks-theater" aria-hidden="true"></i><span>Events</span></a>
+    <a href="/leaderboard" class="mobile-link"><i class="fas fa-trophy" aria-hidden="true"></i><span>Leaderboard</span></a>
+    <a href="/news/" class="mobile-link"><i class="fas fa-newspaper" aria-hidden="true"></i><span>News</span></a>
+    <a href="#my-registrations" class="mobile-link"><i class="fas fa-clipboard-list" aria-hidden="true"></i><span>My Registrations</span></a>
+    <a href="/appeal" class="mobile-link"><i class="fas fa-gavel" aria-hidden="true"></i><span>Go for Appeal</span></a>
+    <div class="mobile-nav-footer">
+      <a href="javascript:void(0)" id="mobile-logout-btn"><i class="fas fa-sign-out-alt" aria-hidden="true"></i><span>Logout</span></a>
+    </div>
   </div>
 
 
@@ -4390,13 +4393,11 @@
 
       <!-- Left Hero Showcase -->
       <div class="portal-auth-hero">
-        <img src="assets/arts_login_hero.jpg" alt="PRC Arts Fest" class="hero-bg"
+        <img src="assets/college.jpg" alt="Pazhassiraja College, Pulpally" class="hero-bg" style="object-position: 34% 48%;"
           onerror="this.onerror=null; this.src='assets/Pazhassiraja_College_Pulpally_Logo.png'; this.style.objectFit='contain'; this.style.padding='3rem';">
         <div class="portal-auth-hero-overlay">
-          <div class="portal-auth-hero-badge"><i class="fas fa-star"></i> PRC Arts Festival</div>
-          <h2 class="portal-auth-hero-title">Pazhassiraja College Pulpally</h2>
-          <p class="portal-auth-hero-desc">Union Arts OS — the unified ecosystem for orchestrating talent, managing
-            registrations, and celebrating creativity.</p>
+          <h2 class="portal-auth-hero-title">Pazhassiraja College</h2>
+          <p class="portal-auth-hero-desc">Pulpally, Wayanad</p>
         </div>
       </div>
 
@@ -4405,32 +4406,25 @@
         <div class="portal-brand-header">
           <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="PRC Logo">
           <span>Union PRC</span>
-          <span class="portal-badge-mini">Arts OS</span>
         </div>
 
-        <h1 class="portal-auth-title">Login to continue</h1>
-        <p class="portal-auth-subtitle">Sign in with your Google Workspace account to access the arts management portal.
-          Authorized personnel only.</p>
+        <h1 class="portal-auth-title">Sign in</h1>
+        <p class="portal-auth-subtitle">For department coordinators and college union officials.</p>
 
-        <button id="google-signin-btn" class="portal-btn-google" style="margin-top: 0.5rem;">
+        <button id="google-signin-btn" class="portal-btn-google">
           <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
-          <span>Continue with Google Workspace</span>
+          <span>Continue with Google</span>
         </button>
 
         <div id="auth-status" class="portal-auth-status"></div>
 
-        <div class="portal-divider">
-          <span>or explore publicly</span>
-        </div>
-
         <button id="view-standings-btn" class="portal-btn-secondary">
-          <i class="fas fa-trophy" style="color: #334155; margin-right: 0.4rem;"></i>
-          <span>View Live Standings</span>
+          <span>View live leaderboard</span>
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
         </button>
 
         <div class="portal-auth-footer-note">
-          Access is restricted to authorized PRC Union personnel and department coordinators.
-          <div style="margin-top: 0.75rem; display: flex; justify-content: center;">
+          <div style="display: flex; justify-content: center;">
             <a href="https://techsiah.web.app/" target="_blank" rel="noopener noreferrer" class="techsiah-brand-link"
               aria-label="Powered by Techsiah">
               <span>Powered by</span>
@@ -9755,50 +9749,105 @@
     }
 
     .mobile-nav {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.25rem !important;
+      width: min(82vw, 310px) !important;
+      max-width: 310px !important;
       background: #0b1120 !important;
       border-left: 1px solid rgba(255, 255, 255, 0.12) !important;
       box-shadow: -20px 0 50px -20px rgba(0, 0, 0, 0.65) !important;
       backdrop-filter: blur(20px) !important;
       -webkit-backdrop-filter: blur(20px) !important;
-      padding: calc(5.25rem + env(safe-area-inset-top)) 1.5rem calc(2rem + env(safe-area-inset-bottom)) !important;
+      padding: calc(5.75rem + env(safe-area-inset-top)) 1rem calc(1.5rem + env(safe-area-inset-bottom)) !important;
+      overflow-y: auto !important;
+    }
+
+    .mobile-nav-label {
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(238, 240, 245, 0.45);
+      padding: 0 0.85rem 0.5rem;
     }
 
     .mobile-nav a {
-      color: rgba(241, 245, 249, 0.9) !important;
-      border-bottom-color: rgba(255, 255, 255, 0.08) !important;
-      min-height: 48px !important;
       display: flex !important;
       align-items: center !important;
-      font-size: 1.05rem !important;
+      gap: 0.85rem !important;
+      color: rgba(241, 245, 249, 0.86) !important;
+      border-bottom: none !important;
+      border-radius: 10px !important;
+      padding: 0 0.85rem !important;
+      min-height: 44px !important;
+      font-size: 0.96rem !important;
       font-weight: 500 !important;
+      transition: background 140ms ease, color 140ms ease !important;
+    }
+
+    .mobile-nav a i {
+      width: 20px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: rgba(241, 245, 249, 0.5);
+      flex-shrink: 0;
+      transition: color 140ms ease;
     }
 
     .mobile-nav a:hover,
     .mobile-nav a:active {
-      color: #fbbf24 !important;
-      border-bottom-color: rgba(245, 158, 11, 0.45) !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #ffffff !important;
+      border-bottom: none !important;
+    }
+
+    .mobile-nav a:hover i,
+    .mobile-nav a:active i {
+      color: #e5a93c;
+    }
+
+    .mobile-nav-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .mobile-nav #mobile-logout-btn {
-      color: #ffffff !important;
+      color: #eef0f5 !important;
       background: rgba(255, 255, 255, 0.08) !important;
-      border: 1px solid rgba(255, 255, 255, 0.2) !important;
-      min-height: 48px !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      min-height: 46px !important;
       justify-content: center !important;
-      border-radius: 12px !important;
-      margin-top: 1.25rem !important;
+      border-radius: 10px !important;
+      margin-top: 0 !important;
+      padding: 0 1rem !important;
+    }
+
+    .mobile-nav #mobile-logout-btn i {
+      color: inherit;
     }
 
     .mobile-nav #mobile-logout-btn:hover,
     .mobile-nav #mobile-logout-btn:active {
-      background: #d97706 !important;
-      color: #ffffff !important;
-      border-color: #d97706 !important;
+      background: #e5a93c !important;
+      color: #0b0d14 !important;
+      border-color: #e5a93c !important;
       box-shadow: none !important;
     }
 
     .nav-overlay {
-      background: rgba(15, 23, 42, 0.35) !important;
+      background: rgba(11, 13, 20, 0.52) !important;
+      backdrop-filter: blur(4px) !important;
+      -webkit-backdrop-filter: blur(4px) !important;
+    }
+
+    @media (min-width: 769px) {
+      .mobile-nav,
+      .nav-overlay {
+        display: none !important;
+      }
     }
 
     .back-to-top {
