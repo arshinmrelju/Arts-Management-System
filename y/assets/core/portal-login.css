@@ -205,6 +205,10 @@
    Sheet Brand Heading (sign-in)
    ========================================================================== */
 .portal-sheet-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
     margin-top: auto;
     margin-bottom: 1.6rem;
     text-align: left;
@@ -212,12 +216,12 @@
 
 .portal-sheet-brand {
     font-family: 'Outfit', 'Inter', sans-serif;
-    font-size: 1.45rem;
+    font-size: 1.4rem;
     font-weight: 800;
     color: #0f172a;
     letter-spacing: -0.015em;
     line-height: 1.2;
-    margin: 0 0 0.25rem 0;
+    margin: 0;
 }
 
 .portal-sheet-divider {
@@ -225,6 +229,7 @@
     font-size: 0.8rem;
     font-weight: 500;
     letter-spacing: 0.01em;
+    white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -688,10 +693,10 @@
     }
 
     .portal-sheet-brand {
-        font-size: 1.35rem;
+        font-size: 1.3rem;
     }
 
-    /* Bottom-sheet form: pulled up over the hero; brand centered, text left-aligned */
+    /* Bottom-sheet form: pulled up over the hero; content centered app-style */
     .portal-auth-form-container {
         flex: 0 0 auto;
         position: relative;
@@ -735,14 +740,14 @@
     .portal-auth-title {
         font-size: 1.7rem;
         margin-bottom: 0.4rem;
-        text-align: left;
+        text-align: center;
     }
 
     .portal-auth-subtitle {
         font-size: 0.9rem;
         line-height: 1.55;
         margin: 0 0 1.6rem;
-        text-align: left;
+        text-align: center;
     }
 
     .portal-auth-status,
@@ -815,7 +820,7 @@
     }
 
     .portal-sheet-brand {
-        font-size: 1.3rem;
+        font-size: 1.25rem;
     }
 
     .portal-auth-form-container {
@@ -867,14 +872,14 @@
         font-size: 1.6rem;
         margin-bottom: 0.35rem;
         letter-spacing: -0.025em;
-        text-align: left;
+        text-align: center;
     }
 
     .portal-auth-subtitle {
         font-size: 0.9rem;
         line-height: 1.5;
         margin: 0 0 1.5rem;
-        text-align: left;
+        text-align: center;
     }
 
     .portal-form-group {
