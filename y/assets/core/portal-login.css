@@ -977,6 +977,7 @@
 
 .portal-sheet--refined .portal-auth-footer-note {
     margin-top: 1.75rem;
+    padding-top: 0;
 }
 
 @media (max-width: 900px) {
@@ -1003,5 +1004,25 @@
 
     .portal-sheet--refined .portal-auth-footer-note {
         margin-top: 1.5rem;
+    }
+}
+
+/* Desktop: compose the sign-in as a focused app panel instead of a sparse page */
+@media (min-width: 901px) {
+    .portal-sheet--refined {
+        justify-content: center;
+        padding: 4rem clamp(2.5rem, 6vw, 5rem);
+    }
+
+    .portal-sheet--refined > * {
+        width: 100%;
+        max-width: 380px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .portal-sheet--refined .portal-sheet-head {
+        margin-top: 0;
+        margin-bottom: 16px;
     }
 }
