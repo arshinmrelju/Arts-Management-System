@@ -119,12 +119,12 @@
                             style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Participant</span>
                         <select id="cert-participant-selector" onchange="updateCertParticipant(this.value)"
                             class="input-pill"
-                            style="padding: 0.3rem 1.5rem; background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--glass-border); width: 250px;">
+                            style="padding: 0.3rem 1.5rem; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; width: 250px;">
                             <option value="">Group/Leader Name</option>
                         </select>
                     </div>
                     <button id="batch-download-btn" onclick="downloadAllGroupCerts()" class="btn-tab"
-                        style="background: rgba(99, 102, 241, 0.2); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.3); padding: 0.5rem 1rem;">
+                        style="background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; padding: 0.5rem 1rem;">
                         <i class="fas fa-file-medical"></i> Download All
                     </button>
                     <div style="width: 1px; height: 30px; background: var(--glass-border); margin: 0 0.5rem;"></div>
@@ -132,7 +132,7 @@
 
                 <div style="display: flex; gap: 1rem;">
                     <button onclick="closePDFPreview()" class="btn-tab"
-                        style="background: rgba(255,255,255,0.1); border:none; color: #fff;">
+                        style="background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;">
                         Cancel
                     </button>
                     <button onclick="processPDFDownload()" class="btn-tab"
@@ -161,7 +161,7 @@
                 <span>PRC PORTAL</span>
             </div>
             <div id="system-year-badge"
-                style="text-align: center; margin-top: 0.5rem; margin-bottom: 2rem; padding: 0.4rem 1rem; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 1rem; font-size: 0.75rem; font-weight: 700; color: #a5b4fc; letter-spacing: 0.05em;">
+                style="text-align: center; margin-top: 0.5rem; margin-bottom: 2rem; padding: 0.4rem 1rem; background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 1rem; font-size: 0.75rem; font-weight: 700; color: #4338ca; letter-spacing: 0.05em;">
                 <i class="fas fa-calendar-alt" style="margin-right: 0.4rem;"></i>
                 <span id="sidebar-year-text">2025-26</span>
             </div>
@@ -290,7 +290,7 @@
                                 <button class="btn-tab active" data-tab="On Stage">On Stage</button>
                                 <button class="btn-tab" data-tab="Off Stage">Off Stage</button>
                                 <button onclick="openPDFPreview()" class="btn-tab"
-                                    style="background: rgba(16, 185, 129, 0.1); color: #10b981; border-color: rgba(16, 185, 129, 0.2);"
+                                    style="background: #ecfdf5; color: #059669; border-color: #a7f3d0;"
                                     title="Download as PDF">
                                     <i class="fas fa-file-pdf"></i> Download
                                 </button>
@@ -383,12 +383,12 @@
                             </div>
                             <div style="display: flex; gap: 0.5rem; align-items: center;">
                                 <button onclick="openLeaderboardPreview()" class="btn-tab"
-                                    style="background: rgba(99, 102, 241, 0.1); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.2); font-size: 0.75rem; padding: 0.4rem 0.8rem;"
+                                    style="background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; font-size: 0.75rem; padding: 0.4rem 0.8rem;"
                                     title="Generate WhatsApp-ready PDF">
                                     <i class="fas fa-file-pdf"></i> Download PDF
                                 </button>
                                 <button onclick="recalculateLeaderboard()" class="btn-tab"
-                                    style="background: rgba(244, 63, 94, 0.1); color: #f43f5e; border: 1px solid rgba(244, 63, 94, 0.2); font-size: 0.75rem; padding: 0.4rem 0.8rem;"
+                                    style="background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; font-size: 0.75rem; padding: 0.4rem 0.8rem;"
                                     title="Audit all logs and rebuild totals">
                                     <i class="fas fa-sync"></i> Recalculate Totals
                                 </button>
@@ -464,7 +464,7 @@
                             </div>
                             <!-- New Override Permissions -->
                             <div
-                                style="display: flex; gap: 2rem; margin-top: 1rem; padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 0.8rem; border: 1px solid rgba(255,255,255,0.05);">
+                                style="display: flex; gap: 2rem; margin-top: 1rem; padding: 1rem; background: #f8fafc; border-radius: 0.8rem; border: 1px solid #e2e8f0;">
                                 <label
                                     style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.85rem; color: var(--text-secondary);">
                                     <input type="checkbox" id="new-whitelist-can-offstage"
@@ -513,7 +513,7 @@
                         </div>
                         <div style="padding: 2rem; display: grid; gap: 1.5rem;">
                             <div
-                                style="padding: 1.5rem; background: rgba(15, 23, 42, 0.3); border-radius: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                                style="padding: 1.5rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 1rem; display: flex; justify-content: space-between; align-items: center;">
                                 <div>
                                     <div style="font-weight: 600;">On Stage Registrations</div>
                                     <div id="on-stage-status" style="font-size: 0.8rem; margin-top: 4px;">Active</div>
@@ -527,7 +527,7 @@
                             </div>
 
                             <div
-                                style="padding: 1.5rem; background: rgba(15, 23, 42, 0.3); border-radius: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                                style="padding: 1.5rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 1rem; display: flex; justify-content: space-between; align-items: center;">
                                 <div>
                                     <div style="font-weight: 600;">Off Stage Registrations</div>
                                     <div id="off-stage-status" style="font-size: 0.8rem; margin-top: 4px;">Active</div>
@@ -589,7 +589,7 @@
                                 </button>
                                 <button id="btn-populate-schedule" onclick="populateDefaultSchedule()"
                                     class="input-pill"
-                                    style="background: rgba(147, 51, 234, 0.1); border: 1px solid rgba(147, 51, 234, 0.3); color: #a855f7; padding: 0.5rem 1rem; cursor: pointer;">
+                                    style="background: #f5f3ff; border: 1px solid #ddd6fe; color: #7c3aed; padding: 0.5rem 1rem; cursor: pointer;">
                                     <i class="fas fa-magic"></i> Populate Default Schedule
                                 </button>
                                 <button onclick="fetchProgramDates()" class="input-pill"
@@ -599,7 +599,7 @@
                             </div>
                         </div>
                         <div class="card-header"
-                            style="background: rgba(15, 23, 42, 0.3); border-bottom: none; padding-top: 1.5rem; padding-bottom: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                            style="background: #f8fafc; border: 1px solid #e2e8f0; border-bottom: none; padding-top: 1.5rem; padding-bottom: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
                             <input type="text" id="date-search" placeholder="Search program..." class="input-pill"
                                 oninput="renderDatesPanel()" style="width: 100%; max-width: 400px;">
                             <select id="date-category-filter" class="input-pill" onchange="renderDatesPanel()"
@@ -673,14 +673,14 @@
                                     <i class="fas fa-sync-alt"></i> Refresh
                                 </button>
                                 <button onclick="openJudgeSheetPreview()" class="input-pill"
-                                    style="background: rgba(251, 191, 36, 0.1); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.2); padding: 0.5rem 1rem; cursor: pointer;"
+                                    style="background: #fffbeb; color: #b45309; border: 1px solid #fde68a; padding: 0.5rem 1rem; cursor: pointer;"
                                     title="Print Judge Sheets">
                                     <i class="fas fa-gavel"></i> Judge Sheets
                                 </button>
                             </div>
                         </div>
                         <div class="card-header"
-                            style="background: rgba(15, 23, 42, 0.3); border-bottom: none; padding: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+                            style="background: #f8fafc; border: 1px solid #e2e8f0; border-bottom: none; padding: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
                             <div class="filter-group" style="flex: 1; max-width: 300px;">
                                 <span class="filter-label">Select Program / Item</span>
                                 <select id="chest-item-select" class="input-pill" onchange="onChestProgramChange()">
@@ -743,7 +743,7 @@
                             </div>
                         </div>
                         <div class="card-header"
-                            style="background: rgba(15, 23, 42, 0.3); border-bottom: none; padding: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+                            style="background: #f8fafc; border: 1px solid #e2e8f0; border-bottom: none; padding: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
                             <div class="filter-group" style="flex: 1; max-width: 300px;">
                                 <span class="filter-label">Search Participant / Item</span>
                                 <input type="text" id="cert-search" class="input-pill" placeholder="Search..."
@@ -826,7 +826,7 @@
 
                         <!-- Filters Section -->
                         <div class="filters" id="appeal-filters"
-                            style="background: rgba(15, 23, 42, 0.3); border-bottom: 1px solid var(--glass-border); padding: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                            style="background: #f8fafc; border: 1px solid #e2e8f0; border-bottom: 1px solid var(--glass-border); padding: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
                             <div class="filter-group" style="flex: 1; min-width: 200px;">
                                 <span class="filter-label">Search Appeals</span>
                                 <input type="text" id="filter-appeal-search"
@@ -902,9 +902,9 @@
 
                 <!-- Debug Panel -->
                 <div id="debug-panel"
-                    style="display: none; margin-top: 2rem; padding: 1.5rem; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255,255,255,0.05); border-radius: 1rem; font-family: monospace; font-size: 0.8rem; color: #94a3b8; max-height: 300px; overflow-y: auto;">
+                    style="display: none; margin-top: 2rem; padding: 1.5rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 1rem; font-family: monospace; font-size: 0.8rem; color: #64748b; max-height: 300px; overflow-y: auto;">
                     <h3
-                        style="margin-top: 0; color: #f472b6; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em;">
+                        style="margin-top: 0; color: #4f46e5; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em;">
                         System Logs</h3>
                     <div id="debug-content">Initialising secure session...</div>
                 </div>
@@ -946,9 +946,9 @@
                         <h4 class="footer-heading">Managed By</h4>
                         <div style="display: flex; align-items: center; gap: 0.85rem; margin-top: 0.35rem;">
                             <img src="assets/yellow%20svg.svg" alt="Jesus Youth Logo"
-                                style="width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.35)); flex-shrink: 0;">
+                                style="width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(15,23,42,0.12)); flex-shrink: 0;">
                             <div style="display: flex; flex-direction: column; line-height: 1.35;">
-                                <span style="font-weight: 700; font-size: 0.98rem; color: #ffffff;">Jesus Youth</span>
+                                <span style="font-weight: 700; font-size: 0.98rem; color: #0f172a;">Jesus Youth</span>
                                 <span style="font-size: 0.82rem; color: var(--text-secondary);">Pazhassiraja
                                     College</span>
                             </div>
@@ -968,7 +968,7 @@
 
     <!-- Edit Modal -->
     <div id="edit-modal" class="hidden"
-        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(12px); padding: 2rem;">
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.55); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(12px); padding: 2rem;">
         <div class="card"
             style="width: 90%; max-width: 480px; max-height: 90vh; display: flex; flex-direction: column; border: 1px solid var(--accent-primary); overflow: hidden;">
 
@@ -1005,7 +1005,7 @@
                             style="width: 100%; margin-bottom: 1rem;">
 
                         <span class="filter-label">Group Members</span>
-                        <div
+                        <div class="member-row-header"
                             style="display: flex; gap: 0.5rem; margin-bottom: 0.25rem; padding: 0 0.5rem; opacity: 0.6; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;">
                             <span style="flex: 2;">Name</span>
                             <span style="flex: 1;">Roll No</span>
@@ -1017,7 +1017,7 @@
                             <!-- Members populated by JS -->
                         </div>
                         <button type="button" onclick="addEditMemberRow()" class="input-pill"
-                            style="background: rgba(217, 70, 239, 0.05); color: var(--accent-secondary); border: 1px dashed rgba(217, 70, 239, 0.3); width: 100%; cursor: pointer; padding: 0.5rem; font-size: 0.75rem;">
+                            style="background: #faf5ff; color: #7c3aed; border: 1px dashed #d8b4fe; width: 100%; cursor: pointer; padding: 0.5rem; font-size: 0.75rem;">
                             <i class="fas fa-plus"></i> Add Member Detail
                         </button>
                     </div>
@@ -1042,7 +1042,7 @@
 
 
             <div
-                style="padding: 1.5rem 2.5rem; border-top: 1px solid var(--glass-border); display: flex; justify-content: flex-end; gap: 1rem; background: rgba(15, 23, 42, 0.4);">
+                style="padding: 1.5rem 2.5rem; border-top: 1px solid var(--glass-border); display: flex; justify-content: flex-end; gap: 1rem; background: #f8fafc;">
                 <button onclick="closeEditModal()" class="input-pill"
                     style="background: transparent; cursor: pointer; border: 1px solid var(--glass-border); padding: 0.75rem 2rem;">Cancel</button>
                 <button onclick="saveEdit()" class="logout-btn"
@@ -1054,12 +1054,12 @@
 
     <!-- Inspect Modal -->
     <div id="inspect-modal" class="hidden"
-        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2100; justify-content: center; align-items: center; backdrop-filter: blur(12px); padding: 1.5rem;">
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.55); z-index: 2100; justify-content: center; align-items: center; backdrop-filter: blur(12px); padding: 1.5rem;">
         <div class="card"
             style="width: 95%; max-width: 800px; max-height: 85vh; display: flex; flex-direction: column; border: 1px solid var(--accent-primary); overflow: hidden;">
 
             <div
-                style="padding: 1.5rem 2rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.4);">
+                style="padding: 1.5rem 2rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; background: #f8fafc;">
                 <h3 id="inspect-modal-title" style="margin: 0; font-family: var(--font-heading); font-size: 1.25rem;">
                     Inspect Registrations</h3>
                 <button onclick="closeInspectModal()"
@@ -1083,7 +1083,7 @@
             </div>
 
             <div
-                style="padding: 1rem 2rem; border-top: 1px solid var(--glass-border); display: flex; justify-content: flex-end; gap: 1rem; background: rgba(15, 23, 42, 0.4);">
+                style="padding: 1rem 2rem; border-top: 1px solid var(--glass-border); display: flex; justify-content: flex-end; gap: 1rem; background: #f8fafc;">
                 <button id="inspect-bulk-btn" onclick="bulkToggleCancel()" class="input-pill"
                     style="background: var(--error); color: #fff; border: none; padding: 0.6rem 1.5rem; cursor: pointer; font-weight: 600; display: none;">Cancel
                     All</button>
@@ -1095,7 +1095,7 @@
 
     <!-- Add Program Modal -->
     <div id="modal-add-program" class="hidden"
-        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2200; justify-content: center; align-items: center; backdrop-filter: blur(12px); padding: 2rem;">
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.55); z-index: 2200; justify-content: center; align-items: center; backdrop-filter: blur(12px); padding: 2rem;">
         <div class="card" style="width: 90%; max-width: 400px; padding: 2rem; border: 1px solid var(--accent-primary);">
             <h2 style="margin-top: 0; margin-bottom: 1.5rem; font-family: var(--font-heading); font-size: 1.5rem;">Add
                 New
@@ -1126,7 +1126,7 @@
 
     <!-- Score Entry Modal -->
     <div id="score-modal" class="hidden"
-        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(12px);">
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.55); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(12px);">
         <div class="card"
             style="width: 90%; max-width: 520px; padding: 2.5rem; border: 1px solid var(--accent-secondary);">
             <h2 style="margin-top: 0; margin-bottom: 0.5rem; font-family: var(--font-heading); font-size: 1.5rem;">Add
@@ -1201,7 +1201,7 @@
 
     <!-- Analysis Modal -->
     <div id="analysis-modal" class="hidden"
-        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(15px);">
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(15px);">
         <div class="card" style="width: 95%; max-width: 720px; padding: 3rem; background: var(--sidebar-bg);">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem;">
                 <div>
@@ -1212,13 +1212,13 @@
                         style="color: var(--accent-primary); font-weight: 600; font-size: 0.9rem; margin: 0;"></p>
                 </div>
                 <button onclick="closeAnalysisModal()"
-                    style="background: none; border: none; color: #fff; cursor: pointer; font-size: 1.5rem;"><i
+                    style="background: none; border: none; color: #64748b; cursor: pointer; font-size: 1.5rem;"><i
                         class="fas fa-times"></i></button>
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem;">
                 <div
-                    style="background: rgba(15, 23, 42, 0.4); border-radius: 1rem; padding: 1.5rem; display: flex; align-items: center; justify-content: center; min-height: 280px; position: relative;">
+                    style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.5rem; display: flex; align-items: center; justify-content: center; min-height: 280px; position: relative;">
                     <canvas id="scoreChart"></canvas>
                     <div id="chart-loader" class="hidden">Loading...</div>
                     <div id="chart-no-data" class="hidden">No data</div>
@@ -1232,7 +1232,7 @@
 
             <div style="display: flex; justify-content: flex-end;">
                 <button onclick="closeAnalysisModal()" class="logout-btn"
-                    style="background: var(--sidebar-bg); border-color: var(--glass-border); color: #fff; padding: 0.75rem 2rem;">Close
+                    style="background: #ffffff; border-color: #e2e8f0; color: #0f172a; padding: 0.75rem 2rem;">Close
                     Window</button>
             </div>
         </div>
@@ -1240,7 +1240,7 @@
 
     <!-- Score Detail Modal -->
     <div id="score-detail-modal" class="hidden"
-        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 3000; justify-content: center; align-items: center; backdrop-filter: blur(8px);">
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.55); z-index: 3000; justify-content: center; align-items: center; backdrop-filter: blur(8px);">
         <div class="card"
             style="width: 90%; max-width: 440px; padding: 2.5rem; border: 1px solid var(--accent-primary);">
             <h2 style="margin-top: 0; margin-bottom: 2rem; font-family: var(--font-heading); font-size: 1.25rem;">
@@ -1255,20 +1255,20 @@
 
     <!-- Registration Detailed View Modal -->
     <div id="view-reg-modal" class="hidden"
-        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2500; justify-content: center; align-items: center; backdrop-filter: blur(15px);">
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); z-index: 2500; justify-content: center; align-items: center; backdrop-filter: blur(15px);">
         <div class="card"
             style="width: 95%; max-width: 600px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--accent-primary);">
             <div class="card-header" style="flex-shrink: 0;">
                 <h2 style="margin: 0; font-family: var(--font-heading); font-size: 1.5rem;">Registration Details</h2>
                 <button onclick="closeViewRegModal()"
-                    style="background: none; border: none; color: #fff; cursor: pointer; font-size: 1.5rem;"><i
+                    style="background: none; border: none; color: #64748b; cursor: pointer; font-size: 1.5rem;"><i
                         class="fas fa-times"></i></button>
             </div>
             <div id="view-reg-content" style="padding: 2.5rem; overflow-y: auto; display: grid; gap: 1.5rem;">
                 <!-- Content injected by JS -->
             </div>
             <div
-                style="padding: 1.5rem 2.5rem; border-top: 1px solid var(--glass-border); display: flex; justify-content: flex-end; gap: 1rem; background: rgba(15, 23, 42, 0.4);">
+                style="padding: 1.5rem 2.5rem; border-top: 1px solid var(--glass-border); display: flex; justify-content: flex-end; gap: 1rem; background: #f8fafc;">
                 <button onclick="closeViewRegModal()" class="input-pill"
                     style="background: transparent; cursor: pointer; border: 1px solid var(--glass-border); padding: 0.75rem 2rem;">Close</button>
                 <button id="view-reg-edit-btn" onclick="" class="logout-btn"
@@ -1280,7 +1280,7 @@
 
     <!-- Chest Draw Modal -->
     <div id="chest-draw-modal" class="hidden"
-        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 4000; justify-content: center; align-items: center; backdrop-filter: blur(10px); padding: 1rem;">
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); z-index: 4000; justify-content: center; align-items: center; backdrop-filter: blur(10px); padding: 1rem;">
         <div class="card"
             style="width: 100%; max-width: 600px; padding: 2.5rem; border: 1px solid var(--accent-primary); position: relative; overflow: hidden; background: var(--sidebar-bg);">
             <div style="text-align: center; margin-bottom: 2rem;">
@@ -1294,12 +1294,12 @@
             <div id="chest-cards-container" class="chest-card-grid"></div>
 
             <div id="draw-result-container" class="hidden"
-                style="text-align: center; margin-top: 2rem; padding: 2.5rem; background: rgba(255,255,255,0.03); border-radius: 1.25rem; border: 1px solid var(--glass-border); animation: zoomIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+                style="text-align: center; margin-top: 2rem; padding: 2.5rem; background: #f8fafc; border-radius: 1.25rem; border: 1px solid var(--glass-border); animation: zoomIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
                 <div
                     style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 1rem; letter-spacing: 0.1em;">
                     Revealed Number</div>
                 <div id="revealed-number"
-                    style="font-size: 5rem; font-weight: 900; color: #fff; line-height: 1; font-family: var(--font-heading);">
+                    style="font-size: 5rem; font-weight: 900; color: #0f172a; line-height: 1; font-family: var(--font-heading);">
                 </div>
                 <button onclick="closeChestDrawModal()" class="btn-tab active"
                     style="margin-top: 2.5rem; padding: 0.75rem 3rem; border-radius: 2rem; background: var(--accent-primary); border: none; font-weight: 600;">Close
@@ -1316,7 +1316,7 @@
     <!-- Firebase SDKs -->
     <!-- News Modal -->
     <div id="news-modal" class="hidden"
-        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(12px); padding: 2rem;">
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.55); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(12px); padding: 2rem;">
         <div class="card"
             style="width: 90%; max-width: 550px; max-height: 90vh; display: flex; flex-direction: column; border: 1px solid var(--accent-primary); overflow: hidden;">
             <div style="padding: 2rem 2.5rem; overflow-y: auto; flex: 1;">
@@ -1358,7 +1358,7 @@
                 </div>
             </div>
             <div
-                style="padding: 1.5rem 2.5rem; border-top: 1px solid var(--glass-border); display: flex; justify-content: flex-end; gap: 1rem; background: rgba(15, 23, 42, 0.4);">
+                style="padding: 1.5rem 2.5rem; border-top: 1px solid var(--glass-border); display: flex; justify-content: flex-end; gap: 1rem; background: #f8fafc;">
                 <button onclick="closeNewsModal()" class="input-pill"
                     style="background: transparent; cursor: pointer; border: 1px solid var(--glass-border); padding: 0.75rem 2rem;">Cancel</button>
                 <button id="save-news-btn" onclick="saveNews()" class="logout-btn"

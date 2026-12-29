@@ -12,17 +12,17 @@ function log(msg, data = null) {
     const timestamp = new Date().toLocaleTimeString();
     const div = document.createElement('div');
     div.style.marginBottom = "0.5rem";
-    div.style.borderBottom = "1px solid rgba(255,255,255,0.05)";
+    div.style.borderBottom = "1px solid #e2e8f0";
     div.style.paddingBottom = "0.25rem";
 
     let dataStr = "";
     if (data) {
         try {
-            dataStr = `<pre style="margin:0;color:#94a3b8;font-size:0.75rem;">${JSON.stringify(data, null, 2)}</pre>`;
+            dataStr = `<pre style="margin:0;color:#64748b;font-size:0.75rem;">${JSON.stringify(data, null, 2)}</pre>`;
         } catch (e) { dataStr = String(data); }
     }
 
-    div.innerHTML = `<span style="color:#64748b">[${timestamp}]</span> <span style="color:#e2e8f0">${msg}</span> ${dataStr}`;
+    div.innerHTML = `<span style="color:#94a3b8">[${timestamp}]</span> <span style="color:#0f172a">${msg}</span> ${dataStr}`;
     if (debugContent) debugContent.appendChild(div);
 }
 
@@ -455,7 +455,7 @@ const renderTable = () => {
                     <td>
                         <div style="font-weight: 600;">
                             ${student.regType === 'Group' ? escapeHtml(student.groupName || student.studentName || '-') : escapeHtml(student.studentName || '-')}
-                            ${student.isCanceled ? '<span class="badge" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; margin-left: 8px; font-size: 0.65rem; border: 1px solid rgba(239, 68, 68, 0.2);">CANCELED</span>' : ''}
+                            ${student.isCanceled ? '<span class="badge" style="background: #fef2f2; color: #dc2626; margin-left: 8px; font-size: 0.65rem; border: 1px solid #fecaca;">CANCELED</span>' : ''}
                         </div>
                         ${student.regType === 'Group' ?
                 `<div style="font-size: 0.75rem; color: var(--accent-primary); font-weight: 700;">
@@ -469,7 +469,7 @@ const renderTable = () => {
                     <td><span class="badge badge-dept">${getDisplayDept(student)}</span></td>
                     <td><code>${escapeHtml(student.rollNumber || '-')}</code></td>
                     <td>${escapeHtml(student.year || '-')}</td>
-                    <td><span class="badge" style="background: ${student.regType === 'Group' ? 'rgba(217, 70, 239, 0.1)' : 'rgba(99, 102, 241, 0.1)'}; color: ${student.regType === 'Group' ? 'var(--accent-secondary)' : 'var(--accent-primary)'};">${escapeHtml(student.regType || 'Individual')}</span></td>
+                    <td><span class="badge" style="background: ${student.regType === 'Group' ? 'rgba(217, 70, 239, 0.1)' : '#eef2ff'}; color: ${student.regType === 'Group' ? 'var(--accent-secondary)' : 'var(--accent-primary)'};">${escapeHtml(student.regType || 'Individual')}</span></td>
                     <td><div style="font-weight: 500;">${escapeHtml(student.program || '-')}</div></td>
                     <td><span style="font-size: 0.8rem; color: var(--text-muted);">${date}</span></td>
                     <td>
@@ -597,14 +597,14 @@ const updateSettingsUI = () => {
         // On Stage
         if (registrationSettings.onStageLocked) {
             onBtn.innerHTML = '<i class="fas fa-lock"></i>';
-            onBtn.style.background = 'rgba(239, 68, 68, 0.2)';
+            onBtn.style.background = '#fef2f2';
             onBtn.style.color = 'var(--error)';
-            onBtn.style.boxShadow = '0 0 15px rgba(239, 68, 68, 0.2)';
+            onBtn.style.boxShadow = '0 8px 18px -10px rgba(220, 38, 38, 0.45)';
         } else {
             onBtn.innerHTML = '<i class="fas fa-lock-open"></i>';
-            onBtn.style.background = 'rgba(16, 185, 129, 0.2)';
+            onBtn.style.background = '#ecfdf5';
             onBtn.style.color = 'var(--success)';
-            onBtn.style.boxShadow = '0 0 15px rgba(16, 185, 129, 0.2)';
+            onBtn.style.boxShadow = '0 8px 18px -10px rgba(5, 150, 105, 0.4)';
         }
         // Update click handler to correct negation
         onBtn.onclick = () => toggleRegLock('onStageLocked', !registrationSettings.onStageLocked);
@@ -614,14 +614,14 @@ const updateSettingsUI = () => {
         // Off Stage
         if (registrationSettings.offStageLocked) {
             offBtn.innerHTML = '<i class="fas fa-lock"></i>';
-            offBtn.style.background = 'rgba(239, 68, 68, 0.2)';
+            offBtn.style.background = '#fef2f2';
             offBtn.style.color = 'var(--error)';
-            offBtn.style.boxShadow = '0 0 15px rgba(239, 68, 68, 0.2)';
+            offBtn.style.boxShadow = '0 8px 18px -10px rgba(220, 38, 38, 0.45)';
         } else {
             offBtn.innerHTML = '<i class="fas fa-lock-open"></i>';
-            offBtn.style.background = 'rgba(16, 185, 129, 0.2)';
+            offBtn.style.background = '#ecfdf5';
             offBtn.style.color = 'var(--success)';
-            offBtn.style.boxShadow = '0 0 15px rgba(16, 185, 129, 0.2)';
+            offBtn.style.boxShadow = '0 8px 18px -10px rgba(5, 150, 105, 0.4)';
         }
         // Update click handler to correct negation
         offBtn.onclick = () => toggleRegLock('offStageLocked', !registrationSettings.offStageLocked);
@@ -664,12 +664,12 @@ const renderWhitelist = () => {
         const date = item.addedAt ? new Date(item.addedAt).toLocaleString() : 'N/A';
 
         const offStageIcon = item.canRegisterOffStage ?
-            '<i class="fas fa-check-circle" style="color: #10b981;" title="Off Stage Allowed"></i>' :
-            '<i class="fas fa-times-circle" style="color: rgba(255,255,255,0.1);" title="Off Stage Restricted"></i>';
+            '<i class="fas fa-check-circle" style="color: #059669;" title="Off Stage Allowed"></i>' :
+            '<i class="fas fa-times-circle" style="color: #cbd5e1;" title="Off Stage Restricted"></i>';
 
         const onStageIcon = item.canRegisterOnStage ?
-            '<i class="fas fa-check-circle" style="color: #10b981;" title="On Stage Allowed"></i>' :
-            '<i class="fas fa-times-circle" style="color: rgba(255,255,255,0.1);" title="On Stage Restricted"></i>';
+            '<i class="fas fa-check-circle" style="color: #059669;" title="On Stage Allowed"></i>' :
+            '<i class="fas fa-times-circle" style="color: #cbd5e1;" title="On Stage Restricted"></i>';
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
@@ -677,7 +677,7 @@ const renderWhitelist = () => {
                         ${item.email}
                     </td>
                     <td>
-                        <span class="badge" style="background: ${item.role === 'Sub' ? 'rgba(168, 85, 247, 0.1)' : item.role === 'Leaderboard' ? 'rgba(251, 191, 36, 0.1)' : 'rgba(99, 102, 241, 0.1)'}; color: ${item.role === 'Sub' ? 'var(--accent-secondary)' : item.role === 'Leaderboard' ? '#fbbf24' : 'var(--accent-primary)'}; border: 1px solid ${item.role === 'Sub' ? 'rgba(168, 85, 247, 0.2)' : item.role === 'Leaderboard' ? 'rgba(251, 191, 36, 0.2)' : 'rgba(99, 102, 241, 0.2)'};">
+                        <span class="badge" style="background: ${item.role === 'Sub' ? 'rgba(168, 85, 247, 0.1)' : item.role === 'Leaderboard' ? 'rgba(251, 191, 36, 0.1)' : '#eef2ff'}; color: ${item.role === 'Sub' ? 'var(--accent-secondary)' : item.role === 'Leaderboard' ? '#b45309' : 'var(--accent-primary)'}; border: 1px solid ${item.role === 'Sub' ? 'rgba(168, 85, 247, 0.2)' : item.role === 'Leaderboard' ? 'rgba(251, 191, 36, 0.2)' : '#c7d2fe'};">
                             ${item.role || 'Main'}
                         </span>
                     </td>
@@ -699,7 +699,7 @@ const renderWhitelist = () => {
                     <td>
                         <div style="display: flex; gap: 0.5rem;">
                             <button onclick="removeFromWhitelist('${item.id}', '${item.email}')" 
-                                style="background: rgba(239, 68, 68, 0.1); border: none; color: #ef4444; padding: 0.4rem 0.6rem; border-radius: 0.4rem; cursor: pointer; font-size: 0.75rem; transition: background 0.2s;">
+                                style="background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; padding: 0.4rem 0.6rem; border-radius: 0.4rem; cursor: pointer; font-size: 0.75rem; transition: background 0.2s;">
                                 Remove
                             </button>
                         </div>
@@ -1193,7 +1193,7 @@ window.renderDatesPanel = () => {
                             <button onclick="deleteProgram('${prog.replace(/'/g, "\\'")}')" 
                                 class="btn-tab"
                                 title="Remove from Schedule"
-                                style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); padding: 0.5rem 0.75rem; font-size: 0.8rem;">
+                                style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 0.5rem 0.75rem; font-size: 0.8rem;">
                                 <i class="fas fa-trash-alt"></i>
                             </button>
                         </div>
@@ -1578,9 +1578,9 @@ window.openAnalysisModal = async (dept) => {
                 // Add to history list UI
                 const histItem = document.createElement('div');
                 histItem.className = 'history-item';
-                histItem.style.cssText = "background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 0.75rem; border: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: var(--transition-smooth); margin-bottom: 0.5rem;";
-                histItem.onmouseover = () => histItem.style.background = "rgba(255,255,255,0.06)";
-                histItem.onmouseout = () => histItem.style.background = "rgba(255,255,255,0.03)";
+                histItem.style.cssText = "background: #f8fafc; padding: 1rem; border-radius: 0.75rem; border: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: var(--transition-smooth); margin-bottom: 0.5rem;";
+                histItem.onmouseover = () => histItem.style.background = "#eef2ff";
+                histItem.onmouseout = () => histItem.style.background = "#f8fafc";
 
                 const dateStr = logData.timestamp ? new Date(logData.timestamp).toLocaleDateString() : '';
 
@@ -1591,7 +1591,7 @@ window.openAnalysisModal = async (dept) => {
                                 <div style="font-size: 0.7rem; color: var(--text-muted);">${logData.participantName || 'N/A'} • ${dateStr}</div>
                             </div>
                             <button onclick="event.stopPropagation(); deleteScoreLog('${logId}', ${pts}, '${dept}')" 
-                                style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); color: #ef4444; padding: 0.5rem 0.85rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.75rem; font-weight: 600; transition: var(--transition-smooth); margin-left: 1rem;">
+                                style="background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; padding: 0.5rem 0.85rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.75rem; font-weight: 600; transition: var(--transition-smooth); margin-left: 1rem;">
                                 <i class="fas fa-trash-alt"></i> Delete
                             </button>
                         `;
@@ -1631,7 +1631,7 @@ window.openAnalysisModal = async (dept) => {
                     legend: {
                         position: 'bottom',
                         labels: {
-                            color: '#cbd5e1',
+                            color: '#475569',
                             font: { family: 'Inter', size: 11 },
                             padding: 20
                         }
@@ -1748,7 +1748,7 @@ window.showScoreLogDetails = (data) => {
     const date = data.timestamp ? new Date(data.timestamp).toLocaleString() : 'Date Unknown';
 
     content.innerHTML = `
-                <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 0.5rem;">
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 1rem; border-radius: 0.5rem;">
                     <span style="display: block; font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase;">Points Granted</span>
                     <strong style="font-size: 1.5rem; color: var(--accent-color);">+${data.points || 0}</strong>
                 </div>
@@ -1997,11 +1997,11 @@ window.viewRegistration = (id) => {
         membersHtml = `
                     <div style="margin-top: 1rem;">
                         <span style="display: block; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem;">Group Members (${student.groupMembers.length})</span>
-                        <div style="display: grid; gap: 0.5rem; background: rgba(255,255,255,0.03); border-radius: 0.75rem; border: 1px solid var(--glass-border); padding: 1rem;">
+                        <div style="display: grid; gap: 0.5rem; background: #f8fafc; border-radius: 0.75rem; border: 1px solid var(--glass-border); padding: 1rem;">
                             ${student.groupMembers.map((m, i) => {
             const mYearText = m.year === "1" ? "1st Yr" : m.year === "2" ? "2nd Yr" : m.year === "3" ? "3rd Yr" : m.year === "4" ? "4th Yr" : (m.year ? `${m.year} Yr` : '');
             return `
-                                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.5rem; border-bottom: ${i === student.groupMembers.length - 1 ? 'none' : '1px solid rgba(255,255,255,0.05)'}; margin-bottom: ${i === student.groupMembers.length - 1 ? '0' : '0.5rem'};">
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.5rem; border-bottom: ${i === student.groupMembers.length - 1 ? 'none' : '1px solid #e2e8f0'}; margin-bottom: ${i === student.groupMembers.length - 1 ? '0' : '0.5rem'};">
                                     <span style="font-weight: 500; text-transform: uppercase; font-size: 0.85rem;">${escapeHtml(m.name)} ${mYearText ? `<span style="color: var(--accent-secondary); font-size: 0.75rem; margin-left: 0.5rem;">[${escapeHtml(mYearText)}]</span>` : ''}</span>
                                     <code style="font-size: 0.75rem; color: var(--accent-primary);">${escapeHtml(m.roll || '-')}</code>
                                 </div>
@@ -2014,13 +2014,13 @@ window.viewRegistration = (id) => {
 
     content.innerHTML = `
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
-                    <div style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 0.75rem; border: 1px solid var(--glass-border);">
+                    <div style="background: #f8fafc; padding: 1rem; border-radius: 0.75rem; border: 1px solid var(--glass-border);">
                         <span style="display: block; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Student / Group Name</span>
-                        <strong style="font-size: 1.1rem; color: #fff;">${student.regType === 'Group' ? escapeHtml(student.groupName || student.studentName || '-') : escapeHtml(student.studentName || '-')}</strong>
+                        <strong style="font-size: 1.1rem; color: #0f172a;">${student.regType === 'Group' ? escapeHtml(student.groupName || student.studentName || '-') : escapeHtml(student.studentName || '-')}</strong>
                         ${(student.regType === 'Group' && student.groupName && student.studentName) ? `<div style="color: var(--accent-secondary); font-size: 0.85rem; font-weight: 700; margin-top: 0.25rem;">Leader: ${escapeHtml(student.studentName)}</div>` : ''}
                         ${(student.regType !== 'Group' && student.groupName) ? `<div style="color: var(--accent-secondary); font-size: 0.85rem; font-weight: 700; margin-top: 0.25rem;">${escapeHtml(student.groupName)}</div>` : ''}
                     </div>
-                    <div style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 0.75rem; border: 1px solid var(--glass-border);">
+                    <div style="background: #f8fafc; padding: 1rem; border-radius: 0.75rem; border: 1px solid var(--glass-border);">
                         <span style="display: block; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Program / Item</span>
                         <strong style="font-size: 1.1rem; color: var(--accent-primary);">${escapeHtml(student.program || '-')}</strong>
                     </div>
@@ -2044,11 +2044,11 @@ window.viewRegistration = (id) => {
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                     <div>
                         <span style="display: block; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Category</span>
-                        <span class="badge" style="background: rgba(99, 102, 241, 0.1); color: var(--accent-primary);">${escapeHtml(student.category || '-')}</span>
+                        <span class="badge" style="background: #eef2ff; color: var(--accent-primary);">${escapeHtml(student.category || '-')}</span>
                     </div>
                     <div>
                         <span style="display: block; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Reg Type</span>
-                        <span class="badge" style="background: ${student.regType === 'Group' ? 'rgba(217, 70, 239, 0.1)' : 'rgba(99, 102, 241, 0.1)'}; color: ${student.regType === 'Group' ? 'var(--accent-secondary)' : 'var(--accent-primary)'};">${escapeHtml(student.regType || '-')}</span>
+                        <span class="badge" style="background: ${student.regType === 'Group' ? 'rgba(217, 70, 239, 0.1)' : '#eef2ff'}; color: ${student.regType === 'Group' ? 'var(--accent-secondary)' : 'var(--accent-primary)'};">${escapeHtml(student.regType || '-')}</span>
                     </div>
                 </div>
 
@@ -2109,7 +2109,7 @@ window.addEditMemberRow = (name = '', roll = '', year = '1') => {
                 <input type="text" class="input-pill edit-member-name" placeholder="Name" value="${name}" style="flex: 2; padding: 0.4rem 0.8rem; font-size: 0.8rem; text-transform: uppercase;">
                 <input type="text" class="input-pill edit-member-roll" placeholder="Roll No" value="${roll}" style="flex: 1; padding: 0.4rem 0.8rem; font-size: 0.8rem; text-transform: uppercase;">
                 <input type="text" class="input-pill edit-member-year" placeholder="Year" value="${year}" style="flex: 1; padding: 0.4rem 0.8rem; font-size: 0.8rem; text-transform: uppercase;">
-                <button type="button" class="logout-btn" onclick="this.parentElement.remove()" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: none; padding: 0; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 0.5rem;">&times;</button>
+                <button type="button" class="logout-btn" onclick="this.parentElement.remove()" style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 0; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 0.5rem;">&times;</button>
             `;
     list.appendChild(div);
 };
@@ -2282,13 +2282,13 @@ window.renderDeletedTable = () => {
                     </td>
                     <td><span class="badge badge-dept">${getDisplayDept(student)}</span></td>
                     <td><code>${escapeHtml(student.rollNumber || '-')}</code></td>
-                    <td><span class="badge" style="background: rgba(99, 102, 241, 0.1); color: var(--accent-primary);">${escapeHtml(student.regType || 'Individual')}</span></td>
+                    <td><span class="badge" style="background: #eef2ff; color: var(--accent-primary);">${escapeHtml(student.regType || 'Individual')}</span></td>
                     <td><div style="font-weight: 500;">${escapeHtml(student.program || '-')}</div></td>
                     <td><span style="font-size: 0.8rem; color: var(--text-muted);">${deletedAt}</span></td>
                     <td>
                         <div style="display: flex; gap: 0.75rem;">
-                            <button onclick="restoreRegistration('${student.id}', '${escapeHtml((student.studentName || 'Student').replace(/'/g, "\\'"))}')" title="Restore" class="btn-tab" style="background: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2);"><i class="fas fa-undo"></i> Restore</button>
-                            <button onclick="permanentDeleteRegistration('${student.id}', '${escapeHtml((student.studentName || 'Student').replace(/'/g, "\\'"))}')" title="Delete Permanently" class="btn-tab" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2);"><i class="fas fa-times"></i> Delete</button>
+                            <button onclick="restoreRegistration('${student.id}', '${escapeHtml((student.studentName || 'Student').replace(/'/g, "\\'"))}')" title="Restore" class="btn-tab" style="background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;"><i class="fas fa-undo"></i> Restore</button>
+                            <button onclick="permanentDeleteRegistration('${student.id}', '${escapeHtml((student.studentName || 'Student').replace(/'/g, "\\'"))}')" title="Delete Permanently" class="btn-tab" style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca;"><i class="fas fa-times"></i> Delete</button>
                         </div>
                     </td>
                 `;
@@ -2465,7 +2465,7 @@ window.loadChestParticipants = () => {
                         ${effectiveChestNum ? `<span class="chest-badge">${effectiveChestNum}</span>` : '<span style="color: var(--text-muted); font-size: 0.8rem;">Not Drawn</span>'}
                     </td>
                     <td>
-                        ${effectiveChestNum ? `<button onclick="revokeChestNumber('${r.id}', '${(r.studentName || 'Participant').replace(/'/g, "\\'")}')" class="btn-tab" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); padding: 0.4rem 0.8rem; font-size: 0.75rem;"><i class="fas fa-undo"></i> Revoke</button>` :
+                        ${effectiveChestNum ? `<button onclick="revokeChestNumber('${r.id}', '${(r.studentName || 'Participant').replace(/'/g, "\\'")}')" class="btn-tab" style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 0.4rem 0.8rem; font-size: 0.75rem;"><i class="fas fa-undo"></i> Revoke</button>` :
                 `<button onclick="openChestDrawModal('${r.id}', '${(r.studentName || 'Participant').replace(/'/g, "\\'")}', '${r.program.replace(/'/g, "\\'")}')" class="btn-tab active" style="padding: 0.4rem 0.8rem; font-size: 0.75rem;"><i class="fas fa-hand-pointer"></i> Draw Number</button>`}
                     </td>
                 `;
@@ -3339,7 +3339,7 @@ window.renderReview = () => {
                     <td>
                         <div style="font-weight: 600;">
                             ${student.studentName || '-'}
-                            ${student.hasCanceled ? '<span class="badge" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; margin-left: 8px; font-size: 0.6rem; border: 1px solid rgba(239, 68, 68, 0.2);">CANCELED</span>' : ''}
+                            ${student.hasCanceled ? '<span class="badge" style="background: #fef2f2; color: #dc2626; margin-left: 8px; font-size: 0.6rem; border: 1px solid #fecaca;">CANCELED</span>' : ''}
                         </div>
                     </td>
                     <td><span class="badge badge-dept">${getDisplayDept(student)}</span></td>
@@ -3347,8 +3347,8 @@ window.renderReview = () => {
                     <td>${student.year || '-'}</td>
                     <td>
                         <div style="display: flex; flex-direction: column; gap: 4px;">
-                            ${OSFlag ? `<span class="badge" style="background: rgba(239, 68, 68, 0.1); color: var(--error); font-weight: 800; cursor: pointer;" onclick="viewStudentIssues('${student.department.replace(/'/g, "\\'")}', '${student.rollNumber}', 'Off Stage')">Off-Stage: ${student.offStageCount}</span>` : ''}
-                            ${OIFlag ? `<span class="badge" style="background: rgba(239, 68, 68, 0.1); color: var(--error); font-weight: 800; cursor: pointer;" onclick="viewStudentIssues('${student.department.replace(/'/g, "\\'")}', '${student.rollNumber}', 'On Stage')">On-Stage Ind: ${student.onStageIndCount}</span>` : ''}
+                            ${OSFlag ? `<span class="badge" style="background: #fef2f2; color: var(--error); font-weight: 800; cursor: pointer;" onclick="viewStudentIssues('${student.department.replace(/'/g, "\\'")}', '${student.rollNumber}', 'Off Stage')">Off-Stage: ${student.offStageCount}</span>` : ''}
+                            ${OIFlag ? `<span class="badge" style="background: #fef2f2; color: var(--error); font-weight: 800; cursor: pointer;" onclick="viewStudentIssues('${student.department.replace(/'/g, "\\'")}', '${student.rollNumber}', 'On Stage')">On-Stage Ind: ${student.onStageIndCount}</span>` : ''}
                         </div>
                     </td>
                     <td>
@@ -3369,7 +3369,7 @@ window.renderReview = () => {
                     <td>-</td>
                     <td>-</td>
                     <td style="vertical-align: middle;">
-                        <span class="badge" style="background: rgba(239, 68, 68, 0.1); color: var(--error); font-weight: 800;">
+                        <span class="badge" style="background: #fef2f2; color: var(--error); font-weight: 800;">
                             Registrations: ${violation.count} (Max 3)
                         </span>
                     </td>
@@ -3517,7 +3517,7 @@ window.openInspectModal = (title, registrations, context) => {
                         </td>
                         <td style="font-size: 0.85rem;">${r.program || '-'}</td>
                         <td>
-                            ${r.isCanceled ? '<span class="badge" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; font-size: 0.65rem;">CANCELED</span>' : '<span class="badge" style="background: rgba(34, 197, 94, 0.1); color: #22c55e; font-size: 0.65rem;">ACTIVE</span>'}
+                            ${r.isCanceled ? '<span class="badge" style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; font-size: 0.65rem;">CANCELED</span>' : '<span class="badge" style="background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-size: 0.65rem;">ACTIVE</span>'}
                         </td>
                     `;
             body.appendChild(tr);
@@ -3796,7 +3796,7 @@ const renderAppeals = () => {
                     <div class="details">
                         <div style="font-weight: 700; font-size: 0.95rem;">${appeal.studentName}</div>
                         <div style="font-size: 0.75rem; color: var(--text-muted);">
-                            <span class="badge" style="background: rgba(99, 102, 241, 0.1); color: var(--accent-primary); border: 1px solid rgba(99, 102, 241, 0.2); padding: 1px 6px; font-size: 0.65rem;">${appeal.chestNumber}</span>
+                            <span class="badge" style="background: #eef2ff; color: var(--accent-primary); border: 1px solid #c7d2fe; padding: 1px 6px; font-size: 0.65rem;">${appeal.chestNumber}</span>
                             <span style="margin: 0 4px;">•</span>
                             ${appeal.department}
                         </div>
@@ -3837,7 +3837,7 @@ const renderAppeals = () => {
                     </select>
                 </div>
                 <div class="appeal-action-buttons">
-                    <button onclick="event.stopPropagation(); setPriority('${appeal.id}', 'high')" class="btn-action-icon" style="${priority === 'high' ? 'background: rgba(239, 68, 68, 0.2); color: #ef4444; border-color: rgba(239, 68, 68, 0.3);' : ''}" title="Flag High Priority">
+                    <button onclick="event.stopPropagation(); setPriority('${appeal.id}', 'high')" class="btn-action-icon" style="${priority === 'high' ? 'background: #fecaca; color: #dc2626; border-color: rgba(239, 68, 68, 0.3);' : ''}" title="Flag High Priority">
                         <i class="fas fa-flag"></i>
                     </button>
                     <button onclick="event.stopPropagation(); deleteAppeal('${appeal.id}')" class="btn-action-icon danger" title="Delete Appeal">
@@ -3863,12 +3863,12 @@ const getStatusIcon = (status) => {
 
 const getStatusColor = (status) => {
     switch (status) {
-        case 'pending': return '#fbbf24';
-        case 'under_review': return '#6366f1';
-        case 'approved': return '#10b981';
-        case 'rejected': return '#ef4444';
-        case 'needs_info': return '#f97316';
-        default: return '#94a3b8';
+        case 'pending': return '#d97706';
+        case 'under_review': return '#4f46e5';
+        case 'approved': return '#059669';
+        case 'rejected': return '#dc2626';
+        case 'needs_info': return '#ea580c';
+        default: return '#64748b';
     }
 };
 
@@ -3922,7 +3922,7 @@ window.viewAppealDetails = (appeal) => {
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(0, 0, 0, 0.85);
+        background: rgba(15, 23, 42, 0.6);
         backdrop-filter: blur(12px);
         z-index: 9999;
         display: flex;
@@ -3943,10 +3943,10 @@ window.viewAppealDetails = (appeal) => {
     };
 
     modal.innerHTML = `
-        <div style="background: var(--bg-deep); border: 1px solid var(--glass-border); border-radius: 1.5rem; padding: 2.5rem; max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); animation: zoomIn 0.3s ease-out;">
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.5rem; padding: 2.5rem; max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 30px 70px -30px rgba(15,23,42,0.35); animation: zoomIn 0.3s ease-out;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem;">
                 <div>
-                    <h2 style="font-family: var(--font-heading); font-size: 1.75rem; margin: 0; color: #fff; letter-spacing: -0.02em;">Appeal Case Details</h2>
+                    <h2 style="font-family: var(--font-heading); font-size: 1.75rem; margin: 0; color: #0f172a; letter-spacing: -0.02em;">Appeal Case Details</h2>
                     <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">ID: ${appeal.id}</p>
                 </div>
                 <button id="close-modal-x" class="btn-action-icon" style="width: 42px; height: 42px; font-size: 1.25rem;">
@@ -3997,7 +3997,7 @@ window.viewAppealDetails = (appeal) => {
             
             <div style="margin-bottom: 2.5rem;">
                 <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Reason & Arguments</div>
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 1.5rem; border-radius: 1rem; color: var(--text-main); line-height: 1.7; font-size: 0.95rem; white-space: pre-wrap; word-break: break-all; overflow-wrap: anywhere;">${appeal.reason}</div>
+                <div style="background: #f8fafc; border: 1px solid var(--glass-border); padding: 1.5rem; border-radius: 1rem; color: var(--text-main); line-height: 1.7; font-size: 0.95rem; white-space: pre-wrap; word-break: break-all; overflow-wrap: anywhere;">${appeal.reason}</div>
             </div>
 
             ${appeal.videoUrl ? `
@@ -4016,7 +4016,7 @@ window.viewAppealDetails = (appeal) => {
                         ${statusHistory.map(h => {
         const hColor = getStatusColor(h.status);
         return `
-                                <div style="padding: 1rem; background: rgba(255,255,255,0.02); border-left: 3px solid ${hColor}; border-radius: 0.5rem;">
+                                <div style="padding: 1rem; background: #f8fafc; border-left: 3px solid ${hColor}; border-radius: 0.5rem;">
                                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
                                         <span style="font-weight: 700; color: ${hColor}; font-size: 0.75rem; text-transform: uppercase;">${h.status.replace('_', ' ')}</span>
                                         <span style="font-size: 0.7rem; color: var(--text-muted);">${new Date(h.changedAt).toLocaleString()}</span>
@@ -4098,7 +4098,7 @@ window.fetchCertificates = async () => {
         renderCertificatesTable();
     } catch (error) {
         log("Error fetching certificates:", error);
-        if (tbody) tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#ef4444; padding:2rem;">Error: ${error.message}</td></tr>`;
+        if (tbody) tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#dc2626; padding:2rem;">Error: ${error.message}</td></tr>`;
     }
 };
 
@@ -4126,7 +4126,7 @@ window.renderCertificatesTable = () => {
             const tr = document.createElement('tr');
             tr.innerHTML = `
                 <td style="padding: 1rem;">
-                    <div style="font-weight: 600; color: white;">${c.participantName}</div>
+                    <div style="font-weight: 600; color: #0f172a;">${c.participantName}</div>
                     <div style="font-size: 0.75rem; color: var(--text-muted);">${c.timestamp ? new Date(c.timestamp).toLocaleDateString() : ''}</div>
                 </td>
                 <td style="padding: 1rem;">${c.itemName}</td>
@@ -4138,7 +4138,7 @@ window.renderCertificatesTable = () => {
                 </td>
                 <td style="padding: 1rem; text-align: right;">
                     <button onclick="openCertificatePreview('${c.id}')" class="btn-tab" 
-                        style="background: rgba(99, 102, 241, 0.1); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.2); padding: 0.5rem 1rem;">
+                        style="background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; padding: 0.5rem 1rem;">
                         <i class="fas fa-print"></i> Generate
                     </button>
                 </td>
@@ -4470,7 +4470,7 @@ window.renderResultsReview = () => {
             <td>
                 <div style="display: flex; gap: 0.5rem;">
                     <button onclick="acceptResult('${res.id}')" class="btn-tab active" style="padding: 0.4rem 0.8rem; background: var(--success);">Accept</button>
-                    <button onclick="rejectResult('${res.id}')" class="btn-tab" style="padding: 0.4rem 0.8rem; background: rgba(239, 68, 68, 0.1); color: #ef4444; border-color: rgba(239, 68, 68, 0.2);">Decline</button>
+                    <button onclick="rejectResult('${res.id}')" class="btn-tab" style="padding: 0.4rem 0.8rem; background: #fef2f2; color: #dc2626; border-color: #fecaca;">Decline</button>
                 </div>
             </td>
         `;
