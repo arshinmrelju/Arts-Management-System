@@ -934,3 +934,74 @@
         text-align: center;
     }
 }
+
+/* ==========================================================================
+   Refined sign-in sheet (main portal only)
+   Small OFFICIAL ACCESS label + generous, consistent vertical rhythm.
+   ========================================================================== */
+.portal-sheet--refined .portal-sheet-head {
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.portal-access-tag {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #b45309;
+    background: #fdf6ec;
+    border: 1px solid #f0e2cd;
+    padding: 3px 8px;
+    border-radius: 999px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.portal-sheet--refined .portal-auth-title {
+    margin: 0 0 12px 0;
+}
+
+.portal-sheet--refined .portal-auth-subtitle {
+    margin: 0 0 26px 0;
+}
+
+.portal-sheet--refined .portal-form-group {
+    margin-bottom: 1.35rem;
+}
+
+.portal-sheet--refined .portal-options-row {
+    margin: 1rem 0.25rem 1.6rem;
+}
+
+.portal-sheet--refined .portal-auth-footer-note {
+    margin-top: 1.75rem;
+}
+
+@media (max-width: 900px) {
+    .portal-sheet--refined {
+        padding-top: 2.6rem;
+    }
+
+    .portal-sheet--refined .portal-sheet-head {
+        margin-top: 0.6rem;
+        margin-bottom: 16px;
+    }
+
+    .portal-sheet--refined .portal-auth-subtitle {
+        margin-bottom: 24px;
+    }
+
+    .portal-sheet--refined .portal-form-group {
+        margin-bottom: 1.1rem;
+    }
+
+    .portal-sheet--refined .portal-options-row {
+        margin: 0.85rem 0.2rem 1.25rem;
+    }
+
+    .portal-sheet--refined .portal-auth-footer-note {
+        margin-top: 1.5rem;
+    }
+}
