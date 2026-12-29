@@ -4554,7 +4554,8 @@
               <span>College Union PRC</span>
             </p>
             <h1 class="hero-title"><span>Navrang</span> <span class="hero-title-serif">Arts</span></h1>
-            <p class="hero-subtitle">Annual arts festival of Pazhassiraja College, Pulpally, organised by the College Union. Music, dance, theatre, and fine arts on one campus.</p>
+            <p class="hero-subtitle">Annual arts festival of Pazhassiraja College, Pulpally, organised by the College
+              Union. Music, dance, theatre, and fine arts on one campus.</p>
             <div class="hero-actions">
               <a href="javascript:void(0)" id="register-btn" class="hero-btn primary-btn">
                 <i class="fas fa-edit"></i> Register Now
@@ -4609,7 +4610,8 @@
           <span class="section-eyebrow">Festival Categories</span>
           <h2 class="section-title">Choose your stage</h2>
         </div>
-        <p class="section-subtitle">Explore live performances on the main stage or fine arts and literary events across campus.</p>
+        <p class="section-subtitle">Explore live performances on the main stage or fine arts and literary events across
+          campus.</p>
       </div>
 
       <div id="events" class="events-grid">
@@ -4620,7 +4622,8 @@
             <span class="event-card-icon" aria-hidden="true"><i class="fas fa-microphone-lines"></i></span>
           </div>
           <div class="event-title">On Stage</div>
-          <div class="event-desc">Experience electrifying music, classical dance, mime, skit, and vibrant theatrical performances on the festival main stage.</div>
+          <div class="event-desc">Experience electrifying music, classical dance, mime, skit, and vibrant theatrical
+            performances on the festival main stage.</div>
           <div class="event-tags" aria-hidden="true">
             <span>Music</span>
             <span>Classical Dance</span>
@@ -4639,7 +4642,8 @@
             <span class="event-card-icon" aria-hidden="true"><i class="fas fa-paintbrush"></i></span>
           </div>
           <div class="event-title">Off Stage</div>
-          <div class="event-desc">Showcase your prowess in watercolor painting, pencil sketching, creative writing, debating, and diverse fine arts genres across campus.</div>
+          <div class="event-desc">Showcase your prowess in watercolor painting, pencil sketching, creative writing,
+            debating, and diverse fine arts genres across campus.</div>
           <div class="event-tags" aria-hidden="true">
             <span>Watercolor</span>
             <span>Pencil Sketching</span>
@@ -9890,13 +9894,25 @@
         object-position: 38% 4%;
         transform: scale(1.16);
       }
+
       55% {
         object-position: 30% 54%;
         transform: scale(1.06);
       }
+
       100% {
         object-position: 28% 60%;
         transform: scale(1.02);
+      }
+    }
+
+    @keyframes prcSkyToCollegeMobile {
+      0% {
+        transform: translateY(10%) scale(1.04);
+      }
+
+      100% {
+        transform: translateY(0%) scale(1);
       }
     }
 
@@ -10257,6 +10273,7 @@
       from {
         transform: translateX(0);
       }
+
       to {
         transform: translateX(-50%);
       }
@@ -10271,10 +10288,12 @@
     /* Events Section Heading */
     .events-section-heading {
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 2rem;
-      margin: 4rem 0 1.75rem;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.55rem;
+      max-width: 600px;
+      margin: 3.5rem auto 2rem;
     }
 
     .section-eyebrow {
@@ -10283,7 +10302,7 @@
       font-family: var(--font-heading);
       font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.25rem;
     }
 
     .section-title {
@@ -10298,7 +10317,7 @@
 
     .section-subtitle {
       margin: 0;
-      max-width: 400px;
+      max-width: 52ch;
       color: #475569;
       font-size: 0.98rem;
       line-height: 1.6;
@@ -10515,6 +10534,7 @@
     }
 
     @media (max-width: 768px) {
+
       html,
       body {
         overflow-x: clip !important;
@@ -10565,23 +10585,28 @@
         padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)) !important;
       }
 
-      /* Vivid animated sky-to-college photo + lighter scrim on mobile */
+      /* Crop excess sky upward so the full college tower & facade fill the top */
       .hero-visual>img {
-        filter: saturate(1.24) contrast(1.06) brightness(0.96);
-        animation: prcSkyToCollege 18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        top: -20%;
+        bottom: auto;
+        height: 118%;
+        object-position: 36% 85%;
+        filter: saturate(1.2) contrast(1.06) brightness(0.98);
+        animation: prcSkyToCollegeMobile 12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       .hero-scrim {
         background:
           linear-gradient(180deg,
-            rgba(11, 17, 32, 0.48) 0%,
-            rgba(11, 17, 32, 0.14) 28%,
-            rgba(11, 17, 32, 0.64) 64%,
-            rgba(11, 17, 32, 0.88) 100%) !important;
+            rgba(11, 13, 20, 0.18) 0%,
+            rgba(11, 13, 20, 0.02) 22%,
+            rgba(11, 13, 20, 0.12) 44%,
+            rgba(11, 13, 20, 0.84) 60%,
+            rgba(11, 13, 20, 0.98) 100%) !important;
       }
 
       #hero {
-        padding: 3.5rem 0 2.5rem !important;
+        padding: 14.5rem 0 2rem !important;
         text-align: center !important;
       }
 
@@ -10596,8 +10621,8 @@
         flex-direction: column;
         justify-content: flex-end;
         align-items: center;
-        min-height: clamp(380px, 62vh, 540px);
-        gap: 1.15rem;
+        min-height: 0;
+        gap: 1rem;
       }
 
       .hero-content {
@@ -10748,9 +10773,10 @@
 
       .events-section-heading {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 0.55rem;
-        margin: 2.25rem 0 1.15rem;
+        align-items: center;
+        text-align: center;
+        gap: 0.45rem;
+        margin: 2.25rem auto 1.25rem;
       }
 
       .section-title {
@@ -10921,7 +10947,7 @@
       color: #11141c !important;
     }
 
-    #secretary-hub > p {
+    #secretary-hub>p {
       color: #4b5563 !important;
     }
 

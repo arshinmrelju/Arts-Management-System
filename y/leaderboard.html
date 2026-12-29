@@ -1401,7 +1401,7 @@
     <nav>
       <a href="/">Home</a>
       <a href="/index.html#events">Events</a>
-      <a href="/leaderboard.html" style="color: white; text-shadow: 0 0 10px rgba(255,255,255,0.5);">Leaderboard</a>
+      <a href="/leaderboard.html" class="active-nav-link">Leaderboard</a>
     </nav>
     <div class="hamburger" id="hamburger-menu">
       <span></span>
@@ -1413,7 +1413,7 @@
   <div class="mobile-nav" id="mobile-drawer">
     <a href="/" class="mobile-link">Home</a>
     <a href="/index.html#events" class="mobile-link">Events</a>
-    <a href="/leaderboard.html" class="mobile-link" style="color: white; font-weight: 700;">Leaderboard</a>
+    <a href="/leaderboard.html" class="mobile-link active-nav-link">Leaderboard</a>
   </div>
   <div class="nav-overlay" id="mobile-overlay"></div>
 
@@ -1987,10 +1987,10 @@
     }
 
     body {
-      background-color: #fbf8f1 !important;
-      background-image: radial-gradient(at 20% 0%, rgba(253, 245, 228, 0.9) 0px, transparent 55%) !important;
-      color: #0f172a !important;
-      scrollbar-color: #cbd5e1 #fbf8f1;
+      background-color: #f7f4ee !important;
+      background-image: none !important;
+      color: #11141c !important;
+      scrollbar-color: #cbbda3 #f7f4ee;
     }
 
     body::before,
@@ -2000,110 +2000,245 @@
       display: none !important;
     }
 
-    body::-webkit-scrollbar-track { background: #fbf8f1; }
-    body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    body::-webkit-scrollbar-track { background: #f7f4ee; }
+    body::-webkit-scrollbar-thumb { background: #cbbda3; border-radius: 9999px; }
 
+    /* Header — matches index.html scrolled architectural bar */
     header {
-      background: rgba(255, 255, 255, 0.92) !important;
-      border: 1px solid #e2ddd2 !important;
-      box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.18) !important;
+      background: rgba(255, 255, 255, 0.94) !important;
+      backdrop-filter: blur(20px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+      border: 1px solid #e3dac9 !important;
+      border-radius: 14px !important;
+      box-shadow: 0 12px 30px -16px rgba(17, 20, 28, 0.16), 0 1px 0 rgba(255, 255, 255, 0.9) inset !important;
     }
 
-    .logo { color: #0f172a !important; }
-    nav a { color: #475569 !important; }
-    nav a:hover { color: #0f172a !important; background: #f5efe2 !important; text-shadow: none !important; }
+    .logo { color: #11141c !important; }
+    .live-indicator {
+      background: #fef2f2 !important;
+      border: 1px solid #fecaca !important;
+      color: #dc2626 !important;
+      border-radius: 6px !important;
+    }
+    .live-indicator .pulsate { background: #dc2626 !important; }
+
+    nav a {
+      color: #4b5563 !important;
+      border-radius: 8px;
+      transition: background 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    nav a:hover { color: #11141c !important; background: #f2ede4 !important; text-shadow: none !important; }
     nav a::after { background: #b45309 !important; }
-
-    .hamburger { background: #fbf8f1 !important; border: 1px solid #e2ddd2 !important; }
-    .hamburger span { background: #0f172a !important; }
-    .mobile-nav { background: #ffffff !important; border-left: 1px solid #e2ddd2 !important; }
-    .mobile-nav a { color: #334155 !important; border-bottom-color: #e2ddd2 !important; }
-    .mobile-nav a:hover { color: #0f172a !important; border-bottom-color: #b45309 !important; }
-
-    .hero-title {
-      color: #0f172a !important;
-      background: none !important;
-      -webkit-background-clip: initial !important;
-      background-clip: initial !important;
-      -webkit-text-fill-color: #0f172a !important;
+    nav a.active-nav-link {
+      color: #11141c !important;
+      background: #f2ede4 !important;
       text-shadow: none !important;
     }
 
-    .hero-subtitle {
-      color: #b45309 !important;
+    .hamburger {
+      background: #f7f4ee !important;
+      border: 1px solid #e3dac9 !important;
+      border-radius: 10px !important;
+      min-width: 44px !important;
+      min-height: 44px !important;
+    }
+    .hamburger span { background: #11141c !important; }
+    .mobile-nav {
+      background: #fdfbf7 !important;
+      border-left: 1px solid #e3dac9 !important;
+      box-shadow: -16px 0 40px -20px rgba(17, 20, 28, 0.22) !important;
+    }
+    .mobile-nav a {
+      color: #4b5563 !important;
+      border-bottom-color: #efe9de !important;
+      min-height: 48px !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+    .mobile-nav a:hover,
+    .mobile-nav a.active-nav-link {
+      color: #11141c !important;
+      border-bottom-color: #b45309 !important;
     }
 
+    /* Hero header */
+    .hero-title {
+      color: #11141c !important;
+      background: none !important;
+      -webkit-background-clip: initial !important;
+      background-clip: initial !important;
+      -webkit-text-fill-color: #11141c !important;
+      text-shadow: none !important;
+      letter-spacing: -0.03em !important;
+    }
+
+    .hero-subtitle {
+      color: #4b5563 !important;
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+    }
+
+    /* View toggle — unified pill track */
     .view-toggle {
-      background: #f5efe2 !important;
-      border: 1px solid #e2ddd2 !important;
+      background: #f2ede4 !important;
+      border: 1px solid #e3dac9 !important;
+      border-radius: 12px !important;
+      padding: 4px !important;
+      gap: 4px !important;
     }
 
     .toggle-btn {
-      color: #334155 !important;
+      color: #4b5563 !important;
       background: transparent !important;
+      border-radius: 8px !important;
+      min-height: 40px !important;
+      transition: background 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    .toggle-btn:hover {
+      color: #11141c !important;
+      background: rgba(255, 255, 255, 0.55) !important;
     }
 
     .toggle-btn.active {
-      background: #b45309 !important;
-      color: #ffffff !important;
-      box-shadow: 0 8px 18px -8px rgba(180, 83, 9, 0.45) !important;
+      background: #11141c !important;
+      color: #eef0f5 !important;
+      box-shadow: none !important;
     }
 
+    /* Cards & modals — warm editorial surface + calm hairlines */
     .rank-card,
     .item-card,
     .achievement-card,
     .modal-content,
     .details-modal-content {
-      background: #ffffff !important;
-      border: 1px solid #e2ddd2 !important;
-      box-shadow: 0 10px 28px -20px rgba(15, 23, 42, 0.16) !important;
-      color: #0f172a !important;
+      background: #fdfbf7 !important;
+      border: 1px solid #e3dac9 !important;
+      border-radius: 16px !important;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+      color: #11141c !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      transition: background 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
 
     .rank-card:hover,
     .item-card:hover {
-      border-color: #cbd5e1 !important;
-      box-shadow: 0 16px 34px -20px rgba(15, 23, 42, 0.22) !important;
+      background: #ffffff !important;
+      border-color: #cbbda3 !important;
+      box-shadow: 0 8px 20px -14px rgba(17, 20, 28, 0.14) !important;
+      transform: none !important;
+    }
+
+    .podium-rank.rank-1-box .rank-card {
+      border-top: 3px solid #b45309 !important;
     }
 
     .rank-badge,
     .winner-pos {
-      background: #f5efe2 !important;
-      color: #0f172a !important;
-      border: 1px solid #e2ddd2 !important;
+      background: #f2ede4 !important;
+      color: #11141c !important;
+      border: 1px solid #e3dac9 !important;
+      border-radius: 8px !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+
+    .podium-rank.rank-1-box .rank-badge {
+      background: #fef3c7 !important;
+      border-color: #fcd34d !important;
+      color: #92400e !important;
     }
 
     .dept-name,
     .item-card-title,
     .winner-name,
-    .achievement-item {
-      color: #0f172a !important;
+    .achievement-item,
+    .modal-title {
+      color: #11141c !important;
     }
 
     .dept-score,
     .winner-pts,
     .achievement-pts {
-      color: #0f172a !important;
+      color: #11141c !important;
       background: none !important;
-      -webkit-text-fill-color: #0f172a !important;
+      -webkit-text-fill-color: #11141c !important;
+      font-variant-numeric: tabular-nums !important;
     }
 
     .winner-dept,
     .achievement-student {
-      color: #475569 !important;
+      color: #4b5563 !important;
     }
 
     .winner-row {
-      background: #fbf8f1 !important;
-      border: 1px solid #e2ddd2 !important;
+      background: #f2ede4 !important;
+      border: 1px solid #e3dac9 !important;
+      border-radius: 10px !important;
     }
 
+    .search-container input,
     .search-input,
     input[type="text"],
     select {
-      background: #fbf8f1 !important;
-      border: 1px solid #e2ddd2 !important;
-      color: #0f172a !important;
+      background: #fdfbf7 !important;
+      border: 1px solid #e3dac9 !important;
+      border-radius: 10px !important;
+      color: #11141c !important;
+      min-height: 46px !important;
+    }
+
+    .search-container input:focus,
+    .search-input:focus {
+      background: #ffffff !important;
+      border-color: #11141c !important;
+      box-shadow: 0 0 0 3px rgba(17, 20, 28, 0.08) !important;
+      outline: none !important;
+    }
+
+    .search-icon,
+    .clear-search {
+      color: #6b7280 !important;
+    }
+
+    .close-btn {
+      background: #f2ede4 !important;
+      border: 1px solid #e3dac9 !important;
+      color: #4b5563 !important;
+      border-radius: 8px !important;
+    }
+
+    .close-btn:hover {
+      background: #e9e2d4 !important;
+      color: #11141c !important;
+    }
+
+    .modal-overlay {
+      background: rgba(11, 13, 20, 0.5) !important;
+    }
+
+    .modal-header {
+      border-bottom: 1px solid #efe9de !important;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        top: max(10px, env(safe-area-inset-top)) !important;
+        width: calc(100% - 20px) !important;
+        border-radius: 14px !important;
+        padding: 0.55rem 0.85rem !important;
+      }
+
+      .search-container input,
+      .search-input,
+      input[type="text"] {
+        font-size: 16px !important;
+      }
+
+      .rank-card,
+      .item-card {
+        border-radius: 14px !important;
+      }
     }
   </style>
 </body>
