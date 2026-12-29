@@ -15,9 +15,9 @@
     z-index: 99999;
     background: #f1f5f9;
     background-image: 
-        radial-gradient(at 15% 15%, rgba(99, 102, 241, 0.12) 0px, transparent 55%),
+        radial-gradient(at 15% 15%, rgba(217, 119, 6, 0.12) 0px, transparent 55%),
         radial-gradient(at 85% 85%, rgba(245, 158, 11, 0.10) 0px, transparent 55%),
-        radial-gradient(at 50% 50%, rgba(168, 85, 247, 0.08) 0px, transparent 60%);
+        radial-gradient(at 50% 50%, rgba(14, 165, 233, 0.08) 0px, transparent 60%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -38,7 +38,7 @@
     height: 60vw;
     max-width: 800px;
     max-height: 800px;
-    background: radial-gradient(circle, rgba(129, 140, 248, 0.18) 0%, rgba(192, 132, 252, 0.08) 50%, transparent 70%);
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, rgba(56, 189, 248, 0.08) 50%, transparent 70%);
     border-radius: 43% 57% 70% 30% / 30% 45% 55% 70%;
     filter: blur(40px);
     z-index: 0;
@@ -55,7 +55,7 @@
     height: 55vw;
     max-width: 750px;
     max-height: 750px;
-    background: radial-gradient(circle, rgba(251, 191, 36, 0.14) 0%, rgba(244, 114, 182, 0.08) 50%, transparent 70%);
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.14) 0%, rgba(14, 165, 233, 0.08) 50%, transparent 70%);
     border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
     filter: blur(45px);
     z-index: 0;
@@ -88,7 +88,7 @@
     box-shadow: 
         0 25px 60px -15px rgba(15, 23, 42, 0.15),
         0 0 0 1px rgba(15, 23, 42, 0.05),
-        0 10px 25px -5px rgba(99, 102, 241, 0.06);
+        0 10px 25px -5px rgba(217, 119, 6, 0.06);
     overflow-y: auto !important;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
@@ -122,7 +122,7 @@
 .portal-auth-hero {
     flex: 1.15;
     position: relative;
-    background: linear-gradient(145deg, #1e1b4b 0%, #311042 50%, #0f172a 100%);
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #082f49 100%);
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -249,11 +249,11 @@
     margin-left: auto;
     font-size: 0.72rem;
     font-weight: 700;
-    color: #6366f1;
-    background: rgba(99, 102, 241, 0.08);
+    color: #d97706;
+    background: rgba(217, 119, 6, 0.08);
     padding: 0.25rem 0.65rem;
     border-radius: 9999px;
-    border: 1px solid rgba(99, 102, 241, 0.15);
+    border: 1px solid rgba(217, 119, 6, 0.15);
     text-transform: uppercase;
     letter-spacing: 0.04em;
 }
@@ -302,7 +302,7 @@
 }
 
 .portal-input-pill-wrapper:focus-within .portal-input-icon-left {
-    color: #4f46e5;
+    color: #b45309;
 }
 
 .portal-form-input {
@@ -336,8 +336,8 @@
 .portal-form-input:focus {
     outline: none;
     background: #ffffff;
-    border-color: #4f46e5;
-    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+    border-color: #b45309;
+    box-shadow: 0 0 0 4px rgba(180, 83, 9, 0.12);
 }
 
 .portal-password-toggle-btn {

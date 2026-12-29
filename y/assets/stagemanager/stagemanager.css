@@ -462,9 +462,9 @@ header {
 }
 
 .swap-btn {
-    background: rgba(167, 139, 250, 0.1);
-    color: #a78bfa;
-    border: 1px solid rgba(167, 139, 250, 0.2);
+    background: rgba(253, 224, 71, 0.1);
+    color: #38bdf8;
+    border: 1px solid rgba(253, 224, 71, 0.2);
     padding: 0.4rem 0.6rem;
     border-radius: 0.4rem;
     cursor: pointer;
@@ -472,7 +472,7 @@ header {
 }
 
 .swap-btn:hover {
-    background: #a78bfa;
+    background: #38bdf8;
     color: #fff;
 }
 
@@ -503,8 +503,8 @@ header {
 }
 
 .participant-item.swapping {
-    border-color: #a78bfa;
-    background: rgba(167, 139, 250, 0.05);
+    border-color: #38bdf8;
+    background: rgba(253, 224, 71, 0.05);
 }
 
 .dice-container {
@@ -1185,13 +1185,13 @@ header {
 }
 
 .btn-complete {
-    background: rgba(99, 102, 241, 0.1);
-    color: #818cf8;
-    border-color: rgba(99, 102, 241, 0.2);
+    background: rgba(217, 119, 6, 0.1);
+    color: #f59e0b;
+    border-color: rgba(217, 119, 6, 0.2);
 }
 
 .btn-complete:hover {
-    background: #6366f1;
+    background: #d97706;
     color: white;
 }
 

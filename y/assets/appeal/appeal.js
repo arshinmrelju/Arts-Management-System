@@ -261,7 +261,7 @@ phoneInput.addEventListener('input', (e) => {
         e.target.parentElement.style.setProperty('--primary', 'var(--success)');
         e.target.style.borderColor = 'rgba(16, 185, 129, 0.3)';
     } else {
-        e.target.parentElement.style.setProperty('--primary', '#6366f1');
+        e.target.parentElement.style.setProperty('--primary', '#d97706');
         e.target.style.borderColor = 'rgba(255, 255, 255, 0.08)';
     }
 });

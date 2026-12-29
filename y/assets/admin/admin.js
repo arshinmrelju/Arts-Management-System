@@ -469,7 +469,7 @@ const renderTable = () => {
                     <td><span class="badge badge-dept">${getDisplayDept(student)}</span></td>
                     <td><code>${escapeHtml(student.rollNumber || '-')}</code></td>
                     <td>${escapeHtml(student.year || '-')}</td>
-                    <td><span class="badge" style="background: ${student.regType === 'Group' ? 'rgba(217, 70, 239, 0.1)' : '#eef2ff'}; color: ${student.regType === 'Group' ? 'var(--accent-secondary)' : 'var(--accent-primary)'};">${escapeHtml(student.regType || 'Individual')}</span></td>
+                    <td><span class="badge" style="background: ${student.regType === 'Group' ? 'rgba(14, 165, 233, 0.1)' : '#fffbeb'}; color: ${student.regType === 'Group' ? 'var(--accent-secondary)' : 'var(--accent-primary)'};">${escapeHtml(student.regType || 'Individual')}</span></td>
                     <td><div style="font-weight: 500;">${escapeHtml(student.program || '-')}</div></td>
                     <td><span style="font-size: 0.8rem; color: var(--text-muted);">${date}</span></td>
                     <td>
@@ -677,7 +677,7 @@ const renderWhitelist = () => {
                         ${item.email}
                     </td>
                     <td>
-                        <span class="badge" style="background: ${item.role === 'Sub' ? 'rgba(168, 85, 247, 0.1)' : item.role === 'Leaderboard' ? 'rgba(251, 191, 36, 0.1)' : '#eef2ff'}; color: ${item.role === 'Sub' ? 'var(--accent-secondary)' : item.role === 'Leaderboard' ? '#b45309' : 'var(--accent-primary)'}; border: 1px solid ${item.role === 'Sub' ? 'rgba(168, 85, 247, 0.2)' : item.role === 'Leaderboard' ? 'rgba(251, 191, 36, 0.2)' : '#c7d2fe'};">
+                        <span class="badge" style="background: ${item.role === 'Sub' ? 'rgba(14, 165, 233, 0.1)' : item.role === 'Leaderboard' ? 'rgba(251, 191, 36, 0.1)' : '#fffbeb'}; color: ${item.role === 'Sub' ? 'var(--accent-secondary)' : item.role === 'Leaderboard' ? '#b45309' : 'var(--accent-primary)'}; border: 1px solid ${item.role === 'Sub' ? 'rgba(14, 165, 233, 0.2)' : item.role === 'Leaderboard' ? 'rgba(251, 191, 36, 0.2)' : '#fde68a'};">
                             ${item.role || 'Main'}
                         </span>
                     </td>
@@ -1579,7 +1579,7 @@ window.openAnalysisModal = async (dept) => {
                 const histItem = document.createElement('div');
                 histItem.className = 'history-item';
                 histItem.style.cssText = "background: #f8fafc; padding: 1rem; border-radius: 0.75rem; border: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: var(--transition-smooth); margin-bottom: 0.5rem;";
-                histItem.onmouseover = () => histItem.style.background = "#eef2ff";
+                histItem.onmouseover = () => histItem.style.background = "#fffbeb";
                 histItem.onmouseout = () => histItem.style.background = "#f8fafc";
 
                 const dateStr = logData.timestamp ? new Date(logData.timestamp).toLocaleDateString() : '';
@@ -1618,7 +1618,7 @@ window.openAnalysisModal = async (dept) => {
                 datasets: [{
                     data: Object.values(dataMap),
                     backgroundColor: [
-                        '#f472b6', '#a78bfa', '#22d3ee', '#34d399', '#fbbf24', '#f87171', '#60a5fa'
+                        '#0ea5e9', '#38bdf8', '#22d3ee', '#34d399', '#fbbf24', '#f87171', '#60a5fa'
                     ],
                     borderWidth: 0,
                     hoverOffset: 10
@@ -2044,11 +2044,11 @@ window.viewRegistration = (id) => {
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                     <div>
                         <span style="display: block; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Category</span>
-                        <span class="badge" style="background: #eef2ff; color: var(--accent-primary);">${escapeHtml(student.category || '-')}</span>
+                        <span class="badge" style="background: #fffbeb; color: var(--accent-primary);">${escapeHtml(student.category || '-')}</span>
                     </div>
                     <div>
                         <span style="display: block; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Reg Type</span>
-                        <span class="badge" style="background: ${student.regType === 'Group' ? 'rgba(217, 70, 239, 0.1)' : '#eef2ff'}; color: ${student.regType === 'Group' ? 'var(--accent-secondary)' : 'var(--accent-primary)'};">${escapeHtml(student.regType || '-')}</span>
+                        <span class="badge" style="background: ${student.regType === 'Group' ? 'rgba(14, 165, 233, 0.1)' : '#fffbeb'}; color: ${student.regType === 'Group' ? 'var(--accent-secondary)' : 'var(--accent-primary)'};">${escapeHtml(student.regType || '-')}</span>
                     </div>
                 </div>
 
@@ -2282,7 +2282,7 @@ window.renderDeletedTable = () => {
                     </td>
                     <td><span class="badge badge-dept">${getDisplayDept(student)}</span></td>
                     <td><code>${escapeHtml(student.rollNumber || '-')}</code></td>
-                    <td><span class="badge" style="background: #eef2ff; color: var(--accent-primary);">${escapeHtml(student.regType || 'Individual')}</span></td>
+                    <td><span class="badge" style="background: #fffbeb; color: var(--accent-primary);">${escapeHtml(student.regType || 'Individual')}</span></td>
                     <td><div style="font-weight: 500;">${escapeHtml(student.program || '-')}</div></td>
                     <td><span style="font-size: 0.8rem; color: var(--text-muted);">${deletedAt}</span></td>
                     <td>
@@ -2926,7 +2926,7 @@ window.openPDFPreview = () => {
                     #pdf-content-wrapper thead { display: table-header-group; }
                     #pdf-content-wrapper tfoot { display: table-footer-group; }
                 </style>
-                <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; border-bottom: 2px solid #6366f1; padding-bottom: 1.5rem;">
+                <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; border-bottom: 2px solid #d97706; padding-bottom: 1.5rem;">
                     <img src="${logoSrc}" style="height: 80px; margin-right: 20px;" alt="Logo">
                     <div style="text-align: left;">
                         <h1 style="margin: 0; color: #1e293b; font-size: 2rem; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em;">College Union PRC</h1>
@@ -2941,7 +2941,7 @@ window.openPDFPreview = () => {
                     </div>
                     <div style="text-align: right;">
                          <div style="font-size: 0.85rem; color: #64748b; margin-bottom: 0px;">Category</div>
-                         <div style="font-size: 1.2rem; font-weight: 700; color: #6366f1;">${currentRegTab}</div>
+                         <div style="font-size: 1.2rem; font-weight: 700; color: #d97706;">${currentRegTab}</div>
                          <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 4px;">Generated on ${dateStr}</div>
                     </div>
                 </div>
@@ -2963,7 +2963,7 @@ window.openPDFPreview = () => {
                         ${filteredData.map((d, index) => {
         const pData = programDates[d.program];
         const scheduleStr = pData ?
-            `<div style="font-weight:600; color:#4f46e5;">${pData.date || 'TBD'}</div><div style="font-size:0.8rem; color:#64748b;">${pData.stage || '-'}</div>`
+            `<div style="font-weight:600; color:#b45309;">${pData.date || 'TBD'}</div><div style="font-size:0.8rem; color:#64748b;">${pData.stage || '-'}</div>`
             : '<span style="color:#94a3b8;">TBD</span>';
 
         return `
@@ -2971,7 +2971,7 @@ window.openPDFPreview = () => {
                             <td style="padding: 10px 12px; color: #64748b; background: #fff;">${index + 1}</td>
                             <td style="padding: 10px 12px; color: #0f172a; background: #fff;">
                                 <div style="font-weight: 600;">${d.regType === 'Group' ? (d.groupName || d.studentName || '-') : (d.studentName || '-')}</div>
-                                ${d.regType === 'Group' && d.studentName && d.groupName ? `<div style="font-size: 0.75rem; color: #6366f1; font-weight: 700;">Leader: ${d.studentName}</div>` : ''}
+                                ${d.regType === 'Group' && d.studentName && d.groupName ? `<div style="font-size: 0.75rem; color: #d97706; font-weight: 700;">Leader: ${d.studentName}</div>` : ''}
                                 ${d.groupMembers && d.groupMembers.length ? `<div style="font-size: 0.65rem; color: #64748b; margin-top: 2px;">Members: ${d.groupMembers.map(m => m.name).join(', ')}</div>` : ''}
                             </td>
                             <td style="padding: 10px 12px; color: #1e293b; background: #fff;">${getDisplayDept(d)}</td>
@@ -3796,7 +3796,7 @@ const renderAppeals = () => {
                     <div class="details">
                         <div style="font-weight: 700; font-size: 0.95rem;">${appeal.studentName}</div>
                         <div style="font-size: 0.75rem; color: var(--text-muted);">
-                            <span class="badge" style="background: #eef2ff; color: var(--accent-primary); border: 1px solid #c7d2fe; padding: 1px 6px; font-size: 0.65rem;">${appeal.chestNumber}</span>
+                            <span class="badge" style="background: #fffbeb; color: var(--accent-primary); border: 1px solid #fde68a; padding: 1px 6px; font-size: 0.65rem;">${appeal.chestNumber}</span>
                             <span style="margin: 0 4px;">•</span>
                             ${appeal.department}
                         </div>
@@ -3864,7 +3864,7 @@ const getStatusIcon = (status) => {
 const getStatusColor = (status) => {
     switch (status) {
         case 'pending': return '#d97706';
-        case 'under_review': return '#4f46e5';
+        case 'under_review': return '#b45309';
         case 'approved': return '#059669';
         case 'rejected': return '#dc2626';
         case 'needs_info': return '#ea580c';
@@ -4138,7 +4138,7 @@ window.renderCertificatesTable = () => {
                 </td>
                 <td style="padding: 1rem; text-align: right;">
                     <button onclick="openCertificatePreview('${c.id}')" class="btn-tab" 
-                        style="background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; padding: 0.5rem 1rem;">
+                        style="background: #fffbeb; color: #92400e; border: 1px solid #fde68a; padding: 0.5rem 1rem;">
                         <i class="fas fa-print"></i> Generate
                     </button>
                 </td>
@@ -4615,16 +4615,16 @@ window.openLeaderboardPreview = async () => {
         item.style.justifyContent = 'space-between';
         item.style.alignItems = 'center';
         item.style.padding = '25px 35px';
-        item.style.background = index < 3 ? 'rgba(99, 102, 241, 0.1)' : 'rgba(255, 255, 255, 0.03)';
+        item.style.background = index < 3 ? 'rgba(217, 119, 6, 0.1)' : 'rgba(255, 255, 255, 0.03)';
         item.style.borderRadius = '20px';
-        item.style.border = index < 3 ? '1px solid rgba(99, 102, 241, 0.2)' : '1px solid rgba(255, 255, 255, 0.05)';
+        item.style.border = index < 3 ? '1px solid rgba(217, 119, 6, 0.2)' : '1px solid rgba(255, 255, 255, 0.05)';
         
         // Replace Department with Dept. here too
         const displayDept = dept.replace(/Department/gi, 'Dept.');
         
         item.innerHTML = `
             <div style="display: flex; align-items: center; gap: 30px;">
-                <div style="width: 60px; height: 60px; background: ${index < 3 ? '#6366f1' : 'rgba(255,255,255,0.1)'}; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: #fff;">
+                <div style="width: 60px; height: 60px; background: ${index < 3 ? '#d97706' : 'rgba(255,255,255,0.1)'}; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: #fff;">
                     ${index + 1}
                 </div>
                 <div style="font-size: 32px; font-weight: 600; color: ${index < 3 ? '#fff' : '#e2e8f0'};">${displayDept}</div>

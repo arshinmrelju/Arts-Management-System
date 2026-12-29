@@ -10,18 +10,18 @@
     --card-bg: rgba(20, 25, 40, 0.6);
     --text-primary: #ffffff;
     --text-secondary: #94a3b8;
-    --accent-color: #8b5cf6;
-    --accent-hover: #7c3aed;
-    --gradient-main: linear-gradient(135deg, #6366f1, #8b5cf6);
+    --accent-color: #0ea5e9;
+    --accent-hover: #0369a1;
+    --gradient-main: linear-gradient(135deg, #d97706, #0ea5e9);
 
     --font-heading: 'Outfit', sans-serif;
     --font-hero: 'Playfair Display', serif;
     --font-body: 'Inter', sans-serif;
     
     /* Keep some dev-specific colors but modernize them */
-    --dev-primary: #8b5cf6;
-    --dev-primary-light: #c084fc;
-    --dev-primary-glow: rgba(139, 92, 246, 0.2);
+    --dev-primary: #0ea5e9;
+    --dev-primary-light: #38bdf8;
+    --dev-primary-glow: rgba(14, 165, 233, 0.2);
     --dev-text: #ffffff;
     --dev-text-muted: #94a3b8;
     --dev-card-bg: rgba(15, 23, 42, 0.8);
@@ -43,11 +43,11 @@ body.developer-terminal {
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.3); }
 ::-webkit-scrollbar-thumb {
-    background: rgba(217, 70, 239, 0.5);
+    background: rgba(14, 165, 233, 0.5);
     border-radius: 6px;
     transition: background 0.3s ease;
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(217, 70, 239, 0.7); }
+::-webkit-scrollbar-thumb:hover { background: rgba(14, 165, 233, 0.7); }
 
 /* ═══ NEWSPAPER TOP BAR ═══ */
 .newspaper-top-bar {
@@ -231,7 +231,7 @@ body.developer-terminal {
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: -0.02em;
-    background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #fde68a 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -351,8 +351,8 @@ body.developer-terminal {
 
 .icon-box {
     width: 48px; height: 48px;
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(139, 92, 246, 0.05));
-    border: 1px solid rgba(139, 92, 246, 0.2);
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(14, 165, 233, 0.05));
+    border: 1px solid rgba(14, 165, 233, 0.2);
     border-radius: 1rem;
     display: flex; align-items: center; justify-content: center;
     font-size: 1.25rem;
@@ -915,8 +915,8 @@ body.developer-terminal {
     font-weight: 700;
     letter-spacing: 0.04em;
     color: var(--accent-color);
-    background: rgba(139, 92, 246, 0.1);
-    border: 1px solid rgba(139, 92, 246, 0.2);
+    background: rgba(14, 165, 233, 0.1);
+    border: 1px solid rgba(14, 165, 233, 0.2);
     border-radius: 0.75rem;
     padding: 0.4rem 0.85rem;
     text-decoration: none;
@@ -996,8 +996,8 @@ body.developer-terminal {
     font-weight: 700;
     font-size: 0.9rem;
     cursor: pointer;
-    border: 1px solid rgba(139, 92, 246, 0.3);
-    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(14, 165, 233, 0.3);
+    background: rgba(14, 165, 233, 0.1);
     color: var(--accent-color);
     transition: all 0.3s ease;
 }
@@ -1541,13 +1541,13 @@ body.developer-terminal::after {
 body.developer-terminal::before {
   top: -10%;
   left: -10%;
-  background: radial-gradient(circle, #7c3aed, transparent);
+  background: radial-gradient(circle, #0369a1, transparent);
 }
 
 body.developer-terminal::after {
   bottom: -10%;
   right: -10%;
-  background: radial-gradient(circle, #db2777, transparent);
+  background: radial-gradient(circle, #d97706, transparent);
   animation-delay: -10s;
 }
 
