@@ -1260,3 +1260,171 @@ select {
     font-weight: 500;
     letter-spacing: 0.02em;
 }
+
+/* ==========================================================================
+   60-30-10 WARM IVORY / NAVY / BURNT ORANGE THEME
+   60% Warm ivory (#fbf8f1, #ffffff) | 30% Navy (#0f172a, #475569) | 10% Burnt orange (#b45309)
+   ========================================================================== */
+:root {
+    --primary: #0f172a;
+    --primary-light: #334155;
+    --primary-dark: #0f172a;
+    --primary-glow: rgba(15, 23, 42, 0.14);
+    --accent: #b45309;
+    --accent-glow: rgba(180, 83, 9, 0.25);
+    --bg-dark: #fbf8f1;
+    --card-bg: #ffffff;
+    --glass-border: #e2ddd2;
+    --glass-highlight: #f5efe2;
+    --text-main: #0f172a;
+    --text-dim: #475569;
+}
+
+body {
+    background-color: #fbf8f1 !important;
+    color: #0f172a !important;
+}
+
+.bg-ambient {
+    background:
+        radial-gradient(ellipse at 20% 0%, rgba(253, 245, 228, 0.95) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 80%, rgba(245, 239, 226, 0.65) 0%, transparent 55%),
+        #fbf8f1 !important;
+    animation: none !important;
+}
+
+.bg-ambient::before,
+.card-glow {
+    display: none !important;
+}
+
+header h1 {
+    color: #0f172a !important;
+}
+
+header p {
+    color: #475569 !important;
+}
+
+.text-gradient {
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    -webkit-text-fill-color: #b45309 !important;
+    color: #b45309 !important;
+}
+
+.trust-badge {
+    background: #f5efe2 !important;
+    border: 1px solid #e2ddd2 !important;
+    color: #334155 !important;
+}
+
+.step-icon {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #475569 !important;
+}
+
+.step.active .step-icon {
+    background: #b45309 !important;
+    border-color: #b45309 !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 18px -8px rgba(180, 83, 9, 0.45) !important;
+}
+
+.step.active span {
+    color: #0f172a !important;
+}
+
+.step-line {
+    background: #e2ddd2 !important;
+}
+
+.card,
+.quick-guide,
+.reference-container,
+.no-video-message {
+    background: #ffffff !important;
+    border: 1px solid #e2ddd2 !important;
+    box-shadow: 0 14px 36px -22px rgba(15, 23, 42, 0.18) !important;
+    color: #0f172a !important;
+    backdrop-filter: none !important;
+}
+
+.icon-orb {
+    background: #f5efe2 !important;
+    border: 1px solid #e2ddd2 !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+}
+
+.btn-auth {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.18) !important;
+}
+
+.btn-auth:hover {
+    background: #f5efe2 !important;
+    border-color: #94a3b8 !important;
+}
+
+.user-pill {
+    background: #f5efe2 !important;
+    border: 1px solid #e2ddd2 !important;
+    color: #0f172a !important;
+}
+
+.btn-logout {
+    background: transparent !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #334155 !important;
+}
+
+.btn-logout:hover {
+    background: #f5efe2 !important;
+    color: #0f172a !important;
+    border-color: #94a3b8 !important;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select,
+.custom-select-trigger {
+    background: #fbf8f1 !important;
+    border: 1px solid #e2ddd2 !important;
+    color: #0f172a !important;
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.custom-select-trigger.open {
+    background: #ffffff !important;
+    border-color: #0f172a !important;
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08) !important;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #b45309 0%, #92400e 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid #92400e !important;
+    box-shadow: 0 12px 24px -12px rgba(180, 83, 9, 0.48) !important;
+}
+
+.btn-submit:hover {
+    background: linear-gradient(135deg, #92400e 0%, #78350f 100%) !important;
+    border-color: #78350f !important;
+}
+
+.toast {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #e2ddd2 !important;
+    border-left: 4px solid #0f172a !important;
+}
+
+.footer-note {
+    color: #64748b !important;
+}
