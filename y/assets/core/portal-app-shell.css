@@ -1551,75 +1551,6 @@ html body:has(#main-content:not(.hidden)) {
     margin: 0.35rem 0 0;
 }
 
-/* Segmented switch: Registration Link / Pending Approvals */
-.hub-switch {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
-    margin: 0 0 1.1rem;
-    padding: 0.28rem;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.78);
-    border: 1px solid var(--shell-line);
-    box-shadow: 0 10px 22px -20px rgba(28, 56, 42, 0.45);
-}
-
-.hub-switch-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.56rem 0.9rem;
-    border: 1px solid transparent;
-    border-radius: 12px;
-    background: transparent;
-    color: var(--shell-muted);
-    font-family: var(--font-body);
-    font-size: 0.82rem;
-    font-weight: 650;
-    letter-spacing: -0.005em;
-    line-height: 1.1;
-    cursor: pointer;
-    transition: background 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.hub-switch-btn i {
-    font-size: 0.8rem;
-}
-
-.hub-switch-btn:hover {
-    color: var(--shell-text);
-    background: rgba(255, 255, 255, 0.7);
-}
-
-.hub-switch-btn.active,
-.hub-switch-btn.active:hover {
-    background: #ffffff;
-    color: var(--shell-text);
-    border-color: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 10px 22px -16px rgba(28, 56, 42, 0.5), inset 0 0 0 1px var(--c-hub-line);
-}
-
-.hub-switch-btn.active i {
-    color: var(--c-hub);
-}
-
-.hub-count {
-    min-width: 19px;
-    height: 19px;
-    padding: 0 0.34rem;
-    display: inline-grid;
-    place-items: center;
-    border-radius: 999px;
-    background: var(--c-appeal);
-    color: #fff7f7;
-    font-size: 0.64rem;
-    font-weight: 750;
-    font-variant-numeric: tabular-nums;
-    box-shadow: 0 0 0 2px #ffffff;
-    margin-left: 0.1rem;
-}
-
 /* Main terrace card: white with a soft mist-blue wash and a top marker */
 .hub-panel {
     position: relative;
@@ -1815,7 +1746,6 @@ html body:has(#main-content:not(.hidden)) {
     transform: scale(0.97);
 }
 
-.hub-switch-btn:focus-visible,
 .hub-btn:focus-visible,
 .hub-icon-link:focus-visible {
     outline: 3px solid var(--shell-accent);
@@ -1883,27 +1813,6 @@ html body:has(#main-content:not(.hidden)) {
 
 .hub-btn--danger:not(.is-open-action):hover {
     filter: brightness(1.06);
-}
-
-/* Auto-approve: quiet white chip when off, harvest-gold chip when on */
-.hub-btn--ghost {
-    background: #ffffff;
-    color: var(--shell-accent-strong);
-    border-color: var(--shell-line);
-    box-shadow: 0 8px 18px -16px rgba(28, 56, 42, 0.4);
-}
-
-.hub-btn--ghost:hover,
-.hub-btn--ghost.is-on {
-    background: var(--c-trophy-soft);
-    border-color: var(--c-trophy-line);
-    color: #8a6516;
-    box-shadow: none;
-}
-
-.hub-btn--ghost.is-on:hover {
-    background: #f6ecc9;
-    border-color: #e4cf8d;
 }
 
 /* Control rows inside the main card */
@@ -2004,207 +1913,147 @@ html body:has(#main-content:not(.hidden)) {
     font-size: 0.84rem;
 }
 
-/* Pending approvals */
-.hub-banner {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.55rem;
-    margin-bottom: 1rem;
-    padding: 0.8rem 0.95rem;
-    border-radius: 14px;
-    background: var(--c-trophy-soft);
-    border: 1px solid var(--c-trophy-line);
-    color: #7c5c17;
-    font-size: 0.8rem;
-    font-weight: 600;
-    line-height: 1.45;
-}
-
-.hub-banner i {
-    margin-top: 0.2rem;
-    color: var(--c-trophy);
-}
-
-.hub-pending-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
-    gap: 0.85rem;
-}
-
-.hub-empty {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-direction: column;
+/* ===== In-site confirm dialog (replaces the browser confirm popup) ===== */
+.confirm-dialog {
+    /* The dialog sits outside #main-content, so it carries its own copy
+       of the workspace colours (same values as the app shell tokens). */
+    --shell-paper: #fbfdf9;
+    --shell-line: #e3ebe2;
+    --shell-text: #17332a;
+    --shell-muted: #6b7c72;
+    --shell-accent: #2c6b4c;
+    --c-appeal: #b2525e;
+    --c-appeal-soft: #fbedee;
+    --c-appeal-line: #f2cfd3;
+    --c-hub: #41718e;
+    --c-hub-soft: #eaf2f7;
+    --c-hub-line: #c5dbe6;
+    position: fixed;
+    inset: 0;
+    z-index: 13000;
+    display: none;
     align-items: center;
-    gap: 0.5rem;
-    padding: 2.25rem 1rem;
-    border-radius: 18px;
-    background: var(--shell-paper);
-    border: 1px dashed var(--shell-line-strong);
-    color: var(--shell-muted);
-    font-size: 0.85rem;
+    justify-content: center;
+    padding: 1.1rem;
+    background: rgba(18, 34, 27, 0.5);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.confirm-dialog.is-open {
+    display: flex;
+}
+
+.confirm-dialog-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 1.6rem 1.4rem 1.3rem;
+    border-radius: 22px;
+    border: 1px solid #e3ebe2;
+    background: linear-gradient(170deg, #ffffff 60%, #f1f7fa 160%);
+    box-shadow: 0 30px 60px -30px rgba(18, 34, 27, 0.55);
     text-align: center;
+    animation: confirmDialogIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hub-empty i {
-    font-size: 1.9rem;
-    color: var(--c-festival);
-    opacity: 0.5;
+@keyframes confirmDialogIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
-.hub-empty p {
-    margin: 0;
+.confirm-dialog-icon {
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 0.9rem;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--c-hub-soft);
+    color: var(--c-hub);
+    box-shadow: inset 0 0 0 1px var(--c-hub-line);
+    font-size: 1.05rem;
 }
 
-#pending-list .registration-card.hub-pending-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 1.05rem 1rem 0.95rem;
-    border: 1px solid var(--shell-line) !important;
-    border-left: 1px solid var(--shell-line) !important;
-    border-radius: 18px !important;
-    background: linear-gradient(165deg, #ffffff 55%, var(--c-trophy-soft) 170%) !important;
-    box-shadow: 0 12px 26px -24px rgba(28, 56, 42, 0.5) !important;
-    overflow: hidden;
-    text-align: left;
-    transform: none !important;
+.confirm-dialog.is-danger .confirm-dialog-icon {
+    background: var(--c-appeal-soft);
+    color: var(--c-appeal);
+    box-shadow: inset 0 0 0 1px var(--c-appeal-line);
 }
 
-#pending-list .registration-card.hub-pending-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 1rem;
-    right: auto;
-    width: 26px;
-    height: 3px !important;
-    border-radius: 0 0 999px 999px;
-    background: var(--c-trophy) !important;
-    opacity: 0.85 !important;
-}
-
-.hub-pending-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.6rem;
-    margin-bottom: 0.7rem;
-}
-
-.hub-pending-who {
-    min-width: 0;
-}
-
-.hub-pending-name {
-    margin: 0;
-    font-family: var(--font-body);
-    font-size: 1rem;
-    font-weight: 750;
-    letter-spacing: -0.015em;
-    line-height: 1.25;
-    color: var(--shell-text) !important;
-}
-
-.hub-pending-meta {
-    display: block;
-    margin-top: 0.15rem;
-    font-size: 0.74rem;
-    color: var(--shell-muted);
-}
-
-.hub-pending-badge {
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    padding: 0.24rem 0.56rem;
-    border-radius: 999px;
-    font-size: 0.62rem;
-    font-weight: 700;
-    white-space: nowrap;
-    background: #fff5ea;
-    color: #a4531f;
-    border: 1px solid #f3d9bf;
-}
-
-.hub-pending-badge.on-stage {
-    background: var(--c-festival-soft);
-    color: var(--shell-accent-strong);
-    border-color: var(--c-festival-line);
-}
-
-.hub-pending-program {
-    margin-bottom: 0.8rem;
-    padding: 0.7rem 0.8rem;
-    border-radius: 12px;
-    background: var(--shell-paper);
-    border: 1px solid var(--shell-line);
-}
-
-.hub-pending-program-name {
-    margin-bottom: 0.3rem;
-    font-size: 0.86rem;
-    font-weight: 700;
+.confirm-dialog-title {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 800;
     letter-spacing: -0.01em;
     color: var(--shell-text);
 }
 
-.hub-pending-line {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size: 0.75rem;
+.confirm-dialog-message {
+    margin: 0 0 1.25rem;
+    font-size: 0.88rem;
     line-height: 1.55;
     color: var(--shell-muted);
 }
 
-.hub-pending-line i {
-    width: 14px;
-    text-align: center;
-    font-size: 0.72rem;
-    color: var(--c-hub);
-}
-
-.hub-pending-error {
-    margin-bottom: 0.75rem;
-    padding: 0.6rem 0.7rem;
-    border-radius: 10px;
-    background: var(--c-appeal-soft);
-    border: 1px solid var(--c-appeal-line);
-    color: #96424e;
-    font-size: 0.72rem;
-    line-height: 1.4;
-}
-
-.hub-pending-actions {
+.confirm-dialog-actions {
     display: flex;
-    gap: 0.5rem;
-    margin-top: auto;
+    gap: 0.6rem;
 }
 
-.hub-pending-actions .hub-btn {
+.confirm-dialog-btn {
     flex: 1 1 0;
-    padding: 0.62rem 0.7rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: 14px;
+    border: 1px solid var(--shell-line);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 160ms ease, background 160ms ease, color 160ms ease, transform 120ms ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.hub-btn--approve {
-    background: linear-gradient(135deg, #3c8760 0%, #2c6b4c 52%, #1e5139 100%);
+.confirm-dialog-btn:active {
+    transform: scale(0.97);
+}
+
+.confirm-dialog-btn:focus-visible {
+    outline: 3px solid var(--shell-accent);
+    outline-offset: 2px;
+}
+
+.confirm-dialog-btn--cancel {
+    background: #ffffff;
+    color: var(--shell-muted);
+}
+
+.confirm-dialog-btn--cancel:hover {
+    background: var(--shell-paper);
+    color: var(--shell-text);
+}
+
+.confirm-dialog-btn--ok {
     color: #ffffff;
-    box-shadow: 0 10px 20px -16px rgba(31, 78, 56, 0.75);
+    border-color: transparent;
+    background: linear-gradient(135deg, #3c8760 0%, #2c6b4c 52%, #1e5139 100%);
+    box-shadow: 0 12px 24px -16px rgba(31, 78, 56, 0.75);
 }
 
-.hub-btn--approve:hover {
+.confirm-dialog-btn--ok:hover {
     filter: brightness(1.06);
 }
 
-.hub-btn--reject {
-    background: #ffffff;
-    color: #96424e;
-    border-color: var(--c-appeal-line);
-}
-
-.hub-btn--reject:hover {
-    background: var(--c-appeal-soft);
+.confirm-dialog.is-danger .confirm-dialog-btn--ok {
+    background: var(--c-appeal);
+    box-shadow: 0 12px 24px -16px rgba(150, 66, 78, 0.65);
 }
 
 /* Phone: stack the actions so nothing squeezes inside the panel */

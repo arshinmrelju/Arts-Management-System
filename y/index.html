@@ -4299,7 +4299,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap"
     rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <link rel="stylesheet" href="assets/core/portal-app-shell.css?v=21">
+  <link rel="stylesheet" href="assets/core/portal-app-shell.css?v=24">
 </head>
 
 <body>
@@ -4747,17 +4747,7 @@
         <div class="hub-head">
           <span class="section-eyebrow">Department Desk</span>
           <h2 class="section-title">Secretary Hub</h2>
-          <p class="section-subtitle">Manage your department's registration link and approve pending registrations.</p>
-        </div>
-
-        <div class="hub-switch">
-          <button type="button" id="show-perm-link-btn" class="hub-switch-btn active">
-            <i class="fas fa-link"></i> Registration Link
-          </button>
-          <button type="button" id="show-pending-btn" class="hub-switch-btn">
-            <i class="fas fa-clock"></i> Pending Approvals
-            <span id="pending-count-badge" class="hub-count hidden">0</span>
-          </button>
+          <p class="section-subtitle">Manage your department's registration link.</p>
         </div>
 
         <!-- Permanent Link Content -->
@@ -4789,7 +4779,7 @@
             </div>
             <div id="sec-link-status-badge" class="hub-status is-open">
               <span class="hub-status-dot"></span>
-              <span id="sec-status-text">Link Open</span>
+              <span id="sec-status-text">Link ON</span>
             </div>
           </div>
 
@@ -4822,29 +4812,25 @@
             <div id="sec-control-card" class="hub-control">
               <span class="hub-control-icon" aria-hidden="true"><i class="fas fa-lock"></i></span>
               <div class="hub-control-text">
-                <div id="sec-control-title" class="hub-control-title">Registration is currently Active</div>
+                <div id="sec-control-title" class="hub-control-title">Registration link is ON</div>
                 <div id="sec-control-desc" class="hub-control-desc">
-                  Students can open this link and submit registration entries.
+                  Students can open this link and submit new registrations.
                 </div>
               </div>
               <button type="button" id="sec-toggle-link-btn" class="hub-btn hub-btn--danger is-open-action">
                 <i class="fas fa-lock"></i>
-                <span id="sec-toggle-btn-text">Close Registration Link</span>
+                <span id="sec-toggle-btn-text">Turn Off Registration Link</span>
               </button>
             </div>
 
-            <div id="sec-auto-approve-card" class="hub-control">
+            <div id="sec-auto-approve-card" class="hub-control is-on">
               <span class="hub-control-icon hub-control-icon--trophy" aria-hidden="true"><i class="fas fa-bolt"></i></span>
               <div class="hub-control-text">
-                <div class="hub-control-title">Auto-Approve Mode</div>
+                <div class="hub-control-title">Auto-Approve is always on</div>
                 <div id="sec-auto-approve-desc" class="hub-control-desc">
-                  Off — new registrations from this link require manual approval.
+                  New registrations from this link are approved automatically. No manual approval is needed.
                 </div>
               </div>
-              <button type="button" id="sec-toggle-auto-approve-btn" class="hub-btn hub-btn--ghost">
-                <i class="fas fa-bolt"></i>
-                <span id="sec-auto-approve-btn-text">Enable Auto-Approve</span>
-              </button>
             </div>
           </div>
 
@@ -4853,22 +4839,13 @@
             <i class="fas fa-circle-info" aria-hidden="true"></i>
             <span>
               This permanent link never changes or expires. You can open or close access anytime. Closing it prevents
-              new student submissions while keeping previously approved entries intact.
+              new student submissions while keeping previously approved entries intact. Every new registration is
+              approved automatically.
             </span>
           </div>
 
         </div>
 
-        <!-- Pending Approvals Content -->
-        <div id="pending-approvals-container" class="hidden">
-          <div id="auto-approve-banner" class="hub-banner hidden">
-            <i class="fas fa-bolt" aria-hidden="true"></i>
-            <span>Auto-Approve Mode is ON. New pending registrations are approved automatically while this hub is open.</span>
-          </div>
-          <div id="pending-list" class="hub-pending-grid">
-            <div class="hub-empty">Checking for pending registrations...</div>
-          </div>
-        </div>
       </section>
 
       <!-- My Registrations Section -->
@@ -5484,6 +5461,19 @@
     </div>
   </div>
 
+  <!-- In-site Confirm Dialog (replaces the browser confirm popup) -->
+  <div id="confirm-dialog" class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-message">
+    <div class="confirm-dialog-card">
+      <div id="confirm-dialog-icon" class="confirm-dialog-icon" aria-hidden="true"><i class="fas fa-circle-question"></i></div>
+      <h2 id="confirm-dialog-title" class="confirm-dialog-title">Are you sure?</h2>
+      <p id="confirm-dialog-message" class="confirm-dialog-message"></p>
+      <div class="confirm-dialog-actions">
+        <button type="button" id="confirm-dialog-cancel" class="confirm-dialog-btn confirm-dialog-btn--cancel">Cancel</button>
+        <button type="button" id="confirm-dialog-ok" class="confirm-dialog-btn confirm-dialog-btn--ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
   <style>
     .success-detail-row {
       display: flex;
@@ -5839,6 +5829,58 @@
       }
 
       modal.style.display = 'flex';
+    }
+
+    // In-site confirm dialog. Resolves true when the main button is pressed.
+    function showConfirmDialog({ title = "Are you sure?", message = "", confirmLabel = "Confirm", cancelLabel = "Cancel", tone = "default", icon = "fa-circle-question" } = {}) {
+      return new Promise((resolve) => {
+        const dialog = document.getElementById('confirm-dialog');
+        if (!dialog) {
+          resolve(window.confirm(message ? `${title}\n\n${message}` : title));
+          return;
+        }
+
+        const iconEl = document.getElementById('confirm-dialog-icon');
+        const titleEl = document.getElementById('confirm-dialog-title');
+        const msgEl = document.getElementById('confirm-dialog-message');
+        const okBtn = document.getElementById('confirm-dialog-ok');
+        const cancelBtn = document.getElementById('confirm-dialog-cancel');
+        const previousFocus = document.activeElement;
+
+        titleEl.textContent = title;
+        msgEl.textContent = message;
+        okBtn.textContent = confirmLabel;
+        cancelBtn.textContent = cancelLabel;
+        dialog.classList.toggle('is-danger', tone === 'danger');
+        if (iconEl) iconEl.innerHTML = `<i class="fas ${icon}"></i>`;
+
+        const close = (result) => {
+          dialog.classList.remove('is-open');
+          okBtn.removeEventListener('click', onOk);
+          cancelBtn.removeEventListener('click', onCancel);
+          dialog.removeEventListener('click', onBackdrop);
+          document.removeEventListener('keydown', onKey);
+          if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+          resolve(result);
+        };
+        const onOk = () => close(true);
+        const onCancel = () => close(false);
+        const onBackdrop = (e) => { if (e.target === dialog) close(false); };
+        const onKey = (e) => {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            close(false);
+          }
+        };
+
+        okBtn.addEventListener('click', onOk);
+        cancelBtn.addEventListener('click', onCancel);
+        dialog.addEventListener('click', onBackdrop);
+        document.addEventListener('keydown', onKey);
+
+        dialog.classList.add('is-open');
+        okBtn.focus();
+      });
     }
 
     // Network Health Check
@@ -7501,27 +7543,6 @@
           if (tabMyRegs) tabMyRegs.onclick = () => switchTab('my-regs');
           if (tabSecretary) tabSecretary.onclick = () => switchTab('secretary');
 
-          // Internal Secretary Hub Switching (Registration Link vs Pending Approvals)
-          const btnPermLink = document.getElementById('show-perm-link-btn');
-          const btnPending = document.getElementById('show-pending-btn');
-          const containerPermLink = document.getElementById('perm-link-container');
-          const containerPending = document.getElementById('pending-approvals-container');
-
-          if (btnPermLink) btnPermLink.onclick = () => {
-            btnPermLink.classList.add('active');
-            btnPending.classList.remove('active');
-            containerPermLink.classList.remove('hidden');
-            containerPending.classList.add('hidden');
-          };
-
-          if (btnPending) btnPending.onclick = () => {
-            btnPending.classList.add('active');
-            btnPermLink.classList.remove('active');
-            containerPending.classList.remove('hidden');
-            containerPermLink.classList.add('hidden');
-            loadPendingRegistrations();
-          };
-
           // Department Permanent Link Management
           let activeDept = userDepartment;
           if (activeDept === "Main Admin") {
@@ -7545,25 +7566,6 @@
           let autoApproveEnabledState = false;
           let autoApproveQueue = Promise.resolve();
           const autoApproveInFlight = new Set();
-
-          const updateAutoApproveUI = (enabled) => {
-            const desc = document.getElementById('sec-auto-approve-desc');
-            const btn = document.getElementById('sec-toggle-auto-approve-btn');
-            const card = document.getElementById('sec-auto-approve-card');
-            const banner = document.getElementById('auto-approve-banner');
-
-            if (desc) {
-              desc.textContent = enabled
-                ? "On — registrations from this link are approved automatically. No manual approval needed."
-                : "Off — new registrations from this link require manual approval.";
-            }
-            if (card) card.classList.toggle('is-on', enabled);
-            if (btn) {
-              btn.classList.toggle('is-on', enabled);
-              btn.innerHTML = `<i class="fas fa-${enabled ? 'toggle-on' : 'bolt'}"></i><span id="sec-auto-approve-btn-text">${enabled ? 'Disable Auto-Approve' : 'Enable Auto-Approve'}</span>`;
-            }
-            if (banner) banner.classList.toggle('hidden', !enabled);
-          };
 
           const stopAutoApproveListener = () => {
             if (autoApproveUnsubscribe) {
@@ -7593,21 +7595,10 @@
             }
           };
 
-          const syncAutoApproveListener = (deptName, slug, linkData, enabled) => {
-            updateAutoApproveUI(!!enabled);
-
+          // Auto-approve is always on. Any pending registration for this secretary's
+          // department is moved to the official list right away.
+          const syncAutoApproveListener = (deptName, slug, linkData) => {
             const secretaryEmail = (linkData && (linkData.departmentSecretaryEmail || linkData.createdBy)) || auth.currentUser.email;
-
-            if (!enabled) {
-              if (autoApproveUnsubscribe) {
-                autoApproveUnsubscribe();
-                autoApproveUnsubscribe = null;
-              }
-              autoApproveEnabledState = false;
-              autoApproveDeptName = null;
-              autoApproveSecretaryEmail = null;
-              return;
-            }
 
             const sameContext = autoApproveEnabledState &&
               autoApproveDeptName === deptName &&
@@ -7654,7 +7645,6 @@
           function initPermanentLink(deptName) {
             if (permLinkUnsubscribe) permLinkUnsubscribe();
             stopAutoApproveListener();
-            updateAutoApproveUI(false);
 
             const slug = getDepartmentSlug(deptName);
             const deptHeading = document.getElementById('sec-dept-name');
@@ -7691,7 +7681,7 @@
                     department: deptName,
                     isOpen: true,
                     status: 'active',
-                    autoApprove: false,
+                    autoApprove: true,
                     createdBy: auth.currentUser.email,
                     departmentSecretaryEmail: auth.currentUser.email,
                     academicYear: systemYear,
@@ -7707,7 +7697,19 @@
                 const data = snap.data();
                 isOpen = data.isOpen !== false && data.status !== 'closed';
                 linkDataForDept = data;
-                autoApprove = !!data.autoApprove;
+                // Auto-approve is always on. Turn it on for older link documents too.
+                autoApprove = true;
+                if (data.autoApprove !== true) {
+                  try {
+                    await setDoc(docRef, {
+                      autoApprove: true,
+                      updatedAt: firestoreTimestamp(),
+                      updatedBy: auth.currentUser.email
+                    }, { merge: true });
+                  } catch (e) {
+                    console.warn("Could not turn on auto-approve for link doc:", e);
+                  }
+                }
               }
 
               // Update UI according to isOpen
@@ -7715,27 +7717,27 @@
                 if (statusBadge) {
                   statusBadge.classList.remove('is-closed');
                   statusBadge.classList.add('is-open');
-                  statusBadge.innerHTML = '<span class="hub-status-dot"></span><span>LINK OPEN</span>';
+                  statusBadge.innerHTML = '<span class="hub-status-dot"></span><span>LINK ON</span>';
                 }
                 if (controlCard) controlCard.classList.remove('is-closed');
-                if (controlTitle) controlTitle.textContent = "Registration is currently Active";
-                if (controlDesc) controlDesc.textContent = "Students can access the link and submit registration entries.";
+                if (controlTitle) controlTitle.textContent = "Registration link is ON";
+                if (controlDesc) controlDesc.textContent = "Students can open this link and submit new registrations.";
                 if (toggleBtn) {
                   toggleBtn.classList.add('is-open-action');
-                  toggleBtn.innerHTML = '<i class="fas fa-lock"></i><span>Close Registration Link</span>';
+                  toggleBtn.innerHTML = '<i class="fas fa-lock"></i><span>Turn Off Registration Link</span>';
                 }
               } else {
                 if (statusBadge) {
                   statusBadge.classList.remove('is-open');
                   statusBadge.classList.add('is-closed');
-                  statusBadge.innerHTML = '<span class="hub-status-dot"></span><span>LINK CLOSED</span>';
+                  statusBadge.innerHTML = '<span class="hub-status-dot"></span><span>LINK OFF</span>';
                 }
                 if (controlCard) controlCard.classList.add('is-closed');
-                if (controlTitle) controlTitle.textContent = "Registration is currently Closed";
-                if (controlDesc) controlDesc.textContent = "The link is closed. Students visiting the URL cannot submit entries.";
+                if (controlTitle) controlTitle.textContent = "Registration link is OFF";
+                if (controlDesc) controlDesc.textContent = "Students cannot submit new registrations. Approved entries stay intact.";
                 if (toggleBtn) {
                   toggleBtn.classList.remove('is-open-action');
-                  toggleBtn.innerHTML = '<i class="fas fa-lock-open"></i><span>Open Registration Link</span>';
+                  toggleBtn.innerHTML = '<i class="fas fa-lock-open"></i><span>Turn On Registration Link</span>';
                 }
               }
 
@@ -7743,8 +7745,17 @@
               if (toggleBtn) {
                 toggleBtn.onclick = async () => {
                   const targetState = !isOpen;
-                  const actionWord = targetState ? "OPEN" : "CLOSE";
-                  if (!confirm(`Are you sure you want to ${actionWord} the registration link for ${deptName}?`)) return;
+                  const confirmed = await showConfirmDialog({
+                    title: targetState ? "Turn ON the registration link?" : "Turn OFF the registration link?",
+                    message: targetState
+                      ? `Students of ${deptName} can open the link and submit new registrations right away.`
+                      : `Students of ${deptName} can no longer submit new registrations. Existing approved entries stay intact.`,
+                    confirmLabel: targetState ? "Turn On" : "Turn Off",
+                    cancelLabel: "Cancel",
+                    tone: targetState ? "default" : "danger",
+                    icon: targetState ? "fa-lock-open" : "fa-lock"
+                  });
+                  if (!confirmed) return;
 
                   toggleBtn.disabled = true;
                   try {
@@ -7759,7 +7770,7 @@
                       updatedBy: auth.currentUser.email
                     }, { merge: true });
 
-                    showCustomAlert("Success!", `Registration link is now ${targetState ? 'OPEN' : 'CLOSED'}.`, "success");
+                    showCustomAlert("Success!", `Registration link is now ${targetState ? 'ON' : 'OFF'}.`, "success");
                   } catch (err) {
                     console.error("Failed to toggle link:", err);
                     showCustomAlert("Error", "Failed to update link status: " + err.message, "error");
@@ -7769,37 +7780,6 @@
                 };
               }
 
-              // Auto-Approve Mode UI & listener
-              updateAutoApproveUI(autoApprove);
-              syncAutoApproveListener(deptName, slug, linkDataForDept, autoApprove);
-
-              const autoBtn = document.getElementById('sec-toggle-auto-approve-btn');
-              if (autoBtn) {
-                autoBtn.disabled = false;
-                autoBtn.onclick = async () => {
-                  const targetState = !autoApprove;
-                  const confirmMsg = targetState
-                    ? `Enable Auto-Approve Mode for ${deptName}? New registrations will be approved automatically, and existing pending registrations will be processed automatically.`
-                    : `Disable Auto-Approve Mode for ${deptName}? New registrations will require manual approval.`;
-                  if (!confirm(confirmMsg)) return;
-
-                  autoBtn.disabled = true;
-                  try {
-                    await setDoc(docRef, {
-                      autoApprove: targetState,
-                      updatedAt: firestoreTimestamp(),
-                      updatedBy: auth.currentUser.email
-                    }, { merge: true });
-
-                    showCustomAlert("Success!", `Auto-Approve Mode is now ${targetState ? 'ON' : 'OFF'}.`, "success");
-                  } catch (err) {
-                    console.error("Failed to toggle auto-approve:", err);
-                    showCustomAlert("Error", "Failed to update Auto-Approve Mode: " + err.message, "error");
-                  } finally {
-                    autoBtn.disabled = false;
-                  }
-                };
-              }
             }, (err) => {
               console.warn("Permanent link listener error:", err);
             });
@@ -7823,93 +7803,6 @@
             };
           }
 
-          // Pending Registrations Logic
-          let pendingUnsubscribe = null;
-          function loadPendingRegistrations() {
-            if (pendingUnsubscribe) pendingUnsubscribe();
-
-            // Query for registrations pending for THIS secretary
-            const q = query(
-              collection(db, "pending_registrations"),
-              where("academicYear", "==", systemYear),
-              where("departmentSecretaryEmail", "==", auth.currentUser.email),
-              where("status", "==", "pending")
-            );
-
-            pendingUnsubscribe = onSnapshot(q, (snapshot) => {
-              const pendingList = document.getElementById('pending-list');
-              const countBadge = document.getElementById('pending-count-badge');
-
-              if (!pendingList) return;
-
-              if (snapshot.empty) {
-                pendingList.innerHTML = `
-                  <div class="hub-empty">
-                    <i class="fas fa-circle-check" aria-hidden="true"></i>
-                    <p>No pending registrations to review.</p>
-                  </div>
-                `;
-                if (countBadge) countBadge.classList.add('hidden');
-                return;
-              }
-
-              if (countBadge) {
-                countBadge.textContent = snapshot.size;
-                countBadge.classList.remove('hidden');
-              }
-
-              let html = '';
-              snapshot.forEach((docSnap) => {
-                const data = docSnap.data();
-                const id = docSnap.id;
-                html += `
-                  <div class="registration-card hub-pending-card">
-                    <div class="hub-pending-top">
-                      <div class="hub-pending-who">
-                        <h4 class="hub-pending-name">${escapeHtml(data.studentName)}</h4>
-                        <span class="hub-pending-meta">${escapeHtml(data.course)} | Year ${data.year}</span>
-                      </div>
-                      <span class="hub-pending-badge ${data.category === 'On Stage' ? 'on-stage' : 'off-stage'}">${escapeHtml(data.category)}</span>
-                    </div>
-                    <div class="hub-pending-program">
-                      <div class="hub-pending-program-name">${escapeHtml(data.program)}</div>
-                      <div class="hub-pending-line">
-                        <i class="fas fa-id-card"></i> Roll No: ${escapeHtml(data.rollNumber)}
-                      </div>
-                      <div class="hub-pending-line">
-                        <i class="fas fa-phone"></i> Phone: ${escapeHtml(data.phone)}
-                      </div>
-                    </div>
-                    ${data.autoApproveError ? `<div class="hub-pending-error"><i class="fas fa-triangle-exclamation"></i> Auto-approve failed: ${escapeHtml(data.autoApproveError)}</div>` : ''}
-                    <div class="hub-pending-actions">
-                      <button onclick="approveRegistration('${id}')" class="hub-btn hub-btn--approve">Approve</button>
-                      <button onclick="rejectRegistration('${id}')" class="hub-btn hub-btn--reject">Reject</button>
-                    </div>
-                  </div>
-                `;
-              });
-              pendingList.innerHTML = html;
-            });
-          }
-
-          // Initial check for pending count
-          const countQ = query(
-            collection(db, "pending_registrations"),
-            where("academicYear", "==", systemYear),
-            where("departmentSecretaryEmail", "==", auth.currentUser.email),
-            where("status", "==", "pending")
-          );
-          onSnapshot(countQ, (snap) => {
-            const countBadge = document.getElementById('pending-count-badge');
-            if (countBadge) {
-              if (snap.size > 0) {
-                countBadge.textContent = snap.size;
-                countBadge.classList.remove('hidden');
-              } else {
-                countBadge.classList.add('hidden');
-              }
-            }
-          });
         }
 
         window.__processPendingApproval = async (id, options = {}) => {
@@ -8079,36 +7972,6 @@
             }
 
             return { id: mainRegRef.id, data };
-          }
-        };
-
-        window.approveRegistration = async (id) => {
-          if (!id) return;
-          if (!confirm("Are you sure you want to APPROVE this registration?")) return;
-
-          try {
-            await window.__processPendingApproval(id, { auto: false });
-            showCustomAlert("Approved!", "Registration has been approved and added to the official list.", "success");
-          } catch (error) {
-            console.error("Approval failed:", error);
-            showCustomAlert("Error", "Failed to approve: " + error.message, "error");
-          }
-        };
-
-        window.rejectRegistration = async (id) => {
-          if (!id) return;
-          if (!confirm("Are you sure you want to REJECT this registration?")) return;
-
-          try {
-            await updateDoc(doc(db, "pending_registrations", id), {
-              status: 'rejected',
-              processedAt: firestoreTimestamp(),
-              processedBy: auth.currentUser.email
-            });
-            showCustomAlert("Rejected", "Registration has been rejected.", "info");
-          } catch (error) {
-            console.error("Rejection failed:", error);
-            showCustomAlert("Error", "Failed to reject: " + error.message, "error");
           }
         };
 
@@ -11471,7 +11334,6 @@
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
     }
 
-    #sec-toggle-link-btn,
     .guide-close-btn {
       color: #ffffff;
     }
@@ -11532,10 +11394,6 @@
       border-color: #c6d6c9;
       box-shadow: 0 6px 18px -14px rgba(23, 51, 42, 0.14);
       transform: none;
-    }
-
-    #pending-list .registration-card {
-      border-left: 3px solid #2c6b4c !important;
     }
 
     .reg-student-name,

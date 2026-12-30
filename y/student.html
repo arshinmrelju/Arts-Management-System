@@ -975,7 +975,7 @@
         document.getElementById('dept-indicator').textContent = `${linkData.department || matchedDept}`;
         const submitBtn = document.getElementById('submit-btn');
         if (submitBtn) {
-          submitBtn.textContent = linkData.autoApprove ? "Submit Registration" : "Submit for Approval";
+          submitBtn.textContent = "Submit Registration";
         }
 
         // Setup Dropdowns
@@ -1444,7 +1444,7 @@
           }
         }
 
-        const autoApproveEnabled = !!(linkData && linkData.autoApprove);
+        const autoApproveEnabled = true; // Auto-approve is always on: no manual approval step.
         let savedAsApproved = false;
 
         if (autoApproveEnabled) {
@@ -1493,7 +1493,7 @@
         const successMessage = document.getElementById('success-message');
         if (savedAsApproved) {
           if (successTitle) successTitle.textContent = "Registration Approved!";
-          if (successMessage) successMessage.textContent = "Your registration has been automatically approved by your Department Secretary's Auto-Approve Mode. You are officially registered.";
+          if (successMessage) successMessage.textContent = "Your registration is approved and confirmed. You are officially registered.";
         } else {
           if (successTitle) successTitle.textContent = "Registration Submitted!";
           if (successMessage) successMessage.textContent = "Your registration has been sent to your Department Secretary for approval. You will be officially registered once they approve it.";
