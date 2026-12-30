@@ -365,25 +365,29 @@ html body:has(#main-content:not(.hidden)) {
     width: calc(100% - clamp(1.5rem, 4.4vw, 3.5rem));
     max-width: 1280px;
     margin: 12px auto 0;
-    padding: 0.7rem 1.3rem;
-    background: rgba(252, 254, 251, 0.8);
+    padding: 0.62rem 0.85rem 0.62rem 0.95rem;
+    /* Same misty glass as the sidebar and the canvas, so the bar reads as
+       part of the workspace instead of a separate white slab. */
+    background: linear-gradient(180deg, rgba(252, 254, 251, 0.92) 0%, rgba(236, 245, 235, 0.84) 100%);
     backdrop-filter: blur(22px) saturate(1.3);
     -webkit-backdrop-filter: blur(22px) saturate(1.3);
-    border: 1px solid rgba(255, 255, 255, 0.82);
-    border-radius: 20px;
-    box-shadow: 0 18px 40px -30px rgba(28, 56, 42, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 22px;
+    box-shadow: 0 18px 40px -30px rgba(28, 56, 42, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
+/* Brand crest in the same white tile as the sidebar brand */
 .app-topbar-logo {
     display: none;
-    width: 36px;
-    height: 36px;
-    padding: 0;
+    width: 40px;
+    height: 40px;
+    padding: 4px;
     object-fit: contain;
     flex-shrink: 0;
-    background: transparent;
-    border: none;
-    box-shadow: none;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 18px -14px rgba(28, 56, 42, 0.5);
 }
 
 .app-topbar-title {
@@ -397,15 +401,19 @@ html body:has(#main-content:not(.hidden)) {
     margin: 0;
     font-family: var(--font-body);
     font-size: 1.08rem;
-    font-weight: 700;
+    font-weight: 750;
     color: var(--shell-text);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
 }
 
+/* Eyebrow caption, styled like the section eyebrows across the workspace */
 .app-topbar-title span {
-    margin-top: 0.1rem;
-    font-size: 0.71rem;
-    color: var(--shell-muted);
+    margin-top: 0.2rem;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--shell-accent);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -418,19 +426,20 @@ html body:has(#main-content:not(.hidden)) {
     gap: 0.45rem;
 }
 
+/* Rounded-square icon chips, matching the tile icon badges */
 .app-icon-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 13px;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
     display: grid;
     place-items: center;
-    background: rgba(255, 255, 255, 0.86);
-    border: 1px solid var(--shell-line);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.95);
     color: var(--shell-muted);
     cursor: pointer;
     text-decoration: none;
     font-size: 0.92rem;
-    box-shadow: 0 6px 14px -12px rgba(28, 56, 42, 0.4);
+    box-shadow: 0 8px 18px -14px rgba(28, 56, 42, 0.45), inset 0 0 0 1px rgba(227, 235, 226, 0.85);
     transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
     -webkit-tap-highlight-color: transparent;
 }
@@ -470,7 +479,9 @@ html body:has(#main-content:not(.hidden)) {
     min-width: 0;
     width: calc(100% - clamp(1.5rem, 4.4vw, 3.5rem));
     max-width: 1280px;
-    margin: 0.9rem auto 1.75rem;
+    /* Sticky bar sits 12px below its flow position, so add that offset here
+       to keep a full gap between the bar and the card. */
+    margin: 1.9rem auto 1.75rem;
     padding: 1.65rem clamp(1rem, 3vw, 2.25rem) 4.5rem;
     background: rgba(255, 255, 255, 0.94);
     border: 1px solid rgba(255, 255, 255, 0.9);
@@ -970,36 +981,31 @@ html body:has(#main-content:not(.hidden)) {
         margin-left: 0;
     }
 
-    /* Phone app bar: flush to the top edge so scrolling content never peeks
-       over a floating gap; rounded bottom corners keep the soft glass feel. */
+    /* Phone app bar: a floating glass card on the canvas, matching the width,
+       radius and gutter of the content card below and the desktop bar. */
     .app-topbar {
-        top: 0;
-        margin: 0;
-        width: 100%;
+        top: calc(env(safe-area-inset-top) + 0.6rem);
+        margin: 0 auto;
+        width: calc(100% - 1.35rem);
         max-width: none;
-        padding: calc(0.55rem + env(safe-area-inset-top)) 0.95rem 0.55rem;
-        border: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.85);
-        border-radius: 0 0 22px 22px;
-        background: rgba(252, 254, 251, 0.9);
-        box-shadow: 0 16px 34px -28px rgba(28, 56, 42, 0.5);
+        padding: 0.54rem 0.62rem 0.54rem 0.6rem;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        border-radius: 22px;
+        background: linear-gradient(180deg, rgba(252, 254, 251, 0.92) 0%, rgba(236, 245, 235, 0.86) 100%);
+        box-shadow: 0 16px 34px -26px rgba(28, 56, 42, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     .app-topbar-logo {
         display: block;
-        width: 36px;
-        height: 36px;
-        padding: 3px;
-        border: 1px solid rgba(255, 255, 255, 0.95);
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.85);
     }
 
     .app-main {
         width: calc(100% - 1.35rem);
         max-width: none;
-        margin: 0.7rem auto 1rem;
-        padding-top: 1.15rem;
+        /* Sticky bar drops by safe-area + 0.6rem, so include that in the top
+           margin to leave a real ~1.15rem gap under the bar. */
+        margin: calc(env(safe-area-inset-top) + 1.75rem) auto 1rem;
+        padding-top: 1.2rem;
         padding-bottom: calc(84px + env(safe-area-inset-bottom));
         border-radius: 24px;
     }
@@ -1098,21 +1104,23 @@ html body:has(#main-content:not(.hidden)) {
    -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
     .app-topbar {
-        padding: calc(0.5rem + env(safe-area-inset-top)) 0.9rem 0.5rem;
-        background: rgba(252, 254, 251, 0.9);
+        padding: 0.5rem 0.56rem 0.5rem 0.56rem;
+    }
+
+    .app-topbar-logo {
+        width: 38px;
+        height: 38px;
     }
 
     .app-topbar-title span {
         display: block;
-        margin-top: 0.12rem;
+        margin-top: 0.16rem;
         font-size: 0.58rem;
-        font-weight: 650;
-        letter-spacing: 0.075em;
-        color: var(--shell-muted);
+        letter-spacing: 0.13em;
     }
 
     .app-topbar-title h1 {
-        font-size: 1.02rem;
+        font-size: 1.04rem;
     }
 
     .app-topbar-actions {
@@ -1120,13 +1128,13 @@ html body:has(#main-content:not(.hidden)) {
     }
 
     .app-icon-btn {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        border-radius: 13px;
     }
 
     .app-main {
-        padding-top: 0.85rem;
+        padding-top: 1.15rem;
         padding-left: 1rem;
         padding-right: 1rem;
         padding-bottom: calc(98px + env(safe-area-inset-bottom));
@@ -1291,7 +1299,7 @@ html body:has(#main-content:not(.hidden)) {
     .app-shell #secretary-hub,
     .app-shell #about,
     .app-shell #portal-tabs {
-        scroll-margin-top: calc(68px + env(safe-area-inset-top));
+        scroll-margin-top: calc(90px + env(safe-area-inset-top));
     }
 }
 
