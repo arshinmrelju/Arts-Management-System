@@ -4296,9 +4296,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Outfit:wght@400;600;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap"
     rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="stylesheet" href="assets/core/portal-app-shell.css?v=7">
 </head>
 
 <body>
@@ -4507,36 +4508,64 @@
 
   <!-- Main Content (Wrapped) -->
   <div id="main-content" class="hidden">
-    <header>
-      <div class="logo">
-        <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="College Logo">
-        <div style="display: flex; flex-direction: column; line-height: 1.1;">
-          <span style="font-weight: 800;">COLLEGE UNION PRC</span>
+    <div class="app-shell">
+      <!-- Workspace sidebar -->
+      <aside class="app-sidebar">
+        <div class="app-sidebar-brand">
+          <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="PRC Logo">
+          <div class="app-sidebar-brand-text">
+            <strong>Arts OS</strong>
+            <span>College Union Portal</span>
+          </div>
         </div>
+
+        <div class="app-nav" role="navigation" aria-label="Workspace">
+          <span class="app-nav-label">Workspace</span>
+          <a href="#hero" class="app-nav-item app-nav-link is-active" data-pane="Dashboard"><i class="fas fa-grip"></i><span>Dashboard</span></a>
+          <a href="#events" class="app-nav-item app-nav-link" data-pane="Events"><i class="fas fa-masks-theater"></i><span>Events</span></a>
+          <a href="#my-registrations" class="app-nav-item app-nav-link" data-pane="My Registrations"><i class="fas fa-clipboard-list"></i><span>My Registrations</span></a>
+          <a href="#secretary-hub" id="nav-secretary" class="app-nav-item app-nav-link hidden" data-pane="Secretary Hub"><i class="fas fa-user-tie"></i><span>Secretary Hub</span></a>
+          <a href="/leaderboard" class="app-nav-item"><i class="fas fa-trophy"></i><span>Leaderboard</span></a>
+          <a href="/appeal" class="app-nav-item"><i class="fas fa-gavel"></i><span>Appeal</span></a>
+          <a href="#about" class="app-nav-item"><i class="fas fa-circle-info"></i><span>About</span></a>
+        </div>
+
+        <div class="app-sidebar-foot">
+          <div class="app-user">
+            <span class="app-user-avatar" id="app-user-avatar">U</span>
+            <div class="app-user-meta">
+              <strong id="app-user-name">Signed in</strong>
+              <span id="app-user-role">Member</span>
+            </div>
+          </div>
+          <button type="button" class="app-logout" id="logout-btn"><i class="fas fa-arrow-right-from-bracket"></i> Logout</button>
+        </div>
+      </aside>
+
+      <div class="app-body">
+        <!-- Workspace top bar -->
+        <div class="app-topbar">
+          <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="" class="app-topbar-logo">
+          <div class="app-topbar-title">
+            <h1 id="app-page-title">Dashboard</h1>
+            <span>Pazhassiraja College · College Union</span>
+          </div>
+          <div class="app-topbar-actions">
+            <a href="/leaderboard" class="app-icon-btn" aria-label="Live leaderboard"><i class="fas fa-trophy"></i></a>
+            <button type="button" class="app-icon-btn" id="topbar-logout" aria-label="Logout"><i
+                class="fas fa-arrow-right-from-bracket"></i></button>
+          </div>
+        </div>
+
+        <div class="app-main">
+      <div class="dash-hello">
+        <div>
+          <p class="dash-eyebrow">Dashboard</p>
+          <h2 class="dash-greeting">Welcome back<span id="dash-user-name"></span></h2>
+        </div>
+        <span class="dash-date" id="dash-date"></span>
       </div>
-      <nav>
-        <a href="#">Home</a>
-        <a href="#about">About</a>
-        <a href="#events">Events</a>
-        <a href="/leaderboard">Leaderboard</a>
 
-        <a href="#my-registrations">My Registrations</a>
-        <a href="/appeal">Go for Appeal</a>
-
-        <a href="javascript:void(0)" id="logout-btn">
-          <i class="fas fa-sign-out-alt"></i> Logout
-        </a>
-      </nav>
-
-      <!-- Hamburger Menu (Mobile) -->
-      <div class="hamburger" id="hamburger-menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-    </header>
-
-    <main>
       <div class="hero-container" id="hero">
         <div class="hero-visual" aria-hidden="true">
           <img src="assets/college.jpg" alt="">
@@ -4581,6 +4610,29 @@
         </div>
       </div>
 
+      <section class="dash-quick" aria-label="Quick actions">
+        <a href="#my-registrations" class="dash-tile dash-tile--accent app-quick-link" data-pane="My Registrations">
+          <span class="dash-tile-icon"><i class="fas fa-clipboard-list"></i></span>
+          <strong>My Registrations</strong>
+          <span>Track every entry</span>
+        </a>
+        <a href="#events" class="dash-tile app-quick-link" data-pane="Events">
+          <span class="dash-tile-icon"><i class="fas fa-masks-theater"></i></span>
+          <strong>Browse Events</strong>
+          <span>On &amp; off stage</span>
+        </a>
+        <a href="/leaderboard" class="dash-tile">
+          <span class="dash-tile-icon"><i class="fas fa-trophy"></i></span>
+          <strong>Leaderboard</strong>
+          <span>Live standings</span>
+        </a>
+        <a href="/appeal" class="dash-tile">
+          <span class="dash-tile-icon"><i class="fas fa-gavel"></i></span>
+          <strong>Appeal</strong>
+          <span>Raise a request</span>
+        </a>
+      </section>
+
       <div class="festival-ribbon" aria-hidden="true">
         <div class="festival-ribbon-track">
           <span>Classical Dance</span><i class="ribbon-dot"></i>
@@ -4604,7 +4656,7 @@
         </div>
       </div>
 
-      <div class="events-section-heading">
+      <div id="events" class="events-section-heading">
         <div>
           <span class="section-eyebrow">Festival Categories</span>
           <h2 class="section-title">Choose your stage</h2>
@@ -4613,7 +4665,7 @@
           campus.</p>
       </div>
 
-      <div id="events" class="events-grid">
+      <div class="events-grid">
         <!-- Event Cards -->
         <div class="event-card event-card--stage">
           <div class="event-card-top">
@@ -4960,7 +5012,7 @@
           </div>
         </div>
       </section>
-    </main>
+        </div><!-- /.app-main -->
 
     <footer class="site-footer">
       <div class="footer-content">
@@ -5045,6 +5097,17 @@
         </a>
       </div>
     </footer>
+      </div><!-- /.app-body -->
+    </div><!-- /.app-shell -->
+
+    <!-- Mobile bottom tab bar -->
+    <nav class="app-tabbar" aria-label="Primary">
+      <a href="#hero" class="app-tab app-tab-link is-active" data-pane="Dashboard"><i class="fas fa-grip"></i><span>Home</span></a>
+      <a href="#events" class="app-tab app-tab-link" data-pane="Events"><i class="fas fa-masks-theater"></i><span>Events</span></a>
+      <a href="#my-registrations" class="app-tab app-tab-link" data-pane="My Registrations"><i class="fas fa-clipboard-list"></i><span>My Regs</span></a>
+      <a href="#secretary-hub" id="tab-secretary" class="app-tab app-tab-link hidden" data-pane="Secretary Hub"><i class="fas fa-user-tie"></i><span>Hub</span></a>
+      <button type="button" class="app-tab" id="app-tabbar-more"><i class="fas fa-bars"></i><span>More</span></button>
+    </nav>
   </div>
 
   <!-- Registration Modal -->
@@ -6275,6 +6338,21 @@
             };
             console.log("User department:", userDepartment, "Role:", userRole, "Firestore Admin:", isFirestoreAdmin);
 
+            // Populate the app-shell user chip
+            const label = user.displayName || (user.email ? user.email.split('@')[0] : 'Signed in');
+            const chipName = document.getElementById('app-user-name');
+            const chipRole = document.getElementById('app-user-role');
+            const chipAvatar = document.getElementById('app-user-avatar');
+            if (chipName) chipName.textContent = label;
+            if (chipAvatar) chipAvatar.textContent = (label.charAt(0) || 'U').toUpperCase();
+            if (chipRole) chipRole.textContent = (isFirestoreAdmin || userRole === 'Admin')
+              ? 'Administrator'
+              : (userDepartment && userDepartment !== 'Main Admin' ? userDepartment : 'Member');
+
+            // Greet the user by first name in the dashboard header
+            const greetName = document.getElementById('dash-user-name');
+            if (greetName) greetName.textContent = ', ' + (label.split(' ')[0] || label);
+
             if (!isAppInitialized) {
               console.log("Starting App Initialization...");
               startSettingsListener(); // Ensure listener is active after login
@@ -6311,6 +6389,97 @@
     };
 
     onAuthStateChanged(auth, handleAuthChange);
+
+    // ===== Arts OS App Shell wiring =====
+    (function initAppShell() {
+      const navLinks = Array.from(document.querySelectorAll('.app-nav-link'));
+      const tabLinks = Array.from(document.querySelectorAll('.app-tab-link'));
+      const quickLinks = Array.from(document.querySelectorAll('.app-quick-link'));
+      const pageTitleEl = document.getElementById('app-page-title');
+      const dateEl = document.getElementById('dash-date');
+      if (dateEl) {
+        dateEl.textContent = new Date().toLocaleDateString(undefined, {
+          weekday: 'long', day: 'numeric', month: 'long'
+        });
+      }
+      const paneTitles = {
+        'Dashboard': 'Dashboard',
+        'Events': 'Events',
+        'My Registrations': 'My Registrations',
+        'Secretary Hub': 'Secretary Hub'
+      };
+
+      const setActivePane = (pane) => {
+        navLinks.forEach(l => l.classList.toggle('is-active', l.dataset.pane === pane));
+        tabLinks.forEach(l => l.classList.toggle('is-active', l.dataset.pane === pane));
+        if (pageTitleEl && pane) pageTitleEl.textContent = paneTitles[pane] || pane;
+      };
+
+      const closeDrawer = () => {
+        const drawer = document.getElementById('mobile-drawer');
+        const overlay = document.getElementById('mobile-overlay');
+        if (drawer) drawer.classList.remove('active');
+        if (overlay) overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      };
+
+      const openDrawer = () => {
+        const drawer = document.getElementById('mobile-drawer');
+        const overlay = document.getElementById('mobile-overlay');
+        if (drawer) drawer.classList.add('active');
+        if (overlay) overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const goToPane = (id) => {
+        let target = document.getElementById(id);
+        if (!target) return false;
+        const switcher = document.getElementById('portal-tabs');
+        const hasSwitcher = switcher && !switcher.classList.contains('hidden');
+        if (id === 'secretary-hub') {
+          const tab = document.getElementById('tab-secretary-hub');
+          if (!tab) return false;
+          tab.click();
+          // Land on the switcher so the whole registrations area is in view
+          if (hasSwitcher) target = switcher;
+        } else if (id === 'my-registrations') {
+          const tab = document.getElementById('tab-my-regs');
+          if (tab) tab.click();
+          // Land on the switcher so the whole registrations area is in view
+          if (hasSwitcher) target = switcher;
+        }
+        target.classList.remove('hidden');
+        if (id === 'about') target.classList.add('expanded');
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        closeDrawer();
+        return true;
+      };
+
+      [...navLinks, ...tabLinks, ...quickLinks].forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href') || '';
+          if (href.startsWith('#')) {
+            e.preventDefault();
+            if (goToPane(href.slice(1))) {
+              setActivePane(link.dataset.pane);
+            }
+          } else {
+            closeDrawer();
+          }
+        });
+      });
+
+      // Top-bar logout reuses the sidebar logout flow (confirm + signOut)
+      const topLogout = document.getElementById('topbar-logout');
+      const sideLogout = document.getElementById('logout-btn');
+      if (topLogout && sideLogout) {
+        topLogout.addEventListener('click', () => sideLogout.click());
+      }
+
+      // "More" tab opens the existing mobile navigation drawer
+      const moreBtn = document.getElementById('app-tabbar-more');
+      if (moreBtn) moreBtn.addEventListener('click', openDrawer);
+    })();
 
     // Listen to registration settings in real-time
     let settingsListener = null;
@@ -7209,6 +7378,10 @@
           // Show tabs
           if (portalTabs) portalTabs.classList.remove('hidden');
 
+          // Reveal Secretary Hub entries in the app shell (sidebar + mobile tab bar)
+          document.getElementById('nav-secretary')?.classList.remove('hidden');
+          document.getElementById('tab-secretary')?.classList.remove('hidden');
+
           // Tab Switching Logic
           const tabMyRegs = document.getElementById('tab-my-regs');
           const tabSecretary = document.getElementById('tab-secretary-hub');
@@ -7229,6 +7402,11 @@
               tabMyRegs.style.color = "#64748b";
               tabSecretary.style.color = "#0f172a";
             }
+            // Bring the selected view to the top of the registrations area
+            const anchor = (portalTabs && !portalTabs.classList.contains('hidden'))
+              ? portalTabs
+              : (tab === 'my-regs' ? myRegsSection : secretaryHub);
+            if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
           };
 
           if (tabMyRegs) tabMyRegs.onclick = () => switchTab('my-regs');
