@@ -1523,3 +1523,715 @@ html body:has(#main-content:not(.hidden)) {
     border-top: 2px solid var(--shell-accent) !important;
     border-radius: 20px !important;
 }
+
+/* --------------------------------------------------------------------------
+   Secretary Hub — the department desk, in the same language as the home:
+   mist-blue story colour, an eyebrow + title head, a segmented switch, one
+   white terrace card with tinted controls, and pending cards in harvest gold.
+   -------------------------------------------------------------------------- */
+.app-shell #secretary-hub {
+    max-width: 100%;
+    margin: 1.5rem auto 0 !important;
+    text-align: left;
+}
+
+.hub-head {
+    margin: 0 0 1.15rem;
+}
+
+.hub-head .section-eyebrow {
+    color: var(--c-hub);
+}
+
+.hub-head .section-eyebrow::before {
+    background: var(--c-hub);
+}
+
+.hub-head .section-title {
+    margin: 0.35rem 0 0;
+}
+
+/* Segmented switch: Registration Link / Pending Approvals */
+.hub-switch {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0 0 1.1rem;
+    padding: 0.28rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--shell-line);
+    box-shadow: 0 10px 22px -20px rgba(28, 56, 42, 0.45);
+}
+
+.hub-switch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.56rem 0.9rem;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--shell-muted);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 650;
+    letter-spacing: -0.005em;
+    line-height: 1.1;
+    cursor: pointer;
+    transition: background 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.hub-switch-btn i {
+    font-size: 0.8rem;
+}
+
+.hub-switch-btn:hover {
+    color: var(--shell-text);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.hub-switch-btn.active,
+.hub-switch-btn.active:hover {
+    background: #ffffff;
+    color: var(--shell-text);
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 22px -16px rgba(28, 56, 42, 0.5), inset 0 0 0 1px var(--c-hub-line);
+}
+
+.hub-switch-btn.active i {
+    color: var(--c-hub);
+}
+
+.hub-count {
+    min-width: 19px;
+    height: 19px;
+    padding: 0 0.34rem;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--c-appeal);
+    color: #fff7f7;
+    font-size: 0.64rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 0 0 2px #ffffff;
+    margin-left: 0.1rem;
+}
+
+/* Main terrace card: white with a soft mist-blue wash and a top marker */
+.hub-panel {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1.35rem 1.3rem 1.25rem;
+    border-radius: 22px;
+    border: 1px solid #e3ebe2;
+    background: linear-gradient(170deg, #ffffff 55%, #f1f7fa 150%);
+    box-shadow: 0 22px 46px -38px rgba(28, 56, 42, 0.5);
+    overflow: hidden;
+}
+
+.hub-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 1.4rem;
+    width: 40px;
+    height: 3px;
+    border-radius: 0 0 999px 999px;
+    background: var(--c-hub);
+    opacity: 0.85;
+}
+
+.hub-admin-box {
+    margin-bottom: 1.15rem;
+    padding: 0.9rem 0.95rem;
+    border-radius: 14px;
+    background: var(--c-hub-soft);
+    border: 1px solid var(--c-hub-line);
+}
+
+.hub-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.5rem;
+    font-size: 0.62rem;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-hub);
+}
+
+.hub-select {
+    display: block;
+    width: 100%;
+    padding: 0.62rem 0.8rem;
+    border-radius: 11px;
+    border: 1px solid var(--shell-line);
+    background: #ffffff;
+    color: var(--shell-text);
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.hub-dept-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.6rem 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+}
+
+.hub-dept-id {
+    min-width: 0;
+}
+
+.hub-dept-id h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.28rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--shell-text);
+}
+
+.hub-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    font-size: 0.6rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    background: var(--c-festival-soft);
+    color: var(--shell-accent-strong);
+    border: 1px solid var(--c-festival-line);
+}
+
+.hub-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--c-festival);
+    box-shadow: 0 0 0 3px rgba(44, 107, 76, 0.15);
+}
+
+.hub-status.is-closed {
+    background: var(--c-appeal-soft);
+    color: #8d3d48;
+    border-color: var(--c-appeal-line);
+}
+
+.hub-status.is-closed .hub-status-dot {
+    background: var(--c-appeal);
+    box-shadow: 0 0 0 3px rgba(178, 82, 94, 0.15);
+}
+
+.hub-note {
+    margin: 0 0 1.2rem;
+    max-width: 62ch;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--shell-muted);
+}
+
+.hub-field {
+    margin-bottom: 1.2rem;
+}
+
+.hub-link-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.hub-link-input {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 0.7rem 0.85rem;
+    border-radius: 13px;
+    border: 1px solid var(--shell-line);
+    background: var(--shell-paper);
+    color: var(--shell-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+}
+
+.hub-link-input:focus {
+    outline: none;
+    border-color: var(--c-hub-line);
+    box-shadow: 0 0 0 3px rgba(65, 113, 142, 0.16);
+}
+
+.hub-link-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+}
+
+/* Shared hub action buttons */
+.hub-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin: 0;
+    width: auto;
+    padding: 0.7rem 1rem;
+    border-radius: 13px;
+    border: 1px solid transparent;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    text-transform: none;
+    line-height: 1.15;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 160ms ease, border-color 160ms ease, color 160ms ease, filter 160ms ease, box-shadow 160ms ease, transform 140ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.hub-btn i {
+    font-size: 0.8rem;
+}
+
+.hub-btn:active {
+    transform: scale(0.97);
+}
+
+.hub-switch-btn:focus-visible,
+.hub-btn:focus-visible,
+.hub-icon-link:focus-visible {
+    outline: 3px solid var(--shell-accent);
+    outline-offset: 2px;
+}
+
+.hub-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Copy: the evergreen canopy button, same as the Register tile */
+.hub-btn--primary {
+    color: #ffffff;
+    background: linear-gradient(135deg, #3c8760 0%, #2c6b4c 52%, #1e5139 100%);
+    box-shadow: 0 12px 24px -16px rgba(31, 78, 56, 0.75);
+}
+
+.hub-btn--primary:hover {
+    filter: brightness(1.06);
+}
+
+.hub-icon-link {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #ffffff;
+    border: 1px solid var(--shell-line);
+    color: var(--shell-muted);
+    font-size: 0.84rem;
+    text-decoration: none;
+    box-shadow: 0 8px 18px -16px rgba(28, 56, 42, 0.45);
+    transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.hub-icon-link:hover {
+    background: var(--c-hub-soft);
+    border-color: var(--c-hub-line);
+    color: var(--c-hub);
+}
+
+/* Open/Close link action: clay rose while open (closing is a soft warning),
+   filled evergreen once closed (opening is the positive call to action) */
+.hub-btn--danger.is-open-action {
+    background: var(--c-appeal-soft);
+    color: #96424e;
+    border-color: var(--c-appeal-line);
+    box-shadow: none;
+}
+
+.hub-btn--danger.is-open-action:hover {
+    background: #f8dfe2;
+    border-color: #e9b9bf;
+}
+
+.hub-btn--danger:not(.is-open-action) {
+    background: linear-gradient(135deg, #3c8760 0%, #2c6b4c 52%, #1e5139 100%);
+    color: #ffffff;
+    box-shadow: 0 12px 24px -16px rgba(31, 78, 56, 0.75);
+}
+
+.hub-btn--danger:not(.is-open-action):hover {
+    filter: brightness(1.06);
+}
+
+/* Auto-approve: quiet white chip when off, harvest-gold chip when on */
+.hub-btn--ghost {
+    background: #ffffff;
+    color: var(--shell-accent-strong);
+    border-color: var(--shell-line);
+    box-shadow: 0 8px 18px -16px rgba(28, 56, 42, 0.4);
+}
+
+.hub-btn--ghost:hover,
+.hub-btn--ghost.is-on {
+    background: var(--c-trophy-soft);
+    border-color: var(--c-trophy-line);
+    color: #8a6516;
+    box-shadow: none;
+}
+
+.hub-btn--ghost.is-on:hover {
+    background: #f6ecc9;
+    border-color: #e4cf8d;
+}
+
+/* Control rows inside the main card */
+.hub-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.hub-control {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    padding: 0.85rem 0.9rem;
+    border-radius: 16px;
+    background: var(--shell-paper);
+    border: 1px solid var(--shell-line);
+    transition: background 160ms ease, border-color 160ms ease;
+}
+
+.hub-control-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--c-festival-soft);
+    color: var(--shell-accent);
+    font-size: 0.9rem;
+    box-shadow: inset 0 0 0 1px var(--c-festival-line);
+}
+
+.hub-control-icon--trophy {
+    background: var(--c-trophy-soft);
+    color: var(--c-trophy);
+    box-shadow: inset 0 0 0 1px var(--c-trophy-line);
+}
+
+.hub-control-text {
+    flex: 1 1 170px;
+    min-width: 0;
+}
+
+.hub-control-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: var(--shell-text);
+}
+
+.hub-control-desc {
+    margin-top: 0.16rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--shell-muted);
+}
+
+.hub-control .hub-btn {
+    margin-left: auto;
+}
+
+#sec-control-card.is-closed {
+    background: linear-gradient(150deg, #ffffff 45%, var(--c-appeal-soft) 160%);
+    border-color: var(--c-appeal-line);
+}
+
+#sec-control-card.is-closed .hub-control-icon {
+    background: var(--c-appeal-soft);
+    color: var(--c-appeal);
+    box-shadow: inset 0 0 0 1px var(--c-appeal-line);
+}
+
+#sec-auto-approve-card.is-on {
+    background: linear-gradient(150deg, #ffffff 45%, var(--c-trophy-soft) 160%);
+    border-color: var(--c-trophy-line);
+}
+
+.hub-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-top: 1.05rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: 14px;
+    background: var(--c-hub-soft);
+    border: 1px solid var(--c-hub-line);
+    color: #3a5c73;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.hub-tip i {
+    margin-top: 0.14rem;
+    color: var(--c-hub);
+    font-size: 0.84rem;
+}
+
+/* Pending approvals */
+.hub-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin-bottom: 1rem;
+    padding: 0.8rem 0.95rem;
+    border-radius: 14px;
+    background: var(--c-trophy-soft);
+    border: 1px solid var(--c-trophy-line);
+    color: #7c5c17;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.hub-banner i {
+    margin-top: 0.2rem;
+    color: var(--c-trophy);
+}
+
+.hub-pending-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+    gap: 0.85rem;
+}
+
+.hub-empty {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 2.25rem 1rem;
+    border-radius: 18px;
+    background: var(--shell-paper);
+    border: 1px dashed var(--shell-line-strong);
+    color: var(--shell-muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.hub-empty i {
+    font-size: 1.9rem;
+    color: var(--c-festival);
+    opacity: 0.5;
+}
+
+.hub-empty p {
+    margin: 0;
+}
+
+#pending-list .registration-card.hub-pending-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.05rem 1rem 0.95rem;
+    border: 1px solid var(--shell-line) !important;
+    border-left: 1px solid var(--shell-line) !important;
+    border-radius: 18px !important;
+    background: linear-gradient(165deg, #ffffff 55%, var(--c-trophy-soft) 170%) !important;
+    box-shadow: 0 12px 26px -24px rgba(28, 56, 42, 0.5) !important;
+    overflow: hidden;
+    text-align: left;
+    transform: none !important;
+}
+
+#pending-list .registration-card.hub-pending-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 1rem;
+    right: auto;
+    width: 26px;
+    height: 3px !important;
+    border-radius: 0 0 999px 999px;
+    background: var(--c-trophy) !important;
+    opacity: 0.85 !important;
+}
+
+.hub-pending-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.7rem;
+}
+
+.hub-pending-who {
+    min-width: 0;
+}
+
+.hub-pending-name {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    color: var(--shell-text) !important;
+}
+
+.hub-pending-meta {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.74rem;
+    color: var(--shell-muted);
+}
+
+.hub-pending-badge {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.24rem 0.56rem;
+    border-radius: 999px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    white-space: nowrap;
+    background: #fff5ea;
+    color: #a4531f;
+    border: 1px solid #f3d9bf;
+}
+
+.hub-pending-badge.on-stage {
+    background: var(--c-festival-soft);
+    color: var(--shell-accent-strong);
+    border-color: var(--c-festival-line);
+}
+
+.hub-pending-program {
+    margin-bottom: 0.8rem;
+    padding: 0.7rem 0.8rem;
+    border-radius: 12px;
+    background: var(--shell-paper);
+    border: 1px solid var(--shell-line);
+}
+
+.hub-pending-program-name {
+    margin-bottom: 0.3rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--shell-text);
+}
+
+.hub-pending-line {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.75rem;
+    line-height: 1.55;
+    color: var(--shell-muted);
+}
+
+.hub-pending-line i {
+    width: 14px;
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--c-hub);
+}
+
+.hub-pending-error {
+    margin-bottom: 0.75rem;
+    padding: 0.6rem 0.7rem;
+    border-radius: 10px;
+    background: var(--c-appeal-soft);
+    border: 1px solid var(--c-appeal-line);
+    color: #96424e;
+    font-size: 0.72rem;
+    line-height: 1.4;
+}
+
+.hub-pending-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.hub-pending-actions .hub-btn {
+    flex: 1 1 0;
+    padding: 0.62rem 0.7rem;
+}
+
+.hub-btn--approve {
+    background: linear-gradient(135deg, #3c8760 0%, #2c6b4c 52%, #1e5139 100%);
+    color: #ffffff;
+    box-shadow: 0 10px 20px -16px rgba(31, 78, 56, 0.75);
+}
+
+.hub-btn--approve:hover {
+    filter: brightness(1.06);
+}
+
+.hub-btn--reject {
+    background: #ffffff;
+    color: #96424e;
+    border-color: var(--c-appeal-line);
+}
+
+.hub-btn--reject:hover {
+    background: var(--c-appeal-soft);
+}
+
+/* Phone: stack the actions so nothing squeezes inside the panel */
+@media (max-width: 640px) {
+    .hub-panel {
+        padding: 1.2rem 1.05rem 1.1rem;
+        border-radius: 20px;
+    }
+
+    .hub-link-input {
+        flex-basis: 100%;
+    }
+
+    .hub-link-actions {
+        width: 100%;
+    }
+
+    .hub-link-actions .hub-btn {
+        flex: 1 1 auto;
+    }
+
+    .hub-control .hub-btn {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .hub-dept-id h3 {
+        font-size: 1.18rem;
+    }
+}

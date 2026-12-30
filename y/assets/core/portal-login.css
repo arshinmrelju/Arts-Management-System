@@ -982,11 +982,11 @@
 
 @media (max-width: 900px) {
     .portal-sheet--refined {
-        padding-top: 2.6rem;
+        padding-top: 1.5rem;
     }
 
     .portal-sheet--refined .portal-sheet-head {
-        margin-top: 0.6rem;
+        margin-top: 0.4rem;
         margin-bottom: 16px;
     }
 
