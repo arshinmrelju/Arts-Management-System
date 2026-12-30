@@ -186,7 +186,7 @@
 .portal-auth-hero-caption {
     display: flex;
     align-items: center;
-    gap: 0.85rem;
+    gap: 0.4rem;
 }
 
 .portal-auth-hero-logo {
@@ -813,6 +813,10 @@
         height: 48px;
     }
 
+    .portal-auth-hero-caption {
+        gap: 0.3rem;
+    }
+
     .portal-sheet-head {
         margin-top: 0.25rem;
         margin-bottom: 1.4rem;
@@ -1002,8 +1006,16 @@
         margin: 0.85rem 0.2rem 1.25rem;
     }
 
+    /* Keep the leaderboard link tight to its divider and to the footer,
+       so the phone sheet has no large empty band. */
+    .portal-sheet--refined .portal-btn-secondary {
+        height: auto;
+        margin-top: 0.5rem;
+        padding: 0.8rem 0 0.15rem;
+    }
+
     .portal-sheet--refined .portal-auth-footer-note {
-        margin-top: 1.5rem;
+        margin-top: 1rem;
     }
 }
 
