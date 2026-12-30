@@ -26,9 +26,17 @@ service cloud.firestore {
       );
     }
 
+    function hasAutoApproveLink() {
+      let token = request.resource.data.get('linkToken', '');
+      return token is string &&
+        token.matches('^[a-z0-9-]+$') &&
+        exists(/databases/$(database)/documents/registration_links/$(token)) &&
+        get(/databases/$(database)/documents/registration_links/$(token)).data.autoApprove == true;
+    }
+
     match /registrations/{docId} {
       allow read: if true;
-      allow create: if isAuthenticated();
+      allow create: if isAuthenticated() || hasAutoApproveLink();
       allow update: if isAdmin() || (isWhitelisted() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['chestNumber', 'chanceNumber', 'videoUrl', 'youtubeId', 'videoRecordedAt']));
       allow delete: if isAdmin();
     }

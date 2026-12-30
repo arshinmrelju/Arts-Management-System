@@ -4836,6 +4836,25 @@
             </button>
           </div>
 
+          <!-- Auto-Approve Mode -->
+          <div id="sec-auto-approve-card"
+            style="margin-top: 1rem; padding: 1.5rem; border-radius: 1rem; background: #f8fafc; border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div style="flex: 1; min-width: 220px;">
+              <div
+                style="font-weight: 700; color: var(--text-primary); font-size: 0.95rem; margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-bolt" style="color: #d97706;"></i> Auto-Approve Mode
+              </div>
+              <div id="sec-auto-approve-desc" style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4;">
+                Off — new registrations from this link require manual approval.
+              </div>
+            </div>
+            <button type="button" id="sec-toggle-auto-approve-btn" class="cta-btn"
+              style="width: auto; margin-top: 0; padding: 0.75rem 1.25rem; border-radius: 0.75rem; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem; background: #0f172a; color: #ffffff; box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.5);">
+              <i class="fas fa-bolt"></i>
+              <span id="sec-auto-approve-btn-text">Enable Auto-Approve</span>
+            </button>
+          </div>
+
           <!-- Notice / Guidance -->
           <div
             style="margin-top: 1.5rem; display: flex; align-items: start; gap: 0.75rem; padding: 1rem; background: #f5efe2; border: 1px solid #e2ddd2; border-radius: 0.85rem;">
@@ -4850,6 +4869,11 @@
 
         <!-- Pending Approvals Content -->
         <div id="pending-approvals-container" class="hidden" style="text-align: left;">
+          <div id="auto-approve-banner" class="hidden"
+            style="margin-bottom: 1.25rem; padding: 1rem 1.25rem; border-radius: 0.85rem; background: rgba(5, 150, 105, 0.08); border: 1px solid rgba(5, 150, 105, 0.25); color: #047857; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.6rem;">
+            <i class="fas fa-bolt"></i>
+            <span>Auto-Approve Mode is ON. New pending registrations are approved automatically while this hub is open.</span>
+          </div>
           <div id="pending-list"
             style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;">
             <div style="grid-column: 1 / -1; padding: 3rem; text-align: center; color: var(--text-secondary);">
@@ -7427,8 +7451,123 @@
           }
 
           let permLinkUnsubscribe = null;
+          let autoApproveUnsubscribe = null;
+          let autoApproveDeptName = null;
+          let autoApproveSecretaryEmail = null;
+          let autoApproveEnabledState = false;
+          let autoApproveQueue = Promise.resolve();
+          const autoApproveInFlight = new Set();
+
+          const updateAutoApproveUI = (enabled) => {
+            const desc = document.getElementById('sec-auto-approve-desc');
+            const btn = document.getElementById('sec-toggle-auto-approve-btn');
+            const banner = document.getElementById('auto-approve-banner');
+
+            if (desc) {
+              desc.textContent = enabled
+                ? "On — registrations from this link are approved automatically. No manual approval needed."
+                : "Off — new registrations from this link require manual approval.";
+            }
+            if (btn) {
+              btn.style.background = enabled ? '#059669' : '#0f172a';
+              btn.style.boxShadow = enabled
+                ? '0 10px 22px -12px rgba(5, 150, 105, 0.55)'
+                : '0 10px 22px -12px rgba(15, 23, 42, 0.5)';
+              btn.innerHTML = `<i class="fas fa-${enabled ? 'toggle-on' : 'bolt'}"></i><span id="sec-auto-approve-btn-text">${enabled ? 'Disable Auto-Approve' : 'Enable Auto-Approve'}</span>`;
+            }
+            if (banner) banner.classList.toggle('hidden', !enabled);
+          };
+
+          const stopAutoApproveListener = () => {
+            if (autoApproveUnsubscribe) {
+              autoApproveUnsubscribe();
+              autoApproveUnsubscribe = null;
+            }
+            autoApproveEnabledState = false;
+            autoApproveDeptName = null;
+            autoApproveSecretaryEmail = null;
+          };
+
+          const runAutoApprove = async (id) => {
+            try {
+              await window.__processPendingApproval(id, { auto: true });
+              console.log(`Auto-approved registration ${id}`);
+            } catch (error) {
+              console.warn(`Auto-approve failed for ${id}:`, error);
+              try {
+                await updateDoc(doc(db, "pending_registrations", id), {
+                  autoApproveFailed: true,
+                  autoApproveError: error.message || String(error),
+                  autoApproveFailedAt: firestoreTimestamp()
+                });
+              } catch (markErr) {
+                console.warn("Could not mark auto-approve failure:", markErr);
+              }
+            }
+          };
+
+          const syncAutoApproveListener = (deptName, slug, linkData, enabled) => {
+            updateAutoApproveUI(!!enabled);
+
+            const secretaryEmail = (linkData && (linkData.departmentSecretaryEmail || linkData.createdBy)) || auth.currentUser.email;
+
+            if (!enabled) {
+              if (autoApproveUnsubscribe) {
+                autoApproveUnsubscribe();
+                autoApproveUnsubscribe = null;
+              }
+              autoApproveEnabledState = false;
+              autoApproveDeptName = null;
+              autoApproveSecretaryEmail = null;
+              return;
+            }
+
+            const sameContext = autoApproveEnabledState &&
+              autoApproveDeptName === deptName &&
+              autoApproveSecretaryEmail === secretaryEmail &&
+              !!autoApproveUnsubscribe;
+
+            if (sameContext) return;
+
+            if (autoApproveUnsubscribe) {
+              autoApproveUnsubscribe();
+              autoApproveUnsubscribe = null;
+            }
+
+            autoApproveEnabledState = true;
+            autoApproveDeptName = deptName;
+            autoApproveSecretaryEmail = secretaryEmail;
+
+            const q = query(
+              collection(db, "pending_registrations"),
+              where("academicYear", "==", systemYear),
+              where("departmentSecretaryEmail", "==", secretaryEmail),
+              where("status", "==", "pending")
+            );
+
+            autoApproveUnsubscribe = onSnapshot(q, (snap) => {
+              if (!autoApproveEnabledState) return;
+              snap.forEach((docSnap) => {
+                const data = docSnap.data();
+                if (!data || data.status !== 'pending' || data.autoApproveFailed) return;
+                const id = docSnap.id;
+                if (autoApproveInFlight.has(id)) return;
+
+                autoApproveInFlight.add(id);
+                autoApproveQueue = autoApproveQueue
+                  .then(() => runAutoApprove(id))
+                  .catch((err) => console.warn("Auto-approve queue error:", err))
+                  .finally(() => autoApproveInFlight.delete(id));
+              });
+            }, (err) => {
+              console.warn("Auto-approve listener error:", err);
+            });
+          };
+
           function initPermanentLink(deptName) {
             if (permLinkUnsubscribe) permLinkUnsubscribe();
+            stopAutoApproveListener();
+            updateAutoApproveUI(false);
 
             const slug = getDepartmentSlug(deptName);
             const deptHeading = document.getElementById('sec-dept-name');
@@ -7453,6 +7592,8 @@
               const controlDesc = document.getElementById('sec-control-desc');
 
               let isOpen = true; // default open
+              let linkDataForDept = null;
+              let autoApprove = false;
 
               if (!snap.exists()) {
                 // Initialize document in Firestore
@@ -7462,6 +7603,7 @@
                     department: deptName,
                     isOpen: true,
                     status: 'active',
+                    autoApprove: false,
                     createdBy: auth.currentUser.email,
                     departmentSecretaryEmail: auth.currentUser.email,
                     academicYear: systemYear,
@@ -7476,6 +7618,8 @@
               } else {
                 const data = snap.data();
                 isOpen = data.isOpen !== false && data.status !== 'closed';
+                linkDataForDept = data;
+                autoApprove = !!data.autoApprove;
               }
 
               // Update UI according to isOpen
@@ -7535,6 +7679,38 @@
                     showCustomAlert("Error", "Failed to update link status: " + err.message, "error");
                   } finally {
                     toggleBtn.disabled = false;
+                  }
+                };
+              }
+
+              // Auto-Approve Mode UI & listener
+              updateAutoApproveUI(autoApprove);
+              syncAutoApproveListener(deptName, slug, linkDataForDept, autoApprove);
+
+              const autoBtn = document.getElementById('sec-toggle-auto-approve-btn');
+              if (autoBtn) {
+                autoBtn.disabled = false;
+                autoBtn.onclick = async () => {
+                  const targetState = !autoApprove;
+                  const confirmMsg = targetState
+                    ? `Enable Auto-Approve Mode for ${deptName}? New registrations will be approved automatically, and existing pending registrations will be processed automatically.`
+                    : `Disable Auto-Approve Mode for ${deptName}? New registrations will require manual approval.`;
+                  if (!confirm(confirmMsg)) return;
+
+                  autoBtn.disabled = true;
+                  try {
+                    await setDoc(docRef, {
+                      autoApprove: targetState,
+                      updatedAt: firestoreTimestamp(),
+                      updatedBy: auth.currentUser.email
+                    }, { merge: true });
+
+                    showCustomAlert("Success!", `Auto-Approve Mode is now ${targetState ? 'ON' : 'OFF'}.`, "success");
+                  } catch (err) {
+                    console.error("Failed to toggle auto-approve:", err);
+                    showCustomAlert("Error", "Failed to update Auto-Approve Mode: " + err.message, "error");
+                  } finally {
+                    autoBtn.disabled = false;
                   }
                 };
               }
@@ -7618,6 +7794,7 @@
                         <i class="fas fa-phone" style="width: 14px;"></i> Phone: ${escapeHtml(data.phone)}
                       </div>
                     </div>
+                    ${data.autoApproveError ? `<div style="margin-bottom: 1rem; padding: 0.65rem 0.75rem; border-radius: 0.6rem; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 0.75rem; line-height: 1.4;"><i class="fas fa-exclamation-triangle"></i> Auto-approve failed: ${escapeHtml(data.autoApproveError)}</div>` : ''}
                     <div style="display: flex; gap: 0.75rem;">
                       <button onclick="approveRegistration('${id}')" class="cta-btn" style="flex: 1; padding: 0.6rem; font-size: 0.85rem; background: #059669; margin-top: 0; box-shadow: 0 10px 20px -12px rgba(5, 150, 105, 0.5);">Approve</button>
                       <button onclick="rejectRegistration('${id}')" class="cta-btn" style="flex: 1; padding: 0.6rem; font-size: 0.85rem; background: #dc2626; margin-top: 0; box-shadow: 0 10px 20px -12px rgba(220, 38, 38, 0.5);">Reject</button>
@@ -7649,16 +7826,17 @@
           });
         }
 
-        window.approveRegistration = async (id) => {
-          if (!id) return;
-          if (!confirm("Are you sure you want to APPROVE this registration?")) return;
-
-          try {
+        window.__processPendingApproval = async (id, options = {}) => {
+          if (!id) throw new Error("Missing registration ID");
+          {
             const docRef = doc(db, "pending_registrations", id);
             const snap = await getDoc(docRef);
             if (!snap.exists()) throw new Error("Registration not found");
 
             const data = snap.data();
+            if (data.status && data.status !== 'pending') {
+              throw new Error("This registration has already been processed.");
+            }
 
             // --- Registration Limit Checks ---
             if (!systemYear) await fetchSystemYear();
@@ -7782,6 +7960,15 @@
               linkGeneratedBy: data.departmentSecretaryEmail // original secretary
             };
             delete regData.departmentSecretaryEmail;
+            delete regData.autoApproveFailed;
+            delete regData.autoApproveError;
+            delete regData.autoApproveFailedAt;
+
+            if (options.auto) {
+              regData.autoApproved = true;
+              regData.approvedBy = 'auto_approve_mode';
+              regData.approvedAt = firestoreTimestamp();
+            }
 
             // Add to main registrations
             const mainRegRef = doc(collection(db, "registrations"));
@@ -7791,7 +7978,8 @@
             await updateDoc(docRef, {
               status: 'approved',
               processedAt: firestoreTimestamp(),
-              processedBy: auth.currentUser.email
+              processedBy: options.auto ? 'auto_approve_mode' : auth.currentUser.email,
+              ...(options.auto ? { autoApproved: true } : {})
             });
 
             // --- Automated SMS Notification ---
@@ -7804,6 +7992,16 @@
               console.warn("SMS trigger failed:", smsErr);
             }
 
+            return { id: mainRegRef.id, data };
+          }
+        };
+
+        window.approveRegistration = async (id) => {
+          if (!id) return;
+          if (!confirm("Are you sure you want to APPROVE this registration?")) return;
+
+          try {
+            await window.__processPendingApproval(id, { auto: false });
             showCustomAlert("Approved!", "Registration has been approved and added to the official list.", "success");
           } catch (error) {
             console.error("Approval failed:", error);
