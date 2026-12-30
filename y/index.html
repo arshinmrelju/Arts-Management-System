@@ -4532,7 +4532,7 @@
 
         <div class="app-sidebar-foot">
           <div class="app-user">
-            <span class="app-user-avatar" id="app-user-avatar">U</span>
+            <span class="app-user-avatar" id="app-user-avatar" aria-hidden="true">U</span>
             <div class="app-user-meta">
               <strong id="app-user-name">Signed in</strong>
               <span id="app-user-role">Member</span>
@@ -4548,10 +4548,10 @@
           <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="" class="app-topbar-logo">
           <div class="app-topbar-title">
             <h1 id="app-page-title">Dashboard</h1>
-            <span>Pazhassiraja College · College Union</span>
+            <span>Your PRC Fine Arts home</span>
           </div>
           <div class="app-topbar-actions">
-            <a href="/leaderboard" class="app-icon-btn" aria-label="Live leaderboard"><i class="fas fa-trophy"></i></a>
+            <a href="/leaderboard" class="app-icon-btn" aria-label="Leaderboard"><i class="fas fa-trophy"></i></a>
             <button type="button" class="app-icon-btn" id="topbar-logout" aria-label="Logout"><i
                 class="fas fa-arrow-right-from-bracket"></i></button>
           </div>
@@ -4560,7 +4560,7 @@
         <div class="app-main">
       <section class="home" id="hero" aria-label="Home">
         <div class="home-id">
-          <span class="home-avatar" id="dash-avatar">U</span>
+          <span class="home-avatar" id="dash-avatar" aria-hidden="true">U</span>
           <div class="home-id-text">
             <h2 class="home-greeting">Welcome back<span id="dash-user-name"></span></h2>
             <p class="home-id-meta"><span id="dash-user-role">Member</span><span class="home-date" id="dash-date"></span></p>
@@ -4568,7 +4568,7 @@
         </div>
 
         <div class="home-grid" aria-label="Your apps">
-          <a href="javascript:void(0)" id="register-btn" class="app-tile app-tile--accent">
+          <a href="#events" id="register-btn" class="app-tile app-tile--accent" aria-label="Register for festival events">
             <span class="app-tile-icon"><i class="fas fa-edit"></i></span>
             <strong class="app-tile-label">Register</strong>
           </a>
@@ -5687,6 +5687,8 @@
 
     // Global system year variable
     let systemYear = "2025-26"; // Default fallback
+    let systemYearReady = false;
+    let systemYearFetchPromise = null;
     let publicLeaderboardListener = null;
     let leaderboardListener = null;
 
@@ -5705,6 +5707,7 @@
           console.log("No system year configured, using default: 2025-26");
           systemYear = "2025-26";
         }
+        systemYearReady = true;
 
         // Update all year labels
         const headerYear = document.getElementById('index-header-year');
@@ -5742,12 +5745,25 @@
 
     // Deprecated for new code, but kept for compatibility
     async function fetchSystemYear() {
-      try {
-        const yearDoc = await getDoc(doc(db, "system_config", "current_year"));
-        if (yearDoc.exists()) {
-          systemYear = yearDoc.data().year || "2025-26";
+      if (systemYearReady) return systemYear;
+      if (systemYearFetchPromise) return systemYearFetchPromise;
+
+      systemYearFetchPromise = (async () => {
+        try {
+          const yearDoc = await getDoc(doc(db, "system_config", "current_year"));
+          if (yearDoc.exists()) {
+            systemYear = yearDoc.data().year || "2025-26";
+          }
+          systemYearReady = true;
+        } catch (e) {
+          // Keep the fallback and allow a later call to retry.
+        } finally {
+          systemYearFetchPromise = null;
         }
-      } catch (e) { }
+        return systemYear;
+      })();
+
+      return systemYearFetchPromise;
     }
 
     // --- System Control & Versioning ---
@@ -5918,8 +5934,7 @@
       }
     }
 
-    // Periodic Update Check
-    setInterval(checkForUpdates, 1000 * 60 * 15); // Every 15 minutes
+    // Check once per page session; the interval poll added repeated reads while idle.
     setTimeout(checkForUpdates, 5000); // Initial check after 5s
 
     // Real-time Network Monitoring
@@ -6338,16 +6353,98 @@
             const chipRole = document.getElementById('app-user-role');
             const chipAvatar = document.getElementById('app-user-avatar');
             if (chipName) chipName.textContent = label;
-            if (chipAvatar) chipAvatar.textContent = initial;
             if (chipRole) chipRole.textContent = roleText;
 
             // Greet the user by first name in the dashboard header
             const greetName = document.getElementById('dash-user-name');
             if (greetName) greetName.textContent = ', ' + (label.split(' ')[0] || label);
             const homeAvatar = document.getElementById('dash-avatar');
-            if (homeAvatar) homeAvatar.textContent = initial;
             const homeRole = document.getElementById('dash-user-role');
             if (homeRole) homeRole.textContent = roleText;
+
+            const homeCard = homeAvatar?.closest('.home-id');
+            const getAccountHue = (seed) => {
+              let hash = 2166136261;
+              for (let index = 0; index < seed.length; index++) {
+                hash = Math.imul(hash ^ seed.charCodeAt(index), 16777619);
+              }
+              return (hash >>> 0) % 360;
+            };
+            if (homeCard) {
+              homeCard.style.setProperty('--profile-hue', `${getAccountHue(user.email || user.uid || label)}deg`);
+            }
+
+            // Use the account provider's profile photo when available; retain
+            // the email/name initial as a reliable fallback.
+            [chipAvatar, homeAvatar].forEach((avatar) => {
+              if (!avatar) return;
+              avatar.textContent = initial;
+              avatar.classList.remove('has-photo');
+              const photoURL = user.photoURL || user.providerData?.find(provider => provider.photoURL)?.photoURL;
+              if (!photoURL) {
+                delete avatar.dataset.profilePhotoUrl;
+                return;
+              }
+
+              avatar.dataset.profilePhotoUrl = photoURL;
+              const image = new Image();
+              image.alt = '';
+              image.referrerPolicy = 'no-referrer';
+              image.onload = () => {
+                if (avatar.dataset.profilePhotoUrl !== photoURL) return;
+                avatar.replaceChildren(image);
+                avatar.classList.add('has-photo');
+              };
+              image.src = photoURL;
+
+              if (avatar === homeAvatar && homeCard) {
+                const colorProbe = new Image();
+                colorProbe.crossOrigin = 'anonymous';
+                colorProbe.onload = () => {
+                  if (avatar.dataset.profilePhotoUrl !== photoURL) return;
+                  try {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 24;
+                    canvas.height = 24;
+                    const context = canvas.getContext('2d', { willReadFrequently: true });
+                    if (!context) return;
+                    context.drawImage(colorProbe, 0, 0, 24, 24);
+                    const pixels = context.getImageData(0, 0, 24, 24).data;
+                    let red = 0;
+                    let green = 0;
+                    let blue = 0;
+                    let count = 0;
+                    for (let pixel = 0; pixel < pixels.length; pixel += 4) {
+                      const r = pixels[pixel];
+                      const g = pixels[pixel + 1];
+                      const b = pixels[pixel + 2];
+                      const spread = Math.max(r, g, b) - Math.min(r, g, b);
+                      if (pixels[pixel + 3] < 128 || spread < 20 || Math.max(r, g, b) < 35 || Math.min(r, g, b) > 242) continue;
+                      red += r;
+                      green += g;
+                      blue += b;
+                      count++;
+                    }
+                    if (!count) return;
+                    red /= count;
+                    green /= count;
+                    blue /= count;
+                    const max = Math.max(red, green, blue);
+                    const min = Math.min(red, green, blue);
+                    const delta = max - min;
+                    let hue = 0;
+                    if (max === red) hue = 60 * (((green - blue) / delta) % 6);
+                    else if (max === green) hue = 60 * ((blue - red) / delta + 2);
+                    else hue = 60 * ((red - green) / delta + 4);
+                    hue = Math.round((hue + 360) % 360);
+                    homeCard.style.setProperty('--profile-hue', `${hue}deg`);
+                  } catch {
+                    // Keep the account-derived hue when photo color access is blocked.
+                  }
+                };
+                colorProbe.src = photoURL;
+              }
+            });
 
             if (!isAppInitialized) {
               console.log("Starting App Initialization...");
@@ -6520,25 +6617,25 @@
       if (registerBtn) {
         const regIcon = registerBtn.querySelector('.app-tile-icon i');
         const regLabel = registerBtn.querySelector('.app-tile-label');
+        const eventsSection = document.getElementById('events');
         if (bothLocked) {
           if (regIcon) regIcon.className = 'fas fa-lock';
-          if (regLabel) regLabel.textContent = 'Registration Closed';
+          if (regLabel) regLabel.textContent = 'Registration closed';
+          registerBtn.setAttribute('aria-label', 'Registration closed. Browse festival events.');
           registerBtn.classList.add('closed-btn');
-          registerBtn.style.cursor = 'not-allowed';
-          registerBtn.onclick = null;
+          registerBtn.style.cursor = 'pointer';
         } else {
           if (regIcon) regIcon.className = 'fas fa-edit';
           if (regLabel) regLabel.textContent = 'Register';
+          registerBtn.setAttribute('aria-label', 'Register for festival events');
           registerBtn.classList.remove('closed-btn');
           registerBtn.style.cursor = 'pointer';
-          registerBtn.onclick = () => {
-            // Scroll to events section
-            const eventsSection = document.getElementById('events');
-            if (eventsSection) {
-              eventsSection.scrollIntoView({ behavior: 'smooth' });
-            }
-          };
         }
+        registerBtn.onclick = (event) => {
+          if (!eventsSection) return;
+          event.preventDefault();
+          eventsSection.scrollIntoView({ behavior: 'smooth' });
+        };
       }
 
       eventCards.forEach(card => {
@@ -8664,8 +8761,9 @@
         // My Registrations Section - Fetch and Display
         const registrationsContainer = document.getElementById('registrations-container');
         let registrationsListener = null;
+        let scoreLogsListener = null;
         let allUserRegistrations = []; // Local cache for filtering
-        let allScoreLogs = []; // Global cache for achievements
+        let allScoreLogs = []; // Session cache for scoped achievements
         let categoryFilter = 'all'; // 'all', 'On Stage', 'Off Stage'
         let programDates = {};
 
@@ -9516,10 +9614,29 @@
           startRegistrationListener(initialQ);
 
 
-          // Set up real-time listener for achievements (score_logs) filtered by year
-          console.log('[Score Logs] Setting up listener for year:', systemYear);
-          const scoresQ = query(collection(db, "score_logs"), where("academicYear", "==", systemYear));
-          onSnapshot(scoresQ, (snapshot) => {
+          // Keep achievement reads inside the signed-in user's data scope.
+          // Admins retain the full-year result view; department users only need
+          // logs from the courses already allowed by their whitelist.
+          const scoreDepartments = isFirestoreAdmin
+            ? []
+            : Array.from(new Set(
+              (userAllowedCourses && userAllowedCourses.length > 0
+                ? userAllowedCourses
+                : (userDepartment && userDepartment !== "Main Admin"
+                  ? (departmentCourseMap[userDepartment] || [userDepartment])
+                  : []))
+                .filter(Boolean)
+            ));
+          let scoresQ = query(collection(db, "score_logs"), where("academicYear", "==", systemYear));
+          if (!isFirestoreAdmin) {
+            scoresQ = scoreDepartments.length === 1
+              ? query(collection(db, "score_logs"), where("academicYear", "==", systemYear), where("department", "==", scoreDepartments[0]))
+              : query(collection(db, "score_logs"), where("academicYear", "==", systemYear), where("department", "in", scoreDepartments.length ? scoreDepartments : ["__no_department__"]));
+          }
+
+          console.log('[Score Logs] Starting scoped listener for year:', systemYear, 'departments:', isFirestoreAdmin ? 'all' : scoreDepartments);
+          if (scoreLogsListener) scoreLogsListener();
+          scoreLogsListener = onSnapshot(scoresQ, (snapshot) => {
             allScoreLogs = [];
             snapshot.forEach((doc) => {
               const data = doc.data();
