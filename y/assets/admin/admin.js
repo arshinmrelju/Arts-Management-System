@@ -2990,6 +2990,13 @@ window.openPDFPreview = () => {
                     <span>Pazhassiraja College Pulpally</span>
                     <span>Page 1 of 1</span>
                 </div>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px;">
+                    <img src="../assets/JY%20Logos/yellow.png" alt="Jesus Youth Logo" style="height: 30px; width: 30px; object-fit: contain;">
+                    <div style="text-align: left; line-height: 1.25;">
+                        <div style="font-size: 10px; color: #64748b;">Managed by</div>
+                        <div style="font-size: 12px; font-weight: 700; color: #1e293b;">Jesus Youth Pazhassiraja College</div>
+                    </div>
+                </div>
             `;
 
     // Inject into Preview
@@ -3168,6 +3175,10 @@ window.openJudgeSheetPreview = () => {
                      <div style="padding-top: 2rem; display: flex; justify-content: space-between; font-size: 0.8rem;">
                         <div>Signature of Judge: _______________________</div>
                         <div>Total Participants: ${participants.length}</div>
+                    </div>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
+                        <img src="../assets/JY%20Logos/yellow.png" alt="Jesus Youth Logo" style="height: 28px; width: 28px; object-fit: contain;">
+                        <span style="font-size: 0.75rem; color: #475569;">Managed by <strong style="color: #1e293b;">Jesus Youth Pazhassiraja College</strong></span>
                     </div>
                  </div>
                  `;
