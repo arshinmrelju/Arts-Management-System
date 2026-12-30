@@ -1,32 +1,74 @@
 /* ==========================================================================
    Arts OS - App Shell (post-login workspace)
-   Warm-ivory workspace chrome that matches the portal theme:
+   Cool-neutral workspace chrome with a restrained PRC orange accent:
    a fixed light sidebar + sticky top bar on desktop, a bottom tab bar on mobile.
    Also frames the dashboard into a compact, useful "OS" home.
    Loaded last so it can frame the existing content without rewrites.
    ========================================================================== */
 
 #main-content {
-    --shell-sidebar-w: 256px;
+    --shell-sidebar-w: 272px;
     --shell-surface: #ffffff;
-    --shell-canvas: #f7f5f0;
-    --shell-line: #e9e4d9;
-    --shell-line-strong: #ded6c7;
-    --shell-text: #171923;
-    --shell-muted: #667085;
-    --shell-accent: #b45309;
-    --shell-accent-strong: #92400e;
-    --shell-accent-soft: #fff3e8;
-    --shell-amber: #f59e0b;
-    --shell-shadow: 0 18px 38px -30px rgba(15, 23, 42, 0.4);
+    --shell-paper: #fbfdf9;
+    --shell-canvas: #edf3ea;
+    --shell-line: #e3ebe2;
+    --shell-line-strong: #cfdcd2;
+    --shell-text: #17332a;
+    --shell-muted: #6b7c72;
+    --shell-faint: #94a399;
+    --shell-accent: #2c6b4c;
+    --shell-accent-strong: #1e5139;
+    --shell-accent-soft: #e9f3ec;
+    --shell-amber: #c99a4a;
+    --shell-shadow: 0 24px 50px -34px rgba(28, 56, 42, 0.42);
+
+    /* "Telling colours" — a botanical story palette. Every hue carries a
+       meaning and is muted to sit beside the misty green + warm cream base:
+       evergreen = the festival & the call to register (the canopy)
+       plum      = events / performances (the stage curtain)
+       teal      = my registrations (fresh, confirmed, on your way)
+       harvest   = leaderboard (the trophy)
+       clay rose = appeal (a grievance to raise)
+       mist blue = secretary hub (the department desk)
+       sage      = about / neutral information */
+    --c-festival: #2c6b4c;
+    --c-festival-soft: #e7f2ea;
+    --c-festival-line: #c4ddcc;
+    --c-events: #6b57a1;
+    --c-events-soft: #f1edfb;
+    --c-events-line: #dcd2f3;
+    --c-regs: #177a6f;
+    --c-regs-soft: #e6f4f2;
+    --c-regs-line: #bfe2dd;
+    --c-trophy: #a5791f;
+    --c-trophy-soft: #fbf4dc;
+    --c-trophy-line: #eedda6;
+    --c-appeal: #b2525e;
+    --c-appeal-soft: #fbedee;
+    --c-appeal-line: #f2cfd3;
+    --c-hub: #41718e;
+    --c-hub-soft: #eaf2f7;
+    --c-hub-line: #c5dbe6;
+    --c-about: #5c7166;
+    --c-about-soft: #eef2ef;
+    --c-about-line: #d7e0da;
+
+    /* Organic contour lines borrowed from terraced hills — used on the
+       welcome hero and the two festival stage cards. */
+    --contour-warm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300' fill='none'%3E%3Cg stroke='%23a4531f' stroke-opacity='0.16' stroke-width='1.4'%3E%3Cpath d='M-40 90 C 60 40, 130 120, 220 80 S 380 20, 520 80'/%3E%3Cpath d='M-40 130 C 70 75, 140 160, 240 115 S 390 60, 520 120'/%3E%3Cpath d='M-40 175 C 80 115, 150 205, 260 155 S 400 105, 520 165'/%3E%3Cpath d='M-40 225 C 90 160, 160 255, 280 200 S 410 155, 520 215'/%3E%3Cpath d='M-40 280 C 100 210, 180 300, 300 250 S 420 210, 520 270'/%3E%3C/g%3E%3Ccircle cx='402' cy='84' r='6' fill='%23a4531f' fill-opacity='0.22'/%3E%3C/svg%3E");
+    --contour-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300' fill='none'%3E%3Cg stroke='%231f5139' stroke-opacity='0.16' stroke-width='1.4'%3E%3Cpath d='M-40 90 C 60 40, 130 120, 220 80 S 380 20, 520 80'/%3E%3Cpath d='M-40 130 C 70 75, 140 160, 240 115 S 390 60, 520 120'/%3E%3Cpath d='M-40 175 C 80 115, 150 205, 260 155 S 400 105, 520 165'/%3E%3Cpath d='M-40 225 C 90 160, 160 255, 280 200 S 410 155, 520 215'/%3E%3Cpath d='M-40 280 C 100 210, 180 300, 300 250 S 420 210, 520 270'/%3E%3C/g%3E%3Ccircle cx='402' cy='84' r='6' fill='%231f5139' fill-opacity='0.22'/%3E%3C/svg%3E");
 }
 
-/* Give the signed-in workspace a calm, warm canvas while it is visible. */
+/* Give the signed-in workspace a misty sunrise-to-meadow canvas: warm cream
+   light from above fading into soft terraced greens below. */
 html body:has(#main-content:not(.hidden)) {
-    background-color: #f7f5f0 !important;
+    background-color: #e9f1e7 !important;
     background-image:
-        radial-gradient(at 15% 0%, rgba(255, 237, 213, 0.55) 0px, transparent 50%),
-        radial-gradient(at 90% 100%, rgba(254, 243, 199, 0.35) 0px, transparent 50%) !important;
+        radial-gradient(62% 46% at 10% 0%, rgba(252, 231, 196, 0.92) 0%, rgba(252, 231, 196, 0) 70%),
+        radial-gradient(52% 46% at 96% 4%, rgba(214, 233, 216, 0.9) 0%, rgba(214, 233, 216, 0) 70%),
+        radial-gradient(74% 58% at 50% 112%, rgba(178, 208, 183, 0.9) 0%, rgba(178, 208, 183, 0) 72%),
+        linear-gradient(180deg, #f6f1e4 0%, #e9f1e6 52%, #d9e8da 100%) !important;
+    background-attachment: fixed !important;
 }
 
 .app-shell {
@@ -38,18 +80,23 @@ html body:has(#main-content:not(.hidden)) {
 /* --------------------------------------------------------------------------
    Sidebar (desktop)
    -------------------------------------------------------------------------- */
+/* A floating glass card resting on the misty canvas, like a hillside lodge
+   window — rounded, soft-edged, letting the sunrise glow through. */
 .app-sidebar {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: var(--shell-sidebar-w);
-    height: 100dvh;
+    top: 12px;
+    left: 12px;
+    width: calc(var(--shell-sidebar-w) - 24px);
+    height: calc(100dvh - 24px);
     display: flex;
     flex-direction: column;
-    padding: 1.1rem 0.85rem calc(1.1rem + env(safe-area-inset-bottom));
-    background: var(--shell-surface);
-    border-right: 1px solid var(--shell-line);
-    box-shadow: 14px 0 40px -32px rgba(15, 23, 42, 0.45);
+    padding: 1.25rem 0.9rem calc(1.05rem + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(251, 253, 249, 0.86) 0%, rgba(235, 244, 234, 0.8) 100%);
+    backdrop-filter: blur(26px) saturate(1.25);
+    -webkit-backdrop-filter: blur(26px) saturate(1.25);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 26px;
+    box-shadow: 0 28px 60px -36px rgba(28, 56, 42, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     z-index: 1200;
     box-sizing: border-box;
 }
@@ -57,21 +104,22 @@ html body:has(#main-content:not(.hidden)) {
 .app-sidebar-brand {
     display: flex;
     align-items: center;
-    gap: 0.7rem;
-    padding: 0.15rem 0.35rem 1.1rem;
-    margin-bottom: 0.6rem;
-    border-bottom: 1px solid var(--shell-line);
+    gap: 0.75rem;
+    padding: 0.1rem 0.35rem 1.15rem;
+    margin-bottom: 0.65rem;
+    border-bottom: 1px solid rgba(31, 78, 56, 0.09);
 }
 
 .app-sidebar-brand img {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     padding: 4px;
-    border-radius: 13px;
+    border-radius: 14px;
     object-fit: contain;
     flex-shrink: 0;
-    background: linear-gradient(160deg, #fff8ee, #fde9cf);
-    border: 1px solid #f0e2cd;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 18px -14px rgba(28, 56, 42, 0.5);
 }
 
 .app-sidebar-brand-text {
@@ -84,9 +132,9 @@ html body:has(#main-content:not(.hidden)) {
 .app-sidebar-brand-text strong {
     font-family: var(--font-heading);
     font-weight: 800;
-    font-size: 1.05rem;
+    font-size: 1.08rem;
     color: var(--shell-text);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
 }
 
 .app-sidebar-brand-text span {
@@ -97,90 +145,125 @@ html body:has(#main-content:not(.hidden)) {
 .app-nav {
     display: flex;
     flex-direction: column;
-    gap: 0.1rem;
+    gap: 0.16rem;
     flex: 1;
     min-height: 0;
     overflow-y: auto;
 }
 
 .app-nav-label {
-    font-size: 0.61rem;
+    font-size: 0.62rem;
     text-transform: uppercase;
     letter-spacing: 0.16em;
-    color: #9aa4b5;
+    color: var(--shell-faint);
     font-weight: 700;
-    padding: 0.6rem 0.7rem 0.35rem;
+    padding: 0.65rem 0.75rem 0.4rem;
 }
 
 .app-nav-item {
+    --nav-c: var(--shell-accent);
+    --nav-soft: var(--shell-accent-soft);
+    --nav-line: var(--c-festival-line);
     position: relative;
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.62rem 0.7rem;
-    border-radius: 12px;
-    color: #5b6579;
+    padding: 0.68rem 0.78rem;
+    border-radius: 13px;
+    color: #5c6f64;
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
     line-height: 1;
-    transition: background 160ms ease, color 160ms ease;
+    transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
     -webkit-tap-highlight-color: transparent;
+}
+
+/* Each destination carries its own story colour, from sidebar to tab bar */
+.app-nav-item[data-pane="Events"] {
+    --nav-c: var(--c-events);
+    --nav-soft: var(--c-events-soft);
+    --nav-line: var(--c-events-line);
+}
+
+.app-nav-item[data-pane="My Registrations"] {
+    --nav-c: var(--c-regs);
+    --nav-soft: var(--c-regs-soft);
+    --nav-line: var(--c-regs-line);
+}
+
+.app-nav-item[data-pane="Secretary Hub"] {
+    --nav-c: var(--c-hub);
+    --nav-soft: var(--c-hub-soft);
+    --nav-line: var(--c-hub-line);
+}
+
+.app-nav-item[href="/leaderboard"] {
+    --nav-c: var(--c-trophy);
+    --nav-soft: var(--c-trophy-soft);
+    --nav-line: var(--c-trophy-line);
+}
+
+.app-nav-item[href="/appeal"] {
+    --nav-c: var(--c-appeal);
+    --nav-soft: var(--c-appeal-soft);
+    --nav-line: var(--c-appeal-line);
+}
+
+.app-nav-item[href="#about"] {
+    --nav-c: var(--c-about);
+    --nav-soft: var(--c-about-soft);
+    --nav-line: var(--c-about-line);
 }
 
 .app-nav-item i {
     width: 18px;
     text-align: center;
-    font-size: 0.94rem;
-    color: #9aa4b5;
+    font-size: 0.95rem;
+    color: #8fa197;
     transition: color 160ms ease;
 }
 
 .app-nav-item:hover {
-    background: #f7f4ec;
+    background: rgba(255, 255, 255, 0.6);
     color: var(--shell-text);
 }
 
 .app-nav-item:hover i {
-    color: var(--shell-accent);
+    color: var(--nav-c);
 }
 
-.app-nav-item.is-active {
-    background: var(--shell-accent-soft);
+/* Active item: a crisp white pill floating above the glass, tinted by story */
+.app-nav-item.is-active,
+.app-nav-item.is-active:hover {
+    background: #ffffff;
     color: var(--shell-text);
-    font-weight: 600;
-}
-
-.app-nav-item.is-active::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 3px;
-    height: 20px;
-    border-radius: 0 3px 3px 0;
-    background: var(--shell-accent);
+    font-weight: 650;
+    box-shadow: 0 10px 22px -16px rgba(28, 56, 42, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.9);
 }
 
 .app-nav-item.is-active i {
-    color: var(--shell-accent);
+    color: var(--nav-c);
 }
 
 .app-sidebar-foot {
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--shell-line);
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(31, 78, 56, 0.09);
 }
 
 .app-user {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.3rem 0.35rem;
+    gap: 0.65rem;
+    padding: 0.55rem 0.6rem;
     min-width: 0;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 16px;
+    box-shadow: 0 8px 20px -18px rgba(28, 56, 42, 0.45);
 }
 
 .app-user-avatar {
@@ -193,9 +276,9 @@ html body:has(#main-content:not(.hidden)) {
     font-family: var(--font-heading);
     font-weight: 800;
     font-size: 0.86rem;
-    color: #ffffff;
-    background: linear-gradient(140deg, #f59e0b, #b45309);
-    box-shadow: 0 6px 16px -8px rgba(180, 83, 9, 0.7);
+    color: #1f5139;
+    background: #e3efe6;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9);
 }
 
 .app-user-avatar.has-photo,
@@ -222,7 +305,7 @@ html body:has(#main-content:not(.hidden)) {
 
 .app-user-meta strong {
     font-size: 0.83rem;
-    font-weight: 600;
+    font-weight: 650;
     color: var(--shell-text);
     white-space: nowrap;
     overflow: hidden;
@@ -243,22 +326,22 @@ html body:has(#main-content:not(.hidden)) {
     justify-content: center;
     gap: 0.5rem;
     width: 100%;
-    padding: 0.6rem;
-    border-radius: 12px;
+    padding: 0.58rem;
+    border-radius: 13px;
     cursor: pointer;
-    background: #fef3f2;
-    color: #b42318;
-    border: 1px solid #fbd5d1;
-    font-family: var(--font-heading);
-    font-weight: 600;
+    background: transparent;
+    color: #a3535d;
+    border: 1px solid rgba(178, 82, 94, 0.22);
+    font-family: var(--font-body);
+    font-weight: 650;
     font-size: 0.84rem;
     transition: background 160ms ease, border-color 160ms ease;
     -webkit-tap-highlight-color: transparent;
 }
 
 .app-logout:hover {
-    background: #fde5e3;
-    border-color: #f6b8b2;
+    background: var(--c-appeal-soft);
+    border-color: var(--c-appeal-line);
 }
 
 /* --------------------------------------------------------------------------
@@ -274,17 +357,21 @@ html body:has(#main-content:not(.hidden)) {
 
 .app-topbar {
     position: sticky;
-    top: 0;
+    top: 12px;
     z-index: 1100;
     display: flex;
     align-items: center;
     gap: 0.85rem;
-    padding: 0.75rem 1.5rem;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(20px) saturate(1.35);
-    -webkit-backdrop-filter: blur(20px) saturate(1.35);
-    border-bottom: 1px solid rgba(233, 228, 217, 0.95);
-    box-shadow: 0 12px 28px -26px rgba(15, 23, 42, 0.45);
+    width: calc(100% - clamp(1.5rem, 4.4vw, 3.5rem));
+    max-width: 1280px;
+    margin: 12px auto 0;
+    padding: 0.7rem 1.3rem;
+    background: rgba(252, 254, 251, 0.8);
+    backdrop-filter: blur(22px) saturate(1.3);
+    -webkit-backdrop-filter: blur(22px) saturate(1.3);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    border-radius: 20px;
+    box-shadow: 0 18px 40px -30px rgba(28, 56, 42, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .app-topbar-logo {
@@ -308,8 +395,8 @@ html body:has(#main-content:not(.hidden)) {
 
 .app-topbar-title h1 {
     margin: 0;
-    font-family: var(--font-heading);
-    font-size: 1.06rem;
+    font-family: var(--font-body);
+    font-size: 1.08rem;
     font-weight: 700;
     color: var(--shell-text);
     letter-spacing: -0.02em;
@@ -334,44 +421,61 @@ html body:has(#main-content:not(.hidden)) {
 .app-icon-btn {
     width: 40px;
     height: 40px;
-    border-radius: 12px;
+    border-radius: 13px;
     display: grid;
     place-items: center;
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.86);
     border: 1px solid var(--shell-line);
     color: var(--shell-muted);
     cursor: pointer;
     text-decoration: none;
     font-size: 0.92rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 20px -18px rgba(15, 23, 42, 0.45);
+    box-shadow: 0 6px 14px -12px rgba(28, 56, 42, 0.4);
     transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
     -webkit-tap-highlight-color: transparent;
 }
 
+/* Trophy button keeps the leaderboard harvest-gold; logout stays quiet until hover */
 .app-topbar-actions .app-icon-btn:first-child {
-    background: #fff7ed;
-    border-color: #fed7aa;
-    color: var(--shell-accent);
+    background: var(--c-trophy-soft);
+    border-color: var(--c-trophy-line);
+    color: var(--c-trophy);
+}
+
+.app-topbar-actions .app-icon-btn:first-child:hover {
+    background: #f6ecc9;
+    border-color: #e4cf8d;
+    color: #7f5d14;
 }
 
 .app-icon-btn:hover {
     background: var(--shell-accent-soft);
-    border-color: #fed7aa;
+    border-color: var(--c-festival-line);
     color: var(--shell-accent);
-    transform: translateY(-1px);
-    box-shadow: 0 12px 22px -16px rgba(234, 88, 12, 0.45);
+    box-shadow: 0 8px 16px -12px rgba(28, 56, 42, 0.45);
+}
+
+#topbar-logout:hover {
+    background: var(--c-appeal-soft);
+    border-color: var(--c-appeal-line);
+    color: var(--c-appeal);
 }
 
 /* --------------------------------------------------------------------------
    Content area
    -------------------------------------------------------------------------- */
+/* The white floating panel that holds the workspace content */
 .app-main {
     flex: 1;
     min-width: 0;
-    width: 100%;
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 1.7rem clamp(1rem, 3vw, 2.25rem) 5rem;
+    width: calc(100% - clamp(1.5rem, 4.4vw, 3.5rem));
+    max-width: 1280px;
+    margin: 0.9rem auto 1.75rem;
+    padding: 1.65rem clamp(1rem, 3vw, 2.25rem) 4.5rem;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 28px;
+    box-shadow: 0 28px 60px -44px rgba(28, 56, 42, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 /* Website-only artifacts are hidden inside the workspace */
@@ -385,41 +489,58 @@ html body:has(#main-content:not(.hidden)) {
    An identity header (who you are) sits above an app-launcher grid, so the
    workspace opens on the user rather than on marketing content.
    -------------------------------------------------------------------------- */
+/* Identity hero: a sunlit terrace card — misty mint gradient with organic
+   contour lines, deep evergreen ink and frosted pill chips. The avatar ring
+   picks up the user's own photo-derived hue. */
 .home-id {
     --profile-hue: 27deg;
     position: relative;
+    overflow: hidden;
     display: flex;
     align-items: center;
-    gap: 0.9rem;
-    margin: 0 0 1.15rem;
-    padding: 1rem 1.05rem;
-    border-radius: 20px;
+    gap: 0.95rem;
+    margin: 0 0 1.1rem;
+    padding: 1.25rem 1.2rem;
+    border-radius: 22px;
     background:
-        radial-gradient(120% 180% at 100% 0%, hsl(var(--profile-hue) 62% 44% / 0.44), transparent 55%),
-        radial-gradient(110% 160% at 0% 100%, hsl(calc(var(--profile-hue) + 12deg) 45% 37% / 0.22), transparent 55%),
-        linear-gradient(135deg, hsl(var(--profile-hue) 30% 13%) 0%, hsl(calc(var(--profile-hue) + 8deg) 34% 21%) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 22px 40px -28px rgba(15, 23, 42, 0.65);
+        var(--contour-ink) right -24px bottom -46px / 420px 280px no-repeat,
+        radial-gradient(90% 120% at 100% 0%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(135deg, #eff7ee 0%, #d8ecdc 48%, #b3d5bc 100%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 20px 40px -30px rgba(31, 78, 56, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
-.home-avatar {
-    flex-shrink: 0;
-    width: 52px;
-    height: 52px;
-    border-radius: 17px;
-    display: grid;
-    place-items: center;
-    font-family: var(--font-heading);
-    font-weight: 800;
-    font-size: 1.25rem;
-    letter-spacing: -0.02em;
-    color: #ffffff;
-    background: linear-gradient(145deg, #fb923c 0%, #f97316 45%, #c2410c 100%);
-    box-shadow: 0 14px 26px -14px rgba(249, 115, 22, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+/* Warm sunrise glow drifting over the top-right corner */
+.home-id::before {
+    content: "";
+    position: absolute;
+    top: -60%;
+    right: -10%;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 246, 228, 0.65) 0%, rgba(255, 246, 228, 0) 68%);
+    pointer-events: none;
 }
 
-.home-avatar.has-photo {
-    box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.55);
+/* Faint theatre-masks watermark: the festival watching over the workspace */
+.home-id::after {
+    content: "\f630";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    right: 0.75rem;
+    bottom: -1.35rem;
+    font-size: 5.4rem;
+    line-height: 1;
+    color: rgba(31, 78, 56, 0.07);
+    transform: rotate(-8deg);
+    pointer-events: none;
+}
+
+.home-id > * {
+    position: relative;
+    z-index: 1;
 }
 
 .home-id-text {
@@ -429,26 +550,26 @@ html body:has(#main-content:not(.hidden)) {
 
 .home-greeting {
     margin: 0;
-    font-family: var(--font-heading);
-    font-size: clamp(1.25rem, 3vw, 1.5rem);
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-    color: #f8fafc;
+    font-family: var(--font-body);
+    font-size: clamp(1.25rem, 2.6vw, 1.55rem);
+    font-weight: 750;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: #17332a;
 }
 
 .home-greeting span {
-    color: hsl(var(--profile-hue) 90% 78%);
-    font-weight: 800;
+    color: #1e5139;
+    font-weight: 750;
 }
 
 .home-id-meta {
-    margin: 0.42rem 0 0;
+    margin: 0.5rem 0 0;
     display: flex;
     align-items: center;
     gap: 0.45rem;
     font-size: 0.78rem;
-    color: rgba(226, 232, 240, 0.65);
+    color: #4f665a;
 }
 
 .home-id-meta > span:first-child {
@@ -456,54 +577,77 @@ html body:has(#main-content:not(.hidden)) {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    padding: 0.16rem 0.5rem;
+    padding: 0.2rem 0.6rem;
     border-radius: 999px;
-    background: hsl(var(--profile-hue) 55% 55% / 0.22);
-    color: hsl(var(--profile-hue) 85% 86%);
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    color: #234e3a;
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.005em;
+    box-shadow: 0 6px 14px -12px rgba(31, 78, 56, 0.5);
 }
 
 .home-date {
     margin-left: auto;
     flex-shrink: 0;
-    font-size: 0.7rem;
-    font-weight: 600;
-    color: rgba(226, 232, 240, 0.62);
+    padding: 0.2rem 0.58rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    font-size: 0.68rem;
+    font-weight: 650;
+    color: #3c5a4c;
     white-space: nowrap;
     letter-spacing: 0.01em;
 }
 
-/* ---- App launcher grid --------------------------------------------------- */
+/* ---- App launcher grid ---------------------------------------------------
+   Every tile tells a story through colour: a tinted wash, a matching icon
+   chip and top marker in the destination's hue, plus a one-line subtitle
+   that says what happens there. */
 .home-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
-    gap: 0.8rem;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 0.7rem;
 }
 
 .app-tile {
+    --tile-c: var(--c-about);
+    --tile-soft: var(--c-about-soft);
+    --tile-line: var(--c-about-line);
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    min-height: 102px;
-    padding: 1rem 1rem 0.95rem;
-    border-radius: 20px;
-    background: #ffffff;
-    border: 1px solid var(--shell-line);
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 26px -22px rgba(15, 23, 42, 0.35);
+    gap: 0.7rem;
+    min-height: 106px;
+    padding: 0.9rem 0.92rem;
+    border-radius: 18px;
+    background: linear-gradient(158deg, #ffffff 42%, var(--tile-soft) 150%);
+    border: 1px solid #e6eee6;
+    box-shadow: 0 10px 22px -22px rgba(28, 56, 42, 0.42);
     text-decoration: none;
     color: var(--shell-text);
-    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    transition: background 160ms ease, box-shadow 160ms ease, border-color 160ms ease, transform 160ms ease;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
 }
 
+.app-tile::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 16px;
+    width: 22px;
+    height: 3px;
+    border-radius: 0 0 999px 999px;
+    background: var(--tile-c);
+    opacity: 0.8;
+}
+
 .app-tile:hover {
-    transform: translateY(-2px);
-    border-color: #cbd5e1;
-    box-shadow: 0 20px 36px -24px rgba(15, 23, 42, 0.28);
+    border-color: var(--tile-line);
+    box-shadow: 0 14px 26px -20px rgba(28, 56, 42, 0.45);
 }
 
 .app-tile:focus-visible,
@@ -516,123 +660,228 @@ html body:has(#main-content:not(.hidden)) {
 }
 
 .app-tile-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
     display: grid;
     place-items: center;
-    background: var(--tile-tint, #fff7ed);
-    color: var(--tile-ink, #ea580c);
-    font-size: 1.05rem;
-    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.04);
+    background: var(--tile-soft);
+    color: var(--tile-c);
+    font-size: 0.96rem;
+    box-shadow: inset 0 0 0 1px var(--tile-line);
 }
 
-/* A distinct, calm colour family per app keeps the launcher scannable. */
-#hero .home-grid > .app-tile[href="#my-registrations"] {
-    --tile-tint: #eff6ff;
-    --tile-ink: #2563eb;
-}
-
-#hero .home-grid > .app-tile[href="#events"] {
-    --tile-tint: #f5f3ff;
-    --tile-ink: #7c3aed;
-}
-
-#hero .home-grid > .app-tile[href="/leaderboard"] {
-    --tile-tint: #fffbeb;
-    --tile-ink: #d97706;
-}
-
-#hero .home-grid > .app-tile[href="/appeal"] {
-    --tile-tint: #fdf2f8;
-    --tile-ink: #db2777;
-}
-
-#hero .home-grid > .app-tile[href="#secretary-hub"] {
-    --tile-tint: #ecfdf5;
-    --tile-ink: #059669;
-}
-
-#hero .home-grid > .app-tile[href="#about"] {
-    --tile-tint: #f1f5f9;
-    --tile-ink: #475569;
+.app-tile-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    min-width: 0;
 }
 
 .app-tile-label {
-    font-family: var(--font-heading);
-    font-size: 0.94rem;
-    font-weight: 700;
-    letter-spacing: -0.015em;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
     line-height: 1.2;
-    color: #0f172a;
+    color: var(--shell-text);
 }
 
-.app-tile--accent {
-    background: linear-gradient(145deg, #f97316 0%, #ea580c 45%, #c2410c 100%);
+.app-tile-meta {
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #6b7787;
+}
+
+/* Semantic tile hues — one colour per story */
+.app-tile--events {
+    --tile-c: var(--c-events);
+    --tile-soft: var(--c-events-soft);
+    --tile-line: var(--c-events-line);
+}
+
+.app-tile--regs {
+    --tile-c: var(--c-regs);
+    --tile-soft: var(--c-regs-soft);
+    --tile-line: var(--c-regs-line);
+}
+
+.app-tile--trophy {
+    --tile-c: var(--c-trophy);
+    --tile-soft: var(--c-trophy-soft);
+    --tile-line: var(--c-trophy-line);
+}
+
+.app-tile--appeal {
+    --tile-c: var(--c-appeal);
+    --tile-soft: var(--c-appeal-soft);
+    --tile-line: var(--c-appeal-line);
+}
+
+.app-tile--hub {
+    --tile-c: var(--c-hub);
+    --tile-soft: var(--c-hub-soft);
+    --tile-line: var(--c-hub-line);
+}
+
+.app-tile--about {
+    --tile-c: var(--c-about);
+    --tile-soft: var(--c-about-soft);
+    --tile-line: var(--c-about-line);
+}
+
+/* Register: the festival canopy. A deep evergreen call-to-action leading the grid. */
+.app-tile--register {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 76px;
+    padding: 0.95rem 1.05rem;
+    border-radius: 18px;
     border-color: transparent;
+    background:
+        radial-gradient(120% 170% at 100% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(135deg, #3c8760 0%, #2c6b4c 52%, #1e5139 100%);
+    box-shadow: 0 16px 30px -18px rgba(31, 78, 56, 0.7);
     color: #ffffff;
-    box-shadow: 0 18px 34px -20px rgba(234, 88, 12, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    overflow: hidden;
 }
 
-.app-tile--accent .app-tile-icon {
+.app-tile--register::before {
+    display: none;
+}
+
+/* A faint masks watermark gives the banner the same festival motif as the hero */
+.app-tile--register::after {
+    content: "\f630";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    right: 3.6rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(-8deg);
+    font-size: 2.8rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.13);
+    pointer-events: none;
+}
+
+.app-tile--register > * {
+    position: relative;
+    z-index: 1;
+}
+
+.app-tile--register .app-tile-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
     background: rgba(255, 255, 255, 0.18);
     color: #ffffff;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
 }
 
-.app-tile--accent .app-tile-label {
+.app-tile--register .app-tile-label {
     color: #ffffff;
+    font-size: 0.98rem;
 }
 
-/* Keep the closed state quiet while leaving the event details available.
+.app-tile--register .app-tile-meta {
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 0.74rem;
+}
+
+.app-tile--register:hover {
+    border-color: transparent;
+    box-shadow: 0 18px 34px -18px rgba(31, 78, 56, 0.8);
+}
+
+.app-tile-go {
+    margin-left: auto;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 0.74rem;
+    transition: transform 160ms ease, background 160ms ease;
+}
+
+.app-tile--register:hover .app-tile-go {
+    transform: translateX(2px);
+    background: rgba(255, 255, 255, 0.26);
+}
+
+/* Closed register: the canopy rests — calm mist-sage with a browse prompt.
    High specificity + !important prevents legacy hero rules repainting it. */
 #hero #register-btn.app-tile.closed-btn {
-    background: #f3f0eb !important;
-    border-color: #e5ddd1 !important;
-    color: #655e56 !important;
+    background: linear-gradient(155deg, #f4f8f3 40%, #e8f0e9 150%) !important;
+    border-color: #dfe8e0 !important;
+    color: #4c6155 !important;
     box-shadow: none !important;
     opacity: 1 !important;
     cursor: pointer !important;
 }
 
 #hero #register-btn.app-tile.closed-btn .app-tile-icon {
-    background: #e9e0d4 !important;
-    color: #74695d !important;
-    box-shadow: none !important;
+    background: #e3ece5 !important;
+    color: #61776b !important;
+    box-shadow: inset 0 0 0 1px #d3e0d6 !important;
 }
 
 #hero #register-btn.app-tile.closed-btn .app-tile-label {
-    color: #655e56 !important;
+    color: #41564a !important;
 }
 
-/* About is a compact full-width row so an odd tile count never leaves a
-   lonely half-width card at the bottom of the grid. */
-#hero .home-grid > .app-tile[href="#about"] {
+#hero #register-btn.app-tile.closed-btn .app-tile-meta {
+    color: #6f8176 !important;
+}
+
+#hero #register-btn.app-tile.closed-btn .app-tile-go {
+    background: #e3ece5;
+    color: #61776b;
+}
+
+#hero #register-btn.app-tile.closed-btn::after {
+    color: rgba(31, 78, 56, 0.06);
+}
+
+/* Full-width rows (About, Secretary Hub) close the grid without orphans. */
+#hero .home-grid > .app-tile--row {
     grid-column: 1 / -1;
     flex-direction: row;
     align-items: center;
     gap: 0.85rem;
     min-height: 0;
-    padding: 0.72rem 1rem;
+    padding: 0.74rem 0.95rem;
     border-radius: 18px;
 }
 
-#hero .home-grid > .app-tile[href="#about"] .app-tile-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    font-size: 0.96rem;
+#hero .home-grid > .app-tile--row .app-tile-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    font-size: 0.92rem;
 }
 
-#hero .home-grid > .app-tile[href="#about"]::after {
+#hero .home-grid > .app-tile--row::before {
+    display: none;
+}
+
+#hero .home-grid > .app-tile--row::after {
     content: "";
     width: 0.42rem;
     height: 0.42rem;
     margin-left: auto;
-    margin-right: 0.2rem;
-    border-top: 2px solid #94a3b8;
-    border-right: 2px solid #94a3b8;
+    margin-right: 0.25rem;
+    border-top: 2px solid var(--tile-c);
+    border-right: 2px solid var(--tile-c);
     transform: rotate(45deg);
+    opacity: 0.7;
 }
 
 /* --------------------------------------------------------------------------
@@ -672,12 +921,23 @@ html body:has(#main-content:not(.hidden)) {
 }
 
 .app-shell .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     margin: 0;
     font-size: 0.66rem;
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--shell-accent);
+    color: var(--c-festival);
+}
+
+.app-shell .section-eyebrow::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--c-festival);
 }
 
 .app-shell .section-title {
@@ -710,22 +970,42 @@ html body:has(#main-content:not(.hidden)) {
         margin-left: 0;
     }
 
+    /* Phone app bar: flush to the top edge so scrolling content never peeks
+       over a floating gap; rounded bottom corners keep the soft glass feel. */
     .app-topbar {
-        padding: 0.6rem 1rem;
-        padding-top: calc(0.6rem + env(safe-area-inset-top));
+        top: 0;
+        margin: 0;
+        width: 100%;
+        max-width: none;
+        padding: calc(0.55rem + env(safe-area-inset-top)) 0.95rem 0.55rem;
+        border: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+        border-radius: 0 0 22px 22px;
+        background: rgba(252, 254, 251, 0.9);
+        box-shadow: 0 16px 34px -28px rgba(28, 56, 42, 0.5);
     }
 
     .app-topbar-logo {
         display: block;
+        width: 36px;
+        height: 36px;
+        padding: 3px;
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.85);
     }
 
     .app-main {
-        padding-top: 1.1rem;
+        width: calc(100% - 1.35rem);
+        max-width: none;
+        margin: 0.7rem auto 1rem;
+        padding-top: 1.15rem;
         padding-bottom: calc(84px + env(safe-area-inset-bottom));
+        border-radius: 24px;
     }
 
     .home-grid {
-        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
         gap: 0.7rem;
     }
 
@@ -737,15 +1017,18 @@ html body:has(#main-content:not(.hidden)) {
         right: 0;
         bottom: 0;
         z-index: 1200;
-        padding: 0.48rem 0.55rem calc(0.48rem + env(safe-area-inset-bottom));
-        background: rgba(255, 255, 255, 0.94);
-        backdrop-filter: blur(18px) saturate(1.3);
-        -webkit-backdrop-filter: blur(18px) saturate(1.3);
-        border-top: 1px solid rgba(233, 228, 217, 0.95);
-        box-shadow: 0 -18px 38px -30px rgba(15, 23, 42, 0.4);
+        padding: 0.42rem 0.55rem calc(0.42rem + env(safe-area-inset-bottom));
+        background: rgba(252, 254, 251, 0.88);
+        backdrop-filter: blur(22px) saturate(1.3);
+        -webkit-backdrop-filter: blur(22px) saturate(1.3);
+        border-top: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 -18px 38px -30px rgba(28, 56, 42, 0.45);
     }
 
     .app-tab {
+        --tab-c: var(--shell-accent);
+        --tab-soft: var(--shell-accent-soft);
+        --tab-line: var(--c-festival-line);
         flex: 1;
         display: flex;
         flex-direction: column;
@@ -756,7 +1039,7 @@ html body:has(#main-content:not(.hidden)) {
         border-radius: 14px;
         border: none;
         background: none;
-        color: #78716c;
+        color: #6b7c72;
         text-decoration: none;
         font-family: var(--font-body);
         font-size: 0.68rem;
@@ -766,6 +1049,25 @@ html body:has(#main-content:not(.hidden)) {
         transition: color 160ms ease, background 160ms ease, transform 120ms ease;
         -webkit-tap-highlight-color: transparent;
         touch-action: manipulation;
+    }
+
+    /* Tabs inherit the same story colours as their sidebar counterparts */
+    .app-tab[data-pane="Events"] {
+        --tab-c: var(--c-events);
+        --tab-soft: var(--c-events-soft);
+        --tab-line: var(--c-events-line);
+    }
+
+    .app-tab[data-pane="My Registrations"] {
+        --tab-c: var(--c-regs);
+        --tab-soft: var(--c-regs-soft);
+        --tab-line: var(--c-regs-line);
+    }
+
+    .app-tab[data-pane="Secretary Hub"] {
+        --tab-c: var(--c-hub);
+        --tab-soft: var(--c-hub-soft);
+        --tab-line: var(--c-hub-line);
     }
 
     .app-tab i {
@@ -781,8 +1083,8 @@ html body:has(#main-content:not(.hidden)) {
     }
 
     .app-tab.is-active {
-        color: var(--shell-accent);
-        background: var(--shell-accent-soft);
+        color: var(--tab-c);
+        background: var(--tab-soft);
     }
 
     .app-tab:active {
@@ -796,14 +1098,17 @@ html body:has(#main-content:not(.hidden)) {
    -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
     .app-topbar {
-        padding: 0.55rem 1rem;
-        padding-top: calc(0.55rem + env(safe-area-inset-top));
-        background: rgba(255, 255, 255, 0.94);
-        border-bottom-color: rgba(233, 228, 217, 0.95);
+        padding: calc(0.5rem + env(safe-area-inset-top)) 0.9rem 0.5rem;
+        background: rgba(252, 254, 251, 0.9);
     }
 
     .app-topbar-title span {
-        display: none;
+        display: block;
+        margin-top: 0.12rem;
+        font-size: 0.58rem;
+        font-weight: 650;
+        letter-spacing: 0.075em;
+        color: var(--shell-muted);
     }
 
     .app-topbar-title h1 {
@@ -815,9 +1120,9 @@ html body:has(#main-content:not(.hidden)) {
     }
 
     .app-icon-btn {
-        width: 37px;
-        height: 37px;
-        border-radius: 11px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
     }
 
     .app-main {
@@ -827,24 +1132,17 @@ html body:has(#main-content:not(.hidden)) {
         padding-bottom: calc(98px + env(safe-area-inset-bottom));
     }
 
-    /* Identity card: avatar + greeting, with the date tucked under */
+    /* Identity hero: avatar + greeting, with the date tucked under */
     .home-id {
         align-items: center;
         gap: 0.8rem;
         margin-bottom: 1.05rem;
-        padding: 0.85rem 0.9rem;
-        border-radius: 18px;
-    }
-
-    .home-avatar {
-        width: 47px;
-        height: 47px;
-        border-radius: 15px;
-        font-size: 1.12rem;
+        padding: 1rem 1rem;
+        border-radius: 20px;
     }
 
     .home-greeting {
-        font-size: 1.24rem;
+        font-size: 1.12rem;
     }
 
     .home-id-meta {
@@ -867,23 +1165,33 @@ html body:has(#main-content:not(.hidden)) {
     }
 
     .app-tile {
-        min-height: 98px;
-        padding: 0.92rem 0.95rem 0.88rem;
-        border-radius: 18px;
-        gap: 0.68rem;
+        min-height: 96px;
+        padding: 0.8rem 0.85rem;
+        border-radius: 14px;
+        gap: 0.55rem;
     }
 
     .app-tile-icon {
-        width: 42px;
-        height: 42px;
-        border-radius: 13px;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
     }
 
-    #hero .home-grid > .app-tile[href="#about"] {
-        padding: 0.68rem 0.95rem;
+    .app-tile--register {
+        min-height: 72px;
+        padding: 0.82rem 0.9rem;
     }
 
-    #hero .home-grid > .app-tile[href="#about"] .app-tile-icon {
+    .app-tile--register .app-tile-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    #hero .home-grid > .app-tile--row {
+        padding: 0.68rem 0.9rem;
+    }
+
+    #hero .home-grid > .app-tile--row .app-tile-icon {
         width: 36px;
         height: 36px;
     }
@@ -936,24 +1244,24 @@ html body:has(#main-content:not(.hidden)) {
 }
 
 .app-tabbar .app-tab:hover {
-    color: #322b25 !important;
-    -webkit-text-fill-color: #322b25 !important;
-    background: #f8f4ec !important;
+    color: var(--shell-text) !important;
+    -webkit-text-fill-color: var(--shell-text) !important;
+    background: rgba(255, 255, 255, 0.6) !important;
     text-shadow: none !important;
 }
 
 .app-tabbar .app-tab.is-active,
 .app-tabbar .app-tab.is-active:hover {
-    color: var(--shell-accent) !important;
-    -webkit-text-fill-color: var(--shell-accent) !important;
-    background: var(--shell-accent-soft) !important;
-    box-shadow: inset 0 0 0 1px #fed7aa;
+    color: var(--tab-c) !important;
+    -webkit-text-fill-color: var(--tab-c) !important;
+    background: var(--tab-soft) !important;
+    box-shadow: inset 0 0 0 1px var(--tab-line);
 }
 
 .app-tabbar .app-tab.is-active span,
 .app-tabbar .app-tab.is-active i {
-    color: var(--shell-accent) !important;
-    -webkit-text-fill-color: var(--shell-accent) !important;
+    color: var(--tab-c) !important;
+    -webkit-text-fill-color: var(--tab-c) !important;
 }
 
 /* The legacy underline accent has no place in the tab bar */
@@ -1085,4 +1393,125 @@ html body:has(#main-content:not(.hidden)) {
         gap: 0.4rem;
         font-size: 0.78rem;
     }
+}
+
+/* --------------------------------------------------------------------------
+   Story colours, continued: the two festival stages, re-imagined as the
+   reference's terrace cards.
+   On Stage is a misty green hillside card with contour lines — the spotlight
+   under the canopy. Off Stage is warm sunrise paper and clay — the studio by
+   the window. Loaded last with !important so it replaces the older flat fills
+   without touching the legacy inline rules.
+   -------------------------------------------------------------------------- */
+.app-shell .event-card--stage {
+    background:
+        var(--contour-ink) right -30px bottom -55px / 420px 280px no-repeat,
+        radial-gradient(95% 120% at 100% 0%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(140deg, #eff7ee 0%, #d5ead9 52%, #b3d5bc 100%) !important;
+    border-color: rgba(255, 255, 255, 0.78) !important;
+    color: #17332a !important;
+    box-shadow: 0 22px 40px -30px rgba(31, 78, 56, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+}
+
+.app-shell .event-card--stage:hover {
+    background:
+        var(--contour-ink) right -30px bottom -55px / 420px 280px no-repeat,
+        radial-gradient(95% 120% at 100% 0%, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(140deg, #f4faf3 0%, #dcefe0 52%, #bcdec5 100%) !important;
+    border-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.app-shell .event-card--studio {
+    background:
+        var(--contour-warm) right -30px bottom -55px / 420px 280px no-repeat,
+        radial-gradient(95% 120% at 100% 0%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(140deg, #fffaf1 0%, #fbe9d3 58%, #f4d5b2 100%) !important;
+    border-color: rgba(255, 255, 255, 0.82) !important;
+    color: #3a2a17 !important;
+    box-shadow: 0 22px 40px -30px rgba(140, 84, 36, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+}
+
+.app-shell .event-card--studio:hover {
+    background:
+        var(--contour-warm) right -30px bottom -55px / 420px 280px no-repeat,
+        radial-gradient(95% 120% at 100% 0%, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(140deg, #fffdf8 0%, #fdefdd 58%, #f7ddc0 100%) !important;
+    border-color: rgba(255, 255, 255, 0.98) !important;
+}
+
+/* On Stage: deep evergreen icon badge and ink, like the reference's dark pills */
+.app-shell .event-card--stage .event-card-icon {
+    background: #1f5139 !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    color: #eaf5ed !important;
+    box-shadow: 0 10px 18px -12px rgba(31, 78, 56, 0.7);
+}
+
+.app-shell .event-card--stage .event-date {
+    color: #1f5139 !important;
+}
+
+.app-shell .event-card--stage .event-title {
+    color: #143127 !important;
+}
+
+.app-shell .event-card--stage .event-desc {
+    color: #3d5447 !important;
+}
+
+.app-shell .event-card--stage .event-tags span {
+    background: rgba(255, 255, 255, 0.72) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    color: #23463a !important;
+}
+
+.app-shell .event-card--stage .event-card-cta {
+    color: #1f5139 !important;
+}
+
+/* Off Stage: warm clay badge on sunrise paper */
+.app-shell .event-card--studio .event-card-icon {
+    background: #b4652a !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    color: #fff4e6 !important;
+    box-shadow: 0 10px 18px -12px rgba(150, 88, 32, 0.65);
+}
+
+.app-shell .event-card--studio .event-date {
+    color: #a4531f !important;
+}
+
+.app-shell .event-card--studio .event-title {
+    color: #33230f !important;
+}
+
+.app-shell .event-card--studio .event-desc {
+    color: #6b543c !important;
+}
+
+.app-shell .event-card--studio .event-tags span {
+    background: rgba(255, 255, 255, 0.66) !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    color: #5f4427 !important;
+}
+
+.app-shell .event-card--studio .event-card-cta {
+    color: #a4531f !important;
+}
+
+/* Section intro copy sits on the white panel now, so hide the old white-on-dark
+   helper text and give the workspace sections calm converging spacing. */
+.app-shell #my-registrations > p,
+.app-shell #secretary-hub > p {
+    color: var(--shell-muted) !important;
+    max-width: 62ch;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.app-shell #about {
+    background: #fbfdf9 !important;
+    border: 1px solid #e3ebe2 !important;
+    border-top: 2px solid var(--shell-accent) !important;
+    border-radius: 20px !important;
 }

@@ -4299,7 +4299,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap"
     rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <link rel="stylesheet" href="assets/core/portal-app-shell.css?v=14">
+  <link rel="stylesheet" href="assets/core/portal-app-shell.css?v=18">
 </head>
 
 <body>
@@ -4514,7 +4514,7 @@
         <div class="app-sidebar-brand">
           <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="PRC Logo">
           <div class="app-sidebar-brand-text">
-            <strong>Arts OS</strong>
+            <strong>PRC Fine Arts</strong>
             <span>College Union Portal</span>
           </div>
         </div>
@@ -4548,7 +4548,7 @@
           <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="" class="app-topbar-logo">
           <div class="app-topbar-title">
             <h1 id="app-page-title">Dashboard</h1>
-            <span>Your PRC Fine Arts home</span>
+            <span>PRC ARTS · College Union</span>
           </div>
           <div class="app-topbar-actions">
             <a href="/leaderboard" class="app-icon-btn" aria-label="Leaderboard"><i class="fas fa-trophy"></i></a>
@@ -4560,7 +4560,6 @@
         <div class="app-main">
       <section class="home" id="hero" aria-label="Home">
         <div class="home-id">
-          <span class="home-avatar" id="dash-avatar" aria-hidden="true">U</span>
           <div class="home-id-text">
             <h2 class="home-greeting">Welcome back<span id="dash-user-name"></span></h2>
             <p class="home-id-meta"><span id="dash-user-role">Member</span><span class="home-date" id="dash-date"></span></p>
@@ -4568,33 +4567,55 @@
         </div>
 
         <div class="home-grid" aria-label="Your apps">
-          <a href="#events" id="register-btn" class="app-tile app-tile--accent" aria-label="Register for festival events">
+          <a href="#events" id="register-btn" class="app-tile app-tile--register" aria-label="Register for festival events">
             <span class="app-tile-icon"><i class="fas fa-edit"></i></span>
-            <strong class="app-tile-label">Register</strong>
+            <span class="app-tile-text">
+              <strong class="app-tile-label">Register</strong>
+              <span class="app-tile-meta" id="register-meta">On Stage &amp; Off Stage</span>
+            </span>
+            <span class="app-tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
           </a>
-          <a href="#my-registrations" class="app-tile app-quick-link" data-pane="My Registrations">
-            <span class="app-tile-icon"><i class="fas fa-clipboard-list"></i></span>
-            <strong class="app-tile-label">My Registrations</strong>
-          </a>
-          <a href="#events" class="app-tile app-quick-link" data-pane="Events">
+          <a href="#events" class="app-tile app-tile--events app-quick-link" data-pane="Events">
             <span class="app-tile-icon"><i class="fas fa-masks-theater"></i></span>
-            <strong class="app-tile-label">Events</strong>
+            <span class="app-tile-text">
+              <strong class="app-tile-label">Events</strong>
+              <span class="app-tile-meta">On Stage &amp; Off Stage</span>
+            </span>
           </a>
-          <a href="/leaderboard" class="app-tile">
+          <a href="/leaderboard" class="app-tile app-tile--trophy">
             <span class="app-tile-icon"><i class="fas fa-trophy"></i></span>
-            <strong class="app-tile-label">Leaderboard</strong>
+            <span class="app-tile-text">
+              <strong class="app-tile-label">Leaderboard</strong>
+              <span class="app-tile-meta">Department standings</span>
+            </span>
           </a>
-          <a href="/appeal" class="app-tile">
+          <a href="#my-registrations" class="app-tile app-tile--regs app-quick-link" data-pane="My Registrations">
+            <span class="app-tile-icon"><i class="fas fa-clipboard-list"></i></span>
+            <span class="app-tile-text">
+              <strong class="app-tile-label">My Registrations</strong>
+              <span class="app-tile-meta">Track your entries</span>
+            </span>
+          </a>
+          <a href="/appeal" class="app-tile app-tile--appeal">
             <span class="app-tile-icon"><i class="fas fa-gavel"></i></span>
-            <strong class="app-tile-label">Appeal</strong>
+            <span class="app-tile-text">
+              <strong class="app-tile-label">Appeal</strong>
+              <span class="app-tile-meta">Challenge a result</span>
+            </span>
           </a>
-          <a href="#secretary-hub" id="home-tile-secretary" class="app-tile app-quick-link hidden" data-pane="Secretary Hub">
+          <a href="#secretary-hub" id="home-tile-secretary" class="app-tile app-tile--hub app-tile--row app-quick-link hidden" data-pane="Secretary Hub">
             <span class="app-tile-icon"><i class="fas fa-user-tie"></i></span>
-            <strong class="app-tile-label">Secretary Hub</strong>
+            <span class="app-tile-text">
+              <strong class="app-tile-label">Secretary Hub</strong>
+              <span class="app-tile-meta">Manage your department</span>
+            </span>
           </a>
-          <a href="#about" class="app-tile">
+          <a href="#about" class="app-tile app-tile--about app-tile--row">
             <span class="app-tile-icon"><i class="fas fa-circle-info"></i></span>
-            <strong class="app-tile-label">About</strong>
+            <span class="app-tile-text">
+              <strong class="app-tile-label">About</strong>
+              <span class="app-tile-meta">The story of Arts Day</span>
+            </span>
           </a>
         </div>
       </section>
@@ -6617,16 +6638,19 @@
       if (registerBtn) {
         const regIcon = registerBtn.querySelector('.app-tile-icon i');
         const regLabel = registerBtn.querySelector('.app-tile-label');
+        const regMeta = registerBtn.querySelector('.app-tile-meta');
         const eventsSection = document.getElementById('events');
         if (bothLocked) {
           if (regIcon) regIcon.className = 'fas fa-lock';
           if (regLabel) regLabel.textContent = 'Registration closed';
+          if (regMeta) regMeta.textContent = 'Browse the festival categories';
           registerBtn.setAttribute('aria-label', 'Registration closed. Browse festival events.');
           registerBtn.classList.add('closed-btn');
           registerBtn.style.cursor = 'pointer';
         } else {
           if (regIcon) regIcon.className = 'fas fa-edit';
           if (regLabel) regLabel.textContent = 'Register';
+          if (regMeta) regMeta.textContent = 'On Stage & Off Stage';
           registerBtn.setAttribute('aria-label', 'Register for festival events');
           registerBtn.classList.remove('closed-btn');
           registerBtn.style.cursor = 'pointer';
@@ -11415,9 +11439,9 @@
 
     /* About */
     #about {
-      background: #fdfbf7 !important;
-      border: 1px solid #e3dac9 !important;
-      border-top: 2px solid #b45309 !important;
+      background: #ffffff !important;
+      border: 1px solid #e3ebe2 !important;
+      border-top: 2px solid #2c6b4c !important;
       border-radius: 16px !important;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
       backdrop-filter: none !important;
@@ -11428,57 +11452,57 @@
 
     #about:hover {
       background: #ffffff !important;
-      border-color: #cbbda3 !important;
-      border-top-color: #92400e !important;
+      border-color: #c6d6c9 !important;
+      border-top-color: #1e5139 !important;
     }
 
     #about h2 {
-      color: #11141c !important;
+      color: #17332a !important;
     }
 
     #about-content p {
-      color: #4b5563 !important;
+      color: #4f6158 !important;
     }
 
     .toggle-icon {
-      color: #b45309 !important;
+      color: #2c6b4c !important;
     }
 
     /* Tabs */
     #portal-tabs {
-      border-bottom: 1px solid #e3dac9 !important;
+      border-bottom: 1px solid #e3ebe2 !important;
     }
 
     .tab-btn {
-      color: #6b7280 !important;
+      color: #6b7c72 !important;
       transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
 
     .tab-btn:hover {
-      color: #11141c !important;
+      color: #17332a !important;
     }
 
     .tab-btn.active {
-      color: #11141c !important;
+      color: #17332a !important;
     }
 
     .tab-btn.active::after {
-      background: #b45309 !important;
+      background: #2c6b4c !important;
     }
 
     /* Secretary Hub */
     #secretary-hub h2 {
-      color: #11141c !important;
+      color: #17332a !important;
     }
 
     #secretary-hub>p {
-      color: #4b5563 !important;
+      color: #4f6158 !important;
     }
 
     #perm-link-container {
       border-radius: 16px !important;
-      background: #fdfbf7 !important;
-      border: 1px solid #e3dac9 !important;
+      background: #ffffff !important;
+      border: 1px solid #e3ebe2 !important;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
     }
 
@@ -11493,12 +11517,12 @@
 
     /* My Registrations */
     #my-registrations h2 {
-      color: #11141c !important;
+      color: #17332a !important;
     }
 
     .reg-filter-bar {
-      background: #fdfbf7 !important;
-      border: 1px solid #e3dac9 !important;
+      background: #ffffff !important;
+      border: 1px solid #e3ebe2 !important;
       border-radius: 16px !important;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
       backdrop-filter: none !important;
@@ -11506,7 +11530,7 @@
     }
 
     .reg-filter-label {
-      color: #4b5563 !important;
+      color: #4f6158 !important;
     }
 
     .reg-count-badge {
@@ -11520,13 +11544,13 @@
     }
 
     .reg-count-badge.active {
-      box-shadow: 0 0 0 2px #11141c !important;
+      box-shadow: 0 0 0 2px #17332a !important;
       filter: none !important;
     }
 
     .registration-card {
-      background: #fdfbf7;
-      border: 1px solid #e3dac9;
+      background: #ffffff;
+      border: 1px solid #e3ebe2;
       border-radius: 16px;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
       backdrop-filter: none;
@@ -11535,42 +11559,42 @@
     }
 
     .registration-card::before {
-      background: #11141c !important;
+      background: #17332a !important;
     }
 
     .registration-card:hover {
       background: #ffffff;
-      border-color: #cbbda3;
-      box-shadow: 0 6px 18px -14px rgba(17, 20, 28, 0.14);
+      border-color: #c6d6c9;
+      box-shadow: 0 6px 18px -14px rgba(23, 51, 42, 0.14);
       transform: none;
     }
 
     #pending-list .registration-card {
-      border-left: 3px solid #b45309 !important;
+      border-left: 3px solid #2c6b4c !important;
     }
 
     .reg-student-name,
     .registration-card h4 {
-      color: #11141c !important;
+      color: #17332a !important;
     }
 
     .reg-category-badge.on-stage {
       background: #ffffff !important;
-      color: #b45309 !important;
-      border-color: #b45309 !important;
+      color: #2c6b4c !important;
+      border-color: #2c6b4c !important;
       border-radius: 6px !important;
     }
 
     .reg-category-badge.off-stage {
-      background: #b45309 !important;
-      color: #fff7ed !important;
-      border-color: #b45309 !important;
+      background: #2c6b4c !important;
+      color: #f1f8f3 !important;
+      border-color: #2c6b4c !important;
       border-radius: 6px !important;
     }
 
     .chest-badge-index {
-      background: #11141c;
-      color: #eef0f5;
+      background: #17332a;
+      color: #f1f7f2;
       border: none;
       border-radius: 6px;
       box-shadow: none;
@@ -11578,26 +11602,26 @@
     }
 
     .reg-detail-row {
-      border-bottom-color: #efe9de;
+      border-bottom-color: #eaf0ea;
     }
 
     .reg-detail-label {
-      color: #6b7280;
+      color: #6b7c72;
     }
 
     .reg-detail-value {
-      color: #11141c;
+      color: #17332a;
     }
 
     .reg-program-highlight {
-      background: #f2ede4;
-      border: 1px solid #e3dac9;
+      background: #eef4ef;
+      border: 1px solid #e3ebe2;
       border-radius: 10px;
     }
 
     .reg-timestamp {
-      border-top-color: #efe9de;
-      color: #6b7280;
+      border-top-color: #eaf0ea;
+      color: #6b7c72;
     }
 
     .reg-empty-icon {
@@ -11605,34 +11629,34 @@
     }
 
     .reg-empty-text {
-      color: #1f1b16;
+      color: #17332a;
     }
 
     .reg-empty-subtext {
-      color: #6b7280;
+      color: #6b7c72;
     }
 
     .reg-card-actions {
-      border-top-color: #efe9de;
+      border-top-color: #eaf0ea;
     }
 
     .reg-action-toggle {
-      background: #f2ede4;
-      color: #4b5563;
-      border: 1px solid #e3dac9;
+      background: #eef4ef;
+      color: #4f6158;
+      border: 1px solid #e3ebe2;
       border-radius: 8px;
     }
 
     .reg-action-toggle:hover {
-      background: #e9e2d4;
-      color: #11141c;
-      border-color: #cbbda3;
+      background: #e6efe8;
+      color: #17332a;
+      border-color: #c6d6c9;
     }
 
     .reg-action-btn {
-      border-color: #e3dac9;
+      border-color: #e3ebe2;
       background: #ffffff;
-      color: #4b5563;
+      color: #4f6158;
       border-radius: 8px;
     }
 
@@ -11661,33 +11685,33 @@
     }
 
     .view-result-btn {
-      background: #f2ede4;
-      border: 1px solid #e3dac9;
-      color: #11141c;
+      background: #eef4ef;
+      border: 1px solid #e3ebe2;
+      color: #17332a;
       border-radius: 8px;
     }
 
     .view-result-btn:hover {
-      background: #e9e2d4;
-      border-color: #cbbda3;
+      background: #e6efe8;
+      border-color: #c6d6c9;
     }
 
     .view-result-btn.first {
-      background: #fef3c7;
-      border-color: #fcd34d;
-      color: #92400e;
+      background: #fbf4dc;
+      border-color: #eedda6;
+      color: #7f5d14;
     }
 
     .view-result-btn.second {
-      background: #f2ede4;
-      border-color: #d6c8ad;
-      color: #1f1b16;
+      background: #eef2ef;
+      border-color: #d7e0da;
+      color: #32453a;
     }
 
     .view-result-btn.third {
-      background: #ffedd5;
-      border-color: #fdba74;
-      color: #9a3412;
+      background: #fbeee2;
+      border-color: #f0cfae;
+      color: #8a4a1c;
     }
 
     .achievement-badge {
@@ -11696,60 +11720,60 @@
 
     /* Forms & Dropdowns — unified 10px controls */
     .form-input {
-      background: #fdfbf7;
-      border: 1px solid #e3dac9;
+      background: #ffffff;
+      border: 1px solid #e3ebe2;
       border-radius: 10px;
-      color: #11141c;
+      color: #17332a;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
 
     .form-input:focus {
-      border-color: #11141c;
+      border-color: #17332a;
       background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(17, 20, 28, 0.08);
+      box-shadow: 0 0 0 3px rgba(23, 51, 42, 0.08);
     }
 
     .form-input::placeholder {
-      color: #6b7280;
+      color: #6b7c72;
     }
 
     select.form-input option {
       background: #ffffff;
-      color: #11141c;
+      color: #17332a;
     }
 
     .custom-dropdown-trigger {
-      background: #fdfbf7;
-      border: 1px solid #e3dac9;
+      background: #ffffff;
+      border: 1px solid #e3ebe2;
       border-radius: 10px;
-      color: #4b5563;
+      color: #4f6158;
     }
 
     .custom-dropdown-trigger:hover {
       background: #ffffff;
-      border-color: #cbbda3;
+      border-color: #c6d6c9;
     }
 
     .custom-dropdown-trigger.active {
       background: #ffffff;
-      border-color: #11141c;
-      box-shadow: 0 0 0 3px rgba(17, 20, 28, 0.08);
-      color: #11141c;
+      border-color: #17332a;
+      box-shadow: 0 0 0 3px rgba(23, 51, 42, 0.08);
+      color: #17332a;
     }
 
     .custom-dropdown-trigger.has-value {
-      color: #11141c;
+      color: #17332a;
     }
 
     .custom-dropdown-menu {
       background: #ffffff !important;
-      border: 1px solid #e3dac9 !important;
+      border: 1px solid #e3ebe2 !important;
       border-radius: 12px !important;
-      box-shadow: 0 12px 28px -12px rgba(17, 20, 28, 0.18) !important;
+      box-shadow: 0 12px 28px -12px rgba(23, 51, 42, 0.18) !important;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
-      scrollbar-color: #cbbda3 transparent;
+      scrollbar-color: #c6d6c9 transparent;
     }
 
     .custom-dropdown-menu::-webkit-scrollbar-track {
@@ -11757,61 +11781,61 @@
     }
 
     .custom-dropdown-menu::-webkit-scrollbar-thumb {
-      background: #cbbda3;
+      background: #c6d6c9;
     }
 
     .custom-dropdown-item {
-      color: #4b5563;
+      color: #4f6158;
       border-radius: 6px;
     }
 
     .custom-dropdown-item:hover {
-      background: #f2ede4;
-      color: #11141c;
+      background: #eef4ef;
+      color: #17332a;
       transform: none;
     }
 
     .custom-dropdown-group-label {
-      color: #6b7280;
+      color: #6b7c72;
     }
 
     .cta-btn {
-      background: #11141c;
-      color: #eef0f5;
-      border: 1px solid #11141c;
+      background: #17332a;
+      color: #f1f7f2;
+      border: 1px solid #17332a;
       border-radius: 10px;
       box-shadow: none;
       transition: background 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .cta-btn:hover {
-      background: #1f2533;
-      border-color: #1f2533;
+      background: #224439;
+      border-color: #224439;
       box-shadow: none;
       filter: none;
     }
 
     .cta-btn.secondary {
-      background: #fdfbf7;
-      color: #11141c;
-      border: 1px solid #e3dac9;
+      background: #ffffff;
+      color: #17332a;
+      border: 1px solid #e3ebe2;
       box-shadow: none;
     }
 
     .cta-btn.secondary:hover {
-      background: #f2ede4;
-      border-color: #cbbda3;
+      background: #eef4ef;
+      border-color: #c6d6c9;
     }
 
     /* Shared modal surface — unified 18px radius */
     .auth-container {
-      background: #fdfbf7 !important;
-      border: 1px solid #e3dac9 !important;
+      background: #ffffff !important;
+      border: 1px solid #e3ebe2 !important;
       border-radius: 18px !important;
-      box-shadow: 0 20px 50px -20px rgba(17, 20, 28, 0.24) !important;
+      box-shadow: 0 20px 50px -20px rgba(23, 51, 42, 0.24) !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
-      scrollbar-color: #cbbda3 transparent;
+      scrollbar-color: #c6d6c9 transparent;
     }
 
     .auth-container::-webkit-scrollbar-track {
@@ -11819,24 +11843,24 @@
     }
 
     .auth-container::-webkit-scrollbar-thumb {
-      background: #cbbda3;
+      background: #c6d6c9;
       border: none;
     }
 
     .auth-container::-webkit-scrollbar-thumb:hover {
-      background: #6b7280;
+      background: #6b7c72;
     }
 
     .auth-container h2,
     .auth-container h3 {
-      color: #11141c;
+      color: #17332a;
     }
 
     #close-modal,
     #close-leaderboard {
-      background: #f2ede4 !important;
-      border: 1px solid #e3dac9 !important;
-      color: #4b5563 !important;
+      background: #eef4ef !important;
+      border: 1px solid #e3ebe2 !important;
+      color: #4f6158 !important;
       width: 36px !important;
       height: 36px !important;
       border-radius: 8px !important;
@@ -11847,79 +11871,79 @@
 
     #close-modal:hover,
     #close-leaderboard:hover {
-      background: #e9e2d4 !important;
-      color: #11141c !important;
-      border-color: #cbbda3 !important;
+      background: #e6efe8 !important;
+      color: #17332a !important;
+      border-color: #c6d6c9 !important;
     }
 
     /* Leaderboard modal items */
     .leaderboard-item {
       background: #ffffff;
-      border: 1px solid #e3dac9;
+      border: 1px solid #e3ebe2;
       border-radius: 12px;
     }
 
     .leaderboard-item:hover {
       background: #ffffff;
-      border-color: #cbbda3;
-      box-shadow: 0 4px 12px -8px rgba(17, 20, 28, 0.14);
+      border-color: #c6d6c9;
+      box-shadow: 0 4px 12px -8px rgba(23, 51, 42, 0.14);
     }
 
     .rank-number {
-      background: #f2ede4;
-      color: #11141c;
+      background: #eef4ef;
+      color: #17332a;
       border-radius: 8px;
       font-variant-numeric: tabular-nums;
     }
 
     .dept-name {
-      color: #11141c;
+      color: #17332a;
     }
 
     .score-value {
       background: none;
       -webkit-background-clip: initial;
       background-clip: initial;
-      -webkit-text-fill-color: #11141c;
-      color: #11141c;
+      -webkit-text-fill-color: #17332a;
+      color: #17332a;
       font-variant-numeric: tabular-nums;
     }
 
     /* Point details items */
     .point-detail-item {
       background: #ffffff;
-      border: 1px solid #e3dac9;
+      border: 1px solid #e3ebe2;
       border-radius: 12px;
     }
 
     .point-detail-item:hover {
       background: #ffffff;
-      border-color: #cbbda3;
+      border-color: #c6d6c9;
     }
 
     .point-detail-program {
-      color: #11141c;
+      color: #17332a;
     }
 
     .point-detail-pos {
-      background: #f2ede4;
-      color: #11141c;
+      background: #eef4ef;
+      color: #17332a;
       border-radius: 6px;
     }
 
     /* Registration guide popup */
     .guide-container {
-      background: rgba(11, 13, 20, 0.5);
+      background: rgba(15, 35, 27, 0.45);
     }
 
     .guide-card {
-      background: #fdfbf7 !important;
-      border: 1px solid #e3dac9 !important;
+      background: #ffffff !important;
+      border: 1px solid #e3ebe2 !important;
       border-radius: 18px !important;
-      box-shadow: 0 20px 50px -20px rgba(17, 20, 28, 0.28) !important;
+      box-shadow: 0 20px 50px -20px rgba(23, 51, 42, 0.28) !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
-      scrollbar-color: #cbbda3 transparent;
+      scrollbar-color: #c6d6c9 transparent;
     }
 
     .guide-card::-webkit-scrollbar-track {
@@ -11927,7 +11951,7 @@
     }
 
     .guide-card::-webkit-scrollbar-thumb {
-      background: #cbbda3;
+      background: #c6d6c9;
       border: none;
     }
 
@@ -11935,159 +11959,159 @@
       background: none;
       -webkit-background-clip: initial;
       background-clip: initial;
-      -webkit-text-fill-color: #11141c;
-      color: #11141c;
+      -webkit-text-fill-color: #17332a;
+      color: #17332a;
       filter: none;
     }
 
     .guide-step {
       background: #ffffff;
-      border: 1px solid #e3dac9;
+      border: 1px solid #e3ebe2;
       border-radius: 12px;
     }
 
     .guide-step:hover {
       background: #ffffff;
-      border-color: #cbbda3;
+      border-color: #c6d6c9;
     }
 
     .step-number {
-      background: #11141c;
-      color: #eef0f5;
+      background: #17332a;
+      color: #f1f7f2;
       border-radius: 8px;
       box-shadow: none;
     }
 
     .step-content h3 {
-      color: #11141c;
+      color: #17332a;
     }
 
     .step-content p {
-      color: #4b5563;
+      color: #4f6158;
     }
 
     .guide-close-btn {
-      background: #11141c;
-      color: #eef0f5;
+      background: #17332a;
+      color: #f1f7f2;
       border-radius: 10px;
       box-shadow: none;
     }
 
     .guide-close-btn:hover {
-      background: #1f2533;
+      background: #224439;
       filter: none;
       box-shadow: none;
     }
 
     .dont-show-container {
-      color: #4b5563;
+      color: #4f6158;
     }
 
     .dont-show-container:hover {
-      color: #11141c;
+      color: #17332a;
     }
 
     .dont-show-container input[type="checkbox"] {
-      border: 1.5px solid #cbbda3;
+      border: 1.5px solid #c6d6c9;
       background: #ffffff;
       border-radius: 4px;
     }
 
     .dont-show-container input[type="checkbox"]:checked {
-      background: #11141c;
-      border-color: #11141c;
+      background: #17332a;
+      border-color: #17332a;
     }
 
     .dont-show-container input[type="checkbox"]:focus {
-      box-shadow: 0 0 0 3px rgba(17, 20, 28, 0.1);
+      box-shadow: 0 0 0 3px rgba(23, 51, 42, 0.1);
     }
 
     /* Custom alert */
     #custom-alert-modal {
-      background: rgba(11, 13, 20, 0.5) !important;
+      background: rgba(15, 35, 27, 0.45) !important;
     }
 
     .custom-alert-card {
-      background: #fdfbf7 !important;
-      border: 1px solid #e3dac9 !important;
+      background: #ffffff !important;
+      border: 1px solid #e3ebe2 !important;
       border-radius: 18px !important;
-      box-shadow: 0 20px 50px -20px rgba(17, 20, 28, 0.28) !important;
+      box-shadow: 0 20px 50px -20px rgba(23, 51, 42, 0.28) !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
     }
 
     .custom-alert-title {
-      color: #11141c;
+      color: #17332a;
     }
 
     .custom-alert-message {
-      color: #4b5563;
+      color: #4f6158;
     }
 
     .custom-alert-btn {
-      background: #11141c;
-      color: #eef0f5;
+      background: #17332a;
+      color: #f1f7f2;
       border-radius: 10px;
       box-shadow: none;
     }
 
     .custom-alert-btn:hover {
-      background: #1f2533;
+      background: #224439;
       filter: none;
       box-shadow: none;
     }
 
     /* PDF preview */
     #pdf-preview-modal {
-      background: rgba(11, 13, 20, 0.55) !important;
+      background: rgba(15, 35, 27, 0.5) !important;
     }
 
     #pdf-preview-modal .modal-content {
-      background: #f7f4ee !important;
-      border: 1px solid #e3dac9 !important;
+      background: #f4f8f3 !important;
+      border: 1px solid #e3ebe2 !important;
       border-radius: 16px !important;
-      box-shadow: 0 20px 50px -20px rgba(17, 20, 28, 0.28) !important;
+      box-shadow: 0 20px 50px -20px rgba(23, 51, 42, 0.28) !important;
     }
 
     .pdf-toolbar {
-      background: #fdfbf7 !important;
-      color: #11141c !important;
-      border-bottom: 1px solid #e3dac9 !important;
+      background: #ffffff !important;
+      color: #17332a !important;
+      border-bottom: 1px solid #e3ebe2 !important;
     }
 
     .pdf-toolbar-title {
-      color: #11141c !important;
+      color: #17332a !important;
     }
 
     #pdf-preview-container {
-      background: #f7f4ee;
+      background: #f4f8f3;
     }
 
     #pdf-content-wrapper {
-      box-shadow: 0 8px 24px -12px rgba(17, 20, 28, 0.2) !important;
+      box-shadow: 0 8px 24px -12px rgba(23, 51, 42, 0.2) !important;
     }
 
     .btn-tab {
-      background: #f2ede4;
-      border: 1px solid #e3dac9;
+      background: #eef4ef;
+      border: 1px solid #e3ebe2;
       border-radius: 8px;
-      color: #4b5563;
+      color: #4f6158;
     }
 
     .btn-tab:hover {
-      background: #e9e2d4;
-      border-color: #cbbda3;
-      color: #11141c;
+      background: #e6efe8;
+      border-color: #c6d6c9;
+      color: #17332a;
     }
 
     /* Toasts */
     .toast-notification {
-      background: #fdfbf7 !important;
-      border: 1px solid #e3dac9 !important;
-      border-left: 3px solid #b45309 !important;
+      background: #ffffff !important;
+      border: 1px solid #e3ebe2 !important;
+      border-left: 3px solid #2c6b4c !important;
       border-radius: 12px !important;
-      color: #11141c !important;
-      box-shadow: 0 12px 28px -12px rgba(17, 20, 28, 0.22) !important;
+      color: #17332a !important;
+      box-shadow: 0 12px 28px -12px rgba(23, 51, 42, 0.22) !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
     }
@@ -12097,7 +12121,7 @@
     }
 
     .toast-notification.warning {
-      border-left-color: #b45309 !important;
+      border-left-color: #2c6b4c !important;
     }
 
     .toast-notification.success {
@@ -12105,35 +12129,35 @@
     }
 
     .toast-notification.info {
-      border-left-color: #11141c !important;
+      border-left-color: #17332a !important;
     }
 
     .toast-title {
-      color: #11141c;
+      color: #17332a;
     }
 
     .toast-message {
-      color: #4b5563;
+      color: #4f6158;
     }
 
     .toast-close {
-      color: #6b7280;
+      color: #6b7c72;
     }
 
     .toast-close:hover {
-      color: #11141c;
+      color: #17332a;
     }
 
     .toast-action-btn {
-      background: #11141c;
-      color: #eef0f5;
+      background: #17332a;
+      color: #f1f7f2;
       border-radius: 8px;
     }
 
     /* Footer — grounded architectural band */
     .site-footer {
-      background: #fdfbf7 !important;
-      border-top: 1px solid #e3dac9 !important;
+      background: #ffffff !important;
+      border-top: 1px solid #e3ebe2 !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       margin-top: 4rem !important;
@@ -12147,8 +12171,8 @@
       background: none !important;
       -webkit-background-clip: initial !important;
       background-clip: initial !important;
-      -webkit-text-fill-color: #11141c !important;
-      color: #11141c !important;
+      -webkit-text-fill-color: #17332a !important;
+      color: #17332a !important;
     }
 
     .footer-logo img {
@@ -12156,57 +12180,57 @@
     }
 
     .footer-desc {
-      color: #4b5563;
+      color: #4f6158;
       opacity: 1;
     }
 
     .footer-heading {
-      color: #11141c;
+      color: #17332a;
     }
 
     .footer-heading::after {
-      background: #b45309;
+      background: #2c6b4c;
     }
 
     .contact-item {
-      color: #4b5563;
+      color: #4f6158;
     }
 
     .contact-item i {
-      background: #f2ede4;
-      border: 1px solid #e3dac9;
+      background: #eef4ef;
+      border: 1px solid #e3ebe2;
       border-radius: 8px;
-      color: #11141c;
+      color: #17332a;
     }
 
     .contact-item:hover {
-      color: #11141c;
+      color: #17332a;
     }
 
     .contact-item:hover i {
-      background: #e9e2d4;
-      border-color: #cbbda3;
+      background: #e6efe8;
+      border-color: #c6d6c9;
       box-shadow: none;
     }
 
     .footer-links-list a {
-      color: #4b5563;
+      color: #4f6158;
     }
 
     .footer-links-list a:hover {
-      color: #11141c;
+      color: #17332a;
     }
 
     .footer-bottom {
-      border-top: 1px solid #e3dac9;
+      border-top: 1px solid #e3ebe2;
     }
 
     .footer-copyright {
-      color: #6b7280;
+      color: #6b7c72;
     }
 
     .footer-dev-tag {
-      color: #6b7280;
+      color: #6b7c72;
     }
 
     .techsiah-brand-link {
@@ -12214,7 +12238,7 @@
       align-items: center;
       gap: 0.45rem;
       text-decoration: none;
-      color: #475569;
+      color: #4f6158;
       font-size: 0.72rem;
       font-weight: 500;
       letter-spacing: 0.04em;
@@ -12223,7 +12247,7 @@
     }
 
     .techsiah-brand-link:hover {
-      color: #0f172a;
+      color: #17332a;
       transform: translateY(-1px);
     }
 
@@ -12233,9 +12257,9 @@
       gap: 0.35rem;
       padding: 0.28rem 0.65rem;
       border-radius: 9999px;
-      background: #f8fafc;
-      border: 1px solid #e2ddd2;
-      color: #0f172a;
+      background: #f3f8f3;
+      border: 1px solid #dfe8e0;
+      color: #17332a;
       font-family: var(--font-heading);
       font-size: 0.78rem;
       font-weight: 700;
@@ -12244,9 +12268,9 @@
     }
 
     .techsiah-brand-link:hover .techsiah-brand-badge {
-      background: #f5efe2;
-      border-color: #cbd5e1;
-      color: #0f172a;
+      background: #eef4ef;
+      border-color: #ccdbd0;
+      color: #17332a;
       box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.14);
     }
 
@@ -12254,12 +12278,12 @@
       width: 14px;
       height: 14px;
       flex-shrink: 0;
-      color: #0f172a;
+      color: #17332a;
     }
 
     @media (max-width: 768px) {
       .footer-column {
-        border-bottom-color: #e2ddd2;
+        border-bottom-color: #dfe8e0;
       }
     }
   </style>
