@@ -4374,6 +4374,7 @@
     <a href="/leaderboard" class="mobile-link"><i class="fas fa-trophy" aria-hidden="true"></i><span>Leaderboard</span></a>
     <a href="/news/" class="mobile-link"><i class="fas fa-newspaper" aria-hidden="true"></i><span>News</span></a>
     <a href="#my-registrations" class="mobile-link"><i class="fas fa-clipboard-list" aria-hidden="true"></i><span>My Registrations</span></a>
+    <a href="javascript:void(0)" id="mobile-tour-btn"><i class="fas fa-compass" aria-hidden="true"></i><span>Take Tour</span></a>
     <div class="mobile-nav-footer">
       <a href="javascript:void(0)" id="mobile-logout-btn"><i class="fas fa-sign-out-alt" aria-hidden="true"></i><span>Logout</span></a>
     </div>
@@ -4536,6 +4537,7 @@
               <span id="app-user-role">Member</span>
             </div>
           </div>
+          <button type="button" class="app-tour-btn" id="sidebar-tour-btn"><i class="fas fa-compass"></i><span>Take Tour</span></button>
           <button type="button" class="app-logout" id="logout-btn"><i class="fas fa-arrow-right-from-bracket"></i> Logout</button>
         </div>
       </aside>
@@ -6482,6 +6484,7 @@
               const bothLocked = regSettings.onStageLocked && regSettings.offStageLocked;
               const hideGuide = localStorage.getItem('hideRegGuide');
               if (regGuideModal && !bothLocked && hideGuide !== 'true') regGuideModal.classList.add('active');
+              window.setTimeout(() => window.maybeAutoStartDashboardTour?.(), 700);
             }
           } else {
             console.warn("Unauthorized user:", user.email);
@@ -6497,6 +6500,7 @@
             }, 3000);
           }
         } else {
+          window.endDashboardTour?.();
           if (authOverlay) authOverlay.classList.remove('hidden');
           if (mainContent) mainContent.classList.add('hidden');
           if (authStatus) authStatus.textContent = "";
@@ -7212,6 +7216,7 @@
               localStorage.setItem('hideRegGuide', 'true');
             }
             regGuideModal.classList.remove('active');
+            window.onRegGuideClosed?.();
           });
         }
 
@@ -12221,6 +12226,690 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll, { passive: true });
       updateHeaderTheme();
+    })();
+  </script>
+
+  <!-- Dashboard Spotlight Tour -->
+  <style id="dashboard-tour-styles">
+    .app-tour-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.58rem;
+      border-radius: 13px;
+      cursor: pointer;
+      background: transparent;
+      color: #2c6b4c;
+      border: 1px solid rgba(44, 107, 76, 0.22);
+      font-family: var(--font-body);
+      font-weight: 650;
+      font-size: 0.84rem;
+      transition: background 160ms ease, border-color 160ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app-tour-btn:hover {
+      background: #e9f3ec;
+      border-color: #c4ddcc;
+    }
+
+    .app-tour-btn:focus-visible {
+      outline: 2px solid #2c6b4c;
+      outline-offset: 2px;
+    }
+
+    .app-tour-btn i {
+      font-size: 0.9rem;
+    }
+
+    #dashboard-tour {
+      position: fixed;
+      inset: 0;
+      z-index: 12000;
+      display: none;
+      pointer-events: none;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    #dashboard-tour.is-active {
+      display: block;
+    }
+
+    #dashboard-tour .dt-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: auto;
+      background: transparent;
+      touch-action: none;
+    }
+
+    #dashboard-tour .dt-spot {
+      position: fixed;
+      z-index: 1;
+      pointer-events: none;
+      border-radius: 18px;
+      box-shadow: 0 0 0 9999px rgba(10, 26, 20, 0.62);
+      transition: top 260ms cubic-bezier(.22, .8, .36, 1), left 260ms cubic-bezier(.22, .8, .36, 1),
+        width 260ms cubic-bezier(.22, .8, .36, 1), height 260ms cubic-bezier(.22, .8, .36, 1);
+    }
+
+    #dashboard-tour .dt-spot::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 22px;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 0 4px rgba(44, 107, 76, 0.45), 0 0 24px rgba(255, 255, 255, 0.35);
+      animation: dtSpotPulse 1.9s ease-in-out infinite;
+    }
+
+    @keyframes dtSpotPulse {
+
+      0%,
+      100% {
+        opacity: 0.95;
+      }
+
+      50% {
+        opacity: 0.45;
+      }
+    }
+
+    #dashboard-tour .dt-card {
+      position: fixed;
+      z-index: 2;
+      width: min(344px, calc(100vw - 24px));
+      box-sizing: border-box;
+      background: #ffffff;
+      color: #17332a;
+      border: 1px solid #e3ebe2;
+      border-radius: 18px;
+      box-shadow: 0 26px 60px -18px rgba(8, 24, 18, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      padding: 1.05rem 1.1rem 0.95rem;
+      pointer-events: auto;
+      animation: dtCardIn 260ms cubic-bezier(.22, .8, .36, 1);
+    }
+
+    @keyframes dtCardIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #dashboard-tour .dt-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: #6b7c72;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      transition: background 140ms ease, color 140ms ease;
+    }
+
+    #dashboard-tour .dt-close:hover {
+      background: #eef4ef;
+      color: #17332a;
+    }
+
+    #dashboard-tour .dt-top {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.65rem;
+      padding-right: 2.1rem;
+    }
+
+    #dashboard-tour .dt-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: #e9f3ec;
+      color: #2c6b4c;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    #dashboard-tour .dt-counter {
+      margin-left: auto;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6b7c72;
+      white-space: nowrap;
+    }
+
+    #dashboard-tour .dt-title {
+      margin: 0 0 0.35rem;
+      font-family: 'Outfit', var(--font-heading, sans-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #17332a;
+      line-height: 1.25;
+    }
+
+    #dashboard-tour .dt-text {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #4f6158;
+    }
+
+    #dashboard-tour .dt-dots {
+      display: flex;
+      gap: 6px;
+      margin: 0.85rem 0 0.9rem;
+    }
+
+    #dashboard-tour .dt-dot {
+      height: 6px;
+      width: 6px;
+      border-radius: 999px;
+      background: #d5e0d8;
+      transition: width 200ms ease, background 200ms ease;
+    }
+
+    #dashboard-tour .dt-dot.is-active {
+      width: 20px;
+      background: #2c6b4c;
+    }
+
+    #dashboard-tour .dt-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    #dashboard-tour .dt-skip {
+      border: none;
+      background: transparent;
+      color: #6b7c72;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.45rem 0.25rem;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    #dashboard-tour .dt-skip:hover {
+      color: #17332a;
+    }
+
+    #dashboard-tour .dt-nav {
+      margin-left: auto;
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    #dashboard-tour .dt-back,
+    #dashboard-tour .dt-next {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.55rem 0.85rem;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+
+    #dashboard-tour .dt-back {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #d8e2da;
+    }
+
+    #dashboard-tour .dt-back:hover {
+      background: #f3f8f4;
+      border-color: #c6d6c9;
+    }
+
+    #dashboard-tour .dt-back.is-hidden {
+      visibility: hidden;
+    }
+
+    #dashboard-tour .dt-next {
+      background: #17332a;
+      color: #f1f7f2;
+      border: 1px solid #17332a;
+    }
+
+    #dashboard-tour .dt-next:hover {
+      background: #224439;
+      border-color: #224439;
+    }
+
+    #dashboard-tour .dt-back:active,
+    #dashboard-tour .dt-next:active {
+      transform: scale(0.97);
+    }
+
+    #dashboard-tour .dt-close:focus-visible,
+    #dashboard-tour .dt-skip:focus-visible,
+    #dashboard-tour .dt-back:focus-visible,
+    #dashboard-tour .dt-next:focus-visible {
+      outline: 2px solid #2c6b4c;
+      outline-offset: 2px;
+    }
+  </style>
+
+  <script>
+    (function () {
+      const DONE_KEY = 'prc_dashboard_tour_v1_done';
+      const MOBILE_QUERY = '(max-width: 1024px)';
+
+      let root = null;
+      let backdrop = null;
+      let spot = null;
+      let card = null;
+      let steps = [];
+      let index = 0;
+      let active = false;
+      let pendingAuto = false;
+      let scrollTimerA = null;
+      let scrollTimerB = null;
+      let rafPending = false;
+      let lastFocused = null;
+
+      const isTourDone = () => {
+        try { return localStorage.getItem(DONE_KEY) === '1'; } catch (e) { return false; }
+      };
+
+      const isMobileLayout = () => {
+        try { return window.matchMedia(MOBILE_QUERY).matches; } catch (e) { return window.innerWidth <= 1024; }
+      };
+
+      const buildSteps = () => {
+        const list = [
+          {
+            selector: '#register-btn',
+            icon: 'fa-pen-to-square',
+            title: 'Register for events',
+            text: 'Start here to register for On-Stage and Off-Stage events. You can register individually or as a group and get an instant confirmation once submitted.'
+          },
+          {
+            selector: '#hero .app-tile--events',
+            icon: 'fa-masks-theater',
+            title: 'Explore events',
+            text: 'Browse every festival event with its date and details. Tap the Events tile to jump straight to the full list.'
+          },
+          {
+            selector: '#hero .app-tile--regs',
+            icon: 'fa-clipboard-list',
+            title: 'My Registrations',
+            text: 'See everything you have registered for, download a PDF receipt, and track your entries anytime.'
+          },
+          {
+            selector: '#hero .app-tile--trophy',
+            icon: 'fa-trophy',
+            title: 'Leaderboard',
+            text: 'Follow department standings and see how the points are adding up across the festival.'
+          }
+        ];
+
+        if (isMobileLayout()) {
+          list.push({
+            selector: '#app-tabbar-more',
+            icon: 'fa-bars',
+            title: 'More options',
+            text: 'Tap More to open quick links like Home, About, News and Logout — and to replay this tour whenever you want.'
+          });
+        } else {
+          list.push({
+            selector: '.app-sidebar .app-nav',
+            icon: 'fa-compass',
+            title: 'Workspace menu',
+            text: 'Use the sidebar anytime to jump between Dashboard, Events, My Registrations, Leaderboard and About. Replay this tour with the Take Tour button below.'
+          });
+        }
+        return list;
+      };
+
+      const resolveTarget = (step) => {
+        if (!step) return null;
+        let el = null;
+        try { el = document.querySelector(step.selector); } catch (e) { return null; }
+        if (!el) return null;
+        const cs = window.getComputedStyle(el);
+        if (!cs || cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return null;
+        const rect = el.getBoundingClientRect();
+        if (rect.width < 2 && rect.height < 2) return null;
+        return el;
+      };
+
+      const ensureDom = () => {
+        if (root) return;
+        root = document.createElement('div');
+        root.id = 'dashboard-tour';
+        root.setAttribute('aria-hidden', 'true');
+        root.innerHTML = [
+          '<div class="dt-backdrop" data-dt-backdrop></div>',
+          '<div class="dt-spot" data-dt-spot></div>',
+          '<div class="dt-card" role="dialog" aria-modal="true" aria-labelledby="dt-title" aria-describedby="dt-text">',
+          '  <button type="button" class="dt-close" data-dt-close aria-label="Close tour"><i class="fas fa-xmark"></i></button>',
+          '  <div class="dt-top">',
+          '    <span class="dt-icon" data-dt-icon><i class="fas fa-compass"></i></span>',
+          '    <span class="dt-counter" data-dt-counter></span>',
+          '  </div>',
+          '  <h3 class="dt-title" id="dt-title"></h3>',
+          '  <p class="dt-text" id="dt-text"></p>',
+          '  <div class="dt-dots" data-dt-dots aria-hidden="true"></div>',
+          '  <div class="dt-actions">',
+          '    <button type="button" class="dt-skip" data-dt-skip>Skip tour</button>',
+          '    <div class="dt-nav">',
+          '      <button type="button" class="dt-back" data-dt-back><i class="fas fa-arrow-left"></i> Back</button>',
+          '      <button type="button" class="dt-next" data-dt-next>Next <i class="fas fa-arrow-right"></i></button>',
+          '    </div>',
+          '  </div>',
+          '</div>'
+        ].join('');
+        document.body.appendChild(root);
+        backdrop = root.querySelector('[data-dt-backdrop]');
+        spot = root.querySelector('[data-dt-spot]');
+        card = root.querySelector('.dt-card');
+
+        root.querySelector('[data-dt-close]').addEventListener('click', () => finish(true));
+        root.querySelector('[data-dt-skip]').addEventListener('click', () => finish(true));
+        root.querySelector('[data-dt-back]').addEventListener('click', () => goTo(index - 1));
+        root.querySelector('[data-dt-next]').addEventListener('click', () => {
+          if (index >= steps.length - 1) {
+            finish(true);
+            return;
+          }
+          goTo(index + 1);
+        });
+        backdrop.addEventListener('click', (e) => e.preventDefault());
+      };
+
+      const reposition = () => {
+        if (!active || !root || !card) return;
+        const step = steps[index];
+        const el = resolveTarget(step);
+        const vw = window.innerWidth || document.documentElement.clientWidth;
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+
+        if (!el) {
+          spot.style.display = 'none';
+          card.style.left = Math.max(12, Math.round((vw - card.offsetWidth) / 2)) + 'px';
+          card.style.top = Math.max(12, Math.round((vh - card.offsetHeight) / 2)) + 'px';
+          return;
+        }
+
+        const raw = el.getBoundingClientRect();
+        const pad = 8;
+        const t = {
+          top: raw.top - pad,
+          left: raw.left - pad,
+          right: raw.right + pad,
+          bottom: raw.bottom + pad,
+          width: raw.width + pad * 2,
+          height: raw.height + pad * 2
+        };
+
+        spot.style.display = 'block';
+        spot.style.top = Math.round(t.top) + 'px';
+        spot.style.left = Math.round(t.left) + 'px';
+        spot.style.width = Math.round(t.width) + 'px';
+        spot.style.height = Math.round(t.height) + 'px';
+
+        card.style.visibility = 'hidden';
+        const cw = card.offsetWidth;
+        const ch = card.offsetHeight;
+
+        const gap = 14;
+        const margin = 12;
+        const spaceBelow = vh - t.bottom - gap - margin;
+        const spaceAbove = t.top - gap - margin;
+        const spaceRight = vw - t.right - gap - margin;
+        const spaceLeft = t.left - gap - margin;
+        let top, left;
+
+        if (spaceBelow >= ch) {
+          top = t.bottom + gap;
+          left = t.left + t.width / 2 - cw / 2;
+        } else if (spaceAbove >= ch) {
+          top = t.top - gap - ch;
+          left = t.left + t.width / 2 - cw / 2;
+        } else if (spaceRight >= cw) {
+          left = t.right + gap;
+          top = t.top + t.height / 2 - ch / 2;
+        } else if (spaceLeft >= cw) {
+          left = t.left - gap - cw;
+          top = t.top + t.height / 2 - ch / 2;
+        } else {
+          top = spaceBelow >= spaceAbove ? t.bottom + gap : t.top - gap - ch;
+          left = t.left + t.width / 2 - cw / 2;
+        }
+
+        left = Math.max(margin, Math.min(left, vw - cw - margin));
+        top = Math.max(margin, Math.min(top, vh - ch - margin));
+
+        card.style.left = Math.round(left) + 'px';
+        card.style.top = Math.round(top) + 'px';
+        card.style.visibility = '';
+      };
+
+      const requestReposition = () => {
+        if (!active || rafPending) return;
+        rafPending = true;
+        window.requestAnimationFrame(() => {
+          rafPending = false;
+          reposition();
+        });
+      };
+
+      const renderStep = (shouldScroll) => {
+        const step = steps[index];
+        if (!step || !root) return;
+
+        root.querySelector('[data-dt-counter]').textContent = 'Step ' + (index + 1) + ' of ' + steps.length;
+        root.querySelector('[data-dt-icon]').innerHTML = '<i class="fas ' + step.icon + '"></i>';
+        root.querySelector('#dt-title').textContent = step.title;
+        root.querySelector('#dt-text').textContent = step.text;
+
+        const dotsEl = root.querySelector('[data-dt-dots]');
+        dotsEl.innerHTML = steps.map((_, i) => '<span class="dt-dot' + (i === index ? ' is-active' : '') + '"></span>').join('');
+
+        const backBtn = root.querySelector('[data-dt-back]');
+        backBtn.classList.toggle('is-hidden', index === 0);
+        backBtn.setAttribute('aria-hidden', index === 0 ? 'true' : 'false');
+        backBtn.tabIndex = index === 0 ? -1 : 0;
+
+        const nextBtn = root.querySelector('[data-dt-next]');
+        const isLast = index === steps.length - 1;
+        nextBtn.innerHTML = isLast
+          ? 'Finish <i class="fas fa-check"></i>'
+          : 'Next <i class="fas fa-arrow-right"></i>';
+
+        const el = resolveTarget(step);
+        if (shouldScroll && el && !el.closest('.app-tabbar')) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < 70 || rect.bottom > window.innerHeight - 70) {
+            try {
+              el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+            } catch (e) {
+              el.scrollIntoView();
+            }
+          }
+        }
+
+        reposition();
+        clearTimeout(scrollTimerA);
+        clearTimeout(scrollTimerB);
+        scrollTimerA = window.setTimeout(reposition, 160);
+        scrollTimerB = window.setTimeout(reposition, 480);
+      };
+
+      const goTo = (nextIndex) => {
+        if (!active) return;
+        if (nextIndex < 0) nextIndex = 0;
+        if (nextIndex >= steps.length) {
+          finish(true);
+          return;
+        }
+        index = nextIndex;
+        renderStep(true);
+        const nextBtn = root.querySelector('[data-dt-next]');
+        if (nextBtn) {
+          try { nextBtn.focus({ preventScroll: true }); } catch (e) { nextBtn.focus(); }
+        }
+      };
+
+      const onKeyDown = (e) => {
+        if (!active) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          finish(true);
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          if (index < steps.length - 1) goTo(index + 1);
+          return;
+        }
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          if (index > 0) goTo(index - 1);
+          return;
+        }
+        if (e.key === 'Tab' && card) {
+          const focusables = Array.from(card.querySelectorAll('button')).filter((b) =>
+            b.tabIndex !== -1 && window.getComputedStyle(b).visibility !== 'hidden'
+          );
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          const inside = card.contains(document.activeElement);
+          if (e.shiftKey && (!inside || document.activeElement === first)) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && (!inside || document.activeElement === last)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      };
+
+      const startTour = () => {
+        if (active) return;
+        const main = document.getElementById('main-content');
+        if (!main || main.classList.contains('hidden')) return;
+
+        const candidateSteps = buildSteps().filter((step) => !!resolveTarget(step));
+        if (!candidateSteps.length) return;
+
+        steps = candidateSteps;
+        index = 0;
+        ensureDom();
+        active = true;
+        lastFocused = document.activeElement;
+
+        root.classList.add('is-active');
+        root.setAttribute('aria-hidden', 'false');
+
+        window.addEventListener('keydown', onKeyDown, true);
+        window.addEventListener('resize', requestReposition);
+        window.addEventListener('scroll', requestReposition, true);
+        window.addEventListener('orientationchange', requestReposition);
+
+        renderStep(true);
+        const nextBtn = root.querySelector('[data-dt-next]');
+        if (nextBtn) {
+          window.setTimeout(() => {
+            try { nextBtn.focus({ preventScroll: true }); } catch (e) { nextBtn.focus(); }
+          }, 80);
+        }
+      };
+
+      const finish = (markDone) => {
+        if (!active) return;
+        active = false;
+        clearTimeout(scrollTimerA);
+        clearTimeout(scrollTimerB);
+
+        window.removeEventListener('keydown', onKeyDown, true);
+        window.removeEventListener('resize', requestReposition);
+        window.removeEventListener('scroll', requestReposition, true);
+        window.removeEventListener('orientationchange', requestReposition);
+
+        if (root) {
+          root.classList.remove('is-active');
+          root.setAttribute('aria-hidden', 'true');
+        }
+        if (markDone) {
+          try { localStorage.setItem(DONE_KEY, '1'); } catch (e) { /* ignore */ }
+        }
+        if (lastFocused && document.contains(lastFocused) && !lastFocused.closest('.mobile-nav') &&
+          typeof lastFocused.focus === 'function') {
+          try { lastFocused.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+        }
+        lastFocused = null;
+      };
+
+      window.startDashboardTour = () => startTour();
+      window.endDashboardTour = () => finish(false);
+
+      window.onRegGuideClosed = () => {
+        if (!pendingAuto) return;
+        pendingAuto = false;
+        window.setTimeout(() => {
+          if (active || isTourDone()) return;
+          startTour();
+        }, 420);
+      };
+
+      window.maybeAutoStartDashboardTour = () => {
+        if (active || isTourDone()) return;
+        const main = document.getElementById('main-content');
+        if (!main || main.classList.contains('hidden')) return;
+        const guide = document.getElementById('reg-guide-modal');
+        if (guide && guide.classList.contains('active')) {
+          pendingAuto = true;
+          return;
+        }
+        startTour();
+      };
+
+      const sidebarBtn = document.getElementById('sidebar-tour-btn');
+      if (sidebarBtn) {
+        sidebarBtn.addEventListener('click', () => startTour());
+      }
+
+      const mobileBtn = document.getElementById('mobile-tour-btn');
+      if (mobileBtn) {
+        mobileBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const drawer = document.getElementById('mobile-drawer');
+          const overlay = document.getElementById('mobile-overlay');
+          const hamburger = document.getElementById('hamburger-menu');
+          if (drawer) drawer.classList.remove('active');
+          if (overlay) overlay.classList.remove('active');
+          if (hamburger) hamburger.classList.remove('active');
+          document.body.style.overflow = '';
+          window.setTimeout(() => startTour(), 340);
+        });
+      }
     })();
   </script>
 </body>
