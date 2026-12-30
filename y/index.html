@@ -4299,7 +4299,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap"
     rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <link rel="stylesheet" href="assets/core/portal-app-shell.css?v=24">
+  <link rel="stylesheet" href="assets/core/portal-app-shell.css?v=28">
 </head>
 
 <body>
@@ -4374,7 +4374,6 @@
     <a href="/leaderboard" class="mobile-link"><i class="fas fa-trophy" aria-hidden="true"></i><span>Leaderboard</span></a>
     <a href="/news/" class="mobile-link"><i class="fas fa-newspaper" aria-hidden="true"></i><span>News</span></a>
     <a href="#my-registrations" class="mobile-link"><i class="fas fa-clipboard-list" aria-hidden="true"></i><span>My Registrations</span></a>
-    <a href="/appeal" class="mobile-link"><i class="fas fa-gavel" aria-hidden="true"></i><span>Go for Appeal</span></a>
     <div class="mobile-nav-footer">
       <a href="javascript:void(0)" id="mobile-logout-btn"><i class="fas fa-sign-out-alt" aria-hidden="true"></i><span>Logout</span></a>
     </div>
@@ -4526,7 +4525,6 @@
           <a href="#my-registrations" class="app-nav-item app-nav-link" data-pane="My Registrations"><i class="fas fa-clipboard-list"></i><span>My Registrations</span></a>
           <a href="#secretary-hub" id="nav-secretary" class="app-nav-item app-nav-link hidden" data-pane="Secretary Hub"><i class="fas fa-user-tie"></i><span>Secretary Hub</span></a>
           <a href="/leaderboard" class="app-nav-item"><i class="fas fa-trophy"></i><span>Leaderboard</span></a>
-          <a href="/appeal" class="app-nav-item"><i class="fas fa-gavel"></i><span>Appeal</span></a>
           <a href="#about" class="app-nav-item"><i class="fas fa-circle-info"></i><span>About</span></a>
         </div>
 
@@ -4594,13 +4592,6 @@
             <span class="app-tile-text">
               <strong class="app-tile-label">My Registrations</strong>
               <span class="app-tile-meta">Track your entries</span>
-            </span>
-          </a>
-          <a href="/appeal" class="app-tile app-tile--appeal">
-            <span class="app-tile-icon"><i class="fas fa-gavel"></i></span>
-            <span class="app-tile-text">
-              <strong class="app-tile-label">Appeal</strong>
-              <span class="app-tile-meta">Challenge a result</span>
             </span>
           </a>
           <a href="#secretary-hub" id="home-tile-secretary" class="app-tile app-tile--hub app-tile--row app-quick-link hidden" data-pane="Secretary Hub">
@@ -4883,10 +4874,6 @@
               style="background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; padding: 0.5rem 1.25rem; border-radius: 2rem; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);">
               <i class="fas fa-trophy"></i> Results
             </button>
-            <a href="/appeal" id="go-to-appeal-btn"
-              style="background: #ffffff; color: #475569; border: 1px solid #e2e8f0; padding: 0.5rem 1.25rem; border-radius: 2rem; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease; text-decoration: none; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);">
-              <i class="fas fa-gavel"></i> Go for Appeal
-            </a>
           </div>
         </div>
 
@@ -8997,11 +8984,6 @@
                           </a>
                           <a href="https://wa.me/91${reg.phone}" target="_blank" class="reg-action-btn whatsapp-btn">
                             <i class="fab fa-whatsapp"></i> WhatsApp
-                          </a>
-                          <a href="/appeal?name=${encodeURIComponent(reg.studentName || '')}&chest=${encodeURIComponent(reg.chestNumber || reg.chessNumber || '')}&dept=${encodeURIComponent(reg.department || '')}&program=${encodeURIComponent(reg.program || '')}&phone=${encodeURIComponent(reg.phone || '')}" 
-                             class="reg-action-btn appeal-card-btn" 
-                             style="background: #ffffff; border: 1px solid #e2e8f0; color: #475569; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex: 1; padding: 0.6rem; border-radius: 0.75rem; font-size: 0.8rem; font-weight: 600; transition: all 0.3s ease;">
-                            <i class="fas fa-gavel"></i> Appeal
                           </a>
                         </div>
 

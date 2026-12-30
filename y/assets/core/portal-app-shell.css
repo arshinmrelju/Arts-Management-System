@@ -619,7 +619,7 @@ html body:has(#main-content:not(.hidden)) {
    that says what happens there. */
 .home-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.7rem;
 }
 
@@ -1011,7 +1011,7 @@ html body:has(#main-content:not(.hidden)) {
     }
 
     .home-grid {
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 0.7rem;
     }
 
@@ -1170,6 +1170,62 @@ html body:has(#main-content:not(.hidden)) {
     .home-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.68rem;
+    }
+
+    /* On phones the two daily tiles come first as compact cards.
+       Events and Leaderboard take the full-width row holder instead. */
+    #hero .home-grid > .app-tile--regs { order: 1; }
+    #hero .home-grid > .app-tile--hub { order: 2; }
+    #hero .home-grid > .app-tile--events { order: 3; }
+    #hero .home-grid > .app-tile--trophy { order: 4; }
+    #hero .home-grid > .app-tile--about { order: 5; }
+
+    /* Secretary Hub keeps the card design on phones and sits beside
+       My Registrations in the same row. */
+    #hero .home-grid > .app-tile--hub.app-tile--row {
+        grid-column: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.55rem;
+        min-height: 96px;
+        padding: 0.8rem 0.85rem;
+    }
+
+    #hero .home-grid > .app-tile--hub.app-tile--row::before {
+        display: block;
+    }
+
+    #hero .home-grid > .app-tile--hub.app-tile--row::after {
+        display: none;
+    }
+
+    /* Events and Leaderboard use the full-width row holder on phones. */
+    #hero .home-grid > .app-tile--events,
+    #hero .home-grid > .app-tile--trophy {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.85rem;
+        min-height: 0;
+        padding: 0.74rem 0.95rem;
+    }
+
+    #hero .home-grid > .app-tile--events::before,
+    #hero .home-grid > .app-tile--trophy::before {
+        display: none;
+    }
+
+    #hero .home-grid > .app-tile--events::after,
+    #hero .home-grid > .app-tile--trophy::after {
+        content: "";
+        width: 0.42rem;
+        height: 0.42rem;
+        margin-left: auto;
+        margin-right: 0.25rem;
+        border-top: 2px solid var(--tile-c);
+        border-right: 2px solid var(--tile-c);
+        transform: rotate(45deg);
+        opacity: 0.7;
     }
 
     .app-tile {
