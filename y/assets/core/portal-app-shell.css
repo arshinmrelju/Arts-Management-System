@@ -9,14 +9,25 @@
 #main-content {
     --shell-sidebar-w: 256px;
     --shell-surface: #ffffff;
-    --shell-canvas: #fbf8f1;
-    --shell-line: #ece6da;
-    --shell-line-strong: #e4ddcf;
+    --shell-canvas: #f4f6fa;
+    --shell-line: #e6e8ef;
+    --shell-line-strong: #dbe0ea;
     --shell-text: #0f172a;
     --shell-muted: #64748b;
-    --shell-accent: #b45309;
-    --shell-accent-soft: #fdf1e2;
+    --shell-accent: #ea580c;
+    --shell-accent-strong: #c2410c;
+    --shell-accent-soft: #fff1e6;
     --shell-amber: #f59e0b;
+    --shell-shadow: 0 18px 38px -30px rgba(15, 23, 42, 0.4);
+}
+
+/* Give the workspace a crisp, cool canvas (overrides the legacy warm body
+   background only while the app shell is visible). */
+html body:has(#main-content:not(.hidden)) {
+    background-color: #f4f6fa !important;
+    background-image:
+        radial-gradient(at 15% 0%, rgba(224, 231, 255, 0.6) 0px, transparent 50%),
+        radial-gradient(at 90% 100%, rgba(255, 237, 213, 0.55) 0px, transparent 50%) !important;
 }
 
 .app-shell {
@@ -254,23 +265,24 @@
     display: flex;
     align-items: center;
     gap: 0.85rem;
-    padding: 0.7rem 1.5rem;
-    background: rgba(251, 248, 241, 0.82);
-    backdrop-filter: blur(18px) saturate(1.4);
-    -webkit-backdrop-filter: blur(18px) saturate(1.4);
-    border-bottom: 1px solid var(--shell-line);
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px) saturate(1.35);
+    -webkit-backdrop-filter: blur(20px) saturate(1.35);
+    border-bottom: 1px solid rgba(230, 232, 239, 0.9);
+    box-shadow: 0 12px 28px -26px rgba(15, 23, 42, 0.45);
 }
 
 .app-topbar-logo {
     display: none;
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    padding: 3px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
     object-fit: contain;
     flex-shrink: 0;
-    background: linear-gradient(160deg, #fff8ee, #fde9cf);
-    border: 1px solid #f0e2cd;
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
 
 .app-topbar-title {
@@ -283,13 +295,14 @@
 .app-topbar-title h1 {
     margin: 0;
     font-family: var(--font-heading);
-    font-size: 1.1rem;
+    font-size: 1.06rem;
     font-weight: 700;
     color: var(--shell-text);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
 }
 
 .app-topbar-title span {
+    margin-top: 0.1rem;
     font-size: 0.71rem;
     color: var(--shell-muted);
     white-space: nowrap;
@@ -301,30 +314,38 @@
     margin-left: auto;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
 }
 
 .app-icon-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
     display: grid;
     place-items: center;
     background: #ffffff;
-    border: 1px solid var(--shell-line-strong);
-    color: #5b6579;
+    border: 1px solid #e2e5ec;
+    color: #64748b;
     cursor: pointer;
     text-decoration: none;
-    font-size: 0.94rem;
-    transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+    font-size: 0.92rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 20px -18px rgba(15, 23, 42, 0.45);
+    transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
     -webkit-tap-highlight-color: transparent;
+}
+
+.app-topbar-actions .app-icon-btn:first-child {
+    background: #fff7ed;
+    border-color: #fed7aa;
+    color: #ea580c;
 }
 
 .app-icon-btn:hover {
     background: var(--shell-accent-soft);
-    border-color: #f0dcc0;
+    border-color: #fed7aa;
     color: var(--shell-accent);
     transform: translateY(-1px);
+    box-shadow: 0 12px 22px -16px rgba(234, 88, 12, 0.45);
 }
 
 /* --------------------------------------------------------------------------
@@ -345,286 +366,270 @@
     display: none !important;
 }
 
-/* ---- Greeting row -------------------------------------------------------- */
-.dash-hello {
+/* --------------------------------------------------------------------------
+   Home screen — a personal, launchable workspace.
+   An identity header (who you are) sits above an app-launcher grid, so the
+   workspace opens on the user rather than on marketing content.
+   -------------------------------------------------------------------------- */
+.home-id {
+    position: relative;
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
-    margin: 0 0 1.1rem;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0 0 1.15rem;
+    padding: 1rem 1.05rem;
+    border-radius: 20px;
+    background:
+        radial-gradient(120% 180% at 100% 0%, rgba(249, 115, 22, 0.28), transparent 55%),
+        radial-gradient(110% 160% at 0% 100%, rgba(56, 189, 248, 0.12), transparent 55%),
+        linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 22px 40px -28px rgba(15, 23, 42, 0.65);
 }
 
-.dash-eyebrow {
-    margin: 0 0 0.2rem;
+.home-avatar {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 17px;
+    display: grid;
+    place-items: center;
     font-family: var(--font-heading);
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.17em;
-    text-transform: uppercase;
-    color: var(--shell-accent);
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    background: linear-gradient(145deg, #fb923c 0%, #f97316 45%, #c2410c 100%);
+    box-shadow: 0 14px 26px -14px rgba(249, 115, 22, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-.dash-greeting {
+.home-id-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.home-greeting {
     margin: 0;
     font-family: var(--font-heading);
-    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
     font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--shell-text);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: #f8fafc;
 }
 
-.dash-greeting span {
-    color: var(--shell-accent);
+.home-greeting span {
+    color: #fdba74;
+    font-weight: 800;
 }
 
-.dash-date {
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--shell-muted);
+.home-id-meta {
+    margin: 0.42rem 0 0;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    color: rgba(226, 232, 240, 0.65);
+}
+
+.home-id-meta > span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
-    padding-bottom: 0.2rem;
+    padding: 0.16rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(251, 146, 60, 0.18);
+    color: #fed7aa;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.005em;
 }
 
-/* ---- Quick actions ------------------------------------------------------- */
-.dash-quick {
+.home-date {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: rgba(226, 232, 240, 0.62);
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+}
+
+/* ---- App launcher grid --------------------------------------------------- */
+.home-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.85rem;
-    margin: 0 0 2.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: 0.8rem;
 }
 
-.dash-tile {
+.app-tile {
+    position: relative;
     display: flex;
     flex-direction: column;
-    padding: 1.05rem 1.05rem 1.15rem;
-    border-radius: 18px;
+    gap: 0.75rem;
+    min-height: 102px;
+    padding: 1rem 1rem 0.95rem;
+    border-radius: 20px;
     background: #ffffff;
-    border: 1px solid var(--shell-line-strong);
+    border: 1px solid #e6e8ef;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 26px -22px rgba(15, 23, 42, 0.35);
     text-decoration: none;
     color: var(--shell-text);
-    box-shadow: 0 16px 34px -28px rgba(15, 23, 42, 0.5);
     transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
 }
 
-.dash-tile:hover {
+.app-tile:hover {
     transform: translateY(-2px);
-    border-color: #e7c9a3;
-    box-shadow: 0 24px 44px -28px rgba(180, 83, 9, 0.5);
+    border-color: #cbd5e1;
+    box-shadow: 0 20px 36px -24px rgba(15, 23, 42, 0.28);
 }
 
-.dash-tile-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
+.app-tile-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
     display: grid;
     place-items: center;
-    margin-bottom: 0.65rem;
-    background: var(--shell-accent-soft);
-    color: var(--shell-accent);
-    font-size: 0.98rem;
+    background: var(--tile-tint, #fff7ed);
+    color: var(--tile-ink, #ea580c);
+    font-size: 1.05rem;
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.04);
 }
 
-.dash-tile strong {
+/* A distinct, calm colour family per app keeps the launcher scannable. */
+#hero .home-grid > .app-tile[href="#my-registrations"] {
+    --tile-tint: #eff6ff;
+    --tile-ink: #2563eb;
+}
+
+#hero .home-grid > .app-tile[href="#events"] {
+    --tile-tint: #f5f3ff;
+    --tile-ink: #7c3aed;
+}
+
+#hero .home-grid > .app-tile[href="/leaderboard"] {
+    --tile-tint: #fffbeb;
+    --tile-ink: #d97706;
+}
+
+#hero .home-grid > .app-tile[href="/appeal"] {
+    --tile-tint: #fdf2f8;
+    --tile-ink: #db2777;
+}
+
+#hero .home-grid > .app-tile[href="#secretary-hub"] {
+    --tile-tint: #ecfdf5;
+    --tile-ink: #059669;
+}
+
+#hero .home-grid > .app-tile[href="#about"] {
+    --tile-tint: #f1f5f9;
+    --tile-ink: #475569;
+}
+
+.app-tile-label {
     font-family: var(--font-heading);
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    color: #0f172a;
 }
 
-.dash-tile>span:last-child {
-    margin-top: 0.12rem;
-    font-size: 0.74rem;
-    color: var(--shell-muted);
-}
-
-.dash-tile--accent {
-    background: linear-gradient(155deg, #b45309, #92400e);
+.app-tile--accent {
+    background: linear-gradient(145deg, #f97316 0%, #ea580c 45%, #c2410c 100%);
     border-color: transparent;
     color: #ffffff;
-    box-shadow: 0 22px 44px -26px rgba(146, 64, 14, 0.75);
+    box-shadow: 0 18px 34px -20px rgba(234, 88, 12, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
-.dash-tile--accent .dash-tile-icon {
+.app-tile--accent .app-tile-icon {
     background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.app-tile--accent .app-tile-label {
     color: #ffffff;
 }
 
-.dash-tile--accent>span:last-child {
-    color: rgba(255, 255, 255, 0.82);
+/* Registered tile in its "closed" state reads as a muted, disabled app.
+   High specificity + !important so legacy #hero #register-btn.closed-btn
+   rules from the old hero cannot repaint it dark grey. */
+#hero #register-btn.app-tile.closed-btn {
+    background: #f1f5f9 !important;
+    border-color: #e2e8f0 !important;
+    color: #64748b !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    cursor: not-allowed;
+}
+
+#hero #register-btn.app-tile.closed-btn .app-tile-icon {
+    background: #e2e8f0 !important;
+    color: #94a3b8 !important;
+    box-shadow: none !important;
+}
+
+#hero #register-btn.app-tile.closed-btn .app-tile-label {
+    color: #64748b !important;
+}
+
+/* About is a compact full-width row so an odd tile count never leaves a
+   lonely half-width card at the bottom of the grid. */
+#hero .home-grid > .app-tile[href="#about"] {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 0;
+    padding: 0.72rem 1rem;
+    border-radius: 18px;
+}
+
+#hero .home-grid > .app-tile[href="#about"] .app-tile-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    font-size: 0.96rem;
+}
+
+#hero .home-grid > .app-tile[href="#about"]::after {
+    content: "";
+    width: 0.42rem;
+    height: 0.42rem;
+    margin-left: auto;
+    margin-right: 0.2rem;
+    border-top: 2px solid #94a3b8;
+    border-right: 2px solid #94a3b8;
+    transform: rotate(45deg);
 }
 
 /* --------------------------------------------------------------------------
-   Festival header (slim, no photo) — a flat card that matches the dashboard
-   tiles. Structured, left-aligned, no marketing hero.
+   The legacy marketing hero is gone. The home is now an identity header plus
+   an app-launcher grid, so neutralise any base #hero rules that still apply.
    -------------------------------------------------------------------------- */
 .app-shell #hero {
-    position: relative;
     display: block;
+    position: static;
     height: auto;
     min-height: 0;
-    margin: 0 0 1.5rem;
-    padding: 1.25rem 1.4rem 1.15rem !important;
-    border-radius: 18px;
-    overflow: hidden;
-    isolation: isolate;
-    text-align: left;
-    background: #ffffff;
-    border: 1px solid var(--shell-line-strong);
-    box-shadow: 0 18px 40px -34px rgba(15, 23, 42, 0.55);
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0;
+    text-align: left !important;
+    background: none !important;
+    box-shadow: none !important;
+    overflow: visible;
 }
 
 .app-shell #hero::before,
 .app-shell #hero::after {
     content: none !important;
-}
-
-/* The photo backdrop and the marketing paragraph are dropped */
-.app-shell .hero-visual,
-.app-shell .hero-scrim,
-.app-shell .hero-subtitle {
-    display: none !important;
-}
-
-.app-shell .hero-layout {
-    position: static;
-    display: block;
-    padding: 0;
-    min-height: 0 !important;
-}
-
-.app-shell .hero-content {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 1.5rem;
-    row-gap: 1.1rem;
-    max-width: none;
-    margin: 0;
-    text-align: left;
-}
-
-.app-shell .hero-meta {
-    grid-column: 1;
-    grid-row: 1;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 0.5rem !important;
-    margin: 0 0 0.4rem !important;
-    padding: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    color: var(--shell-muted) !important;
-    font-size: 0.72rem !important;
-    font-weight: 500 !important;
-    letter-spacing: 0.01em !important;
-    text-transform: none !important;
-}
-
-.app-shell .hero-meta-sep {
-    color: #cdbfa6 !important;
-}
-
-.app-shell .hero-title {
-    grid-column: 1;
-    grid-row: 2;
-    justify-content: flex-start !important;
-    margin: 0 !important;
-    background: transparent !important;
-    color: var(--shell-text) !important;
-    -webkit-text-fill-color: var(--shell-text) !important;
-    font-size: clamp(1.4rem, 2.4vw, 1.9rem) !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.02em !important;
-    text-shadow: none !important;
-}
-
-.app-shell .hero-title-serif {
-    color: var(--shell-accent) !important;
-    -webkit-text-fill-color: var(--shell-accent) !important;
-}
-
-.app-shell .hero-actions {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: center;
-    justify-content: flex-end !important;
-    gap: 0.6rem !important;
-    width: auto !important;
-}
-
-.app-shell .hero-btn {
-    flex: 0 0 auto !important;
-    height: 42px !important;
-    font-size: 0.88rem !important;
-    border-radius: 11px !important;
-}
-
-.app-shell #hero .primary-btn {
-    background: linear-gradient(135deg, #f59e0b, #b45309) !important;
-    border: 1px solid transparent !important;
-    color: #ffffff !important;
-    box-shadow: 0 10px 22px -14px rgba(180, 83, 9, 0.9) !important;
-}
-
-.app-shell #hero .primary-btn:hover {
-    background: linear-gradient(135deg, #d97706, #92400e) !important;
-}
-
-.app-shell #hero .secondary-btn {
-    background: #ffffff !important;
-    color: var(--shell-text) !important;
-    border: 1px solid var(--shell-line-strong) !important;
-}
-
-.app-shell #hero .secondary-btn:hover {
-    background: var(--shell-accent-soft) !important;
-    border-color: #f0dcc0 !important;
-    color: var(--shell-accent) !important;
-}
-
-/* When registration is closed the Leaderboard reads as the action */
-.app-shell #hero .hero-actions:has(#register-btn.closed-btn) .secondary-btn {
-    background: #ffffff !important;
-    border-color: #e7c9a3 !important;
-    color: var(--shell-accent) !important;
-}
-
-.app-shell #hero .hero-actions:has(#register-btn.closed-btn) .secondary-btn:hover {
-    background: var(--shell-accent-soft) !important;
-    border-color: #e7c9a3 !important;
-}
-
-/* Closed register button becomes a neutral, disabled pill */
-.app-shell #hero #register-btn.closed-btn {
-    background: #f2ede3 !important;
-    border: 1px solid #e6ddcd !important;
-    color: #9a8f7d !important;
-    box-shadow: none !important;
-}
-
-.app-shell .hero-highlights {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    flex-wrap: wrap;
-    justify-content: flex-start !important;
-    margin: 0 !important;
-    padding-top: 1rem !important;
-    border-top: 1px solid var(--shell-line) !important;
-    gap: 0.5rem 1.4rem !important;
-}
-
-.app-shell .hero-highlight-item {
-    color: var(--shell-muted) !important;
-    font-size: 0.8rem !important;
-    background: transparent !important;
-    border: none !important;
-}
-
-.app-shell .hero-highlight-item i {
-    color: var(--shell-accent) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -692,53 +697,25 @@
         padding-bottom: calc(84px + env(safe-area-inset-bottom));
     }
 
-    .dash-quick {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .home-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
         gap: 0.7rem;
-    }
-
-    .app-shell #hero {
-        padding: 1.15rem 1.2rem 1.1rem !important;
-        border-radius: 16px;
-    }
-
-    .app-shell .hero-content {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: 0.9rem;
-    }
-
-    .app-shell .hero-meta {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
-    .app-shell .hero-title {
-        grid-column: 1;
-        grid-row: 2;
-    }
-
-    .app-shell .hero-actions {
-        grid-column: 1;
-        grid-row: 3;
-        flex-wrap: wrap;
-        justify-content: flex-start !important;
-    }
-
-    .app-shell .hero-highlights {
-        grid-row: 4;
     }
 
     .app-tabbar {
         display: flex;
+        gap: 0.15rem;
         position: fixed;
         left: 0;
         right: 0;
         bottom: 0;
         z-index: 1200;
-        padding: 0.42rem 0.4rem calc(0.42rem + env(safe-area-inset-bottom));
-        background: #ffffff;
-        border-top: 1px solid var(--shell-line-strong);
-        box-shadow: 0 -16px 34px -26px rgba(15, 23, 42, 0.55);
+        padding: 0.48rem 0.55rem calc(0.48rem + env(safe-area-inset-bottom));
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(18px) saturate(1.3);
+        -webkit-backdrop-filter: blur(18px) saturate(1.3);
+        border-top: 1px solid rgba(230, 232, 239, 0.95);
+        box-shadow: 0 -18px 38px -30px rgba(15, 23, 42, 0.4);
     }
 
     .app-tab {
@@ -747,16 +724,17 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 0.24rem;
-        padding: 0.42rem 0.15rem 0.38rem;
-        border-radius: 12px;
+        gap: 0.27rem;
+        padding: 0.5rem 0.2rem 0.42rem;
+        border-radius: 14px;
         border: none;
         background: none;
-        color: #1f2937;
+        color: #78716c;
         text-decoration: none;
         font-family: var(--font-body);
-        font-size: 0.72rem;
+        font-size: 0.68rem;
         font-weight: 600;
+        letter-spacing: 0.01em;
         cursor: pointer;
         transition: color 160ms ease, background 160ms ease, transform 120ms ease;
         -webkit-tap-highlight-color: transparent;
@@ -764,7 +742,7 @@
     }
 
     .app-tab i {
-        font-size: 1.3rem;
+        font-size: 1.22rem;
         color: inherit;
     }
 
@@ -777,6 +755,7 @@
 
     .app-tab.is-active {
         color: var(--shell-accent);
+        background: var(--shell-accent-soft);
     }
 
     .app-tab:active {
@@ -790,8 +769,10 @@
    -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
     .app-topbar {
-        padding: 0.5rem 0.9rem;
-        padding-top: calc(0.5rem + env(safe-area-inset-top));
+        padding: 0.55rem 1rem;
+        padding-top: calc(0.55rem + env(safe-area-inset-top));
+        background: rgba(255, 255, 255, 0.94);
+        border-bottom-color: rgba(230, 232, 239, 0.9);
     }
 
     .app-topbar-title span {
@@ -807,62 +788,95 @@
     }
 
     .app-icon-btn {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
+        width: 37px;
+        height: 37px;
+        border-radius: 11px;
     }
 
     .app-main {
-        padding-top: 0.9rem;
+        padding-top: 0.85rem;
         padding-left: 1rem;
         padding-right: 1rem;
-        padding-bottom: calc(96px + env(safe-area-inset-bottom));
+        padding-bottom: calc(98px + env(safe-area-inset-bottom));
     }
 
-    /* The greeting becomes a tidy stacked header, no awkward wrapping */
-    .dash-hello {
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-start;
-        gap: 0.1rem;
-        margin-bottom: 0.95rem;
+    /* Identity card: avatar + greeting, with the date tucked under */
+    .home-id {
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 1.05rem;
+        padding: 0.85rem 0.9rem;
+        border-radius: 18px;
     }
 
-    .dash-greeting {
-        font-size: 1.35rem;
+    .home-avatar {
+        width: 47px;
+        height: 47px;
+        border-radius: 15px;
+        font-size: 1.12rem;
     }
 
-    .dash-date {
-        font-size: 0.78rem;
-        padding-bottom: 0;
+    .home-greeting {
+        font-size: 1.24rem;
     }
 
-    .dash-quick {
-        gap: 0.65rem;
-        margin-bottom: 1.5rem;
+    .home-id-meta {
+        margin-top: 0.36rem;
+        gap: 0.4rem;
     }
 
-    .dash-tile {
-        padding: 0.95rem 0.95rem 1rem;
-        border-radius: 16px;
+    .home-id-meta > span:first-child {
+        font-size: 0.65rem;
+        padding: 0.15rem 0.45rem;
+    }
+
+    .home-date {
+        font-size: 0.66rem;
+    }
+
+    .home-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.68rem;
+    }
+
+    .app-tile {
+        min-height: 98px;
+        padding: 0.92rem 0.95rem 0.88rem;
+        border-radius: 18px;
+        gap: 0.68rem;
+    }
+
+    .app-tile-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+    }
+
+    #hero .home-grid > .app-tile[href="#about"] {
+        padding: 0.68rem 0.95rem;
+    }
+
+    #hero .home-grid > .app-tile[href="#about"] .app-tile-icon {
+        width: 36px;
+        height: 36px;
     }
 
     /* Tactile press feedback across the chrome */
-    .dash-tile:active,
+    .app-tile:active,
     .app-icon-btn:active,
     .app-tab:active {
         transform: scale(0.97);
     }
 
     .app-tab span {
-        font-size: 0.72rem;
-        letter-spacing: 0.005em;
+        font-size: 0.69rem;
+        letter-spacing: 0.01em;
     }
 
     /* Native chrome: no text selection or long-press callouts on controls */
     .app-topbar,
     .app-tabbar,
-    .dash-tile,
+    .app-tile,
     .app-icon-btn,
     .app-nav-item,
     .app-logout {
@@ -874,7 +888,7 @@
 
 /* On touch devices, drop the desktop hover lift so it does not stick after a tap */
 @media (hover: none) {
-    .dash-tile:hover,
+    .app-tile:hover,
     .app-icon-btn:hover,
     .app-nav-item:hover {
         transform: none;
@@ -889,14 +903,15 @@
 .app-tabbar .app-tab,
 .app-tabbar .app-tab span,
 .app-tabbar .app-tab i {
-    color: #1f2937 !important;
-    -webkit-text-fill-color: #1f2937 !important;
+    color: #64748b !important;
+    -webkit-text-fill-color: #64748b !important;
     text-shadow: none !important;
 }
 
 .app-tabbar .app-tab:hover {
-    color: #1f2937 !important;
-    background: none !important;
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155 !important;
+    background: #f8fafc !important;
     text-shadow: none !important;
 }
 
@@ -904,7 +919,8 @@
 .app-tabbar .app-tab.is-active:hover {
     color: var(--shell-accent) !important;
     -webkit-text-fill-color: var(--shell-accent) !important;
-    background: none !important;
+    background: var(--shell-accent-soft) !important;
+    box-shadow: inset 0 0 0 1px #fed7aa;
 }
 
 .app-tabbar .app-tab.is-active span,
@@ -941,5 +957,105 @@
     .app-shell #about,
     .app-shell #portal-tabs {
         scroll-margin-top: calc(68px + env(safe-area-inset-top));
+    }
+}
+
+/* --------------------------------------------------------------------------
+   The sections stacked under the tab switcher keep the large top margins of
+   the old centred landing layout, leaving a dead band of space. Tighten them
+   so the content sits right below the tabs.
+   -------------------------------------------------------------------------- */
+.app-shell #portal-tabs {
+    margin-top: 2.25rem !important;
+}
+
+.app-shell #about,
+.app-shell #my-registrations,
+.app-shell #secretary-hub {
+    margin-top: 1.5rem !important;
+}
+
+/* --------------------------------------------------------------------------
+   Phone: compact category cards so On Stage / Off Stage both fit comfortably
+   instead of each one monopolising the screen.
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .app-shell #events.events-section-heading {
+        margin: 1.75rem 0 1rem;
+        gap: 0.25rem;
+    }
+
+    .app-shell .events-grid {
+        gap: 0.75rem !important;
+    }
+
+    .app-shell .event-card {
+        min-height: 0 !important;
+        padding: 0.95rem 1rem 0.9rem !important;
+        border-radius: 16px !important;
+    }
+
+    .app-shell .event-card-top {
+        margin-bottom: 0.55rem;
+    }
+
+    .app-shell .event-card-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        font-size: 0.9rem;
+    }
+
+    .app-shell .event-card .closed-badge {
+        top: 0.9rem !important;
+        right: 3.6rem !important;
+        padding: 0.18rem 0.5rem !important;
+        font-size: 0.58rem !important;
+    }
+
+    .app-shell .event-date {
+        font-size: 0.68rem !important;
+        gap: 0.35rem !important;
+    }
+
+    .app-shell .event-title {
+        font-size: 1.2rem !important;
+        line-height: 1.15 !important;
+        margin: 0 0 0.3rem !important;
+    }
+
+    .app-shell .event-desc {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 0.78rem !important;
+        line-height: 1.45 !important;
+        margin: 0 0 0.65rem !important;
+    }
+
+    .app-shell .event-tags {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 0.35rem;
+        margin-bottom: 0.75rem;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .app-shell .event-tags::-webkit-scrollbar {
+        display: none;
+    }
+
+    .app-shell .event-tags span {
+        flex-shrink: 0;
+        padding: 0.18rem 0.5rem;
+        border-radius: 6px;
+        font-size: 0.64rem;
+    }
+
+    .app-shell .event-card-cta {
+        gap: 0.4rem;
+        font-size: 0.78rem;
     }
 }
