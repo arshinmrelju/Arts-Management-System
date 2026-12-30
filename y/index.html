@@ -5433,6 +5433,15 @@
       </div>
 
       <button id="close-success-btn" class="cta-btn" style="width: 100%; border: none; cursor: pointer;">Done</button>
+
+      <div style="display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin-top: 1.25rem;">
+        <img src="assets/JY%20Logos/yellow.png" alt="Jesus Youth Logo"
+          style="width: 34px; height: 34px; object-fit: contain; flex-shrink: 0;">
+        <div style="text-align: left; line-height: 1.3;">
+          <span style="display: block; font-size: 0.7rem; color: var(--text-secondary);">Managed by</span>
+          <span style="display: block; font-size: 0.82rem; font-weight: 700; color: #0f172a;">Jesus Youth Pazhassiraja College</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -7833,6 +7842,60 @@
             const snapAllReg = await getDocs(qAllReg);
             const allRegDocs = snapAllReg.docs.map(d => d.data());
 
+            // Fetch Pending registrations as well (exclude the current pending doc being approved)
+            const qAllPend = query(collection(db, "pending_registrations"), where("academicYear", "==", regYear), where("status", "==", "pending"));
+            const snapAllPend = await getDocs(qAllPend).catch(() => ({ docs: [] }));
+            const otherPendDocsData = snapAllPend.docs.filter(doc => doc.id !== id).map(d => d.data());
+            const allDocsData = [...allRegDocs, ...otherPendDocsData];
+
+            // 0. Duplicate Registration Check (same student + same program, including group members)
+            {
+              const normProgDup = (p) => String(p || "").trim().toLowerCase().replace(/\s+/g, ' ');
+              const normRollDup = (r) => String(r || "").trim().replace(/^0+/, "").toLowerCase();
+              const normalizeDeptDup = (deptName) => String(deptName || "").trim().toLowerCase().replace(/\./g, "").replace(/\s+/g, " ").trim();
+
+              const targetProgram = normProgDup(data.program);
+              const targetDept = normalizeDeptDup(data.department);
+              const targetStudents = (data.groupMembers || []);
+              const targetList = regType === "group"
+                ? targetStudents.map(m => ({ name: m.name, roll: m.roll, year: m.year }))
+                : [{ name: data.studentName || "", roll: data.rollNumber || "", year: data.year || "" }];
+
+              const existingParticipants = [];
+              allDocsData.forEach(d => {
+                if (d.isCanceled || d.isDeleted) return;
+                if (normProgDup(d.program) !== targetProgram) return;
+                const dDept = normalizeDeptDup(d.department);
+                const dIsGroup = String(d.regType || "Individual").trim().toLowerCase() === "group";
+                if (dIsGroup) {
+                  (Array.isArray(d.groupMembers) ? d.groupMembers : []).forEach(m => {
+                    if (m && String(m.roll || "").trim()) {
+                      existingParticipants.push({ name: m.name || "Group member", roll: m.roll, year: m.year, dept: dDept, program: d.program });
+                    }
+                  });
+                  if (String(d.rollNumber || "").trim()) {
+                    existingParticipants.push({ name: d.studentName || d.groupName || "Student", roll: d.rollNumber, year: d.year, dept: dDept, program: d.program });
+                  }
+                } else {
+                  existingParticipants.push({ name: d.studentName || "Student", roll: d.rollNumber, year: d.year, dept: dDept, program: d.program });
+                }
+              });
+
+              for (const s of targetList) {
+                const sRoll = normRollDup(s.roll);
+                const sYear = String(s.year || "").trim().toLowerCase();
+                if (!sRoll || !sYear) continue;
+                const dup = existingParticipants.find(e =>
+                  normRollDup(e.roll) === sRoll &&
+                  String(e.year || "").trim().toLowerCase() === sYear &&
+                  e.dept === targetDept
+                );
+                if (dup) {
+                  throw new Error(`Duplicate registration! ${s.name || dup.name || "This student"} (Roll No: ${s.roll}) is already registered for "${dup.program}".`);
+                }
+              }
+            }
+
             // 1. Department Limit for Off-Stage (Max 3 per Department per Program)
             if (cat === "off stage") {
               const activeRegCount = allRegDocs.filter(d => {
@@ -7876,13 +7939,7 @@
                 }
               }
 
-              // Fetch Pending registrations as well for a complete check, but exclude the current document being approved
-              const qAllPend = query(collection(db, "pending_registrations"), where("academicYear", "==", regYear), where("status", "==", "pending"));
-              const snapAllPend = await getDocs(qAllPend);
-              // Exclude the document currently being approved to avoid double-counting
-              const otherPendDocsData = snapAllPend.docs.filter(doc => doc.id !== id).map(d => d.data());
-              const allDocsData = [...snapAllReg.docs.map(d => d.data()), ...otherPendDocsData];
-
+              // Reuse the complete registrations + pending list fetched above
               allDocsData.forEach(d => {
                 if (d.isCanceled || d.isDeleted) return;
 
@@ -8408,7 +8465,65 @@
               throw new Error("We couldn't verify the registry right now. Please try again in a moment.");
             }
 
+            const groupMembers = [];
+            if (regType === "Group") {
+              const rows = document.querySelectorAll('.member-row');
+              rows.forEach(row => {
+                const mName = row.querySelector('.member-name').value;
+                const mRoll = row.querySelector('.member-roll').value;
+                const mYear = row.querySelector('.member-year').value;
+                if (mName) groupMembers.push({ name: mName, roll: mRoll, year: mYear });
+              });
+            }
+
             const allRegDocs = [...snapAllReg.docs, ...(snapAllPend?.docs || [])].map(d => d.data());
+
+            // 0. Duplicate Registration Check (same student + same program, including group members)
+            {
+              const normalizeProgram = (p) => String(p || "").trim().toLowerCase().replace(/\s+/g, ' ');
+              const normalizeRoll = (r) => String(r || "").trim().replace(/^0+/, "").toLowerCase();
+              const normalizeDept = (deptName) => String(deptName || "").trim().toLowerCase().replace(/\./g, "").replace(/\s+/g, " ").trim();
+
+              const targetProgram = normalizeProgram(program);
+              const targetDept = normalizeDept(dept);
+              const targetStudents = regType.toLowerCase() === "individual"
+                ? [{ name, roll, year }]
+                : groupMembers.map(m => ({ name: m.name, roll: m.roll, year: m.year }));
+
+              const existingParticipants = [];
+              allRegDocs.forEach(d => {
+                if (d.isCanceled || d.isDeleted) return;
+                if (normalizeProgram(d.program) !== targetProgram) return;
+                const dDept = normalizeDept(d.department);
+                const dIsGroup = String(d.regType || "Individual").trim().toLowerCase() === "group";
+                if (dIsGroup) {
+                  (Array.isArray(d.groupMembers) ? d.groupMembers : []).forEach(m => {
+                    if (m && String(m.roll || "").trim()) {
+                      existingParticipants.push({ name: m.name || "Group member", roll: m.roll, year: m.year, dept: dDept, program: d.program });
+                    }
+                  });
+                  if (String(d.rollNumber || "").trim()) {
+                    existingParticipants.push({ name: d.studentName || d.groupName || "Student", roll: d.rollNumber, year: d.year, dept: dDept, program: d.program });
+                  }
+                } else {
+                  existingParticipants.push({ name: d.studentName || "Student", roll: d.rollNumber, year: d.year, dept: dDept, program: d.program });
+                }
+              });
+
+              for (const s of targetStudents) {
+                const sRoll = normalizeRoll(s.roll);
+                const sYear = String(s.year || "").trim().toLowerCase();
+                if (!sRoll || !sYear) continue;
+                const dup = existingParticipants.find(e =>
+                  normalizeRoll(e.roll) === sRoll &&
+                  String(e.year || "").trim().toLowerCase() === sYear &&
+                  e.dept === targetDept
+                );
+                if (dup) {
+                  throw new Error(`Duplicate registration! ${s.name || dup.name || "This student"} (Roll No: ${s.roll}) is already registered for "${dup.program}".`);
+                }
+              }
+            }
 
             // 1. Department Limit for Off-Stage
             if (cat === "off stage") {
@@ -8485,17 +8600,6 @@
               if (cat === "on stage" && regType.toLowerCase() === "individual" && studentOnStageIndCount >= 3) {
                 throw new Error(`Limit Exceeded! This student in ${mainDept} already has ${studentOnStageIndCount} On-Stage Individual events.`);
               }
-            }
-
-            const groupMembers = [];
-            if (regType === "Group") {
-              const rows = document.querySelectorAll('.member-row');
-              rows.forEach(row => {
-                const mName = row.querySelector('.member-name').value;
-                const mRoll = row.querySelector('.member-roll').value;
-                const mYear = row.querySelector('.member-year').value;
-                if (mName) groupMembers.push({ name: mName, roll: mRoll, year: mYear });
-              });
             }
 
             const regData = {

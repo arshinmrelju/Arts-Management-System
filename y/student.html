@@ -1366,6 +1366,53 @@
 
         const allDocsData = [...snapAllReg.docs, ...(snapAllPend?.docs || [])].map(d => d.data());
 
+        // 0. Duplicate Registration Check (same student + same program, including group members)
+        {
+          const normalizeProgram = (p) => String(p || "").trim().toLowerCase().replace(/\s+/g, ' ');
+          const normalizeRoll = (r) => String(r || "").trim().replace(/^0+/, "").toLowerCase();
+          const normalizeDept = (deptName) => String(deptName || "").trim().toLowerCase().replace(/\./g, "").replace(/\s+/g, " ").trim();
+
+          const targetProgram = normalizeProgram(formData.program);
+          const targetDept = normalizeDept(formData.department);
+          const targetStudents = regType.toLowerCase() === "individual"
+            ? [{ name: formData.studentName, roll: formData.rollNumber, year: formData.year }]
+            : members.map(m => ({ name: m.name, roll: m.roll, year: m.year }));
+
+          const existingParticipants = [];
+          allDocsData.forEach(d => {
+            if (d.isCanceled || d.isDeleted) return;
+            if (normalizeProgram(d.program) !== targetProgram) return;
+            const dDept = normalizeDept(d.department);
+            const dIsGroup = String(d.regType || "Individual").trim().toLowerCase() === "group";
+            if (dIsGroup) {
+              (Array.isArray(d.groupMembers) ? d.groupMembers : []).forEach(m => {
+                if (m && String(m.roll || "").trim()) {
+                  existingParticipants.push({ name: m.name || "Group member", roll: m.roll, year: m.year, dept: dDept, program: d.program });
+                }
+              });
+              if (String(d.rollNumber || "").trim()) {
+                existingParticipants.push({ name: d.studentName || d.groupName || "Student", roll: d.rollNumber, year: d.year, dept: dDept, program: d.program });
+              }
+            } else {
+              existingParticipants.push({ name: d.studentName || "Student", roll: d.rollNumber, year: d.year, dept: dDept, program: d.program });
+            }
+          });
+
+          for (const s of targetStudents) {
+            const sRoll = normalizeRoll(s.roll);
+            const sYear = String(s.year || "").trim().toLowerCase();
+            if (!sRoll || !sYear) continue;
+            const dup = existingParticipants.find(e =>
+              normalizeRoll(e.roll) === sRoll &&
+              String(e.year || "").trim().toLowerCase() === sYear &&
+              e.dept === targetDept
+            );
+            if (dup) {
+              throw new Error(`Duplicate registration! ${s.name || dup.name || "This student"} (Roll No: ${s.roll}) is already registered for "${dup.program}".`);
+            }
+          }
+        }
+
         // 1. Department Limit for Off-Stage (Max 3 per Department per Program)
         if (cat === "off stage") {
           const targetProg = prog.toLowerCase().trim();
