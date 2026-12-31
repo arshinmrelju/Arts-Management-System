@@ -30,27 +30,27 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     :root {
-      --bg-color: #f7f4ee;
-      --card-bg: #fdfbf7;
-      --inset-bg: #f2ede4;
-      --border-color: #e3dac9;
-      --border-hover: #cbbda3;
-      --text-primary: #11141c;
-      --text-secondary: #4b5563;
-      --text-muted: #6b7280;
-      --accent-color: #b45309;
-      --accent-hover: #92400e;
-      --accent-soft: #fef3c7;
-      --ink-btn: #11141c;
-      --ink-btn-hover: #1f2533;
+      --bg-color: #edf3ea;
+      --card-bg: #ffffff;
+      --inset-bg: #f1f7f2;
+      --border-color: #e3ebe2;
+      --border-hover: #c6d6c9;
+      --text-primary: #17332a;
+      --text-secondary: #4f6158;
+      --text-muted: #6b7c72;
+      --accent-color: #2c6b4c;
+      --accent-hover: #1e5139;
+      --accent-soft: #e9f3ec;
+      --ink-btn: #17332a;
+      --ink-btn-hover: #224439;
       --font-heading: 'Outfit', sans-serif;
       --font-body: 'Inter', sans-serif;
-      --error: #dc2626;
+      --error: #b91c1c;
       --error-soft: #fef2f2;
       --error-border: #fecaca;
-      --success: #16a34a;
-      --success-soft: #f0fdf4;
-      --success-border: #bbf7d0;
+      --success: #2c6b4c;
+      --success-soft: #e7f2ea;
+      --success-border: #c4ddcc;
     }
 
     * {
@@ -66,6 +66,12 @@
     body {
       font-family: var(--font-body);
       background-color: var(--bg-color);
+      background-image:
+        radial-gradient(62% 46% at 10% 0%, rgba(252, 231, 196, 0.72) 0%, rgba(252, 231, 196, 0) 70%),
+        radial-gradient(52% 46% at 96% 4%, rgba(214, 233, 216, 0.85) 0%, rgba(214, 233, 216, 0) 70%),
+        radial-gradient(74% 58% at 50% 112%, rgba(178, 208, 183, 0.7) 0%, rgba(178, 208, 183, 0) 72%),
+        linear-gradient(180deg, #f6f1e4 0%, #e9f1e6 52%, #d9e8da 100%);
+      background-attachment: fixed;
       color: var(--text-primary);
       margin: 0;
       padding: max(1.25rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
@@ -101,7 +107,7 @@
       border-radius: 16px;
       border: 1px solid var(--border-color);
       border-top: 2px solid var(--accent-color);
-      box-shadow: 0 12px 32px -18px rgba(17, 20, 28, 0.14), 0 1px 2px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 12px 32px -18px rgba(28, 56, 42, 0.18), 0 1px 2px rgba(28, 56, 42, 0.04);
       animation: fadeInUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       margin: 0 auto;
       position: relative;
@@ -154,9 +160,9 @@
     }
 
     .state-icon.warning {
-      background: var(--accent-soft);
-      border: 1px solid #fcd34d;
-      color: var(--accent-color);
+      background: #fbf4dc;
+      border: 1px solid #eedda6;
+      color: #8a6516;
     }
 
     .state-icon.loading {
@@ -182,7 +188,7 @@
       padding-bottom: 1rem;
       width: 100%;
       justify-content: center;
-      border-bottom: 1px solid #efe9de;
+      border-bottom: 1px solid var(--border-color);
       font-family: var(--font-heading);
       font-weight: 800;
       font-size: 0.95rem;
@@ -234,13 +240,13 @@
     .form-input:focus {
       background: #ffffff;
       border-color: var(--text-primary);
-      box-shadow: 0 0 0 3px rgba(17, 20, 28, 0.08);
+      box-shadow: 0 0 0 3px rgba(23, 51, 42, 0.08);
     }
 
     .cta-btn {
       width: 100%;
       background: var(--ink-btn);
-      color: #eef0f5;
+      color: #f1f7f2;
       min-height: 48px;
       padding: 0.85rem 1.25rem;
       border-radius: 10px;
@@ -412,7 +418,7 @@
 
     .custom-dropdown-trigger.active {
       border-color: var(--text-primary);
-      box-shadow: 0 0 0 3px rgba(17, 20, 28, 0.08);
+      box-shadow: 0 0 0 3px rgba(23, 51, 42, 0.08);
     }
 
     .custom-dropdown-trigger.has-value {
@@ -429,7 +435,7 @@
       background: #ffffff;
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      box-shadow: 0 12px 28px -12px rgba(17, 20, 28, 0.18);
+      box-shadow: 0 12px 28px -12px rgba(28, 56, 42, 0.2);
       padding: 0.35rem;
       z-index: 100;
       max-height: 250px;
@@ -464,7 +470,7 @@
 
     .custom-dropdown-trigger[aria-expanded="true"] {
       border-color: var(--text-primary);
-      box-shadow: 0 0 0 3px rgba(17, 20, 28, 0.08);
+      box-shadow: 0 0 0 3px rgba(23, 51, 42, 0.08);
     }
 
     /* Success Screen */
@@ -549,13 +555,13 @@
       white-space: nowrap;
       border: 1px solid var(--success-border);
       background: #ffffff;
-      color: #15803d;
+      color: var(--accent-hover);
     }
 
     .summary-status-badge.pending {
-      border-color: #fcd34d;
-      color: var(--accent-color);
-      background: var(--accent-soft);
+      border-color: #eedda6;
+      color: #8a6516;
+      background: #fbf4dc;
     }
 
     .summary-list {
@@ -712,7 +718,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(11, 13, 20, 0.5);
+      background: rgba(23, 51, 42, 0.45);
       z-index: 12000;
       justify-content: center;
       align-items: center;
@@ -727,7 +733,7 @@
       width: 100%;
       max-width: 400px;
       text-align: center;
-      box-shadow: 0 20px 50px -20px rgba(17, 20, 28, 0.28);
+      box-shadow: 0 20px 50px -20px rgba(23, 51, 42, 0.28);
       animation: fadeInUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
@@ -749,9 +755,9 @@
     }
 
     .custom-alert-icon.warning {
-      background: var(--accent-soft);
-      color: var(--accent-color);
-      border: 1px solid #fcd34d;
+      background: #fbf4dc;
+      color: #8a6516;
+      border: 1px solid #eedda6;
     }
 
     .custom-alert-icon.error {
@@ -778,7 +784,7 @@
     .custom-alert-btn {
       width: 100%;
       background: var(--ink-btn);
-      color: #eef0f5;
+      color: #f1f7f2;
       border: none;
       min-height: 46px;
       padding: 0.8rem 1.25rem;
@@ -813,13 +819,13 @@
   <div
     style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: -1;">
     <svg class="mandala-decoration"
-      style="top: -10vw; right: -10vw; width: 40vw; height: 40vw; fill: #0369a1; animation: rotateSlow 80s linear infinite; opacity: 0.12;"
+      style="top: -10vw; right: -10vw; width: 40vw; height: 40vw; fill: #2c6b4c; animation: rotateSlow 80s linear infinite; opacity: 0.08;"
       viewBox="0 0 200 200">
       <path
         d="M100 0C100 0 110 50 150 50C190 50 200 100 200 100C200 100 150 110 150 150C150 190 100 200 100 200C100 200 90 150 50 150C10 150 0 100 0 100C0 100 50 90 50 50C50 10 100 0 100 0Z" />
     </svg>
     <svg class="mandala-decoration"
-      style="bottom: -15vw; left: -15vw; width: 50vw; height: 50vw; fill: #fbbf24; animation: rotateSlow 120s linear reverse infinite; opacity: 0.08;"
+      style="bottom: -15vw; left: -15vw; width: 50vw; height: 50vw; fill: #c99a4a; animation: rotateSlow 120s linear reverse infinite; opacity: 0.08;"
       viewBox="0 0 200 200">
       <path
         d="M100 0C100 0 110 50 150 50C190 50 200 100 200 100C200 100 150 110 150 150C150 190 100 200 100 200C100 200 90 150 50 150C10 150 0 100 0 100C0 100 50 90 50 50C50 10 100 0 100 0Z" />
@@ -937,7 +943,7 @@
         </div>
         <div id="members-list" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
         <button type="button" id="add-member-btn" class="form-input"
-          style="margin-top: 1.5rem; background: rgba(14, 165, 233, 0.05); color: var(--accent-color); border: 1px dashed rgba(14, 165, 233, 0.3); width: 100%; cursor: pointer; padding: 0.75rem; font-weight: 600; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+          style="margin-top: 1.5rem; background: rgba(44, 107, 76, 0.06); color: var(--accent-color); border: 1px dashed rgba(44, 107, 76, 0.32); width: 100%; cursor: pointer; padding: 0.75rem; font-weight: 600; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
           <i class="fas fa-plus-circle"></i> Add Member Detail
         </button>
       </div>
