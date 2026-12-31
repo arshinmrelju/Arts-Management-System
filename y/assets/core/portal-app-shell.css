@@ -1625,11 +1625,226 @@ html body:has(#main-content:not(.hidden)) {
     margin-right: auto !important;
 }
 
-.app-shell #about {
-    background: #fbfdf9 !important;
-    border: 1px solid #e3ebe2 !important;
-    border-top: 2px solid var(--shell-accent) !important;
-    border-radius: 20px !important;
+.app-shell #about.rules-card {
+    max-width: 100% !important;
+    margin: 1.6rem 0 0 !important;
+    padding: 1.15rem 1.25rem !important;
+    background: #ffffff !important;
+    border: 1px solid #dde6de !important;
+    border-top: 1px solid #dde6de !important;
+    border-radius: 18px !important;
+    box-shadow: 0 12px 26px -24px rgba(28, 56, 42, 0.35) !important;
+    text-align: left !important;
+    cursor: pointer;
+    transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.app-shell #about.rules-card:hover {
+    border-color: #c2d4c6 !important;
+}
+
+.app-shell .rules-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.app-shell .rules-card-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.app-shell .rules-eyebrow {
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #6b7c72;
+}
+
+.app-shell #about.rules-card h2 {
+    margin: 0 !important;
+    font-family: var(--font-heading) !important;
+    font-size: 1.05rem !important;
+    font-weight: 650 !important;
+    letter-spacing: -0.015em;
+    color: #17332a !important;
+    display: block !important;
+}
+
+.app-shell .rules-toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.65rem;
+    border-radius: 999px;
+    background: #f3f7f4;
+    border: 1px solid #dde6de;
+    color: #2c6b4c;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.app-shell .rules-toggle-pill .toggle-icon {
+    margin: 0 !important;
+    font-size: 0.68rem !important;
+    line-height: 1;
+    color: #2c6b4c !important;
+    display: inline-flex;
+    align-items: center;
+}
+
+.app-shell .rules-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+}
+
+.app-shell .rules-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 12px;
+    background: #f7faf7;
+    border: 1px solid #e3ebe4;
+}
+
+.app-shell .rules-stat--stage {
+    background: #f0f8f3;
+    border-color: #d2e7da;
+}
+
+.app-shell .rules-stat--studio {
+    background: #fdf5ec;
+    border-color: #f0dcc6;
+}
+
+.app-shell .rules-stat--dept {
+    background: #f3f6f8;
+    border-color: #dbe3e8;
+}
+
+.app-shell .rules-stat-value {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    color: #17332a;
+}
+
+.app-shell .rules-stat--stage .rules-stat-value {
+    color: #1e5139;
+}
+
+.app-shell .rules-stat--studio .rules-stat-value {
+    color: #8a4a1d;
+}
+
+.app-shell .rules-stat--dept .rules-stat-value {
+    color: #35586d;
+}
+
+.app-shell .rules-stat-label {
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #1f332a;
+    line-height: 1.25;
+}
+
+.app-shell .rules-stat-meta {
+    font-size: 0.68rem;
+    color: #6b7c72;
+    line-height: 1.2;
+}
+
+.app-shell #about.rules-card #about-content {
+    margin-top: 0 !important;
+}
+
+.app-shell #about.rules-card.expanded #about-content {
+    margin-top: 0.9rem !important;
+    padding-top: 0.85rem;
+    border-top: 1px solid #e6eee7;
+}
+
+.app-shell .rules-detail-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.app-shell .rules-detail-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.82rem;
+    line-height: 1.48;
+    color: #46594f;
+}
+
+.app-shell .rules-detail-list li i {
+    margin-top: 0.18rem;
+    width: 14px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: #2c6b4c;
+    flex-shrink: 0;
+}
+
+.app-shell .rules-detail-list li strong {
+    color: #17332a;
+    font-weight: 600;
+}
+
+.app-shell .rules-note {
+    margin: 0.75rem 0 0 !important;
+    font-size: 0.74rem !important;
+    color: #6b7c72 !important;
+    line-height: 1.45 !important;
+}
+
+@media (max-width: 768px) {
+    .app-shell #about.rules-card {
+        margin: 1.15rem 0 0 !important;
+        padding: 0.95rem 1rem !important;
+        border-radius: 16px !important;
+    }
+
+    .app-shell .rules-summary-grid {
+        gap: 0.45rem;
+        margin-top: 0.75rem;
+    }
+
+    .app-shell .rules-stat {
+        padding: 0.55rem 0.55rem;
+        border-radius: 10px;
+    }
+
+    .app-shell .rules-stat-value {
+        font-size: 1.12rem;
+    }
+
+    .app-shell .rules-stat-label {
+        font-size: 0.68rem;
+    }
+
+    .app-shell .rules-stat-meta {
+        font-size: 0.62rem;
+    }
+
+    .app-shell .rules-detail-list li {
+        font-size: 0.78rem;
+    }
 }
 
 /* --------------------------------------------------------------------------
@@ -2501,6 +2716,351 @@ html body:has(#main-content:not(.hidden)) {
         box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 8px 16px -14px rgba(31, 78, 56, 0.5);
         font-size: 0.78rem;
         font-weight: 700;
+    }
+
+    /* Final phone pass: a compact section header and clean cards.
+       The long intro line and the cut-off card text are removed, so the
+       section reads as: small label, short title, then two tidy cards. */
+    .app-shell #events.events-section-heading {
+        margin: 1.6rem 0 0.8rem;
+        gap: 0.22rem;
+    }
+
+    .app-shell #events .section-eyebrow {
+        font-size: 0.62rem;
+        letter-spacing: 0.14em;
+    }
+
+    .app-shell #events .section-eyebrow::before {
+        width: 14px;
+    }
+
+    .app-shell #events .section-title {
+        margin: 0;
+        font-size: 1.18rem;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+    }
+
+    .app-shell #events .section-subtitle {
+        display: none;
+    }
+
+    .app-shell .event-card {
+        padding: 0.95rem 1rem 0.95rem !important;
+        border-radius: 22px !important;
+    }
+
+    .app-shell .event-card-top {
+        margin-bottom: 0.5rem;
+    }
+
+    .app-shell .event-title {
+        font-size: 1.15rem !important;
+        margin: 0 0 0.6rem !important;
+    }
+
+    .app-shell .event-desc {
+        display: none !important;
+    }
+
+    .app-shell .event-card-cta {
+        margin-top: 0.1rem;
+        font-size: 0.76rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Festival categories — editorial illustrated stage cards.
+   Bespoke gouache illustrations anchored in a soft tinted top frame inside
+   each card, quiet metadata and discipline tags below, and a tactile pill CTA.
+   -------------------------------------------------------------------------- */
+.app-shell #events.events-section-heading {
+    margin: 2.5rem 0 1.15rem;
+    gap: 0.3rem;
+}
+
+.app-shell #events .section-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: none;
+}
+
+.app-shell #events .section-eyebrow::before {
+    width: 14px;
+}
+
+.app-shell #events .section-title {
+    margin: 0;
+    font-size: 1.32rem;
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.app-shell #events .section-subtitle {
+    margin-top: 0.3rem;
+    font-size: 0.86rem;
+    line-height: 1.5;
+}
+
+.app-shell .events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.1rem !important;
+}
+
+.app-shell .events-grid > .event-card--stage {
+    --ev-accent: #2c7a55;
+    --ev-soft: #e6f4ee;
+    --ev-line: #c7e2d3;
+    --ev-deep: #1e5139;
+    --ev-art-bg: #eef7f2;
+    --ev-art-tint: #dff0e6;
+}
+
+.app-shell .events-grid > .event-card--studio {
+    --ev-accent: #b4652a;
+    --ev-soft: #fbeee1;
+    --ev-line: #edd4bc;
+    --ev-deep: #8a4a1d;
+    --ev-art-bg: #fdf4e9;
+    --ev-art-tint: #f8e5cf;
+}
+
+.app-shell .events-grid > .event-card {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border-radius: 20px !important;
+    border: 1px solid var(--ev-line) !important;
+    background: #ffffff !important;
+    box-shadow: 0 18px 34px -26px rgba(28, 56, 42, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    color: var(--shell-text) !important;
+    overflow: hidden !important;
+    cursor: pointer;
+    transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.app-shell .events-grid > .event-card::before {
+    display: none !important;
+}
+
+.app-shell .events-grid > .event-card:hover {
+    border-color: var(--ev-accent) !important;
+    box-shadow: 0 22px 40px -26px rgba(28, 56, 42, 0.48) !important;
+}
+
+.app-shell .events-grid > .event-card:active {
+    transform: scale(0.992) !important;
+}
+
+.app-shell .events-grid > .event-card .event-card-art {
+    position: relative;
+    margin: 8px 8px 0;
+    height: 176px;
+    border-radius: 12px;
+    overflow: hidden;
+    background:
+        radial-gradient(90% 100% at 80% 0%, var(--ev-art-tint) 0%, transparent 65%),
+        var(--ev-art-bg);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.app-shell .events-grid > .event-card .event-card-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    mix-blend-mode: multiply;
+    transform: scale(1.04);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    display: block;
+}
+
+.app-shell .events-grid > .event-card:hover .event-card-art img {
+    transform: scale(1.08);
+}
+
+.app-shell .events-grid > .event-card .event-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.05rem 1.25rem 1.25rem;
+}
+
+.app-shell .events-grid > .event-card .closed-badge {
+    top: 18px !important;
+    right: 18px !important;
+    z-index: 4 !important;
+    padding: 0.28rem 0.65rem !important;
+    font-size: 0.66rem !important;
+    border-radius: 999px !important;
+    background: rgba(23, 51, 42, 0.88) !important;
+    color: #ffffff !important;
+    backdrop-filter: blur(6px);
+}
+
+.app-shell .events-grid > .event-card .event-card-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.5rem !important;
+    margin-bottom: 0.45rem !important;
+}
+
+.app-shell .events-grid > .event-card .event-date {
+    color: var(--ev-accent) !important;
+    font-size: 0.74rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+    text-transform: none !important;
+}
+
+.app-shell .events-grid > .event-card .event-count {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: #6b7c72;
+    background: #f5f7f5;
+    border: 1px solid #e3e8e4;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+}
+
+.app-shell .events-grid > .event-card .event-title {
+    color: #17332a !important;
+    font-size: 1.38rem !important;
+    font-weight: 650 !important;
+    letter-spacing: -0.025em !important;
+    margin: 0 0 0.4rem !important;
+}
+
+.app-shell .events-grid > .event-card .event-desc {
+    color: #5a6d62 !important;
+    font-size: 0.85rem !important;
+    line-height: 1.55 !important;
+    margin: 0 0 0.9rem !important;
+    max-width: 48ch;
+}
+
+.app-shell .events-grid > .event-card .event-tags {
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+    gap: 0.35rem !important;
+    margin-bottom: 1.15rem !important;
+}
+
+.app-shell .events-grid > .event-card .event-tags span {
+    background: var(--ev-soft) !important;
+    border: 1px solid var(--ev-line) !important;
+    color: var(--ev-deep) !important;
+    border-radius: 8px !important;
+    padding: 0.22rem 0.58rem !important;
+    font-size: 0.71rem !important;
+    font-weight: 500 !important;
+}
+
+.app-shell .events-grid > .event-card .event-card-cta {
+    margin-top: auto !important;
+    align-self: flex-start !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    padding: 0.68rem 1.15rem !important;
+    border-radius: 10px !important;
+    background: var(--ev-deep) !important;
+    color: #ffffff !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    box-shadow: 0 10px 18px -14px rgba(28, 56, 42, 0.7) !important;
+    transition: background-color 160ms ease, transform 160ms ease !important;
+}
+
+.app-shell .events-grid > .event-card .event-card-cta i {
+    color: #ffffff !important;
+    font-size: 0.76rem;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-shell .events-grid > .event-card:hover .event-card-cta {
+    background: var(--ev-accent) !important;
+}
+
+.app-shell .events-grid > .event-card:hover .event-card-cta i {
+    transform: translateX(3px);
+}
+
+@media (max-width: 768px) {
+    .app-shell #events.events-section-heading {
+        margin: 2rem 0 0.95rem;
+    }
+
+    .app-shell #events .section-title {
+        font-size: 1.18rem;
+    }
+
+    .app-shell #events .section-subtitle {
+        display: none;
+    }
+
+    .app-shell .events-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 0.95rem !important;
+    }
+
+    .app-shell .events-grid > .event-card {
+        border-radius: 20px !important;
+    }
+
+    .app-shell .events-grid > .event-card .event-card-art {
+        height: 142px;
+        margin: 8px 8px 0;
+        border-radius: 12px;
+    }
+
+    .app-shell .events-grid > .event-card .event-card-body {
+        padding: 0.95rem 1.05rem 1.05rem;
+    }
+
+    .app-shell .events-grid > .event-card .event-card-top {
+        margin-bottom: 0.35rem !important;
+    }
+
+    .app-shell .events-grid > .event-card .event-title {
+        font-size: 1.24rem !important;
+        margin-bottom: 0.35rem !important;
+    }
+
+    .app-shell .events-grid > .event-card .event-desc {
+        display: block !important;
+        font-size: 0.8rem !important;
+        line-height: 1.48 !important;
+        margin: 0 0 0.7rem !important;
+        -webkit-line-clamp: 2;
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .app-shell .events-grid > .event-card .event-tags {
+        display: flex !important;
+        margin-bottom: 0.85rem !important;
+    }
+
+    .app-shell .events-grid > .event-card .event-tags span {
+        font-size: 0.68rem !important;
+        padding: 0.2rem 0.5rem !important;
+    }
+
+    .app-shell .events-grid > .event-card .event-card-cta {
+        width: 100%;
+        justify-content: center;
+        padding: 0.68rem 1rem !important;
+        font-size: 0.8rem !important;
     }
 }
 
