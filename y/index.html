@@ -53,7 +53,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="assets/core/portal-login.css?v=4">
+  <link rel="stylesheet" href="assets/core/portal-login.css?v=5">
   <title>Pazhassiraja College Fine Arts | PRC Union</title>
   <style>
     * {
@@ -4035,6 +4035,13 @@
       overflow: hidden;
     }
 
+    @media (min-width: 901px) {
+      #leaderboard-panel {
+        height: auto;
+        max-height: min(720px, 100%);
+      }
+    }
+
     .portal-leaderboard-panel-header {
       padding: 2rem 2.25rem 0.75rem;
     }
@@ -4741,6 +4748,9 @@
           <span class="section-eyebrow">Department Desk</span>
           <h2 class="section-title">Secretary Hub</h2>
           <p class="section-subtitle">Manage your department's registration link.</p>
+          <button type="button" class="section-tour-btn" id="secretary-tour-btn">
+            <i class="fas fa-compass"></i> Take Tour
+          </button>
         </div>
 
         <!-- Permanent Link Content -->
@@ -4867,7 +4877,7 @@
               Total: <span id="count-filtered-total">0</span>
             </div>
           </div>
-          <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+          <div id="my-regs-actions" style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
             <button id="download-pdf-btn" onclick="openPDFPreview()"
               style="background: #0f172a; color: #ffffff; border: none; padding: 0.5rem 1.25rem; border-radius: 2rem; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease; box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.28);">
               <i class="fas fa-file-pdf"></i> Download PDF
@@ -4875,6 +4885,9 @@
             <button id="results-summary-btn" onclick="showResultsSummary()"
               style="background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; padding: 0.5rem 1.25rem; border-radius: 2rem; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);">
               <i class="fas fa-trophy"></i> Results
+            </button>
+            <button type="button" class="section-tour-btn" id="registrations-tour-btn">
+              <i class="fas fa-compass"></i> Take Tour
             </button>
           </div>
         </div>
@@ -6574,6 +6587,11 @@
         target.classList.remove('hidden');
         if (id === 'about') target.classList.add('expanded');
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (id === 'my-registrations') {
+          window.setTimeout(() => window.maybeAutoStartSectionTour?.('registrations'), 650);
+        } else if (id === 'secretary-hub') {
+          window.setTimeout(() => window.maybeAutoStartSectionTour?.('secretary'), 650);
+        }
         closeDrawer();
         return true;
       };
@@ -7539,6 +7557,9 @@
               ? portalTabs
               : (tab === 'my-regs' ? myRegsSection : secretaryHub);
             if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            window.setTimeout(() => {
+              window.maybeAutoStartSectionTour?.(tab === 'my-regs' ? 'registrations' : 'secretary');
+            }, 650);
           };
 
           if (tabMyRegs) tabMyRegs.onclick = () => switchTab('my-regs');
@@ -12264,6 +12285,43 @@
       font-size: 0.9rem;
     }
 
+    .section-tour-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: #ffffff;
+      color: #17332a;
+      border: 1px solid #cbd5e1;
+      padding: 0.5rem 1.25rem;
+      border-radius: 2rem;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 160ms ease, border-color 160ms ease, transform 120ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .section-tour-btn:hover {
+      background: #f1f7f2;
+      border-color: #2c6b4c;
+      color: #17332a;
+    }
+
+    .section-tour-btn:active {
+      transform: scale(0.97);
+    }
+
+    .section-tour-btn:focus-visible {
+      outline: 2px solid #2c6b4c;
+      outline-offset: 2px;
+    }
+
+    .hub-head .section-tour-btn {
+      margin-top: 0.85rem;
+    }
+
     #dashboard-tour {
       position: fixed;
       inset: 0;
@@ -12516,8 +12574,12 @@
 
   <script>
     (function () {
-      const DONE_KEY = 'prc_dashboard_tour_v1_done';
       const MOBILE_QUERY = '(max-width: 1024px)';
+      const TOURS = {
+        dashboard: { doneKey: 'prc_dashboard_tour_v1_done' },
+        registrations: { doneKey: 'prc_registrations_tour_v1_done' },
+        secretary: { doneKey: 'prc_secretary_tour_v1_done' }
+      };
 
       let root = null;
       let backdrop = null;
@@ -12526,21 +12588,113 @@
       let steps = [];
       let index = 0;
       let active = false;
-      let pendingAuto = false;
+      let currentTour = null;
+      let pendingAuto = null;
       let scrollTimerA = null;
       let scrollTimerB = null;
       let rafPending = false;
       let lastFocused = null;
+      let targetObserver = null;
 
-      const isTourDone = () => {
-        try { return localStorage.getItem(DONE_KEY) === '1'; } catch (e) { return false; }
+      const isTourDone = (name) => {
+        const tour = TOURS[name];
+        if (!tour) return true;
+        try { return localStorage.getItem(tour.doneKey) === '1'; } catch (e) { return false; }
       };
 
       const isMobileLayout = () => {
         try { return window.matchMedia(MOBILE_QUERY).matches; } catch (e) { return window.innerWidth <= 1024; }
       };
 
-      const buildSteps = () => {
+      const isElementVisible = (el) => {
+        if (!el) return false;
+        const cs = window.getComputedStyle(el);
+        if (!cs || cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false;
+        const rect = el.getBoundingClientRect();
+        return !(rect.width < 2 && rect.height < 2);
+      };
+
+      const isTourAvailable = (name) => {
+        const main = document.getElementById('main-content');
+        if (!main || main.classList.contains('hidden')) return false;
+        if (name === 'registrations') {
+          const section = document.getElementById('my-registrations');
+          return !!section && !section.classList.contains('hidden') && isElementVisible(section);
+        }
+        if (name === 'secretary') {
+          const hub = document.getElementById('secretary-hub');
+          return !!hub && !hub.classList.contains('hidden') && isElementVisible(hub);
+        }
+        return name === 'dashboard';
+      };
+
+      const buildSteps = (name) => {
+        if (name === 'registrations') {
+          return [
+            {
+              selector: '.reg-counts',
+              icon: 'fa-chart-simple',
+              title: 'Registration summary',
+              text: 'See how many On-Stage, Off-Stage and total entries you have submitted. Tap On Stage or Off Stage to filter your list.'
+            },
+            {
+              selector: '#my-regs-actions',
+              icon: 'fa-file-pdf',
+              title: 'Download & results',
+              text: 'Use Download PDF to save a copy of your registrations, or open Results to check the latest festival standings.'
+            },
+            {
+              selector: '.reg-filter-bar',
+              icon: 'fa-filter',
+              title: 'Find an entry',
+              text: 'Filter your registrations by year, course, programme or event date to quickly find a specific entry.'
+            },
+            {
+              selectors: ['#registrations-container .registration-card', '#registrations-container'],
+              icon: 'fa-id-card',
+              title: 'Your entries',
+              text: 'Each registration appears here as a card. Use Contact Student to call or WhatsApp, and expand group entries to view members.',
+              maxHeightRatio: 0.5,
+              scrollTopGap: 100
+            }
+          ];
+        }
+
+        if (name === 'secretary') {
+          return [
+            {
+              selector: '#admin-dept-select-box',
+              icon: 'fa-user-shield',
+              title: 'Switch departments',
+              text: 'As a main admin, use this selector to switch between departments and manage each department\'s registration link.'
+            },
+            {
+              selector: '#perm-link-container .hub-dept-row',
+              icon: 'fa-signal',
+              title: 'Live link status',
+              text: 'Check which department link you are managing and whether students can currently register.'
+            },
+            {
+              selector: '#perm-link-container .hub-field',
+              icon: 'fa-link',
+              title: 'Share your department link',
+              text: 'This permanent link never changes. Copy it and share it with your department students, or open it in a new tab to test it.'
+            },
+            {
+              selector: '#sec-control-card',
+              icon: 'fa-lock',
+              title: 'Open or close registration',
+              text: 'Turn the registration link ON or OFF anytime. Closing it blocks new submissions while keeping already approved entries intact.'
+            },
+            {
+              selector: '#sec-auto-approve-card',
+              icon: 'fa-bolt',
+              title: 'Auto-approval is always on',
+              text: 'New registrations submitted through your department link are approved automatically, so there is no manual approval step.'
+            }
+          ];
+        }
+
         const list = [
           {
             selector: '#register-btn',
@@ -12588,14 +12742,15 @@
 
       const resolveTarget = (step) => {
         if (!step) return null;
-        let el = null;
-        try { el = document.querySelector(step.selector); } catch (e) { return null; }
-        if (!el) return null;
-        const cs = window.getComputedStyle(el);
-        if (!cs || cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return null;
-        const rect = el.getBoundingClientRect();
-        if (rect.width < 2 && rect.height < 2) return null;
-        return el;
+        const selectors = Array.isArray(step.selectors)
+          ? step.selectors
+          : (step.selector ? [step.selector] : []);
+        for (const selector of selectors) {
+          let el = null;
+          try { el = document.querySelector(selector); } catch (e) { continue; }
+          if (isElementVisible(el)) return el;
+        }
+        return null;
       };
 
       const ensureDom = () => {
@@ -12658,13 +12813,15 @@
 
         const raw = el.getBoundingClientRect();
         const pad = 8;
+        const maxRatio = typeof step.maxHeightRatio === 'number' ? step.maxHeightRatio : 1;
+        const visHeight = Math.min(raw.height, vh * maxRatio);
         const t = {
           top: raw.top - pad,
           left: raw.left - pad,
           right: raw.right + pad,
-          bottom: raw.bottom + pad,
+          bottom: raw.top + visHeight + pad,
           width: raw.width + pad * 2,
-          height: raw.height + pad * 2
+          height: visHeight + pad * 2
         };
 
         spot.style.display = 'block';
@@ -12719,6 +12876,37 @@
         });
       };
 
+      const isInFixedLayer = (el) => {
+        let node = el;
+        while (node && node !== document.body && node !== document.documentElement) {
+          const pos = window.getComputedStyle(node).position;
+          if (pos === 'fixed') return true;
+          node = node.parentElement;
+        }
+        return false;
+      };
+
+      const scrollStepTargetIntoView = (el, step) => {
+        if (!el || isInFixedLayer(el)) return;
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const gap = typeof step.scrollTopGap === 'number' ? step.scrollTopGap : 110;
+        if (rect.height > vh * 0.5) {
+          if (Math.abs(rect.top - gap) > 40) {
+            const targetTop = Math.max(0, window.scrollY + rect.top - gap);
+            window.scrollTo({ top: targetTop, behavior: 'smooth' });
+          }
+          return;
+        }
+        if (rect.top < 70 || rect.bottom > vh - 70) {
+          try {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+          } catch (e) {
+            el.scrollIntoView();
+          }
+        }
+      };
+
       const renderStep = (shouldScroll) => {
         const step = steps[index];
         if (!step || !root) return;
@@ -12743,15 +12931,15 @@
           : 'Next <i class="fas fa-arrow-right"></i>';
 
         const el = resolveTarget(step);
-        if (shouldScroll && el && !el.closest('.app-tabbar')) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < 70 || rect.bottom > window.innerHeight - 70) {
-            try {
-              el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
-            } catch (e) {
-              el.scrollIntoView();
-            }
-          }
+        if (shouldScroll && el) scrollStepTargetIntoView(el, step);
+
+        if (targetObserver) {
+          targetObserver.disconnect();
+          targetObserver = null;
+        }
+        if (el && typeof ResizeObserver !== 'undefined') {
+          targetObserver = new ResizeObserver(requestReposition);
+          targetObserver.observe(el);
         }
 
         reposition();
@@ -12811,14 +12999,14 @@
         }
       };
 
-      const startTour = () => {
-        if (active) return;
-        const main = document.getElementById('main-content');
-        if (!main || main.classList.contains('hidden')) return;
+      const startTour = (name) => {
+        name = TOURS[name] ? name : 'dashboard';
+        if (active || !isTourAvailable(name)) return;
 
-        const candidateSteps = buildSteps().filter((step) => !!resolveTarget(step));
+        const candidateSteps = buildSteps(name).filter((step) => !!resolveTarget(step));
         if (!candidateSteps.length) return;
 
+        currentTour = name;
         steps = candidateSteps;
         index = 0;
         ensureDom();
@@ -12847,6 +13035,10 @@
         active = false;
         clearTimeout(scrollTimerA);
         clearTimeout(scrollTimerB);
+        if (targetObserver) {
+          targetObserver.disconnect();
+          targetObserver = null;
+        }
 
         window.removeEventListener('keydown', onKeyDown, true);
         window.removeEventListener('resize', requestReposition);
@@ -12857,9 +13049,10 @@
           root.classList.remove('is-active');
           root.setAttribute('aria-hidden', 'true');
         }
-        if (markDone) {
-          try { localStorage.setItem(DONE_KEY, '1'); } catch (e) { /* ignore */ }
+        if (markDone && currentTour && TOURS[currentTour]) {
+          try { localStorage.setItem(TOURS[currentTour].doneKey, '1'); } catch (e) { /* ignore */ }
         }
+        currentTour = null;
         if (lastFocused && document.contains(lastFocused) && !lastFocused.closest('.mobile-nav') &&
           typeof lastFocused.focus === 'function') {
           try { lastFocused.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
@@ -12867,34 +13060,40 @@
         lastFocused = null;
       };
 
-      window.startDashboardTour = () => startTour();
+      const maybeAutoStartTour = (name) => {
+        if (!TOURS[name]) return;
+        if (active || isTourDone(name) || !isTourAvailable(name)) return;
+        const guide = document.getElementById('reg-guide-modal');
+        if (guide && guide.classList.contains('active')) {
+          pendingAuto = name;
+          return;
+        }
+        startTour(name);
+      };
+
+      window.startDashboardTour = () => startTour('dashboard');
+      window.startSectionTour = (name) => startTour(name);
+      window.maybeAutoStartSectionTour = (name) => maybeAutoStartTour(name);
       window.endDashboardTour = () => finish(false);
+      window.maybeAutoStartDashboardTour = () => maybeAutoStartTour('dashboard');
 
       window.onRegGuideClosed = () => {
-        if (!pendingAuto) return;
-        pendingAuto = false;
+        const pendingName = pendingAuto;
+        if (!pendingName) return;
+        pendingAuto = null;
         window.setTimeout(() => {
-          if (active || isTourDone()) return;
-          startTour();
+          if (active || isTourDone(pendingName) || !isTourAvailable(pendingName)) return;
+          startTour(pendingName);
         }, 420);
       };
 
-      window.maybeAutoStartDashboardTour = () => {
-        if (active || isTourDone()) return;
-        const main = document.getElementById('main-content');
-        if (!main || main.classList.contains('hidden')) return;
-        const guide = document.getElementById('reg-guide-modal');
-        if (guide && guide.classList.contains('active')) {
-          pendingAuto = true;
-          return;
-        }
-        startTour();
+      const bindTourButton = (id, name) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.addEventListener('click', () => startTour(name));
       };
-
-      const sidebarBtn = document.getElementById('sidebar-tour-btn');
-      if (sidebarBtn) {
-        sidebarBtn.addEventListener('click', () => startTour());
-      }
+      bindTourButton('sidebar-tour-btn', 'dashboard');
+      bindTourButton('registrations-tour-btn', 'registrations');
+      bindTourButton('secretary-tour-btn', 'secretary');
 
       const mobileBtn = document.getElementById('mobile-tour-btn');
       if (mobileBtn) {
@@ -12907,9 +13106,33 @@
           if (overlay) overlay.classList.remove('active');
           if (hamburger) hamburger.classList.remove('active');
           document.body.style.overflow = '';
-          window.setTimeout(() => startTour(), 340);
+          window.setTimeout(() => startTour('dashboard'), 340);
         });
       }
+
+      // First time the Registrations or Secretary Hub view is opened, start its tour.
+      const tabMyRegs = document.getElementById('tab-my-regs');
+      if (tabMyRegs) {
+        tabMyRegs.addEventListener('click', () => {
+          window.setTimeout(() => maybeAutoStartTour('registrations'), 550);
+        });
+      }
+      const tabSecretaryHub = document.getElementById('tab-secretary-hub');
+      if (tabSecretaryHub) {
+        tabSecretaryHub.addEventListener('click', () => {
+          window.setTimeout(() => maybeAutoStartTour('secretary'), 550);
+        });
+      }
+      document.addEventListener('click', (e) => {
+        const target = e.target;
+        if (!target || typeof target.closest !== 'function') return;
+        if (target.closest('a[href="#my-registrations"], [data-pane="My Registrations"]')) {
+          window.setTimeout(() => maybeAutoStartTour('registrations'), 700);
+        }
+        if (target.closest('a[href="#secretary-hub"], [data-pane="Secretary Hub"]')) {
+          window.setTimeout(() => maybeAutoStartTour('secretary'), 700);
+        }
+      }, true);
     })();
   </script>
 </body>
