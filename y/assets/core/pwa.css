@@ -255,7 +255,7 @@
   }
 }
 
-/* Installed-app launch splash ? dark Arts OS splash with animated logo system */
+/* Installed-app launch splash ? light Arts OS welcome matching the sign-in backdrop */
 html.pwa-splashing,
 html.pwa-splashing body {
   overflow: hidden !important;
@@ -269,164 +269,183 @@ html.pwa-splashing body {
   align-items: center;
   justify-content: center;
   padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
-  background-color: #0b091a;
+  background-color: #fbf7ef;
   background-image:
-    radial-gradient(55vw 55vw at -10% -10%, rgba(180, 83, 9, 0.22), transparent 70%),
-    radial-gradient(55vw 55vw at 110% 110%, rgba(217, 119, 6, 0.16), transparent 70%);
-  color: #ffffff;
+    radial-gradient(820px 600px at 6% 6%, rgba(217, 119, 6, 0.16), transparent 62%),
+    radial-gradient(780px 580px at 96% 96%, rgba(23, 51, 42, 0.1), transparent 62%),
+    linear-gradient(135deg, #fbf7ef 0%, #f3ecdf 50%, #ebe3d3 100%);
+  color: #0f172a;
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow: hidden;
   opacity: 1;
   transform: scale(1);
   visibility: visible;
   transition:
-    opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-    visibility 0.7s ease;
+    opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.65s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.65s ease;
   will-change: opacity, transform;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
 
-/* Smooth zoom-through crossfade into the login screen underneath */
+.pwa-splash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent 25%, #000 100%);
+  mask-image: radial-gradient(ellipse at center, transparent 25%, #000 100%);
+}
+
+/* Smooth crossfade into the light login screen underneath */
 .pwa-splash.pwa-splash--hide {
   opacity: 0;
-  transform: scale(1.055);
+  transform: scale(1.02);
   visibility: hidden;
   pointer-events: none;
 }
 
 .pwa-splash-content {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
+  max-width: 460px;
   text-align: center;
   animation: pwaSplashIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .pwa-splash--hide .pwa-splash-content {
-  transform: scale(1.07);
-}
-
-/* Partner logo orbit around the college crest */
-.pwa-splash-system {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 192px;
-  height: 192px;
-  margin-bottom: 20px;
-}
-
-.pwa-splash-ring {
-  position: absolute;
-  inset: 24px;
-  border-radius: 50%;
-  border: 1px dashed rgba(255, 255, 255, 0.14);
-  animation: pwaSpin 26s linear infinite;
+  transform: translateY(-8px);
 }
 
 .pwa-splash-crest {
   display: block;
   width: auto;
-  height: 96px;
+  height: 112px;
   object-fit: contain;
-  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55));
-  animation: pwaCrestIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards;
-}
-
-.pwa-splash-orbit {
-  position: absolute;
-  inset: 0;
-  animation: pwaSpin 11s linear infinite;
-}
-
-.pwa-splash-orbit-item {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 42px;
-  height: 42px;
-  margin: -21px;
-}
-
-.pwa-splash-orbit-item--jy {
-  transform: translate(72px, 0);
-}
-
-.pwa-splash-orbit-item--tech {
-  transform: translate(-72px, 0);
-}
-
-.pwa-splash-orbit-upright {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  animation: pwaSpinReverse 11s linear infinite;
-}
-
-.pwa-splash-sat {
-  display: block;
-  animation: pwaSatIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.28s backwards;
-}
-
-.pwa-splash-sat--jy {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-}
-
-.pwa-splash-sat--tech {
-  --sat-op: 0.86;
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
+  filter: drop-shadow(0 14px 24px rgba(15, 23, 42, 0.16));
+  animation: pwaCrestIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.04s backwards;
 }
 
 .pwa-splash-title {
-  margin-top: 0;
+  margin-top: 18px;
   font-family: Outfit, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 1.65rem;
+  font-size: 2.15rem;
   font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: #ffffff;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #0f172a;
 }
 
 .pwa-splash-sub {
-  margin-top: 6px;
-  font-size: 0.82rem;
+  margin-top: 8px;
+  font-size: 0.9rem;
   font-weight: 500;
-  line-height: 1.4;
-  color: #94a3b8;
+  line-height: 1.5;
+  color: #64748b;
 }
 
 .pwa-splash-bar {
-  width: 120px;
-  height: 2px;
+  width: 160px;
+  height: 4px;
   margin-top: 28px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: #e7dfd0;
   overflow: hidden;
 }
 
 .pwa-splash-bar span {
   display: block;
-  width: 42%;
+  width: 38%;
   height: 100%;
   border-radius: inherit;
-  background: #fbbf24;
+  background: linear-gradient(90deg, #b45309, #f59e0b);
   animation: pwaSplashLoad 1.4s ease-in-out infinite;
+}
+
+.pwa-splash-partners {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: 100%;
+  margin-top: 34px;
+  padding: 12px 16px;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.64);
+  box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.25);
+  box-sizing: border-box;
+  animation: pwaPartnerIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s backwards;
+}
+
+.pwa-splash-partner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pwa-splash-partner-logo {
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.pwa-splash-partner-logo--jy {
+  width: 28px;
+  height: 28px;
+  animation: pwaPartnerPulse 2.4s ease-in-out 0.85s infinite;
+}
+
+.pwa-splash-partner-logo--tech {
+  width: 22px;
+  height: 22px;
+  animation: pwaPartnerPulse 2.4s ease-in-out 1s infinite;
+}
+
+.pwa-splash-partner-divider {
+  flex-shrink: 0;
+  width: 1px;
+  height: 28px;
+  background: #e2d9c9;
+}
+
+.pwa-splash-partner-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  text-align: left;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.pwa-splash-partner-text small {
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.pwa-splash-partner-text strong {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  color: #1f2937;
 }
 
 .pwa-splash-footer {
   position: absolute;
+  z-index: 1;
   left: 50%;
   bottom: max(24px, env(safe-area-inset-bottom));
   transform: translateX(-50%);
@@ -435,7 +454,7 @@ html.pwa-splashing body {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: rgba(203, 213, 225, 0.45);
+  color: rgba(100, 116, 139, 0.7);
 }
 
 @keyframes pwaSplashIn {
@@ -453,7 +472,7 @@ html.pwa-splashing body {
 @keyframes pwaCrestIn {
   from {
     opacity: 0;
-    transform: scale(0.86);
+    transform: scale(0.92);
   }
 
   to {
@@ -462,27 +481,26 @@ html.pwa-splashing body {
   }
 }
 
-@keyframes pwaSatIn {
+@keyframes pwaPartnerIn {
   from {
     opacity: 0;
-    transform: scale(0.5);
+    transform: translateY(8px);
   }
 
   to {
-    opacity: var(--sat-op, 1);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pwaPartnerPulse {
+  0%,
+  100% {
     transform: scale(1);
   }
-}
 
-@keyframes pwaSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes pwaSpinReverse {
-  to {
-    transform: rotate(-360deg);
+  50% {
+    transform: scale(1.06);
   }
 }
 
@@ -492,35 +510,73 @@ html.pwa-splashing body {
   }
 
   100% {
-    transform: translateX(260%);
+    transform: translateX(265%);
+  }
+}
+
+@media (min-width: 901px) {
+  .pwa-splash-crest {
+    height: 124px;
+  }
+
+  .pwa-splash-title {
+    font-size: 2.45rem;
+  }
+
+  .pwa-splash-partners {
+    margin-top: 40px;
+    padding: 13px 20px;
+    gap: 18px;
   }
 }
 
 @media (max-width: 520px) {
-  .pwa-splash-system {
-    width: 176px;
-    height: 176px;
-    margin-bottom: 16px;
-  }
-
-  .pwa-splash-ring {
-    inset: 22px;
-  }
-
   .pwa-splash-crest {
-    height: 88px;
-  }
-
-  .pwa-splash-orbit-item--jy {
-    transform: translate(66px, 0);
-  }
-
-  .pwa-splash-orbit-item--tech {
-    transform: translate(-66px, 0);
+    height: 100px;
   }
 
   .pwa-splash-title {
-    font-size: 1.55rem;
+    font-size: 1.95rem;
+  }
+
+  .pwa-splash-sub {
+    font-size: 0.84rem;
+  }
+
+  .pwa-splash-bar {
+    width: 140px;
+    margin-top: 24px;
+  }
+
+  .pwa-splash-partners {
+    margin-top: 28px;
+    gap: 12px;
+    padding: 11px 14px;
+  }
+}
+
+@media (max-width: 350px) {
+  .pwa-splash-partners {
+    gap: 9px;
+    padding: 10px 11px;
+  }
+
+  .pwa-splash-partner {
+    gap: 6px;
+  }
+
+  .pwa-splash-partner-logo--jy {
+    width: 24px;
+    height: 24px;
+  }
+
+  .pwa-splash-partner-logo--tech {
+    width: 19px;
+    height: 19px;
+  }
+
+  .pwa-splash-partner-text strong {
+    font-size: 0.68rem;
   }
 }
 
@@ -542,21 +598,16 @@ html.pwa-splashing body {
   }
 
   .pwa-splash-content,
-  .pwa-splash-ring,
   .pwa-splash-crest,
-  .pwa-splash-orbit,
-  .pwa-splash-orbit-upright,
-  .pwa-splash-sat {
+  .pwa-splash-partners,
+  .pwa-splash-partner-logo--jy,
+  .pwa-splash-partner-logo--tech {
     animation: none;
-  }
-
-  .pwa-splash-sat--tech {
-    opacity: 0.86;
   }
 
   .pwa-splash-bar span {
     animation: none;
     width: 100%;
-    background: #fbbf24;
+    background: #d97706;
   }
 }

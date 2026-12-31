@@ -70,25 +70,21 @@
     splash.setAttribute("aria-label", "Opening PRC Arts");
     splash.innerHTML =
       '<div class="pwa-splash-content">' +
-      '<div class="pwa-splash-system">' +
-      '<span class="pwa-splash-ring" aria-hidden="true"></span>' +
       '<img class="pwa-splash-crest" src="/assets/Pazhassiraja_College_Pulpally_Logo.png" alt="">' +
-      '<div class="pwa-splash-orbit" aria-hidden="true">' +
-      '<div class="pwa-splash-orbit-item pwa-splash-orbit-item--jy">' +
-      '<div class="pwa-splash-orbit-upright">' +
-      '<img class="pwa-splash-sat pwa-splash-sat--jy" src="/assets/JY%20Logos/yellow.png" alt="">' +
-      "</div>" +
-      "</div>" +
-      '<div class="pwa-splash-orbit-item pwa-splash-orbit-item--tech">' +
-      '<div class="pwa-splash-orbit-upright">' +
-      '<img class="pwa-splash-sat pwa-splash-sat--tech" src="/assets/techsiah-icon-mark.png" alt="">' +
-      "</div>" +
-      "</div>" +
-      "</div>" +
-      "</div>" +
       '<div class="pwa-splash-title">PRC Arts</div>' +
       '<div class="pwa-splash-sub">Pazhassiraja College Pulpally</div>' +
       '<div class="pwa-splash-bar" aria-hidden="true"><span></span></div>' +
+      '<div class="pwa-splash-partners">' +
+      '<div class="pwa-splash-partner">' +
+      '<img class="pwa-splash-partner-logo pwa-splash-partner-logo--jy" src="/assets/JY%20Logos/yellow.png" alt="">' +
+      '<span class="pwa-splash-partner-text"><small>Managed by</small><strong>Jesus Youth PRC</strong></span>' +
+      "</div>" +
+      '<span class="pwa-splash-partner-divider" aria-hidden="true"></span>' +
+      '<div class="pwa-splash-partner">' +
+      '<img class="pwa-splash-partner-logo pwa-splash-partner-logo--tech" src="/assets/techsiah-icon-mark.png" alt="">' +
+      '<span class="pwa-splash-partner-text"><small>Powered by</small><strong>Techsiah</strong></span>' +
+      "</div>" +
+      "</div>" +
       "</div>" +
       '<div class="pwa-splash-footer">College Union PRC</div>';
     return splash;
