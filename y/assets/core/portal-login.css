@@ -624,6 +624,9 @@
 }
 
 .portal-auth-footer-note {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     margin-top: auto;
     padding-top: 2rem;
     font-size: 0.8rem;
@@ -636,36 +639,102 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
-    margin-bottom: 0.8rem;
-    font-size: 0.72rem;
-    line-height: 1.2;
-    white-space: nowrap;
-}
-
-.portal-managed-label {
-    color: #94a3b8;
-    letter-spacing: 0.02em;
+    gap: 0.55rem;
+    margin-bottom: 0.75rem;
 }
 
 .portal-managed-logo {
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
     object-fit: contain;
     flex-shrink: 0;
 }
 
+.portal-managed-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    text-align: left;
+    line-height: 1.25;
+}
+
+.portal-managed-label {
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
 .portal-managed-name {
-    color: #334155;
+    color: #1f2937;
+    font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.005em;
 }
 
+.portal-powered-by {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    font-size: 0.68rem;
+    color: #94a3b8;
+    line-height: 1;
+}
+
+.portal-powered-label {
+    letter-spacing: 0.02em;
+}
+
+/* Match Techsiah credit to the warm, understated managed-by row */
+.portal-auth-footer-note .techsiah-brand-link {
+    gap: 0;
+    color: #94a3b8;
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+}
+
+.portal-auth-footer-note .techsiah-brand-link:hover {
+    color: #334155;
+    transform: none;
+}
+
+.portal-auth-footer-note .techsiah-brand-badge {
+    gap: 0.3rem;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #475569;
+    font-family: 'Inter', inherit;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+}
+
+.portal-auth-footer-note .techsiah-brand-link:hover .techsiah-brand-badge {
+    background: transparent;
+    border-color: transparent;
+    color: #17332a;
+    box-shadow: none;
+}
+
+.portal-auth-footer-note .techsiah-logo-mark {
+    width: 16px;
+    height: 16px;
+}
+
 @media (max-width: 400px) {
     .portal-managed-by {
-        white-space: normal;
-        flex-wrap: wrap;
-        gap: 0.3rem 0.4rem;
+        gap: 0.45rem;
+    }
+
+    .portal-managed-logo {
+        width: 22px;
+        height: 22px;
     }
 }
 

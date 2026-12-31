@@ -53,7 +53,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="assets/core/portal-login.css?v=10">
+  <link rel="stylesheet" href="assets/core/portal-login.css?v=12">
   <title>Pazhassiraja College Fine Arts | PRC Union</title>
   <style>
     * {
@@ -4438,23 +4438,18 @@
 
         <div class="portal-auth-footer-note">
           <div class="portal-managed-by">
-            <span class="portal-managed-label">Managed by</span>
             <img src="assets/JY%20Logos/yellow.png" alt="Jesus Youth Logo" class="portal-managed-logo">
-            <span class="portal-managed-name">Jesus Youth Pazhassiraja College</span>
+            <span class="portal-managed-text">
+              <span class="portal-managed-label">Managed by</span>
+              <span class="portal-managed-name">Jesus Youth Pazhassiraja College</span>
+            </span>
           </div>
-          <div style="display: flex; justify-content: center;">
+          <div class="portal-powered-by">
+            <span class="portal-powered-label">Powered by</span>
             <a href="https://techsiah.web.app/" target="_blank" rel="noopener noreferrer" class="techsiah-brand-link"
               aria-label="Powered by Techsiah">
-              <span>Powered by</span>
               <span class="techsiah-brand-badge">
-                <svg class="techsiah-logo-mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-                  <g fill="currentColor">
-                    <path
-                      d="M 12 28 C 12 22 17 18 24 18 L 48 18 C 55 18 60 21 64 26 C 54 34 46 48 44 65 L 44 76 C 44 83 39 88 32 88 C 24 88 20 82 20 72 L 20 38 L 16 38 C 13 38 12 34 12 28 Z" />
-                    <path
-                      d="M 52 46 C 60 36 74 30 84 32 C 86 44 82 62 76 74 C 70 86 60 90 52 90 C 50 82 50 62 52 46 Z" />
-                  </g>
-                </svg>
+                <img src="assets/techsiah-icon-mark.png" alt="" class="techsiah-logo-mark" aria-hidden="true">
                 <strong>Techsiah</strong>
               </span>
             </a>
@@ -5047,13 +5042,7 @@
           class="footer-dev-tag techsiah-brand-link" aria-label="Designed and built by Techsiah">
           <span>Designed &amp; built by</span>
           <span class="techsiah-brand-badge">
-            <svg class="techsiah-logo-mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-              <g fill="currentColor">
-                <path
-                  d="M 12 28 C 12 22 17 18 24 18 L 48 18 C 55 18 60 21 64 26 C 54 34 46 48 44 65 L 44 76 C 44 83 39 88 32 88 C 24 88 20 82 20 72 L 20 38 L 16 38 C 13 38 12 34 12 28 Z" />
-                <path d="M 52 46 C 60 36 74 30 84 32 C 86 44 82 62 76 74 C 70 86 60 90 52 90 C 50 82 50 62 52 46 Z" />
-              </g>
-            </svg>
+            <img src="assets/techsiah-icon-mark.png" alt="" class="techsiah-logo-mark" aria-hidden="true">
             <strong>Techsiah</strong>
           </span>
         </a>
@@ -12215,10 +12204,11 @@
     }
 
     .techsiah-logo-mark {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       flex-shrink: 0;
-      color: #17332a;
+      object-fit: contain;
+      display: block;
     }
 
     @media (max-width: 768px) {
