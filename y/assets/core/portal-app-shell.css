@@ -793,6 +793,17 @@ html body:has(#main-content:not(.hidden)) {
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
 }
 
+/* Small "Start here" cue: one obvious first step, fewer choices to weigh. */
+.app-tile--register .app-tile-tag {
+    display: inline-block;
+    margin-bottom: 0.12rem;
+    font-size: 0.58rem;
+    font-weight: 750;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+}
+
 .app-tile--register .app-tile-label {
     color: #ffffff;
     font-size: 0.98rem;
@@ -842,6 +853,10 @@ html body:has(#main-content:not(.hidden)) {
     background: #e3ece5 !important;
     color: #61776b !important;
     box-shadow: inset 0 0 0 1px #d3e0d6 !important;
+}
+
+#hero #register-btn.app-tile.closed-btn .app-tile-tag {
+    color: #6f8176 !important;
 }
 
 #hero #register-btn.app-tile.closed-btn .app-tile-label {
@@ -1167,71 +1182,18 @@ html body:has(#main-content:not(.hidden)) {
         font-size: 0.66rem;
     }
 
-    .home-grid {
+    /* Phone home: an app-launcher grid. Register banner on top, then a
+       2-column grid of square app tiles: My Registrations, Events,
+       Leaderboard, About. Secretary Hub, when visible, is one wide card. */
+    #hero .home-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.68rem;
-    }
-
-    /* On phones the two daily tiles come first as compact cards.
-       Events and Leaderboard take the full-width row holder instead. */
-    #hero .home-grid > .app-tile--regs { order: 1; }
-    #hero .home-grid > .app-tile--hub { order: 2; }
-    #hero .home-grid > .app-tile--events { order: 3; }
-    #hero .home-grid > .app-tile--trophy { order: 4; }
-    #hero .home-grid > .app-tile--about { order: 5; }
-
-    /* Secretary Hub keeps the card design on phones and sits beside
-       My Registrations in the same row. */
-    #hero .home-grid > .app-tile--hub.app-tile--row {
-        grid-column: auto;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.55rem;
-        min-height: 96px;
-        padding: 0.8rem 0.85rem;
-    }
-
-    #hero .home-grid > .app-tile--hub.app-tile--row::before {
-        display: block;
-    }
-
-    #hero .home-grid > .app-tile--hub.app-tile--row::after {
-        display: none;
-    }
-
-    /* Events and Leaderboard use the full-width row holder on phones. */
-    #hero .home-grid > .app-tile--events,
-    #hero .home-grid > .app-tile--trophy {
-        grid-column: 1 / -1;
-        flex-direction: row;
-        align-items: center;
-        gap: 0.85rem;
-        min-height: 0;
-        padding: 0.74rem 0.95rem;
-    }
-
-    #hero .home-grid > .app-tile--events::before,
-    #hero .home-grid > .app-tile--trophy::before {
-        display: none;
-    }
-
-    #hero .home-grid > .app-tile--events::after,
-    #hero .home-grid > .app-tile--trophy::after {
-        content: "";
-        width: 0.42rem;
-        height: 0.42rem;
-        margin-left: auto;
-        margin-right: 0.25rem;
-        border-top: 2px solid var(--tile-c);
-        border-right: 2px solid var(--tile-c);
-        transform: rotate(45deg);
-        opacity: 0.7;
+        gap: 0.65rem;
     }
 
     .app-tile {
         min-height: 96px;
         padding: 0.8rem 0.85rem;
-        border-radius: 14px;
+        border-radius: 20px;
         gap: 0.55rem;
     }
 
@@ -1241,9 +1203,71 @@ html body:has(#main-content:not(.hidden)) {
         border-radius: 10px;
     }
 
+    #hero .home-grid > .app-tile--regs,
+    #hero .home-grid > .app-tile--events,
+    #hero .home-grid > .app-tile--trophy,
+    #hero .home-grid > .app-tile--about {
+        grid-column: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.9rem;
+        min-height: 114px;
+        padding: 1rem 0.95rem 0.95rem;
+        border-radius: 22px;
+        border: 1px solid #e6eee6;
+        background: linear-gradient(160deg, #ffffff 45%, var(--tile-soft) 170%);
+        box-shadow: 0 12px 24px -24px rgba(28, 56, 42, 0.45);
+    }
+
+    #hero .home-grid > .app-tile--regs::before,
+    #hero .home-grid > .app-tile--events::before,
+    #hero .home-grid > .app-tile--trophy::before,
+    #hero .home-grid > .app-tile--about::before,
+    #hero .home-grid > .app-tile--regs::after,
+    #hero .home-grid > .app-tile--events::after,
+    #hero .home-grid > .app-tile--trophy::after,
+    #hero .home-grid > .app-tile--about::after {
+        display: none;
+    }
+
+    #hero .home-grid > .app-tile--regs .app-tile-icon,
+    #hero .home-grid > .app-tile--events .app-tile-icon,
+    #hero .home-grid > .app-tile--trophy .app-tile-icon,
+    #hero .home-grid > .app-tile--about .app-tile-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        font-size: 1.04rem;
+    }
+
+    #hero .home-grid > .app-tile--regs .app-tile-label,
+    #hero .home-grid > .app-tile--events .app-tile-label,
+    #hero .home-grid > .app-tile--trophy .app-tile-label,
+    #hero .home-grid > .app-tile--about .app-tile-label {
+        font-size: 0.93rem;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+    }
+
+    /* Phone tiles stay quiet: the label says enough. */
+    #hero .home-grid > .app-tile--regs .app-tile-meta,
+    #hero .home-grid > .app-tile--events .app-tile-meta,
+    #hero .home-grid > .app-tile--trophy .app-tile-meta,
+    #hero .home-grid > .app-tile--about .app-tile-meta {
+        display: none;
+    }
+
+    #hero .home-grid > .app-tile--regs { order: 1; }
+    #hero .home-grid > .app-tile--events { order: 2; }
+    #hero .home-grid > .app-tile--trophy { order: 3; }
+    #hero .home-grid > .app-tile--about { order: 4; }
+    #hero .home-grid > .app-tile--hub { order: 5; }
+
     .app-tile--register {
-        min-height: 72px;
+        min-height: 68px;
         padding: 0.82rem 0.9rem;
+        border-radius: 22px;
     }
 
     .app-tile--register .app-tile-icon {
@@ -1251,13 +1275,41 @@ html body:has(#main-content:not(.hidden)) {
         height: 40px;
     }
 
-    #hero .home-grid > .app-tile--row {
-        padding: 0.68rem 0.9rem;
+    /* Secretary Hub: one wide card at the end of the grid when visible. */
+    #hero .home-grid > .app-tile--hub.app-tile--row {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.85rem;
+        min-height: 0;
+        padding: 0.85rem 0.95rem;
+        border-radius: 22px;
     }
 
-    #hero .home-grid > .app-tile--row .app-tile-icon {
-        width: 36px;
-        height: 36px;
+    #hero .home-grid > .app-tile--hub.app-tile--row::before {
+        display: none;
+    }
+
+    #hero .home-grid > .app-tile--hub.app-tile--row::after {
+        display: block;
+    }
+
+    #hero .home-grid > .app-tile--hub.app-tile--row .app-tile-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+    }
+
+    #hero .home-grid > .app-tile--hub.app-tile--row .app-tile-meta {
+        display: block;
+    }
+
+    #hero .home-grid > .app-tile--regs:active,
+    #hero .home-grid > .app-tile--events:active,
+    #hero .home-grid > .app-tile--trophy:active,
+    #hero .home-grid > .app-tile--hub:active,
+    #hero .home-grid > .app-tile--about:active {
+        background: #f2f7f2;
     }
 
     /* Tactile press feedback across the chrome */
@@ -1592,10 +1644,16 @@ html body:has(#main-content:not(.hidden)) {
 }
 
 .hub-head {
-    margin: 0 0 1.15rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 720px;
+    margin: 0 auto 1.5rem;
+    text-align: center;
 }
 
 .hub-head .section-eyebrow {
+    justify-content: center;
     color: var(--c-hub);
 }
 
@@ -1604,7 +1662,17 @@ html body:has(#main-content:not(.hidden)) {
 }
 
 .hub-head .section-title {
-    margin: 0.35rem 0 0;
+    margin: 0.45rem 0 0;
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.hub-head .section-subtitle {
+    margin: 0.45rem 0 0;
+    max-width: 52ch;
+    font-size: 1rem;
+    line-height: 1.6;
 }
 
 /* Main terrace card: white with a soft mist-blue wash and a top marker */
@@ -2113,6 +2181,12 @@ html body:has(#main-content:not(.hidden)) {
 }
 
 /* Phone: stack the actions so nothing squeezes inside the panel */
+@media (max-width: 768px) {
+    .hub-head .section-title {
+        font-size: 2rem;
+    }
+}
+
 @media (max-width: 640px) {
     .hub-panel {
         padding: 1.2rem 1.05rem 1.1rem;
@@ -2140,3 +2214,293 @@ html body:has(#main-content:not(.hidden)) {
         font-size: 1.18rem;
     }
 }
+
+/* --------------------------------------------------------------------------
+   Events list popup — opens from the Events tile, sidebar item and bottom tab.
+   Shows every festival item grouped by On Stage / Off Stage.
+   -------------------------------------------------------------------------- */
+.ev-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    background: rgba(15, 30, 24, 0.5);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.ev-modal.is-open {
+    display: flex;
+}
+
+.ev-sheet {
+    width: 100%;
+    max-width: 520px;
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 26px;
+    box-shadow: 0 30px 70px -25px rgba(15, 40, 28, 0.55);
+    animation: evPop 220ms ease-out;
+    outline: none;
+}
+
+@keyframes evPop {
+    from { opacity: 0; transform: translateY(16px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+
+.ev-head {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.15rem 1.15rem 0.85rem;
+}
+
+.ev-head-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #f1e9fb;
+    color: #7c4dbd;
+    box-shadow: inset 0 0 0 1px #e4d6f5;
+    font-size: 1.05rem;
+}
+
+.ev-head-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.ev-head-text h2 {
+    margin: 0;
+    font-family: var(--font-heading, inherit);
+    font-size: 1.25rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    color: #17332a;
+}
+
+.ev-head-text p {
+    margin: 0.15rem 0 0;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: #61776b;
+}
+
+.ev-close {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid #e6eee6;
+    background: #f6faf6;
+    color: #41564a;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.ev-tabs {
+    display: flex;
+    gap: 0.35rem;
+    margin: 0 1.15rem 0.35rem;
+    padding: 0.28rem;
+    border-radius: 14px;
+    background: #f3f8f3;
+}
+
+.ev-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.5rem;
+    border: none;
+    border-radius: 11px;
+    background: transparent;
+    font-family: var(--font-body, inherit);
+    font-size: 0.8rem;
+    font-weight: 650;
+    color: #5d7266;
+    cursor: pointer;
+    transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ev-tab.is-active {
+    background: #ffffff;
+    color: #1e6b4a;
+    box-shadow: 0 4px 12px -8px rgba(28, 56, 42, 0.5);
+}
+
+.ev-list {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.25rem 1.15rem 1.15rem;
+}
+
+.ev-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.72rem 0.1rem;
+    border-bottom: 1px solid #eef3ee;
+}
+
+.ev-item:last-child {
+    border-bottom: none;
+}
+
+.ev-num {
+    width: 1.6rem;
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #9aa9a0;
+    font-variant-numeric: tabular-nums;
+}
+
+.ev-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #17332a;
+}
+
+.ev-tag {
+    flex-shrink: 0;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    background: #f1e9fb;
+    color: #7c4dbd;
+    font-size: 0.6rem;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.ev-date {
+    flex-shrink: 0;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    background: #f3f8f3;
+    color: #61776b;
+    font-size: 0.66rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ev-empty {
+    padding: 2rem 1rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #61776b;
+}
+
+/* Phone: the popup slides up from the bottom as a sheet */
+@media (max-width: 640px) {
+    .ev-modal {
+        padding: 0;
+        align-items: flex-end;
+    }
+
+    .ev-sheet {
+        max-width: none;
+        max-height: 88vh;
+        border-radius: 26px 26px 0 0;
+        padding-bottom: env(safe-area-inset-bottom);
+        animation: evSheet 240ms ease-out;
+    }
+
+    .ev-head {
+        padding-top: 1rem;
+    }
+}
+
+@keyframes evSheet {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Phone: "Choose your stage" section — tidy heading rhythm and clean cards.
+   The tag strip and long copy fought for space, so the cards now show a
+   short 3-line summary and one clear pill button each.
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .app-shell #events.events-section-heading {
+        margin: 2rem 0 0.9rem;
+        gap: 0.3rem;
+    }
+
+    .app-shell #events .section-eyebrow {
+        font-size: 0.64rem;
+    }
+
+    .app-shell #events .section-title {
+        font-size: 1.32rem;
+        line-height: 1.2;
+    }
+
+    .app-shell #events .section-subtitle {
+        margin-top: 0.4rem;
+        font-size: 0.84rem;
+        line-height: 1.55;
+        max-width: 36ch;
+    }
+
+    .app-shell .event-card {
+        padding: 1.05rem 1.05rem 1rem !important;
+        border-radius: 20px !important;
+    }
+
+    .app-shell .event-card-top {
+        margin-bottom: 0.6rem;
+        align-items: center;
+    }
+
+    .app-shell .event-title {
+        font-size: 1.25rem !important;
+        margin: 0 0 0.35rem !important;
+    }
+
+    .app-shell .event-desc {
+        -webkit-line-clamp: 3;
+        font-size: 0.8rem !important;
+        line-height: 1.5 !important;
+        margin: 0 0 0.85rem !important;
+    }
+
+    /* Tags caused a sideways-scrolling strip; the summary already lists them. */
+    .app-shell .event-tags {
+        display: none !important;
+    }
+
+    .app-shell .event-card-cta {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.55rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 8px 16px -14px rgba(31, 78, 56, 0.5);
+        font-size: 0.78rem;
+        font-weight: 700;
+    }
+}
+

@@ -4326,7 +4326,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap"
     rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <link rel="stylesheet" href="assets/core/portal-app-shell.css?v=28">
+  <link rel="stylesheet" href="assets/core/portal-app-shell.css?v=32">
 <!-- PWA -->
 <meta name="theme-color" content="#0b091a">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4606,16 +4606,24 @@
           <a href="#events" id="register-btn" class="app-tile app-tile--register" aria-label="Register for festival events">
             <span class="app-tile-icon"><i class="fas fa-edit"></i></span>
             <span class="app-tile-text">
+              <span class="app-tile-tag">Start here</span>
               <strong class="app-tile-label">Register</strong>
-              <span class="app-tile-meta" id="register-meta">On Stage &amp; Off Stage</span>
+              <span class="app-tile-meta" id="register-meta">Pick an event and fill a short form</span>
             </span>
             <span class="app-tile-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="#my-registrations" class="app-tile app-tile--regs app-quick-link" data-pane="My Registrations">
+            <span class="app-tile-icon"><i class="fas fa-clipboard-list"></i></span>
+            <span class="app-tile-text">
+              <strong class="app-tile-label">My Registrations</strong>
+              <span class="app-tile-meta">Step 2 · See what you picked</span>
+            </span>
           </a>
           <a href="#events" class="app-tile app-tile--events app-quick-link" data-pane="Events">
             <span class="app-tile-icon"><i class="fas fa-masks-theater"></i></span>
             <span class="app-tile-text">
               <strong class="app-tile-label">Events</strong>
-              <span class="app-tile-meta">On Stage &amp; Off Stage</span>
+              <span class="app-tile-meta">Browse On Stage &amp; Off Stage</span>
             </span>
           </a>
           <a href="/leaderboard" class="app-tile app-tile--trophy">
@@ -4623,13 +4631,6 @@
             <span class="app-tile-text">
               <strong class="app-tile-label">Leaderboard</strong>
               <span class="app-tile-meta">Department standings</span>
-            </span>
-          </a>
-          <a href="#my-registrations" class="app-tile app-tile--regs app-quick-link" data-pane="My Registrations">
-            <span class="app-tile-icon"><i class="fas fa-clipboard-list"></i></span>
-            <span class="app-tile-text">
-              <strong class="app-tile-label">My Registrations</strong>
-              <span class="app-tile-meta">Track your entries</span>
             </span>
           </a>
           <a href="#secretary-hub" id="home-tile-secretary" class="app-tile app-tile--hub app-tile--row app-quick-link hidden" data-pane="Secretary Hub">
@@ -5088,6 +5089,25 @@
       <a href="#secretary-hub" id="tab-secretary" class="app-tab app-tab-link hidden" data-pane="Secretary Hub"><i class="fas fa-user-tie"></i><span>Hub</span></a>
       <button type="button" class="app-tab" id="app-tabbar-more"><i class="fas fa-bars"></i><span>More</span></button>
     </nav>
+  </div>
+
+  <!-- Events List Modal -->
+  <div id="events-modal" class="ev-modal" role="dialog" aria-modal="true" aria-labelledby="events-modal-title">
+    <div class="ev-sheet" tabindex="-1">
+      <div class="ev-head">
+        <span class="ev-head-icon" aria-hidden="true"><i class="fas fa-masks-theater"></i></span>
+        <div class="ev-head-text">
+          <h2 id="events-modal-title">Events</h2>
+          <p id="events-count">All items for Arts Day</p>
+        </div>
+        <button type="button" id="close-events-modal" class="ev-close" aria-label="Close events list"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="ev-tabs" role="tablist" aria-label="Event categories">
+        <button type="button" class="ev-tab is-active" role="tab" data-tab="On Stage"><i class="fas fa-microphone-lines"></i> On Stage</button>
+        <button type="button" class="ev-tab" role="tab" data-tab="Off Stage"><i class="fas fa-palette"></i> Off Stage</button>
+      </div>
+      <div id="events-list" class="ev-list" role="tabpanel"></div>
+    </div>
   </div>
 
   <!-- Registration Modal -->
@@ -6730,7 +6750,7 @@
         } else {
           if (regIcon) regIcon.className = 'fas fa-edit';
           if (regLabel) regLabel.textContent = 'Register';
-          if (regMeta) regMeta.textContent = 'On Stage & Off Stage';
+          if (regMeta) regMeta.textContent = 'Pick an event and fill a short form';
           registerBtn.setAttribute('aria-label', 'Register for festival events');
           registerBtn.classList.remove('closed-btn');
           registerBtn.style.cursor = 'pointer';
@@ -9125,6 +9145,101 @@
 
         // Initial fetch
         fetchProgramDates().catch(err => console.warn('Error loading program dates:', err));
+
+        // Events popup: Events links (home tile, sidebar, bottom tab) open a clean
+        // list of all festival items. They do not jump into the registration flow.
+        (function initEventsListModal() {
+          const modal = document.getElementById('events-modal');
+          if (!modal) return;
+          const sheet = modal.querySelector('.ev-sheet');
+          const listEl = document.getElementById('events-list');
+          const countEl = document.getElementById('events-count');
+          const tabs = Array.from(modal.querySelectorAll('.ev-tab'));
+          const closeBtn = document.getElementById('close-events-modal');
+          let activeTab = 'On Stage';
+          let lastFocus = null;
+
+          const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+          const dateFor = (name) => {
+            for (const key in programDates) {
+              const p = programDates[key];
+              if (p && p.programName === name && p.date) return String(p.date);
+            }
+            return '';
+          };
+
+          const collect = () => {
+            const ind = new Set(ON_STAGE_INDIVIDUAL_EVENTS);
+            const grp = new Set(ON_STAGE_GROUP_EVENTS);
+            const off = new Set(OFF_STAGE_EVENTS);
+            Object.values(programDates || {}).forEach((p) => {
+              if (!p || !p.isCustom || !p.programName) return;
+              if (p.category === 'On Stage') {
+                if (p.regType === 'Group') grp.add(p.programName); else ind.add(p.programName);
+              } else if (p.category === 'Off Stage') {
+                off.add(p.programName);
+              }
+            });
+            const onNames = [...new Set([...ind, ...grp])].sort((a, b) => a.localeCompare(b));
+            return { ind, grp, onNames, offNames: [...off].sort((a, b) => a.localeCompare(b)) };
+          };
+
+          const render = () => {
+            const data = collect();
+            const names = activeTab === 'On Stage' ? data.onNames : data.offNames;
+            const total = data.onNames.length + data.offNames.length;
+            if (countEl) countEl.textContent = `${total} items \u00b7 On Stage & Off Stage`;
+            tabs.forEach((t) => t.classList.toggle('is-active', t.dataset.tab === activeTab));
+            if (!names.length) {
+              listEl.innerHTML = '<div class="ev-empty">No items listed yet.</div>';
+              return;
+            }
+            listEl.innerHTML = names.map((name, i) => {
+              const n = String(i + 1).padStart(2, '0');
+              let tag = '';
+              if (activeTab === 'On Stage') {
+                const isInd = data.ind.has(name), isGrp = data.grp.has(name);
+                if (isGrp && !isInd) tag = '<span class="ev-tag">Group</span>';
+                else if (isInd && isGrp) tag = '<span class="ev-tag">Ind. &amp; Group</span>';
+              }
+              const date = dateFor(name);
+              const dateHtml = date ? `<span class="ev-date">${esc(date)}</span>` : '';
+              return `<div class="ev-item"><span class="ev-num">${n}</span><span class="ev-name">${esc(name)}</span>${tag}${dateHtml}</div>`;
+            }).join('');
+          };
+
+          const open = () => {
+            lastFocus = document.activeElement;
+            modal.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+            render();
+            fetchProgramDates().then(render).catch(() => {});
+            if (sheet) { try { sheet.focus({ preventScroll: true }); } catch (_) {} }
+          };
+
+          const close = () => {
+            modal.classList.remove('is-open');
+            document.body.style.overflow = '';
+            if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (_) {} }
+          };
+
+          tabs.forEach((t) => t.addEventListener('click', () => { activeTab = t.dataset.tab; render(); }));
+          if (closeBtn) closeBtn.addEventListener('click', close);
+          modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) { e.preventDefault(); close(); }
+          });
+
+          // Capture phase: stop Events links before the app-shell handler scrolls to registration.
+          document.addEventListener('click', (e) => {
+            const link = e.target.closest && e.target.closest('a[data-pane="Events"]');
+            if (!link) return;
+            e.preventDefault();
+            e.stopPropagation();
+            open();
+          }, true);
+        })();
 
         function formatDate(dateObj) {
           if (!dateObj) return 'N/A';
