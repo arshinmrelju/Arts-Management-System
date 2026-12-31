@@ -1478,7 +1478,8 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-    import { getFirestore, doc, getDoc, collection, getDocs, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+    import { getFirestore, doc, collection, query, where } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+    import { cachedGetDoc, cachedGetDocs, watchCachedQuery } from "./assets/core/cache.js";
     import { firebaseConfig } from "./assets/core/firebase-config.js";
 
     // Initialize Firebase
@@ -1607,7 +1608,7 @@
               where("department", "==", deptName),
               where("academicYear", "==", systemYear)
             );
-            const querySnapshot = await getDocs(q);
+            const querySnapshot = await cachedGetDocs(q, { ttl: 60 * 1000 });
             
             let html = '';
             if (querySnapshot.empty) {
@@ -1656,7 +1657,7 @@
     async function init() {
       try {
         const yearRef = doc(db, "system_config", "current_year");
-        const docSnap = await getDoc(yearRef);
+        const docSnap = await cachedGetDoc(yearRef, { ttl: 10 * 60 * 1000, persist: true });
         if (docSnap.exists()) {
           const data = docSnap.data();
           systemYear = data.year || "2025-26";
@@ -1671,7 +1672,7 @@
     function startListener() {
       // 1. Department Scores Listener
       const qDept = query(collection(db, "leaderboard"), where("academicYear", "==", systemYear));
-      pointsListener = onSnapshot(qDept, (snapshot) => {
+      pointsListener = watchCachedQuery(qDept, (snapshot) => {
         const container = document.getElementById('leaderboard-container');
         const podiumArea = document.getElementById('podium-container');
 
@@ -1772,11 +1773,13 @@
         container.innerHTML = gridHtml;
         
         setTimeout(animateCounters, 100);
-      });
+      }, (error) => {
+        console.error("Leaderboard listener error:", error);
+      }, { ttl: 60 * 1000 });
 
       // 2. Individual Item Winners Listener
       const qLogs = query(collection(db, "score_logs"), where("academicYear", "==", systemYear));
-      logsListener = onSnapshot(qLogs, (snapshot) => {
+      logsListener = watchCachedQuery(qLogs, (snapshot) => {
         const itemContainer = document.getElementById('items-container');
         if (snapshot.empty) {
           itemContainer.innerHTML = '<div style="text-align:center; grid-column: 1/-1; color: var(--text-secondary); padding: 4rem;">No winners announced yet.</div>';
@@ -1840,7 +1843,9 @@
         });
 
         itemContainer.innerHTML = itemsHtml;
-      });
+      }, (error) => {
+        console.error("Score logs listener error:", error);
+      }, { ttl: 60 * 1000 });
     }
 
     let currentScoreChart = null;
@@ -1872,7 +1877,7 @@
           where("department", "==", dept),
           where("academicYear", "==", systemYear)
         );
-        const querySnapshot = await getDocs(q);
+        const querySnapshot = await cachedGetDocs(q, { ttl: 60 * 1000 });
 
         if (querySnapshot.empty) {
           chartLoader.style.display = 'none';

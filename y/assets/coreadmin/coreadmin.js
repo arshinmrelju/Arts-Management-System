@@ -1,9 +1,10 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-import { getFirestore, getDoc, getDocs, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, limit, doc, deleteDoc, updateDoc, setDoc, where, writeBatch } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, query, orderBy, serverTimestamp, limit, doc, deleteDoc, updateDoc, setDoc, where, writeBatch } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 import { getDatabase, ref, onValue, query as dbQuery, orderByChild, limitToLast } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
 import { getAuth, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 import { firebaseConfig } from "../core/firebase-config.js";
 import { handleEmailAuth, handleForgotPassword, handleGoogleAuth } from "../core/portal-auth-helper.js";
+import { cachedGetDoc, cachedGetDocs, watchCachedQuery, invalidateDoc, invalidateCollection, invalidateAll } from "../core/cache.js";
 
 // Config imported above
 
@@ -65,13 +66,13 @@ onAuthStateChanged(auth, async (user) => {
 
     if (!isAuthorized) {
         try {
-            const adminDoc = await getDoc(doc(db, "admin_users", userEmail));
+            const adminDoc = await cachedGetDoc(doc(db, "admin_users", userEmail), { ttl: 5 * 60 * 1000 });
             if (adminDoc.exists()) {
                 const role = adminDoc.data().role;
                 if (role === "Main" || role === "Admin") isAuthorized = true;
             } else {
                 const q = query(collection(db, "admin_users"), where("email", "==", userEmail));
-                const qSnap = await getDocs(q);
+                const qSnap = await cachedGetDocs(q, { ttl: 5 * 60 * 1000 });
                 if (!qSnap.empty) {
                     const role = qSnap.docs[0].data().role;
                     if (role === "Main" || role === "Admin") isAuthorized = true;
@@ -147,7 +148,7 @@ window.fetchSystemYear = async function () {
     const yearStatus = document.getElementById('year-status');
 
     try {
-        const yearDoc = await getDoc(doc(db, "system_config", "current_year"));
+        const yearDoc = await cachedGetDoc(doc(db, "system_config", "current_year"), { ttl: 10 * 60 * 1000, persist: true });
 
         if (yearDoc.exists()) {
             const data = yearDoc.data();
@@ -210,14 +211,14 @@ async function wrapAllLegacyData(targetYear, onProgress) {
     for (const collName of ALL_EVENT_COLLECTIONS) {
         try {
             const q = query(collection(db, collName));
-            const snapshot = await getDocs(q);
+            const snapshot = await cachedGetDocs(q, { ttl: 60 * 1000 });
 
             let docsToWrap = [];
             snapshot.forEach(docSnap => {
                 const data = docSnap.data();
                 // If the document is missing academicYear, wrap it to targetYear
                 if (!data.academicYear) {
-                    docsToWrap.push(docSnap.ref);
+                    docsToWrap.push(doc(db, collName, docSnap.id));
                 }
             });
 
@@ -230,6 +231,7 @@ async function wrapAllLegacyData(targetYear, onProgress) {
                     batch.update(ref, { academicYear: targetYear });
                 });
                 await batch.commit();
+                invalidateCollection(collName);
             }
 
             grandTotal += docsToWrap.length;
@@ -253,7 +255,7 @@ window.updateSystemYear = async function () {
     yearStatus.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Checking current configuration...`;
 
     try {
-        const yearDocSnap = await getDoc(doc(db, "system_config", "current_year"));
+        const yearDocSnap = await cachedGetDoc(doc(db, "system_config", "current_year"), { ttl: 10 * 60 * 1000, persist: true, force: true });
         const prevYear = yearDocSnap.exists() ? (yearDocSnap.data().year || "2025-26") : "2025-26";
 
         if (newYear === prevYear) {
@@ -308,6 +310,7 @@ window.updateSystemYear = async function () {
             }, { merge: true });
         });
         await lbBatch.commit();
+        invalidateCollection("leaderboard");
 
         yearStatus.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Step 3/3: Activating '${newYear}' in system config...`;
 
@@ -320,6 +323,7 @@ window.updateSystemYear = async function () {
             wrappedYear: prevYear,
             recordsWrapped: totalWrapped
         });
+        invalidateAll();
 
         // Record audit transition
         try {
@@ -373,7 +377,7 @@ window.auditLegacyData = async function () {
 
         for (const collName of ALL_EVENT_COLLECTIONS) {
             const q = query(collection(db, collName));
-            const snapshot = await getDocs(q);
+            const snapshot = await cachedGetDocs(q, { ttl: 60 * 1000 });
 
             let untaggedCount = 0;
             let currentYearCount = 0;
@@ -468,10 +472,12 @@ window.migrateLegacyData = async function () {
 };
 
 // Admin Management Logic
+let adminsUnsubscribe = null;
 window.fetchAdmins = function () {
     const adminList = document.getElementById('admins-list-container');
+    if (adminsUnsubscribe) adminsUnsubscribe();
 
-    onSnapshot(collection(db, "admin_users"), (snapshot) => {
+    adminsUnsubscribe = watchCachedQuery(query(collection(db, "admin_users")), (snapshot) => {
         adminList.innerHTML = '';
 
         if (snapshot.empty) {
@@ -503,7 +509,7 @@ window.fetchAdmins = function () {
         adminList.innerHTML = `<div style="text-align: center; color: #ef4444; padding: 1rem;">
                     <i class="fas fa-triangle-exclamation"></i> Error loading list: ${error.message}
                 </div>`;
-    });
+    }, { ttl: 60 * 1000 });
 }
 
 window.addAdmin = async function () {
@@ -526,6 +532,8 @@ window.addAdmin = async function () {
             addedBy: auth.currentUser.email,
             addedAt: serverTimestamp()
         });
+        invalidateCollection("admin_users");
+        window.fetchAdmins();
 
         emailInput.value = '';
         alert(`Admin ${email} added successfully.`);
@@ -546,6 +554,8 @@ window.removeAdmin = async function (id, email) {
 
     try {
         await deleteDoc(doc(db, "admin_users", id));
+        invalidateCollection("admin_users");
+        window.fetchAdmins();
         alert("Admin removed successfully.");
     } catch (err) {
         console.error("Failed to remove admin:", err);
@@ -722,7 +732,7 @@ window.fetchArtsIdentity = async function () {
     const fontSelect = document.getElementById('arts-font-select');
 
     try {
-        const docSnap = await getDoc(doc(db, "system_config", "ui_identity"));
+        const docSnap = await cachedGetDoc(doc(db, "system_config", "ui_identity"), { ttl: 10 * 60 * 1000, persist: true });
         if (docSnap.exists()) {
             const data = docSnap.data();
             nameInput.value = data.artsName || "";
@@ -767,6 +777,7 @@ window.saveArtsIdentity = async function () {
             updatedAt: serverTimestamp(),
             updatedBy: auth.currentUser.email
         });
+        invalidateDoc("system_config/ui_identity");
         status.innerHTML = '<span style="color: var(--accent);"><i class="fas fa-check-circle"></i> Saved!</span>';
         setTimeout(() => status.innerHTML = '', 3000);
     } catch (error) {
@@ -782,7 +793,7 @@ window.saveArtsIdentity = async function () {
  // Certificate Settings Logic
  window.fetchCertificateSettings = async function () {
      try {
-         const docSnap = await getDoc(doc(db, "system_config", "certificate_settings"));
+         const docSnap = await cachedGetDoc(doc(db, "system_config", "certificate_settings"), { ttl: 10 * 60 * 1000, persist: true });
          if (docSnap.exists()) {
              const data = docSnap.data();
              id('cert-event-name').value = data.eventName || "NAVARANG";
@@ -832,6 +843,7 @@ window.saveArtsIdentity = async function () {
  
      try {
          await setDoc(doc(db, "system_config", "certificate_settings"), settings);
+         invalidateDoc("system_config/certificate_settings");
          status.innerHTML = '<span style="color: var(--accent);"><i class="fas fa-check-circle"></i> Saved!</span>';
          setTimeout(() => status.innerHTML = '', 3000);
      } catch (error) {
@@ -866,7 +878,7 @@ const SYSTEM_LOCK_DOC = "admin_settings/system_lock";
 // Initialize/Migrate PIN if missing
 window.initPinSystem = async function () {
     try {
-        const docSnap = await getDoc(doc(db, "admin_settings", "system_lock"));
+        const docSnap = await cachedGetDoc(doc(db, "admin_settings", "system_lock"), { ttl: 5 * 60 * 1000 });
         if (!docSnap.exists()) {
             console.log("Initializing System PIN...");
             // Default PIN: 673579
@@ -876,6 +888,7 @@ window.initPinSystem = async function () {
                 updatedAt: serverTimestamp(),
                 updatedBy: "System Migration"
             });
+            invalidateDoc("admin_settings/system_lock");
             console.log("System PIN initialized.");
         }
     } catch (e) {
@@ -906,7 +919,7 @@ window.unlockSystemConfig = async function () {
 
     try {
         const inputHash = await hashPIN(enteredPin);
-        const docSnap = await getDoc(doc(db, "admin_settings", "system_lock"));
+        const docSnap = await cachedGetDoc(doc(db, "admin_settings", "system_lock"), { ttl: 5 * 60 * 1000 });
 
         let valid = false;
 
@@ -967,14 +980,16 @@ document.getElementById('config-pin-input').addEventListener('input', function (
 });
 
 // Developer Payment Logic
+let paymentsUnsubscribe = null;
 window.fetchPayments = function () {
     const listBody = document.getElementById('payment-history-body');
     const totalDisplay = document.getElementById('total-paid-display');
 
     // Order by date desc
     const q = query(collection(db, "project_payments"), orderBy("date", "desc"));
+    if (paymentsUnsubscribe) paymentsUnsubscribe();
 
-    onSnapshot(q, (snapshot) => {
+    paymentsUnsubscribe = watchCachedQuery(q, (snapshot) => {
         listBody.innerHTML = '';
         let total = 0;
 
@@ -1020,7 +1035,7 @@ window.fetchPayments = function () {
     }, (error) => {
         console.error("Error fetching payments:", error);
         listBody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #ef4444; padding: 2rem;">Error loading data: ${error.message}</td></tr>`;
-    });
+    }, { ttl: 60 * 1000 });
 };
 
 window.recordPayment = async function () {
@@ -1050,6 +1065,8 @@ window.recordPayment = async function () {
             recordedBy: auth.currentUser.email,
             timestamp: serverTimestamp()
         });
+        invalidateCollection("project_payments");
+        window.fetchPayments();
 
         // Clear form
         amountIn.value = '';
@@ -1076,6 +1093,8 @@ window.deletePayment = async function (id, amount) {
 
     try {
         await deleteDoc(doc(db, "project_payments", id));
+        invalidateCollection("project_payments");
+        window.fetchPayments();
     } catch (error) {
         console.error("Delete error:", error);
         alert("Failed to delete: " + error.message);
@@ -1100,7 +1119,7 @@ window.calculateProjectUsage = async function () {
 
         for (const collName of collectionsToScan) {
             const q = query(collection(db, collName));
-            const snapshot = await getDocs(q);
+            const snapshot = await cachedGetDocs(q, { ttl: 5 * 60 * 1000 });
             totalDocs += snapshot.size;
         }
 

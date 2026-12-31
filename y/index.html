@@ -5646,13 +5646,14 @@
   <!-- Firebase SDKs -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-    import { getFirestore, doc, getDoc, collection, addDoc, setDoc, updateDoc, getDocs, query, where, orderBy, onSnapshot, limit, serverTimestamp as firestoreTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+    import { getFirestore, doc, collection, addDoc, setDoc, updateDoc, query, where, orderBy, onSnapshot, limit, serverTimestamp as firestoreTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
     import { getAuth, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
     import { getDatabase, ref, set, push, onDisconnect, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
 
     // Global Error Handler handled below in System Control
 
     import { firebaseConfig } from "./assets/core/firebase-config.js";
+    import { cachedGetDoc, cachedGetDocs, watchCachedDoc, watchCachedQuery, invalidateDoc, invalidateCollection } from "./assets/core/cache.js";
 
     // Initialize Firebase
     window.app = initializeApp(firebaseConfig);
@@ -5678,18 +5679,22 @@
     // Fetch system year from Firestore
     // Listen to system year in real-time
     let systemYearListener = null;
+    let lastKnownSystemYear = null;
     function startSystemYearListener() {
       if (systemYearListener) return;
       const yearRef = doc(db, "system_config", "current_year");
-      systemYearListener = onSnapshot(yearRef, (docSnap) => {
+      systemYearListener = watchCachedDoc(yearRef, (docSnap) => {
+        let newYear = "2025-26";
         if (docSnap.exists()) {
           const data = docSnap.data();
-          systemYear = data.year || "2025-26";
-          console.log(`System year updated in real-time: ${systemYear}`);
+          newYear = data.year || "2025-26";
+          console.log(`System year loaded: ${newYear}`);
         } else {
           console.log("No system year configured, using default: 2025-26");
-          systemYear = "2025-26";
         }
+        const yearChanged = lastKnownSystemYear !== null && newYear !== lastKnownSystemYear;
+        lastKnownSystemYear = newYear;
+        systemYear = newYear;
         systemYearReady = true;
 
         // Update all year labels
@@ -5703,7 +5708,7 @@
         if (indexYearBadge) indexYearBadge.textContent = systemYear;
 
         // If app is already initialized and year changes, refresh listeners
-        if (typeof publicLeaderboardListener === 'function') {
+        if (yearChanged && typeof publicLeaderboardListener === 'function') {
           console.log("Restarting public leaderboard listener due to year change...");
           publicLeaderboardListener();
           publicLeaderboardListener = null;
@@ -5712,7 +5717,7 @@
           }
         }
 
-        if (typeof leaderboardListener === 'function') {
+        if (yearChanged && typeof leaderboardListener === 'function') {
           console.log("Resetting modal leaderboard listener due to year change...");
           leaderboardListener();
           leaderboardListener = null;
@@ -5720,7 +5725,7 @@
       }, (error) => {
         console.warn("Year listener Error:", error);
         systemYearListener = null;
-      });
+      }, { ttl: 10 * 60 * 1000, persist: true });
     }
 
     // Initialize system year listener
@@ -5733,7 +5738,7 @@
 
       systemYearFetchPromise = (async () => {
         try {
-          const yearDoc = await getDoc(doc(db, "system_config", "current_year"));
+          const yearDoc = await cachedGetDoc(doc(db, "system_config", "current_year"), { ttl: 10 * 60 * 1000, persist: true });
           if (yearDoc.exists()) {
             systemYear = yearDoc.data().year || "2025-26";
           }
@@ -5937,7 +5942,7 @@
 
       try {
         const configRef = doc(db, "app_config", "version");
-        const docSnap = await getDoc(configRef);
+        const docSnap = await cachedGetDoc(configRef, { ttl: 5 * 60 * 1000, persist: true });
 
         if (docSnap.exists()) {
           const remoteVersion = String(docSnap.data().current || "").trim();
@@ -6053,7 +6058,7 @@
           where("department", "==", dept),
           where("academicYear", "==", systemYear)
         );
-        const querySnapshot = await getDocs(q);
+        const querySnapshot = await cachedGetDocs(q, { ttl: 60 * 1000 });
 
         if (querySnapshot.empty) {
           if (pointDetailsContent) pointDetailsContent.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--text-secondary);">No point records found.</div>';
@@ -6244,7 +6249,7 @@
         // Try direct document lookup first (new format: email_year)
         const yearScopedId = `${emailLower}_${systemYear}`;
         const docRef = doc(db, "whitelisted_emails", yearScopedId);
-        const docSnap = await getDoc(docRef);
+        const docSnap = await cachedGetDoc(docRef, { ttl: 2 * 60 * 1000 });
 
         let data = null;
         if (docSnap.exists()) {
@@ -6255,7 +6260,7 @@
             where("email", "==", emailLower),
             where("academicYear", "==", systemYear)
           );
-          const querySnapshot = await getDocs(q);
+          const querySnapshot = await cachedGetDocs(q, { ttl: 2 * 60 * 1000 });
           if (!querySnapshot.empty) {
             data = querySnapshot.docs[0].data();
           }
@@ -6336,7 +6341,10 @@
           try {
             const adminDocRef = doc(db, "admin_users", user.uid);
             const adminDocByEmailRef = doc(db, "admin_users", user.email.toLowerCase());
-            const [uidSnap, emailSnap] = await Promise.all([getDoc(adminDocRef), getDoc(adminDocByEmailRef)]);
+            const [uidSnap, emailSnap] = await Promise.all([
+              cachedGetDoc(adminDocRef, { ttl: 5 * 60 * 1000 }),
+              cachedGetDoc(adminDocByEmailRef, { ttl: 5 * 60 * 1000 })
+            ]);
 
             const adminData = uidSnap.exists() ? uidSnap.data() : (emailSnap.exists() ? emailSnap.data() : null);
             isFirestoreAdmin = adminData !== null || ADMIN_EMAILS.includes(user.email.toLowerCase());
@@ -6621,16 +6629,16 @@
     function startSettingsListener() {
       if (settingsListener) return;
       const settingsRef = doc(db, "settings", "registration");
-      settingsListener = onSnapshot(settingsRef, (docSnap) => {
+      settingsListener = watchCachedDoc(settingsRef, (docSnap) => {
         if (docSnap.exists()) {
           regSettings = docSnap.data();
-          console.log("Registration settings updated:", regSettings);
+          console.log("Registration settings loaded:", regSettings);
           updateRegistrationUI();
         }
       }, (error) => {
-        console.warn("Settings listener encounterd an error (expected if not logged in):", error.message);
+        console.warn("Settings listener encountered an error:", error.message);
         settingsListener = null; // Allow restart
-      });
+      }, { ttl: 60 * 1000 });
     }
 
     // Attempt initially
@@ -6753,6 +6761,7 @@
             academicYear: systemYear,
             timestamp: firestoreTimestamp()
           });
+          invalidateCollection("complaints");
 
           status.style.color = '#047857';
           status.textContent = 'Complaint raised successfully! We will look into it.';
@@ -6960,7 +6969,7 @@
       console.log(`Starting Public Leaderboard Listener for ${systemYear}...`);
       const q = query(collection(db, "leaderboard"), where("academicYear", "==", systemYear));
 
-      publicLeaderboardListener = onSnapshot(q, (snapshot) => {
+      publicLeaderboardListener = watchCachedQuery(q, (snapshot) => {
         if (!publicLeaderboardContent) return;
 
         if (snapshot.empty) {
@@ -7041,7 +7050,7 @@
         if (publicLeaderboardContent) {
           publicLeaderboardContent.innerHTML = '<div style="padding:2rem; text-align:center; color:#ef4444;">Error loading scores.</div>';
         }
-      });
+      }, { ttl: 60 * 1000 });
     }
 
     async function initApp() {
@@ -7372,7 +7381,7 @@
               orderBy("score", "desc")
             );
 
-            leaderboardListener = onSnapshot(q, (snapshot) => {
+            leaderboardListener = watchCachedQuery(q, (snapshot) => {
               if (snapshot.empty) {
                 leaderboardContent.innerHTML = '<div style="padding:2rem; text-align:center; color:var(--text-secondary);">No scores yet.</div>';
                 return;
@@ -7424,7 +7433,7 @@
             }, (error) => {
               console.error("Leaderboard Listener Error:", error);
               leaderboardContent.innerHTML = '<div style="padding:2rem; text-align:center; color:#ef4444;">Error loading scores.</div>';
-            });
+            }, { ttl: 60 * 1000 });
           }
         };
 
@@ -7605,6 +7614,7 @@
                   autoApproveError: error.message || String(error),
                   autoApproveFailedAt: firestoreTimestamp()
                 });
+                invalidateCollection("pending_registrations");
               } catch (markErr) {
                 console.warn("Could not mark auto-approve failure:", markErr);
               }
@@ -7674,9 +7684,9 @@
             if (linkInput) linkInput.value = permUrl;
             if (openLinkBtn) openLinkBtn.href = permUrl;
 
-            // Listen to this department's registration link status
+            // Load this department's registration link status (cached, refreshes on focus)
             const docRef = doc(db, "registration_links", slug);
-            permLinkUnsubscribe = onSnapshot(docRef, async (snap) => {
+            const handleLinkSnap = async (snap) => {
               const statusBadge = document.getElementById('sec-link-status-badge');
               const statusText = document.getElementById('sec-status-text');
               const toggleBtn = document.getElementById('sec-toggle-link-btn');
@@ -7705,6 +7715,9 @@
                     createdAt: firestoreTimestamp(),
                     updatedAt: firestoreTimestamp()
                   });
+                  invalidateDoc(`registration_links/${slug}`);
+                  const freshSnap = await cachedGetDoc(docRef, { force: true });
+                  await handleLinkSnap(freshSnap);
                   return;
                 } catch (e) {
                   console.warn("Auto-init permanent link doc skipped/deferred:", e);
@@ -7722,6 +7735,7 @@
                       updatedAt: firestoreTimestamp(),
                       updatedBy: auth.currentUser.email
                     }, { merge: true });
+                    invalidateDoc(`registration_links/${slug}`);
                   } catch (e) {
                     console.warn("Could not turn on auto-approve for link doc:", e);
                   }
@@ -7785,6 +7799,9 @@
                       updatedAt: firestoreTimestamp(),
                       updatedBy: auth.currentUser.email
                     }, { merge: true });
+                    invalidateDoc(`registration_links/${slug}`);
+                    const freshSnap = await cachedGetDoc(docRef, { force: true });
+                    await handleLinkSnap(freshSnap);
 
                     showCustomAlert("Success!", `Registration link is now ${targetState ? 'ON' : 'OFF'}.`, "success");
                   } catch (err) {
@@ -7796,9 +7813,10 @@
                 };
               }
 
-            }, (err) => {
+            };
+            permLinkUnsubscribe = watchCachedDoc(docRef, handleLinkSnap, (err) => {
               console.warn("Permanent link listener error:", err);
-            });
+            }, { ttl: 60 * 1000 });
           }
 
           initPermanentLink(activeDept);
@@ -7825,7 +7843,7 @@
           if (!id) throw new Error("Missing registration ID");
           {
             const docRef = doc(db, "pending_registrations", id);
-            const snap = await getDoc(docRef);
+            const snap = await cachedGetDoc(docRef, { ttl: 10 * 1000, force: !!options.auto });
             if (!snap.exists()) throw new Error("Registration not found");
 
             const data = snap.data();
@@ -7859,12 +7877,12 @@
 
             // Fetch ALL registrations for this academic year to prevent bypass via naming variations
             const qAllReg = query(collection(db, "registrations"), where("academicYear", "==", regYear));
-            const snapAllReg = await getDocs(qAllReg);
+            const snapAllReg = await cachedGetDocs(qAllReg, { ttl: 30 * 1000 });
             const allRegDocs = snapAllReg.docs.map(d => d.data());
 
             // Fetch Pending registrations as well (exclude the current pending doc being approved)
             const qAllPend = query(collection(db, "pending_registrations"), where("academicYear", "==", regYear), where("status", "==", "pending"));
-            const snapAllPend = await getDocs(qAllPend).catch(() => ({ docs: [] }));
+            const snapAllPend = await cachedGetDocs(qAllPend, { ttl: 10 * 1000 }).catch(() => ({ docs: [] }));
             const otherPendDocsData = snapAllPend.docs.filter(doc => doc.id !== id).map(d => d.data());
             const allDocsData = [...allRegDocs, ...otherPendDocsData];
 
@@ -8024,6 +8042,8 @@
               processedBy: options.auto ? 'auto_approve_mode' : auth.currentUser.email,
               ...(options.auto ? { autoApproved: true } : {})
             });
+            invalidateCollection("registrations");
+            invalidateCollection("pending_registrations");
 
             // --- Automated SMS Notification ---
             try {
@@ -8475,8 +8495,8 @@
             let snapAllReg, snapAllPend;
             try {
               const [regSnap, pendSnap] = await Promise.all([
-                getDocs(qAllReg),
-                getDocs(qAllPend).catch(() => ({ docs: [] })) // Fallback if query fails
+                cachedGetDocs(qAllReg, { ttl: 30 * 1000 }),
+                cachedGetDocs(qAllPend, { ttl: 30 * 1000 }).catch(() => ({ docs: [] })) // Fallback if query fails
               ]);
               snapAllReg = regSnap;
               snapAllPend = pendSnap;
@@ -8645,6 +8665,8 @@
               addDoc(collection(db, "registrations"), regData),
               timeout
             ]);
+            invalidateCollection("registrations");
+            loadUserRegistrations();
 
             if (regStatus) {
               regStatus.textContent = "Registration Successful!";
@@ -8798,7 +8820,7 @@
         async function fetchProgramDates() {
           try {
             const q = query(collection(db, "program_dates"), where("academicYear", "==", systemYear));
-            const querySnapshot = await getDocs(q);
+            const querySnapshot = await cachedGetDocs(q, { ttl: 5 * 60 * 1000 });
             programDates = {};
             querySnapshot.forEach((doc) => {
               programDates[doc.id] = doc.data();
@@ -9459,16 +9481,20 @@
           const baseColl = collection(db, "registrations");
           let currentUnsubscribe = null;
 
+          if (typeof registrationsListener === 'function') {
+            registrationsListener();
+            registrationsListener = null;
+          }
+
           // Helper to start the listener with fallback capability
           const startRegistrationListener = (queryToUse, isFallback = false) => {
             // Unsubscribe previous listener if switching queries
             if (currentUnsubscribe) {
-              // If we are replacing the global listener, we don't need to call it here as we are about to overwrite it
-              // But if we are inside the recursive call, we might want to ensure cleanliness.
-              // Actually, onSnapshot returns the unsub function.
+              currentUnsubscribe();
+              currentUnsubscribe = null;
             }
 
-            registrationsListener = onSnapshot(queryToUse, (snapshot) => {
+            registrationsListener = watchCachedQuery(queryToUse, (snapshot) => {
               const registrations = [];
               snapshot.forEach((doc) => {
                 const data = doc.data();
@@ -9537,7 +9563,8 @@
                   </div>
                 `;
               }
-            });
+            }, { ttl: 60 * 1000 });
+            currentUnsubscribe = registrationsListener;
           };
 
           // Build Initial Query
@@ -9594,7 +9621,7 @@
 
           console.log('[Score Logs] Starting scoped listener for year:', systemYear, 'departments:', isFirestoreAdmin ? 'all' : scoreDepartments);
           if (scoreLogsListener) scoreLogsListener();
-          scoreLogsListener = onSnapshot(scoresQ, (snapshot) => {
+          scoreLogsListener = watchCachedQuery(scoresQ, (snapshot) => {
             allScoreLogs = [];
             snapshot.forEach((doc) => {
               const data = doc.data();
@@ -9610,7 +9637,7 @@
             }
           }, (error) => {
             console.error("[Score Logs] Error loading score logs:", error);
-          });
+          }, { ttl: 60 * 1000 });
         }
 
         // Load registrations when app initializes (AWAITED)
@@ -9927,7 +9954,8 @@
   <script type="module">
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+    import { getFirestore, doc } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+    import { cachedGetDoc } from "/assets/core/cache.js";
     import { firebaseConfig } from "/assets/core/firebase-config.js";
 
     // Use a secondary app name to avoid conflicts if the main app is already initialized
@@ -9937,7 +9965,7 @@
     async function applyArtsIdentity() {
       try {
         const docRef = doc(db2, "system_config", "ui_identity");
-        const docSnap = await getDoc(docRef);
+        const docSnap = await cachedGetDoc(docRef, { ttl: 10 * 60 * 1000, persist: true });
 
         if (docSnap.exists()) {
           const data = docSnap.data();

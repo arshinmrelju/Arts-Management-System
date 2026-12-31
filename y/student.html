@@ -779,7 +779,8 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-    import { getFirestore, doc, getDoc, collection, addDoc, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+    import { getFirestore, doc, collection, addDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+    import { cachedGetDoc, cachedGetDocs, invalidateCollection } from "/assets/core/cache.js";
 
     import { firebaseConfig } from "/assets/core/firebase-config.js";
 
@@ -914,18 +915,18 @@
       }
 
       try {
-        // Fetch System Year
-        const yearSnap = await getDoc(doc(db, "system_config", "current_year"));
+        // Fetch System Year (cached across pages for 10 minutes)
+        const yearSnap = await cachedGetDoc(doc(db, "system_config", "current_year"), { ttl: 10 * 60 * 1000, persist: true });
         systemYear = yearSnap.exists() ? yearSnap.data().year : "2025-26";
 
         // Fetch Program Dates for validation
         const qDates = query(collection(db, "program_dates"), where("academicYear", "==", systemYear));
-        const datesSnap = await getDocs(qDates);
+        const datesSnap = await cachedGetDocs(qDates, { ttl: 5 * 60 * 1000 });
         datesSnap.forEach(doc => { programDates[doc.id] = doc.data(); });
 
         // Match department
         const matchedDept = getDepartmentFromSlug(token);
-        const linkSnap = await getDoc(doc(db, "registration_links", token));
+        const linkSnap = await cachedGetDoc(doc(db, "registration_links", token), { ttl: 60 * 1000 });
 
         if (linkSnap.exists()) {
           linkData = linkSnap.data();
@@ -956,7 +957,7 @@
         let globalOnStageLocked = false;
         let globalOffStageLocked = false;
         try {
-          const settingsSnap = await getDoc(doc(db, "settings", "registration"));
+          const settingsSnap = await cachedGetDoc(doc(db, "settings", "registration"), { ttl: 60 * 1000 });
           if (settingsSnap.exists()) {
             const settings = settingsSnap.data();
             globalOnStageLocked = !!settings.onStageLocked;
@@ -1353,8 +1354,8 @@
         
         let snapAllReg, snapAllPend;
         try {
-          const regPromise = getDocs(qAllReg);
-          const pendPromise = getDocs(qAllPend).catch(e => {
+          const regPromise = cachedGetDocs(qAllReg, { ttl: 30 * 1000 });
+          const pendPromise = cachedGetDocs(qAllPend, { ttl: 30 * 1000 }).catch(e => {
               console.warn("Pending check skipped.");
               return { size: 0, docs: [] };
           });
@@ -1519,6 +1520,10 @@
         } else {
           await addDoc(collection(db, "pending_registrations"), formData);
         }
+
+        // Invalidate cached registration lists so the next submitter sees fresh limits
+        invalidateCollection("registrations");
+        invalidateCollection("pending_registrations");
 
         // --- Automated SMS Notification ---
         try {

@@ -1,7 +1,8 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-import { getFirestore, doc, getDoc, collection, getDocs, query, where, orderBy, onSnapshot, updateDoc, deleteField, addDoc } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+import { getFirestore, doc, collection, query, where, orderBy, updateDoc, deleteField, addDoc } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut, getRedirectResult } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 import { firebaseConfig } from "../core/firebase-config.js";
+import { cachedGetDocs, watchCachedDoc, watchCachedQuery, invalidateCollection } from "../core/cache.js";
 import { handleEmailAuth, handleForgotPassword, handleGoogleAuth } from "../core/portal-auth-helper.js";
 
 // Config imported above
@@ -27,14 +28,18 @@ let recordedChunks = [];
 let stream = null;
 let activeUploads = new Map(); // Track background uploads: participantId -> task
 
-// Listen for system year
+// Listen for system year (cached, refreshed on focus)
 const yearRef = doc(db, "system_config", "current_year");
-onSnapshot(yearRef, (docSnap) => {
+watchCachedDoc(yearRef, (docSnap) => {
     if (docSnap.exists()) {
-        systemYear = docSnap.data().year || "2025-26";
-        if (currentUser) fetchSchedule(); // Refresh if year changes
+        const newYear = docSnap.data().year || "2025-26";
+        const changed = newYear !== systemYear;
+        systemYear = newYear;
+        if (currentUser && changed) fetchSchedule(); // Refresh if year changes
     }
-});
+}, (error) => {
+    console.error("Year watch error:", error);
+}, { ttl: 10 * 60 * 1000, persist: true });
 
 const loginView = document.getElementById('login-view');
 const dashboardView = document.getElementById('dashboard-view');
@@ -127,7 +132,7 @@ onAuthStateChanged(auth, async (user) => {
                 where("academicYear", "==", systemYear)
             );
 
-            const snapshot = await getDocs(q);
+            const snapshot = await cachedGetDocs(q, { ttl: 60 * 1000 });
 
             if (snapshot.empty) {
                 throw new Error("Access Denied: You are not authorized for this academic year.");
@@ -172,10 +177,16 @@ onAuthStateChanged(auth, async (user) => {
     }
 });
 
+let scheduleUnsubscribe = null;
 window.fetchSchedule = async () => {
     if (!currentUser || !assignedStage) return;
     const listContainer = document.getElementById('schedule-list');
     listContainer.innerHTML = '<div style="text-align:center; padding: 2rem;"><i class="fas fa-spinner fa-spin"></i> Loading schedule...</div>';
+
+    if (scheduleUnsubscribe) {
+        scheduleUnsubscribe();
+        scheduleUnsubscribe = null;
+    }
 
     try {
         let q;
@@ -189,8 +200,8 @@ window.fetchSchedule = async () => {
             );
         }
 
-        // Use onSnapshot for real-time updates
-        onSnapshot(q, (snapshot) => {
+        // Cached read with focus/visibility refresh (reduces Firestore reads)
+        scheduleUnsubscribe = watchCachedQuery(q, (snapshot) => {
             const programs = [];
             const seenPrograms = new Set();
 
@@ -272,7 +283,7 @@ window.fetchSchedule = async () => {
         }, (error) => {
             console.error("Error fetching schedule:", error);
             listContainer.innerHTML = `<div style="text-align:center; color: var(--error);">Error loading schedule: ${error.message}</div>`;
-        });
+        }, { ttl: 30 * 1000 });
 
     } catch (error) {
         console.error("Global fetch schedule error:", error);
@@ -284,7 +295,9 @@ window.toggleProgramStatus = async (programId, newStatus) => {
         toggleLoading(true);
         const docRef = doc(db, "program_dates", programId);
         await updateDoc(docRef, { status: newStatus });
+        invalidateCollection("program_dates");
         log(`Program ${programId} status updated to ${newStatus}`);
+        window.fetchSchedule();
     } catch (error) {
         alert("Failed to update status: " + error.message);
     } finally {
@@ -314,7 +327,7 @@ window.openParticipantModal = async (programName, programId) => {
             where("academicYear", "==", systemYear)
         );
 
-        const snapshot = await getDocs(q);
+        const snapshot = await cachedGetDocs(q, { ttl: 30 * 1000 });
         currentParticipants = [];
         snapshot.forEach(doc => {
             const data = doc.data();
@@ -458,6 +471,7 @@ window.completeSwap = async (targetId) => {
             await updateDoc(sourceRef, { chanceNumber: deleteField() });
         }
 
+        invalidateCollection("registrations");
         swapSourceId = null;
         await window.openParticipantModal(currentProgramName);
     } catch (error) {
@@ -534,6 +548,7 @@ window.assignLot = async (participantId, number) => {
         toggleLoading(true);
         const docRef = doc(db, "registrations", participantId);
         await updateDoc(docRef, { chanceNumber: number.toString() });
+        invalidateCollection("registrations");
 
         // Update local state and re-render
         currentParticipants = currentParticipants.map(p =>
@@ -575,6 +590,7 @@ window.clearAllLots = async () => {
         });
 
         await Promise.all(promises);
+        invalidateCollection("registrations");
         await window.openParticipantModal(currentProgramName);
     } catch (error) {
         alert("Clear failed: " + error.message);
@@ -633,6 +649,7 @@ window.submitResult = async () => {
             status: 'pending'
         });
 
+        invalidateCollection("pending_results");
         alert("Result submitted for admin review!");
         closeResultsModal();
     } catch (error) {
@@ -958,6 +975,7 @@ async function uploadToYouTube(blob, participantName, programName, participantId
                         youtubeId: videoId,
                         videoRecordedAt: new Date().toISOString()
                     });
+                    invalidateCollection("registrations");
 
                     // Update local status instead of deleting
                     const info = activeUploads.get(participantId);
@@ -1078,6 +1096,7 @@ window.deleteVideo = async (participantId, youtubeId) => {
             youtubeId: deleteField(),
             videoRecordedAt: deleteField()
         });
+        invalidateCollection("registrations");
 
         // 3. Update local state
         const pIndex = currentParticipants.findIndex(p => p.id === participantId);

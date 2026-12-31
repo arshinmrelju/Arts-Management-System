@@ -1,7 +1,8 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-import { getFirestore, collection, addDoc, serverTimestamp, doc, getDoc, query, where, getDocs, limit } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, serverTimestamp, doc, query, where, limit } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 import { firebaseConfig } from "../core/firebase-config.js";
+import { cachedGetDoc, cachedGetDocs, invalidateCollection } from "../core/cache.js";
 import { initCustomSelects } from "./custom-select.js";
 
 // Config imported above
@@ -92,7 +93,7 @@ async function populatePrograms(department) {
             q = query(collection(db, "registrations"), where("department", "in", allowedValues), where("academicYear", "==", systemYear));
         }
 
-        const querySnapshot = await getDocs(q);
+        const querySnapshot = await cachedGetDocs(q, { ttl: 2 * 60 * 1000 });
         const programs = new Set();
         querySnapshot.forEach(doc => {
             const data = doc.data();
@@ -139,7 +140,7 @@ async function populateNames(department, program) {
             );
         }
 
-        const querySnapshot = await getDocs(q);
+        const querySnapshot = await cachedGetDocs(q, { ttl: 2 * 60 * 1000 });
         const names = [];
         querySnapshot.forEach(doc => {
             const data = doc.data();
@@ -270,7 +271,7 @@ phoneInput.addEventListener('input', (e) => {
 async function fetchSystemYear() {
     try {
         const docRef = doc(db, "system_config", "current_year");
-        const docSnap = await getDoc(docRef);
+        const docSnap = await cachedGetDoc(docRef, { ttl: 10 * 60 * 1000, persist: true });
         if (docSnap.exists()) {
             systemYear = docSnap.data().year || "2025-26";
         }
@@ -290,7 +291,7 @@ async function autoAssignDepartment(email) {
         const emailLower = email.toLowerCase();
         const yearScopedId = `${emailLower}_${systemYear}`;
         const whitelistRef = doc(db, "whitelisted_emails", yearScopedId);
-        const whitelistSnap = await getDoc(whitelistRef);
+        const whitelistSnap = await cachedGetDoc(whitelistRef, { ttl: 5 * 60 * 1000 });
 
         if (whitelistSnap.exists() && whitelistSnap.data().department) {
             deptField.value = whitelistSnap.data().department;
@@ -304,7 +305,7 @@ async function autoAssignDepartment(email) {
             where("academicYear", "==", systemYear),
             limit(1)
         );
-        const regSnap = await getDocs(regQuery);
+        const regSnap = await cachedGetDocs(regQuery, { ttl: 2 * 60 * 1000 });
 
         if (!regSnap.empty) {
             const data = regSnap.docs[0].data();
@@ -408,7 +409,7 @@ async function checkDuplicateAppeal(programName, userEmail) {
             where("submittedBy", "==", userEmail),
             where("academicYear", "==", systemYear)
         );
-        const querySnapshot = await getDocs(q);
+        const querySnapshot = await cachedGetDocs(q, { ttl: 30 * 1000 });
         return !querySnapshot.empty;
     } catch (error) {
         console.error("Duplicate check failed:", error);
@@ -565,6 +566,7 @@ appealForm.onsubmit = async (e) => {
         }
 
         const docRef = await addDoc(collection(db, "appeals"), formData);
+        invalidateCollection("appeals");
 
         document.getElementById('ref-id').textContent = docRef.id;
         formSection.classList.add('hidden');

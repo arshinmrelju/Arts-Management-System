@@ -824,7 +824,8 @@
   <!-- Firebase Services & Script logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-    import { getFirestore, doc, getDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+    import { getFirestore, doc, collection, query, where } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+    import { cachedGetDoc, cachedGetDocs } from "./assets/core/cache.js";
     import { firebaseConfig } from "./assets/core/firebase-config.js";
 
     // Initialize Firebase
@@ -840,18 +841,18 @@
     // Preload system config parameters
     async function loadSystemConfig() {
       try {
-        const yearSnap = await getDoc(doc(db, "system_config", "system_year"));
+        const yearSnap = await cachedGetDoc(doc(db, "system_config", "system_year"), { ttl: 10 * 60 * 1000, persist: true });
         if (yearSnap.exists()) {
           systemYear = yearSnap.data().year || "2025-26";
         }
-        
-        const settingsSnap = await getDoc(doc(db, "system_config", "certificate_settings"));
+
+        const settingsSnap = await cachedGetDoc(doc(db, "system_config", "certificate_settings"), { ttl: 10 * 60 * 1000, persist: true });
         if (settingsSnap.exists()) {
           certSettings = settingsSnap.data();
         }
 
         // Apply UI Customization (branding) if configured
-        const uiSnap = await getDoc(doc(db, "system_config", "ui_identity"));
+        const uiSnap = await cachedGetDoc(doc(db, "system_config", "ui_identity"), { ttl: 10 * 60 * 1000, persist: true });
         if (uiSnap.exists()) {
           const uiData = uiSnap.data();
           if (uiData.artsName) {
@@ -913,7 +914,10 @@
           const qRegs1 = query(regsRef, where("academicYear", "==", systemYear), where("chestNumber", "==", searchKey));
           const qRegs2 = query(regsRef, where("academicYear", "==", systemYear), where("chessNumber", "==", searchKey)); // fallback typo in DB
           
-          const [snap1, snap2] = await Promise.all([getDocs(qRegs1), getDocs(qRegs2)]);
+          const [snap1, snap2] = await Promise.all([
+            cachedGetDocs(qRegs1, { ttl: 2 * 60 * 1000 }),
+            cachedGetDocs(qRegs2, { ttl: 2 * 60 * 1000 })
+          ]);
           
           let regDocIds = new Set();
           let regsMap = new Map();
@@ -931,7 +935,7 @@
             // 2. Query score_logs where participantId matches the registration IDs
             // Firestore limit is 10 in "in" queries, so we partition or fetch all & filter
             const qScores = query(scoreLogsRef, where("academicYear", "==", systemYear));
-            const scoresSnap = await getDocs(qScores);
+            const scoresSnap = await cachedGetDocs(qScores, { ttl: 2 * 60 * 1000 });
             
             scoresSnap.forEach(scoreDoc => {
               const scoreData = scoreDoc.data();
@@ -949,7 +953,7 @@
         
         // Always execute Name Query fallback to allow Name-based searches or dual checks
         const qScoresAll = query(scoreLogsRef, where("academicYear", "==", systemYear));
-        const scoresSnap = await getDocs(qScoresAll);
+        const scoresSnap = await cachedGetDocs(qScoresAll, { ttl: 2 * 60 * 1000 });
         
         scoresSnap.forEach(scoreDoc => {
           const scoreData = scoreDoc.data();
@@ -973,7 +977,7 @@
         if (missingRegAwards.length > 0) {
           const regsRef = collection(db, "registrations");
           const qRegs = query(regsRef, where("academicYear", "==", systemYear));
-          const regsSnap = await getDocs(qRegs);
+          const regsSnap = await cachedGetDocs(qRegs, { ttl: 2 * 60 * 1000 });
           
           let allRegs = [];
           regsSnap.forEach(doc => {

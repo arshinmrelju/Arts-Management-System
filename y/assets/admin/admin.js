@@ -1,9 +1,10 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-import { getFirestore, doc, setDoc, getDoc, collection, getDocs, query, where, orderBy, addDoc, deleteDoc, updateDoc, onSnapshot, limit, increment, deleteField } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+import { getFirestore, doc, setDoc, collection, query, where, orderBy, addDoc, deleteDoc, updateDoc, limit, increment, deleteField } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 import { getDatabase, ref, set, push, onDisconnect, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
 import { firebaseConfig } from "../core/firebase-config.js";
 import { handleEmailAuth, handleForgotPassword, handleGoogleAuth } from "../core/portal-auth-helper.js";
+import { cachedGetDoc, cachedGetDocs, watchCachedDoc, watchCachedQuery, invalidateDoc, invalidateCollection } from "../core/cache.js";
 
 // Logger helper
 const debugContent = document.getElementById('debug-content');
@@ -85,7 +86,7 @@ setTimeout(() => {
 // Deprecated helper but kept for compatibility with any remaining calls
 window.fetchSystemYear = async function () {
     try {
-        const yearDoc = await getDoc(doc(db, "system_config", "current_year"));
+        const yearDoc = await cachedGetDoc(doc(db, "system_config", "current_year"), { ttl: 10 * 60 * 1000, persist: true });
         if (yearDoc.exists()) {
             systemYear = yearDoc.data().year || "2025-26";
         }
@@ -173,12 +174,12 @@ window.fetchSystemYear = async function () {
     function startSystemYearListener() {
         if (systemYearListener) return;
         const yearRef = doc(db, "system_config", "current_year");
-        systemYearListener = onSnapshot(yearRef, (docSnap) => {
+        systemYearListener = watchCachedDoc(yearRef, (docSnap) => {
             let oldYear = systemYear;
             if (docSnap.exists()) {
                 const data = docSnap.data();
                 systemYear = data.year || "2025-26";
-                log(`System year updated in real-time: ${systemYear}`);
+                log(`System year loaded: ${systemYear}`);
             } else {
                 log("No system year configured, using default: 2025-26");
                 systemYear = "2025-26";
@@ -196,7 +197,7 @@ window.fetchSystemYear = async function () {
             console.error("Year listener Encountered an error:", error);
             log("Year listener encounterd an error, attempting to restart...");
             systemYearListener = null;
-        });
+        }, { ttl: 10 * 60 * 1000, persist: true });
     }
 
     // Initialize system year listener after auth or immediately if needed
@@ -272,7 +273,7 @@ let ROLE_PERMISSIONS = {
 
 const fetchGlobalPermissions = async () => {
     try {
-        const permSnap = await getDoc(doc(db, "admin_settings", "role_permissions"));
+        const permSnap = await cachedGetDoc(doc(db, "admin_settings", "role_permissions"), { ttl: 5 * 60 * 1000 });
         if (permSnap.exists()) {
             ROLE_PERMISSIONS = permSnap.data();
             console.log("Live permissions loaded from Firestore");
@@ -526,7 +527,7 @@ const fetchLeaderboard = async () => {
     log("Fetching leaderboard scores...");
     try {
         const q = query(collection(db, "leaderboard"), where("academicYear", "==", systemYear));
-        const querySnapshot = await getDocs(q);
+        const querySnapshot = await cachedGetDocs(q, { ttl: 60 * 1000 });
         leaderboardScores = {};
         querySnapshot.forEach((doc) => {
             const data = doc.data();
@@ -548,7 +549,7 @@ const fetchWhitelist = async () => {
             collection(db, "whitelisted_emails"),
             where("academicYear", "==", systemYear)
         );
-        const querySnapshot = await getDocs(q);
+        const querySnapshot = await cachedGetDocs(q, { ttl: 60 * 1000 });
         whitelistedEmails = [];
         querySnapshot.forEach((doc) => {
             whitelistedEmails.push({ id: doc.id, ...doc.data() });
@@ -574,12 +575,13 @@ const fetchSettings = async () => {
     log("Fetching registration settings...");
     try {
         const docRef = doc(db, "settings", "registration");
-        const docSnap = await getDoc(docRef);
+        const docSnap = await cachedGetDoc(docRef, { ttl: 60 * 1000 });
         if (docSnap.exists()) {
             registrationSettings = docSnap.data();
         } else {
             // Initialize
             await setDoc(docRef, registrationSettings);
+            invalidateDoc("settings/registration");
         }
         updateSettingsUI();
     } catch (error) {
@@ -642,6 +644,7 @@ window.toggleRegLock = async (field, isLocked) => {
     try {
         const docRef = doc(db, "settings", "registration");
         await updateDoc(docRef, { [field]: isLocked });
+        invalidateDoc("settings/registration");
         registrationSettings[field] = isLocked;
         updateSettingsUI();
     } catch (error) {
@@ -763,6 +766,7 @@ window.addToWhitelist = async () => {
             academicYear: systemYear,
             addedAt: new Date().toISOString()
         });
+        invalidateCollection("whitelisted_emails");
         log(`Added ${email} to whitelist for ${systemYear} with department ${department} and stage ${assignedStage}.`);
 
         emailInput.value = '';
@@ -787,6 +791,7 @@ window.toggleWhitelistPermission = async (id, field, newValue) => {
         await updateDoc(doc(db, "whitelisted_emails", id), {
             [field]: newValue
         });
+        invalidateCollection("whitelisted_emails");
         log(`Updated whitelist permission ${field} to ${newValue} for user ${id}`);
         fetchWhitelist();
     } catch (error) {
@@ -801,6 +806,7 @@ window.removeFromWhitelist = async (id, email) => {
     try {
         // ID is the email
         await deleteDoc(doc(db, "whitelisted_emails", id));
+        invalidateCollection("whitelisted_emails");
         log(`Removed ${email} from whitelist.`);
         fetchWhitelist();
     } catch (error) {
@@ -1087,6 +1093,7 @@ window.submitScore = async () => {
             academicYear: systemYear,
             lastUpdated: new Date().toISOString()
         }, { merge: true });
+        invalidateCollection("leaderboard");
 
         // Update local state for immediate UI feedback
         const currentScore = leaderboardScores[dept] || 0;
@@ -1106,6 +1113,7 @@ window.submitScore = async () => {
         };
         log("[Score] Submitting logData object:", logData);
         await addDoc(collection(db, "score_logs"), logData);
+        invalidateCollection("score_logs");
 
         log(`Added ${pointsToAdd} points to ${dept}. New score: ${newScore}`);
 
@@ -1309,6 +1317,7 @@ window.populateDefaultSchedule = async () => {
             }, { merge: true }));
         }
         await Promise.all(batch);
+        invalidateCollection("program_dates");
         alert("Schedule populated successfully!");
         fetchProgramDates();
     } catch (error) {
@@ -1370,6 +1379,7 @@ window.addNewProgram = async () => {
         };
 
         await setDoc(doc(db, "program_dates", dateDocId), newProgramData);
+        invalidateCollection("program_dates");
 
         // Update local state immediately
         programDates[programName] = newProgramData;
@@ -1388,7 +1398,7 @@ window.fetchProgramDates = async () => {
     log("Fetching program dates...");
     try {
         const q = query(collection(db, "program_dates"), where("academicYear", "==", systemYear));
-        const querySnapshot = await getDocs(q);
+        const querySnapshot = await cachedGetDocs(q, { ttl: 5 * 60 * 1000 });
         programDates = {};
         querySnapshot.forEach((doc) => {
             const data = doc.data();
@@ -1440,6 +1450,7 @@ window.saveDate = async (programName) => {
             academicYear: systemYear,
             updatedAt: new Date().toISOString()
         }, { merge: true });
+        invalidateCollection("program_dates");
 
         programDates[programName] = { ...programData, date: newDate, stage: newStage, category: category };
         log(`Date saved for ${programName}: ${newDate}`);
@@ -1477,6 +1488,7 @@ window.deleteProgram = async (programName) => {
         if (isCustom) {
             // Fully delete custom programs from the year
             await deleteDoc(programDocRef);
+            invalidateCollection("program_dates");
             delete programDates[programName];
             log(`Custom program deleted: ${programName}`);
         } else {
@@ -1487,6 +1499,7 @@ window.deleteProgram = async (programName) => {
                 stage: "",
                 updatedAt: new Date().toISOString()
             }, { merge: true });
+            invalidateCollection("program_dates");
 
             if (programDates[programName]) {
                 programDates[programName].date = "";
@@ -1535,11 +1548,11 @@ window.openAnalysisModal = async (dept) => {
 
         let querySnapshot;
         try {
-            querySnapshot = await getDocs(q);
+            querySnapshot = await cachedGetDocs(q, { ttl: 60 * 1000 });
             log(`[Analysis] Query successful via primary index. Found: ${querySnapshot.size} total docs`);
         } catch (err) {
             log("[Analysis] Primary query failed (index issue?), falling back to filtered getDocs...", err);
-            querySnapshot = await getDocs(query(collection(db, "score_logs"), where("department", "==", dept), where("academicYear", "==", systemYear)));
+            querySnapshot = await cachedGetDocs(query(collection(db, "score_logs"), where("department", "==", dept), where("academicYear", "==", systemYear)), { ttl: 60 * 1000 });
             log(`[Analysis] Fallback query complete. Found: ${querySnapshot.size} docs`);
         }
 
@@ -1667,8 +1680,10 @@ window.deleteScoreLog = async (logId, points, dept) => {
             score: increment(-points),
             lastUpdated: new Date().toISOString()
         });
+        invalidateCollection("leaderboard");
 
         await deleteDoc(doc(db, "score_logs", logId));
+        invalidateCollection("score_logs");
 
         const currentTotal = leaderboardScores[dept] || 0;
         const newTotal = Math.max(0, currentTotal - points);
@@ -1696,7 +1711,7 @@ window.recalculateLeaderboard = async () => {
     try {
         // 1. Fetch score logs for the CURRENT system year only
         const logsQuery = query(collection(db, "score_logs"), where("academicYear", "==", systemYear));
-        const logsSnap = await getDocs(logsQuery);
+        const logsSnap = await cachedGetDocs(logsQuery, { force: true });
         log(`Fetched ${logsSnap.size} score logs for year ${systemYear}.`);
 
         const totals = {};
@@ -1725,6 +1740,7 @@ window.recalculateLeaderboard = async () => {
         });
 
         await Promise.all(promises);
+        invalidateCollection("leaderboard");
         log("Leaderboard successfully rebuilt.");
 
         // 3. Update local state and UI
@@ -1809,7 +1825,7 @@ const fetchRegistrations = async () => {
             log("Standard User/Unauthorized: Limited fetch");
             q = query(baseCollection, where("academicYear", "==", systemYear), limit(1));
         }
-        const querySnapshot = await getDocs(q);
+        const querySnapshot = await cachedGetDocs(q, { ttl: 30 * 1000 });
 
         log(`Query complete. Found ${querySnapshot.size} documents.`);
 
@@ -2179,6 +2195,7 @@ window.saveEdit = async () => {
     try {
         const docRef = doc(db, "registrations", id);
         await updateDoc(docRef, updates);
+        invalidateCollection("registrations");
 
         // Close and refresh
         closeEditModal();
@@ -2204,6 +2221,7 @@ window.toggleCancelRegistration = async (id) => {
 
     try {
         await updateDoc(doc(db, "registrations", id), { isCanceled: newStatus });
+        invalidateCollection("registrations");
         log(`Registration ${id} ${newStatus ? 'canceled' : 'restored'} successfully.`);
 
         // Update local state and UI
@@ -2240,6 +2258,7 @@ window.deleteRegistration = async (id, name) => {
             isDeleted: true,
             deletedAt: new Date().toISOString()
         });
+        invalidateCollection("registrations");
         log(`Registration ${id} moved to trash.`);
 
         // Update local state
@@ -2305,6 +2324,7 @@ window.restoreRegistration = async (id, name) => {
             isDeleted: false,
             deletedAt: null
         });
+        invalidateCollection("registrations");
         log(`Registration ${id} restored.`);
 
         // Update local state
@@ -2329,6 +2349,7 @@ window.permanentDeleteRegistration = async (id, name) => {
     log(`Permanently deleting registration for ${name} (ID: ${id})...`);
     try {
         await deleteDoc(doc(db, "registrations", id));
+        invalidateCollection("registrations");
         log(`Registration ${id} permanently deleted.`);
 
         // Remove from local array
@@ -2370,7 +2391,7 @@ window.refreshChestPanel = async () => {
     try {
         chestSeriesConfigs = {};
         const q = query(collection(db, "chest_series_configs"), where("academicYear", "==", systemYear));
-        const snap = await getDocs(q);
+        const snap = await cachedGetDocs(q, { ttl: 60 * 1000 });
         snap.forEach(doc => {
             const data = doc.data();
             const prog = data.program || doc.id.replace(`_${systemYear}`, '');
@@ -2411,6 +2432,7 @@ window.applyChestSeries = async () => {
             academicYear: systemYear,
             updatedAt: serverTimestamp()
         });
+        invalidateCollection("chest_series_configs");
         chestSeriesConfigs[program] = series;
         log(`Series base ${series} applied to ${program} for ${systemYear}`);
         loadChestParticipants();
@@ -2549,6 +2571,7 @@ window.drawChestNumber = async (num, el) => {
         await updateDoc(doc(db, "registrations", regId), {
             chestNumber: num
         });
+        invalidateCollection("registrations");
         log(`Chest number ${num} assigned to ${name} for ${program}`);
 
         // Update local state
@@ -2569,6 +2592,7 @@ window.revokeChestNumber = async (regId, name) => {
         await updateDoc(doc(db, "registrations", regId), {
             chestNumber: deleteField()
         });
+        invalidateCollection("registrations");
         log(`Chest number revoked for ${name}`);
 
         // Update local state
@@ -2656,7 +2680,7 @@ const checkWhitelistStatus = async (email) => {
         // 1. Try year-scoped ID (new format) - Ensure year is fetched first
         if (!systemYear) await fetchSystemYear();
         const yearScopedId = `${emailLower}_${systemYear}`;
-        const yearSnap = await getDoc(doc(db, "whitelisted_emails", yearScopedId));
+        const yearSnap = await cachedGetDoc(doc(db, "whitelisted_emails", yearScopedId), { ttl: 2 * 60 * 1000 });
         if (yearSnap.exists()) {
             const data = yearSnap.data();
             if (!data.academicYear || data.academicYear === systemYear) {
@@ -2665,7 +2689,7 @@ const checkWhitelistStatus = async (email) => {
         }
 
         // 2. Try legacy single document ID (must verify academicYear matches systemYear)
-        const docSnap = await getDoc(doc(db, "whitelisted_emails", emailLower));
+        const docSnap = await cachedGetDoc(doc(db, "whitelisted_emails", emailLower), { ttl: 2 * 60 * 1000 });
         if (docSnap.exists()) {
             const data = docSnap.data();
             if (data.academicYear === systemYear) {
@@ -2679,7 +2703,7 @@ const checkWhitelistStatus = async (email) => {
             where("email", "==", emailLower),
             where("academicYear", "==", systemYear)
         );
-        const querySnapshot = await getDocs(q);
+        const querySnapshot = await cachedGetDocs(q, { ttl: 2 * 60 * 1000 });
         if (!querySnapshot.empty) {
             return querySnapshot.docs[0].data();
         }
@@ -2753,11 +2777,11 @@ onAuthStateChanged(auth, async (user) => {
         try {
             // Check by Email (Standard via Core Admin)
             const adminByEmailRef = doc(db, "admin_users", emailLower);
-            const adminByEmailSnap = await getDoc(adminByEmailRef);
+            const adminByEmailSnap = await cachedGetDoc(adminByEmailRef, { ttl: 5 * 60 * 1000 });
 
             // Check by UID (Legacy/Manual Console Entry)
             const adminByUidRef = doc(db, "admin_users", user.uid);
-            const adminByUidSnap = await getDoc(adminByUidRef);
+            const adminByUidSnap = await cachedGetDoc(adminByUidRef, { ttl: 5 * 60 * 1000 });
 
             if (adminByEmailSnap.exists() || adminByUidSnap.exists()) {
                 const adminDoc = adminByEmailSnap.exists() ? adminByEmailSnap : adminByUidSnap;
@@ -2771,7 +2795,7 @@ onAuthStateChanged(auth, async (user) => {
             // Check by Querying Email field (handling custom UIDs vs Auth UIDs)
             if (!adminByEmailSnap.exists() && !adminByUidSnap.exists()) {
                 const adminQuery = query(collection(db, "admin_users"), where("email", "==", emailLower));
-                const querySnap = await getDocs(adminQuery);
+                const querySnap = await cachedGetDocs(adminQuery, { ttl: 5 * 60 * 1000 });
                 if (!querySnap.empty) {
                     const adminData = querySnap.docs[0].data();
                     currentUserDept = "Main Admin";
@@ -3563,6 +3587,7 @@ window.bulkToggleCancel = async () => {
 
         if (promises.length > 0) {
             await Promise.all(promises);
+            invalidateCollection("registrations");
         }
 
         log(`Bulk ${actionText} successful for ${promises.length} registrations.`);
@@ -3730,7 +3755,7 @@ window.fetchAppeals = async () => {
             collection(db, "appeals"),
             where("academicYear", "==", systemYear)
         );
-        const querySnapshot = await getDocs(q);
+        const querySnapshot = await cachedGetDocs(q, { ttl: 60 * 1000 });
         allAppeals = [];
         querySnapshot.forEach((doc) => {
             allAppeals.push({ id: doc.id, ...doc.data() });
@@ -3902,6 +3927,7 @@ window.updateAppealStatus = async (id, newStatus) => {
             reviewedBy: auth.currentUser?.email || 'admin',
             reviewedAt: serverTimestamp()
         });
+        invalidateCollection("appeals");
         log(`Updated appeal ${id} status to ${newStatus}`);
         fetchAppeals();
     } catch (error) {
@@ -3916,6 +3942,7 @@ window.setPriority = async (id, priority) => {
             priority: priority,
             updatedAt: serverTimestamp()
         });
+        invalidateCollection("appeals");
         log(`Updated appeal ${id} priority to ${priority}`);
         fetchAppeals();
     } catch (error) {
@@ -4063,6 +4090,7 @@ window.deleteAppeal = async (id) => {
     if (!confirm("Are you sure you want to permanently delete this appeal?")) return;
     try {
         await deleteDoc(doc(db, "appeals", id));
+        invalidateCollection("appeals");
         log(`Deleted appeal ${id}`);
         fetchAppeals();
     } catch (error) {
@@ -4089,7 +4117,7 @@ window.fetchCertificates = async () => {
             collection(db, "score_logs"),
             where("academicYear", "==", systemYear)
         );
-        const querySnapshot = await getDocs(q);
+        const querySnapshot = await cachedGetDocs(q, { ttl: 60 * 1000 });
         allCertificates = [];
         querySnapshot.forEach((doc) => {
             const data = doc.data();
@@ -4189,7 +4217,7 @@ window.openCertificatePreview = async (logId) => {
     };
 
     try {
-        const docSnap = await getDoc(doc(db, "system_config", "certificate_settings"));
+        const docSnap = await cachedGetDoc(doc(db, "system_config", "certificate_settings"), { ttl: 10 * 60 * 1000, persist: true });
         if (docSnap.exists()) {
             settings = { ...settings, ...docSnap.data() };
         }
@@ -4427,7 +4455,7 @@ const initResultsListener = () => {
         where("status", "==", "pending")
     );
 
-    resultsListener = onSnapshot(q, (snapshot) => {
+    resultsListener = watchCachedQuery(q, (snapshot) => {
         pendingResults = [];
         snapshot.forEach(doc => {
             pendingResults.push({ id: doc.id, ...doc.data() });
@@ -4443,7 +4471,15 @@ const initResultsListener = () => {
         if (currentView === 'results-review') renderResultsReview();
     }, (error) => {
         log("Results listener error:", error);
-    });
+    }, { ttl: 60 * 1000 });
+};
+
+const refreshResultsListener = () => {
+    if (resultsListener) {
+        resultsListener();
+        resultsListener = null;
+    }
+    initResultsListener();
 };
 
 window.renderResultsReview = () => {
@@ -4511,6 +4547,7 @@ window.acceptResult = async (resultId) => {
             resultSubmitted: true,
             resultAcceptedAt: new Date().toISOString()
         });
+        invalidateCollection("registrations");
 
         // 2. Update Leaderboard (if points > 0)
         if (points > 0) {
@@ -4522,6 +4559,7 @@ window.acceptResult = async (resultId) => {
                 academicYear: systemYear,
                 lastUpdated: new Date().toISOString()
             }, { merge: true });
+            invalidateCollection("leaderboard");
 
             // Update local state for immediate UI feedback
             if (leaderboardScores[res.department] !== undefined) {
@@ -4543,9 +4581,12 @@ window.acceptResult = async (resultId) => {
             academicYear: systemYear,
             timestamp: new Date().toISOString()
         });
+        invalidateCollection("score_logs");
 
         // 4. Delete from Pending Results
         await deleteDoc(doc(db, "pending_results", resultId));
+        invalidateCollection("pending_results");
+        refreshResultsListener();
 
         log("Result accepted and processed successfully.");
         if (currentView === 'results-review') renderResultsReview();
@@ -4559,6 +4600,8 @@ window.rejectResult = async (resultId) => {
     if (!confirm("Are you sure you want to decline this result submission?")) return;
     try {
         await deleteDoc(doc(db, "pending_results", resultId));
+        invalidateCollection("pending_results");
+        refreshResultsListener();
         log("Result submission declined.");
     } catch (error) {
         log("Error declining result:", error);

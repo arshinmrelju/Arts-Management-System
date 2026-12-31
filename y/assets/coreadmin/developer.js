@@ -1,8 +1,9 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, serverTimestamp, collection, query, orderBy, limit, onSnapshot, getCountFromServer, where, Timestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+import { getFirestore, doc, setDoc, updateDoc, serverTimestamp, collection, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 import { firebaseConfig } from "../core/firebase-config.js";
 import { handleEmailAuth, handleForgotPassword, handleGoogleAuth } from "../core/portal-auth-helper.js";
+import { cachedGetDoc, cachedGetDocs, watchCachedQuery, invalidateDoc, invalidateCollection } from "../core/cache.js";
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
@@ -33,7 +34,7 @@ onAuthStateChanged(auth, async (user) => {
 
     if (!isAuthorized) {
         try {
-            const adminDoc = await getDoc(doc(db, "admin_users", userEmail));
+            const adminDoc = await cachedGetDoc(doc(db, "admin_users", userEmail), { ttl: 5 * 60 * 1000 });
             if (adminDoc.exists()) {
                 const role = adminDoc.data().role;
                 if (role === "Main" || role === "Admin") isAuthorized = true;
@@ -110,7 +111,7 @@ function initTerminalLogs() {
 
     const logsQuery = query(collection(db, "visitor_logs"), orderBy("timestamp", "desc"), limit(50));
 
-    onSnapshot(logsQuery, (snapshot) => {
+    watchCachedQuery(logsQuery, (snapshot) => {
         logWindow.innerHTML = ''; // Clear window to rebuild ordered list
         
         const docs = [];
@@ -138,20 +139,22 @@ function initTerminalLogs() {
     }, (error) => {
         console.error("Error fetching visitor logs:", error);
         logWindow.innerHTML = '<div class="log-line" style="color: red;">Error: Archive connection severed.</div>';
-    });
+    }, { ttl: 60 * 1000 });
 }
 
 // Analytics Logic
 async function initAnalytics() {
     refreshAnalytics();
-    // Refresh every 30 seconds for live feel
-    setInterval(refreshAnalytics, 30000);
+    // Analytics scan is cached; checking every 5 minutes keeps reads low.
+    setInterval(() => {
+        if (document.visibilityState === "visible") refreshAnalytics();
+    }, 5 * 60 * 1000);
 }
 
 async function refreshAnalytics() {
     try {
-        const logsCol = collection(db, "visitor_logs");
-        const allSnap = await getDocs(logsCol);
+        const logsQuery = query(collection(db, "visitor_logs"));
+        const allSnap = await cachedGetDocs(logsQuery, { ttl: 5 * 60 * 1000 });
         
         const allIPs = new Set();
         const todayIPs = new Set();
@@ -235,7 +238,7 @@ window.fetchMaintenanceState = async function () {
     const badge = document.querySelector('.badge-active');
 
     try {
-        const configDoc = await getDoc(doc(db, "system_config", "maintenance"));
+        const configDoc = await cachedGetDoc(doc(db, "system_config", "maintenance"), { ttl: 60 * 1000 });
         const isActive = configDoc.exists() ? configDoc.data().active : false;
 
         if (isActive) {
@@ -275,7 +278,7 @@ window.toggleMaintenanceMode = async function () {
     btn.disabled = true;
 
     try {
-        const configDoc = await getDoc(doc(db, "system_config", "maintenance"));
+        const configDoc = await cachedGetDoc(doc(db, "system_config", "maintenance"), { ttl: 60 * 1000, force: true });
         const currentActive = configDoc.exists() ? configDoc.data().active : false;
         const newActive = !currentActive;
 
@@ -284,6 +287,7 @@ window.toggleMaintenanceMode = async function () {
             updatedAt: serverTimestamp(),
             updatedBy: auth.currentUser.email
         });
+        invalidateDoc("system_config/maintenance");
 
         await fetchMaintenanceState();
     } catch (error) {
@@ -297,16 +301,18 @@ window.toggleMaintenanceMode = async function () {
 // Latency Monitor
 function startLatencyMonitor() {
     const latencyElem = document.getElementById('dev-latency');
+    // Read a tiny doc once a minute (paused while tab is hidden) to limit quota use.
     setInterval(async () => {
+        if (document.visibilityState !== "visible") return;
         const start = Date.now();
         try {
-            await getDoc(doc(db, "system_config", "heartbeat")); // Small doc for latency check
+            await cachedGetDoc(doc(db, "system_config", "heartbeat"), { ttl: 0, persist: false });
             const end = Date.now();
             latencyElem.textContent = (end - start) + "ms";
         } catch (e) {
             latencyElem.textContent = "Error";
         }
-    }, 5000);
+    }, 60 * 1000);
 }
 
 // IP Intelligence Lookup
@@ -526,15 +532,17 @@ function showSMSStatus(text, type) {
 // SYSTEM COMPLAINTS MANAGEMENT
 // ==========================================
 
+let complaintsUnsubscribe = null;
 function initComplaints() {
     const list = document.getElementById('complaint-list');
     const badge = document.getElementById('complaint-count-badge');
     
     if (!list) return;
+    if (complaintsUnsubscribe) complaintsUnsubscribe();
 
     const q = query(collection(db, "complaints"), orderBy("timestamp", "desc"), limit(50));
 
-    onSnapshot(q, (snapshot) => {
+    complaintsUnsubscribe = watchCachedQuery(q, (snapshot) => {
         list.innerHTML = '';
         let pendingCount = 0;
 
@@ -571,7 +579,9 @@ function initComplaints() {
             badge.style.background = "rgba(16,185,129,0.15)";
             badge.style.color = "#10b981";
         }
-    });
+    }, (error) => {
+        console.error("Error fetching complaints:", error);
+    }, { ttl: 60 * 1000 });
 }
 
 let activeComplaintId = null;
@@ -617,6 +627,8 @@ async function updateComplaintStatus(status) {
             resolvedAt: serverTimestamp(),
             resolvedBy: auth.currentUser.email
         });
+        invalidateCollection("complaints");
+        initComplaints();
         
         document.getElementById('complaint-action-overlay').classList.add('hidden');
     } catch (err) {
