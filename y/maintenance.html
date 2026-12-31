@@ -376,10 +376,10 @@
         import { getAuth, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
         import { firebaseConfig } from "./assets/core/firebase-config.js";
 
-        // Provide a list of authorized developer emails here.
-        // NOTE: ADD YOUR GOOGLE EMAIL ADDRESS HERE TO BYPASS THE MAINTENANCE SCREEN
+        // Authorized developer emails allowed to bypass the maintenance screen.
         const AUTHORIZED_DEVELOPERS = [
-            "your-developer-email@gmail.com" 
+            "collageunionprc@gmail.com",
+            "artsfest@prc.ac.in"
         ];
 
         // We initialize a separate app instance to avoid collision with the maintenance listener's instance
@@ -399,9 +399,8 @@
                 const result = await signInWithPopup(auth, provider);
                 const user = result.user;
                 
-                // Allow bypass if email is directly in the whitelist
-                // (or if you haven't set an email yet, it allows the placeholder to not hard-block testing)
-                if (AUTHORIZED_DEVELOPERS.includes(user.email) || AUTHORIZED_DEVELOPERS.includes("your-developer-email@gmail.com")) {
+                const userEmail = (user.email || "").toLowerCase().trim();
+                if (AUTHORIZED_DEVELOPERS.some(email => email.toLowerCase() === userEmail)) {
                     sessionStorage.setItem('developer_bypass', 'true');
                     alert(`Developer Access Granted for ${user.email}`);
                     

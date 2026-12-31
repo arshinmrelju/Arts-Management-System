@@ -255,7 +255,7 @@
   }
 }
 
-/* Installed-app launch splash ? light Arts OS welcome matching the sign-in backdrop */
+/* Launch splash (installed app and browser) — light Arts OS welcome matching the sign-in backdrop */
 html.pwa-splashing,
 html.pwa-splashing body {
   overflow: hidden !important;

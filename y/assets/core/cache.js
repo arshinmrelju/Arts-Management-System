@@ -2,7 +2,7 @@
 // Reduces Firestore read quota usage by caching getDoc/getDocs results in
 // sessionStorage (default) or localStorage (persist: true), with TTL,
 // in-flight request deduplication and stale fallback when offline/errors.
-import { getDoc, getDocs, Timestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+import { getDoc, getDocs, onSnapshot, Timestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
 const PREFIX = "ams_cache_v1:";
 const DEFAULT_DOC_TTL = 5 * 60 * 1000;
@@ -315,7 +315,7 @@ export async function cachedGetDoc(docRef, options = {}) {
     }
   }
 
-  if (inflight.has(storeKey)) return inflight.get(storeKey);
+  if (!options.force && inflight.has(storeKey)) return inflight.get(storeKey);
 
   const promise = (async () => {
     try {
@@ -335,7 +335,7 @@ export async function cachedGetDoc(docRef, options = {}) {
       }
       throw err;
     } finally {
-      inflight.delete(storeKey);
+      if (inflight.get(storeKey) === promise) inflight.delete(storeKey);
     }
   })();
 
@@ -356,7 +356,7 @@ export async function cachedGetDocs(q, options = {}) {
     }
   }
 
-  if (inflight.has(storeKey)) return inflight.get(storeKey);
+  if (!options.force && inflight.has(storeKey)) return inflight.get(storeKey);
 
   const promise = (async () => {
     try {
@@ -374,7 +374,7 @@ export async function cachedGetDocs(q, options = {}) {
       }
       throw err;
     } finally {
-      inflight.delete(storeKey);
+      if (inflight.get(storeKey) === promise) inflight.delete(storeKey);
     }
   })();
 
@@ -417,85 +417,96 @@ export function invalidateAll() {
   allKeys().forEach(removeKey);
 }
 
-// Drop-in replacement for onSnapshot for one-shot cached reads.
-// Emits cached/network data immediately, then re-checks (respecting TTL) on
-// window focus / tab visibility. Returns an unsubscribe function.
+// Real-time watcher backed by Firestore onSnapshot.
+// Emits a fresh cached value immediately (when available) for instant paint,
+// then stays subscribed for live updates and keeps the shared cache warm.
 export function watchCachedDoc(docRef, onNext, onError, options = {}) {
   let active = true;
-  let debounceTimer = null;
+  const ttl = options.ttl !== undefined ? options.ttl : DEFAULT_DOC_TTL;
+  const persist = options.persist !== undefined ? options.persist : true;
+  const key = docKey(docRef, options);
 
-  const load = async (opts) => {
-    try {
-      const snap = await cachedGetDoc(docRef, { ...options, ...(opts || {}) });
-      if (active) onNext(snap);
-    } catch (err) {
-      if (active && onError) onError(err);
+  if (ttl > 0) {
+    const cached = readEntry(key, persist);
+    if (isFresh(cached, ttl)) {
+      const payload = cached.v;
+      queueMicrotask(() => {
+        if (!active) return;
+        try {
+          onNext(makeDocSnap(payload.id, payload.exists ? payload.data : null));
+        } catch (e) {
+          console.error("watchCachedDoc cached callback error:", e);
+        }
+      });
     }
-  };
+  }
 
-  const onVisible = () => {
-    if (document.visibilityState === "visible" && active) {
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(() => load(), 150);
-    }
-  };
-
-  load();
-  document.addEventListener("visibilitychange", onVisible);
-  window.addEventListener("focus", onVisible);
-
-  let interval = null;
-  if (options.pollMs) {
-    interval = setInterval(() => {
-      if (document.visibilityState === "visible") load({ force: true });
-    }, options.pollMs);
+  let unsub = null;
+  try {
+    unsub = onSnapshot(docRef, (snap) => {
+      if (!active) return;
+      const payload = {
+        id: snap.id,
+        exists: snap.exists(),
+        data: snap.exists() ? snap.data() : null
+      };
+      writeEntry(key, payload, persist);
+      onNext(makeDocSnap(payload.id, payload.exists ? payload.data : null));
+    }, (err) => {
+      if (!active) return;
+      if (onError) onError(err);
+    });
+  } catch (err) {
+    if (onError) onError(err);
   }
 
   return () => {
     active = false;
-    clearTimeout(debounceTimer);
-    clearInterval(interval);
-    document.removeEventListener("visibilitychange", onVisible);
-    window.removeEventListener("focus", onVisible);
+    if (unsub) unsub();
   };
 }
 
+// Real-time query watcher backed by Firestore onSnapshot.
 export function watchCachedQuery(q, onNext, onError, options = {}) {
   let active = true;
-  let debounceTimer = null;
+  const ttl = options.ttl !== undefined ? options.ttl : DEFAULT_QUERY_TTL;
+  const persist = options.persist !== undefined ? options.persist : false;
+  const key = queryKey(q, options);
 
-  const load = async (opts) => {
-    try {
-      const snap = await cachedGetDocs(q, { ...options, ...(opts || {}) });
-      if (active) onNext(snap);
-    } catch (err) {
-      if (active && onError) onError(err);
+  if (ttl > 0) {
+    const cached = readEntry(key, persist);
+    if (isFresh(cached, ttl)) {
+      queueMicrotask(() => {
+        if (!active) return;
+        try {
+          onNext(makeQuerySnap(cached.v));
+        } catch (e) {
+          console.error("watchCachedQuery cached callback error:", e);
+        }
+      });
     }
-  };
+  }
 
-  const onVisible = () => {
-    if (document.visibilityState === "visible" && active) {
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(() => load(), 150);
-    }
-  };
-
-  load();
-  document.addEventListener("visibilitychange", onVisible);
-  window.addEventListener("focus", onVisible);
-
-  let interval = null;
-  if (options.pollMs) {
-    interval = setInterval(() => {
-      if (document.visibilityState === "visible") load({ force: true });
-    }, options.pollMs);
+  let unsub = null;
+  try {
+    unsub = onSnapshot(q, (snap) => {
+      if (!active) return;
+      const docs = [];
+      snap.forEach((d) => {
+        docs.push({ id: d.id, data: d.data() });
+      });
+      writeEntry(key, docs, persist);
+      onNext(makeQuerySnap(docs));
+    }, (err) => {
+      if (!active) return;
+      if (onError) onError(err);
+    });
+  } catch (err) {
+    if (onError) onError(err);
   }
 
   return () => {
     active = false;
-    clearTimeout(debounceTimer);
-    clearInterval(interval);
-    document.removeEventListener("visibilitychange", onVisible);
-    window.removeEventListener("focus", onVisible);
+    if (unsub) unsub();
   };
 }

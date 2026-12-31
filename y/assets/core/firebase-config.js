@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
 import { getFirestore, doc } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
-import { cachedGetDoc } from "./cache.js";
+import { watchCachedDoc } from "./cache.js";
 
 // Shared Firebase Configuration
 export const firebaseConfig = {
@@ -39,13 +39,13 @@ try {
               return;
           }
           
-          const checkMaintenance = async () => {
-              try {
-                  const maintDocRef = doc(dbCheck, "system_config", "maintenance");
-                  const docSnap = await cachedGetDoc(maintDocRef, { ttl: 60 * 1000, persist: true });
+          const checkMaintenance = () => {
+              const maintDocRef = doc(dbCheck, "system_config", "maintenance");
+              // Use 'maintenance' so it matches Firebase Hosting's clean URL '/maintenance'
+              const isOnMaintenancePage = path.includes('maintenance');
+
+              watchCachedDoc(maintDocRef, (docSnap) => {
                   const isMaintenanceActive = docSnap.exists() && docSnap.data().active === true;
-                  // Use 'maintenance' so it matches Firebase Hosting's clean URL '/maintenance'
-                  const isOnMaintenancePage = path.includes('maintenance');
 
                   if (isMaintenanceActive) {
                       // If active and NOT already on the maintenance page, redirect there
@@ -66,15 +66,12 @@ try {
                           window.location.replace(urlParts.join('/'));
                       }
                   }
-              } catch (error) {
+              }, (error) => {
                   console.error("Maintenance check error:", error);
-              }
+              }, { ttl: 0, persist: false });
           };
 
           checkMaintenance();
-          document.addEventListener('visibilitychange', () => {
-              if (document.visibilityState === 'visible') checkMaintenance();
-          });
       }
 
       if (document.readyState === 'loading') {

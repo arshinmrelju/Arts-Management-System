@@ -132,7 +132,7 @@ onAuthStateChanged(auth, async (user) => {
                 where("academicYear", "==", systemYear)
             );
 
-            const snapshot = await cachedGetDocs(q, { ttl: 60 * 1000 });
+            const snapshot = await cachedGetDocs(q, { ttl: 0, persist: false, force: true, noStale: true });
 
             if (snapshot.empty) {
                 throw new Error("Access Denied: You are not authorized for this academic year.");

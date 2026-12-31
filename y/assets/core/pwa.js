@@ -91,7 +91,7 @@
   }
 
   function maybeShowSplash() {
-    if (!isStandalone() || !document.body) return;
+    if (!document.body) return;
 
     try {
       if (sessionStorage.getItem(SPLASH_SESSION_KEY) === "1") return;

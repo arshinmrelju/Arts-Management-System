@@ -38,9 +38,17 @@ service cloud.firestore {
         get(/databases/$(database)/documents/registration_links/$(token)).data.get('status', 'active') != 'closed';
     }
 
+    function isCategoryUnlocked() {
+      let category = request.resource.data.get('category', '');
+      return !exists(/databases/$(database)/documents/settings/registration) || (
+        (category != 'On Stage' || get(/databases/$(database)/documents/settings/registration).data.get('onStageLocked', false) != true) &&
+        (category != 'Off Stage' || get(/databases/$(database)/documents/settings/registration).data.get('offStageLocked', false) != true)
+      );
+    }
+
     match /registrations/{docId} {
       allow read: if true;
-      allow create: if isAuthenticated() || hasOpenRegistrationLink();
+      allow create: if isAuthenticated() || (hasOpenRegistrationLink() && isCategoryUnlocked());
       allow update: if isAdmin() || (isWhitelisted() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['chestNumber', 'chanceNumber', 'videoUrl', 'youtubeId', 'videoRecordedAt']));
       allow delete: if isAdmin();
     }
@@ -107,7 +115,7 @@ service cloud.firestore {
     }
 
     match /pending_registrations/{docId} {
-      allow create: if true;
+      allow create: if isAuthenticated() || (hasOpenRegistrationLink() && isCategoryUnlocked());
       allow read, update: if isAdmin() || (isAuthenticated() && (request.auth.token.email.lower() == resource.data.departmentSecretaryEmail.lower() || request.auth.token.email.lower() == resource.data.linkGeneratedBy.lower()));
       allow delete: if isAdmin();
     }

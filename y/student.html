@@ -802,7 +802,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-    import { getFirestore, doc, collection, addDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, onSnapshot, collection, addDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
     import { cachedGetDoc, cachedGetDocs, invalidateCollection } from "/assets/core/cache.js";
 
     import { firebaseConfig } from "/assets/core/firebase-config.js";
@@ -813,6 +813,15 @@
     let linkData = null;
     let systemYear = "";
     let programDates = {};
+    let linkToken = null;
+    let matchedDeptName = "";
+    let formInitialized = false;
+    let registrationSubmitted = false;
+    let linkUnsubscribe = null;
+    let settingsUnsubscribe = null;
+    let latestLinkSnap = null;
+    let globalOnStageLocked = false;
+    let globalOffStageLocked = false;
 
     const DEPARTMENT_SLUG_MAP = {
       "Department of English": "english",
@@ -929,6 +938,126 @@
       "Group Song (Indian)", "Group Song (Western)", "Mappila Paattu Group", "Folk Music Group", "Patriotic Song Group", "Ganamela", "Folk Dance Group", "Thiruvathira", "Kolkali", "Daf Mutt", "Oppana", "Vattapatt", "Margamkali", "Drama", "Mime", "Skit"
     ];
 
+    function showScreen(screenId) {
+      ['loading-screen', 'error-screen', 'closed-screen', 'registration-screen'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', id !== screenId);
+      });
+    }
+
+    function showClosed(message) {
+      const closedDesc = document.querySelector('#closed-screen p');
+      if (closedDesc && message) closedDesc.textContent = message;
+      showScreen('closed-screen');
+    }
+
+    function showError(msg) {
+      const msgEl = document.getElementById('error-msg');
+      if (msgEl) msgEl.textContent = msg;
+      showScreen('error-screen');
+    }
+
+    function initializeRegistrationUI() {
+      const deptIndicator = document.getElementById('dept-indicator');
+      if (deptIndicator) {
+        deptIndicator.textContent = `${(linkData && (linkData.department || matchedDeptName)) || matchedDeptName || ''}`;
+      }
+      const submitBtn = document.getElementById('submit-btn');
+      if (submitBtn) {
+        submitBtn.textContent = "Submit Registration";
+      }
+
+      // Setup Dropdowns
+      setupCourseDropdown((linkData && linkData.allowedCourses) || [], (linkData && linkData.department) || matchedDeptName);
+      setupGenderDropdown();
+      setupRollDropdown();
+      setupRegTypeToggle();
+      setupCategoryToggle();
+    }
+
+    // Keep the category dropdown in sync with the live global lock state.
+    function syncCategoryLockUI() {
+      const catInput = document.getElementById('reg-category');
+      const catContainer = document.getElementById('category-container');
+      const catMenu = document.getElementById('category-menu');
+      const catText = document.getElementById('category-selected-text');
+      if (!catInput || !catMenu) return;
+
+      const available = [
+        { value: "On Stage", locked: globalOnStageLocked },
+        { value: "Off Stage", locked: globalOffStageLocked }
+      ].filter(item => !item.locked);
+
+      catMenu.innerHTML = available
+        .map(item => `<div class="custom-dropdown-item" data-value="${item.value}">${item.value}</div>`)
+        .join('');
+
+      if (available.length > 0 && !available.some(item => item.value === catInput.value)) {
+        const fallback = available[0].value;
+        catInput.value = fallback;
+        catInput.setAttribute('value', fallback);
+        if (catText) catText.textContent = fallback;
+      }
+
+      // Legacy link specifies a fixed category: lock and hide the selector.
+      if (linkData && linkData.category && !linkData.isPermanent) {
+        catInput.value = linkData.category;
+        if (catText) catText.textContent = linkData.category;
+        if (catContainer) catContainer.classList.add('hidden');
+      } else if (catContainer) {
+        catContainer.classList.remove('hidden');
+      }
+    }
+
+    function applySettingsSnapshot(settingsSnap) {
+      const settings = settingsSnap.exists() ? settingsSnap.data() : {};
+      globalOnStageLocked = !!settings.onStageLocked;
+      globalOffStageLocked = !!settings.offStageLocked;
+      if (formInitialized) syncCategoryLockUI();
+      if (latestLinkSnap) applyLinkSnapshot(latestLinkSnap);
+    }
+
+    // Reflects the live registration_links document on screen.
+    function applyLinkSnapshot(snap) {
+      if (registrationSubmitted) return;
+      latestLinkSnap = snap;
+
+      if (!snap.exists()) {
+        linkData = null;
+        if (matchedDeptName) {
+          showClosed(`Registration for ${matchedDeptName} is not open yet. Please contact your Department Secretary.`);
+        } else {
+          showError("Invalid registration link. Please use the link provided by your Department Secretary.");
+        }
+        return;
+      }
+
+      const data = snap.data();
+      linkData = data;
+
+      if (data.isOpen === false || data.status === 'closed') {
+        showClosed(`Registration for ${data.department || matchedDeptName || 'this department'} is currently closed by the Department Secretary. Please contact your Secretary for more information.`);
+        return;
+      }
+
+      if (globalOnStageLocked && globalOffStageLocked) {
+        showClosed('Registration is currently closed by the administration. Please check back later.');
+        return;
+      }
+
+      const fixedCategory = (data.category && !data.isPermanent) ? data.category : null;
+      if ((fixedCategory === "On Stage" && globalOnStageLocked) || (fixedCategory === "Off Stage" && globalOffStageLocked)) {
+        showClosed(`Registration for ${fixedCategory} events is currently closed by the administration. Please check back later.`);
+        return;
+      }
+
+      if (!formInitialized) {
+        initializeRegistrationUI();
+        formInitialized = true;
+      }
+      showScreen('registration-screen');
+    }
+
     async function init() {
       const token = getLinkToken();
 
@@ -936,6 +1065,9 @@
         showError("Invalid link. Please use the permanent link provided by your Secretary.");
         return;
       }
+
+      linkToken = token;
+      matchedDeptName = getDepartmentFromSlug(token);
 
       try {
         // Fetch System Year (cached across pages for 10 minutes)
@@ -947,101 +1079,53 @@
         const datesSnap = await cachedGetDocs(qDates, { ttl: 5 * 60 * 1000 });
         datesSnap.forEach(doc => { programDates[doc.id] = doc.data(); });
 
-        // Match department
-        const matchedDept = getDepartmentFromSlug(token);
-        const linkSnap = await cachedGetDoc(doc(db, "registration_links", token), { ttl: 60 * 1000 });
-
-        if (linkSnap.exists()) {
-          linkData = linkSnap.data();
-          if (linkData.isOpen === false || linkData.status === 'closed') {
-            document.getElementById('loading-screen').classList.add('hidden');
-            document.getElementById('closed-screen').classList.remove('hidden');
-            const closedDesc = document.querySelector('#closed-screen p');
-            if (closedDesc) {
-              closedDesc.textContent = `Registration for ${linkData.department || 'this department'} is currently closed by the Department Secretary. Please contact your Secretary for more information.`;
-            }
-            return;
-          }
-        } else if (matchedDept) {
-          // Slug corresponds to a valid department, but link doc not yet initialized
-          document.getElementById('loading-screen').classList.add('hidden');
-          document.getElementById('closed-screen').classList.remove('hidden');
-          const closedDesc = document.querySelector('#closed-screen p');
-          if (closedDesc) {
-            closedDesc.textContent = `Registration for ${matchedDept} is not open yet. Please contact your Department Secretary.`;
-          }
-          return;
-        } else {
-          showError("Invalid registration link. Please use the link provided by your Department Secretary.");
-          return;
-        }
-
-        // Check Global Registration Locks (from settings/registration)
-        let globalOnStageLocked = false;
-        let globalOffStageLocked = false;
+        // Check Global Registration Locks (from settings/registration) with a fresh
+        // read, then keep them live so locking a category from admin applies instantly.
         try {
-          const settingsSnap = await cachedGetDoc(doc(db, "settings", "registration"), { ttl: 60 * 1000 });
-          if (settingsSnap.exists()) {
-            const settings = settingsSnap.data();
-            globalOnStageLocked = !!settings.onStageLocked;
-            globalOffStageLocked = !!settings.offStageLocked;
+          const settingsDocRef = doc(db, "settings", "registration");
+          const settingsSnap = await getDoc(settingsDocRef);
+          applySettingsSnapshot(settingsSnap);
 
-            if (globalOnStageLocked && globalOffStageLocked) {
-              document.getElementById('loading-screen').classList.add('hidden');
-              document.getElementById('closed-screen').classList.remove('hidden');
-              return;
+          if (settingsUnsubscribe) settingsUnsubscribe();
+          settingsUnsubscribe = onSnapshot(settingsDocRef, (snap) => {
+            applySettingsSnapshot(snap);
+          }, (err) => {
+            console.error("Registration settings listener error:", err);
+            if (settingsUnsubscribe) {
+              settingsUnsubscribe();
+              settingsUnsubscribe = null;
             }
-          }
+          });
         } catch (settingsErr) {
           console.error("Error checking reg status:", settingsErr);
         }
 
-        document.getElementById('dept-indicator').textContent = `${linkData.department || matchedDept}`;
-        const submitBtn = document.getElementById('submit-btn');
-        if (submitBtn) {
-          submitBtn.textContent = "Submit Registration";
-        }
-
-        // Setup Dropdowns
-        setupCourseDropdown(linkData.allowedCourses || [], linkData.department || matchedDept);
-        setupGenderDropdown();
-        setupRollDropdown();
-        setupRegTypeToggle();
-        setupCategoryToggle(globalOnStageLocked, globalOffStageLocked);
-
-        document.getElementById('loading-screen').classList.add('hidden');
-        document.getElementById('registration-screen').classList.remove('hidden');
-
+        // Watch the link document live (no cache) so turning the link off/on
+        // from the Secretary Hub applies immediately, even without a refresh.
+        if (linkUnsubscribe) linkUnsubscribe();
+        linkUnsubscribe = onSnapshot(doc(db, "registration_links", token), (snap) => {
+          applyLinkSnapshot(snap);
+        }, (err) => {
+          console.error("Registration link listener error:", err);
+          if (!registrationSubmitted && !formInitialized) {
+            showError("Failed to load registration data. Please try again.");
+          }
+        });
       } catch (err) {
         console.error(err);
         showError("Failed to load registration data. Please try again.");
       }
     }
 
-    function setupCategoryToggle(globalOnStageLocked = false, globalOffStageLocked = false) {
+    function setupCategoryToggle() {
       const catInput = document.getElementById('reg-category');
       const catContainer = document.getElementById('category-container');
-      const catMenu = document.getElementById('category-menu');
       const catText = document.getElementById('category-selected-text');
 
-      if (globalOnStageLocked) {
-        const item = catMenu.querySelector('[data-value="On Stage"]');
-        if (item) item.remove();
-        catInput.value = "Off Stage";
-        if (catText) catText.textContent = "Off Stage";
-      } else if (globalOffStageLocked) {
-        const item = catMenu.querySelector('[data-value="Off Stage"]');
-        if (item) item.remove();
-        catInput.value = "On Stage";
-        if (catText) catText.textContent = "On Stage";
-      }
+      syncCategoryLockUI();
 
       // If legacy link specifies category strictly, lock and hide
-      if (linkData && linkData.category && !linkData.isPermanent) {
-        catInput.value = linkData.category;
-        if (catText) catText.textContent = linkData.category;
-        catContainer.classList.add('hidden');
-      } else {
+      if (!(linkData && linkData.category && !linkData.isPermanent)) {
         setupDropdown('category-trigger', 'category-menu', 'reg-category', 'category-selected-text');
       }
 
@@ -1076,12 +1160,6 @@
       observer.observe(catInput, { attributes: true, attributeFilter: ['value'] });
 
       syncCategory();
-    }
-
-    function showError(msg) {
-      document.getElementById('loading-screen').classList.add('hidden');
-      document.getElementById('error-screen').classList.remove('hidden');
-      document.getElementById('error-msg').textContent = msg;
     }
 
     function setupRollDropdown() {
@@ -1515,6 +1593,35 @@
           }
         }
 
+        // Final live check: the secretary may have turned the link off (or admin may
+        // have locked this category) after the page loaded.
+        const [liveLinkSnap, liveSettingsSnap] = await Promise.all([
+          getDoc(doc(db, "registration_links", linkToken)),
+          getDoc(doc(db, "settings", "registration"))
+        ]);
+        const liveLinkData = liveLinkSnap.exists() ? liveLinkSnap.data() : null;
+        if (!liveLinkData || liveLinkData.isOpen === false || liveLinkData.status === 'closed') {
+          applyLinkSnapshot(liveLinkSnap);
+          throw new Error("Registration for this department is currently closed.");
+        }
+        linkData = liveLinkData;
+
+        const liveSettings = liveSettingsSnap.exists() ? liveSettingsSnap.data() : {};
+        globalOnStageLocked = !!liveSettings.onStageLocked;
+        globalOffStageLocked = !!liveSettings.offStageLocked;
+        const categoryLocked =
+          (selectedCategory === "On Stage" && globalOnStageLocked) ||
+          (selectedCategory === "Off Stage" && globalOffStageLocked);
+        if (categoryLocked) {
+          if (formInitialized) syncCategoryLockUI();
+          if (globalOnStageLocked && globalOffStageLocked) applyLinkSnapshot(liveLinkSnap);
+          throw new Error(
+            globalOnStageLocked && globalOffStageLocked
+              ? "Registration is currently closed by the administration."
+              : `Registration for ${selectedCategory} events is currently closed by the administration.`
+          );
+        }
+
         const autoApproveEnabled = true; // Auto-approve is always on: no manual approval step.
         let savedAsApproved = false;
 
@@ -1534,7 +1641,31 @@
             savedAsApproved = true;
           } catch (autoErr) {
             // If Firestore rules are not yet updated/available, fall back to normal pending flow.
+            // Never fall back when the link is actually closed.
             if (autoErr && autoErr.code === 'permission-denied') {
+              const [checkSnap, checkSettingsSnap] = await Promise.all([
+                getDoc(doc(db, "registration_links", linkToken)),
+                getDoc(doc(db, "settings", "registration"))
+              ]);
+              const checkData = checkSnap.exists() ? checkSnap.data() : null;
+              if (!checkData || checkData.isOpen === false || checkData.status === 'closed') {
+                applyLinkSnapshot(checkSnap);
+                throw new Error("Registration for this department is currently closed.");
+              }
+              const checkSettings = checkSettingsSnap.exists() ? checkSettingsSnap.data() : {};
+              const checkOnLocked = !!checkSettings.onStageLocked;
+              const checkOffLocked = !!checkSettings.offStageLocked;
+              if ((selectedCategory === "On Stage" && checkOnLocked) || (selectedCategory === "Off Stage" && checkOffLocked)) {
+                globalOnStageLocked = checkOnLocked;
+                globalOffStageLocked = checkOffLocked;
+                if (formInitialized) syncCategoryLockUI();
+                if (checkOnLocked && checkOffLocked) applyLinkSnapshot(checkSnap);
+                throw new Error(
+                  checkOnLocked && checkOffLocked
+                    ? "Registration is currently closed by the administration."
+                    : `Registration for ${selectedCategory} events is currently closed by the administration.`
+                );
+              }
               await addDoc(collection(db, "pending_registrations"), formData);
             } else {
               throw autoErr;
@@ -1542,6 +1673,15 @@
           }
         } else {
           await addDoc(collection(db, "pending_registrations"), formData);
+        }
+        registrationSubmitted = true;
+        if (linkUnsubscribe) {
+          linkUnsubscribe();
+          linkUnsubscribe = null;
+        }
+        if (settingsUnsubscribe) {
+          settingsUnsubscribe();
+          settingsUnsubscribe = null;
         }
 
         // Invalidate cached registration lists so the next submitter sees fresh limits

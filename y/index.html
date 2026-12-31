@@ -5669,7 +5669,7 @@
   <!-- Firebase SDKs -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-    import { getFirestore, doc, collection, addDoc, setDoc, updateDoc, query, where, orderBy, onSnapshot, limit, serverTimestamp as firestoreTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+    import { getFirestore, doc, collection, addDoc, setDoc, updateDoc, runTransaction, query, where, orderBy, onSnapshot, limit, serverTimestamp as firestoreTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
     import { getAuth, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
     import { getDatabase, ref, set, push, onDisconnect, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
 
@@ -6272,7 +6272,7 @@
         // Try direct document lookup first (new format: email_year)
         const yearScopedId = `${emailLower}_${systemYear}`;
         const docRef = doc(db, "whitelisted_emails", yearScopedId);
-        const docSnap = await cachedGetDoc(docRef, { ttl: 2 * 60 * 1000 });
+        const docSnap = await cachedGetDoc(docRef, { ttl: 0, persist: false, force: true, noStale: true });
 
         let data = null;
         if (docSnap.exists()) {
@@ -6283,7 +6283,7 @@
             where("email", "==", emailLower),
             where("academicYear", "==", systemYear)
           );
-          const querySnapshot = await cachedGetDocs(q, { ttl: 2 * 60 * 1000 });
+          const querySnapshot = await cachedGetDocs(q, { ttl: 0, persist: false, force: true, noStale: true });
           if (!querySnapshot.empty) {
             data = querySnapshot.docs[0].data();
           }
@@ -6365,8 +6365,8 @@
             const adminDocRef = doc(db, "admin_users", user.uid);
             const adminDocByEmailRef = doc(db, "admin_users", user.email.toLowerCase());
             const [uidSnap, emailSnap] = await Promise.all([
-              cachedGetDoc(adminDocRef, { ttl: 5 * 60 * 1000 }),
-              cachedGetDoc(adminDocByEmailRef, { ttl: 5 * 60 * 1000 })
+              cachedGetDoc(adminDocRef, { ttl: 0, persist: false, force: true, noStale: true }),
+              cachedGetDoc(adminDocByEmailRef, { ttl: 0, persist: false, force: true, noStale: true })
             ]);
 
             const adminData = uidSnap.exists() ? uidSnap.data() : (emailSnap.exists() ? emailSnap.data() : null);
@@ -6654,14 +6654,16 @@
       const settingsRef = doc(db, "settings", "registration");
       settingsListener = watchCachedDoc(settingsRef, (docSnap) => {
         if (docSnap.exists()) {
-          regSettings = docSnap.data();
+          regSettings = { onStageLocked: false, offStageLocked: false, ...docSnap.data() };
           console.log("Registration settings loaded:", regSettings);
-          updateRegistrationUI();
+        } else {
+          regSettings = { onStageLocked: false, offStageLocked: false };
         }
+        updateRegistrationUI();
       }, (error) => {
         console.warn("Settings listener encountered an error:", error.message);
         settingsListener = null; // Allow restart
-      }, { ttl: 60 * 1000 });
+      }, { ttl: 0, persist: false });
     }
 
     // Attempt initially
@@ -7608,6 +7610,7 @@
           }
 
           let permLinkUnsubscribe = null;
+          let permLinkInitSeq = 0;
           let autoApproveUnsubscribe = null;
           let autoApproveDeptName = null;
           let autoApproveSecretaryEmail = null;
@@ -7694,6 +7697,7 @@
           function initPermanentLink(deptName) {
             if (permLinkUnsubscribe) permLinkUnsubscribe();
             stopAutoApproveListener();
+            const initSeq = ++permLinkInitSeq;
 
             const slug = getDepartmentSlug(deptName);
             const deptHeading = document.getElementById('sec-dept-name');
@@ -7707,9 +7711,10 @@
             if (linkInput) linkInput.value = permUrl;
             if (openLinkBtn) openLinkBtn.href = permUrl;
 
-            // Load this department's registration link status (cached, refreshes on focus)
+            // Load this department's registration link status in real time
             const docRef = doc(db, "registration_links", slug);
             const handleLinkSnap = async (snap) => {
+              if (initSeq !== permLinkInitSeq) return;
               const statusBadge = document.getElementById('sec-link-status-badge');
               const statusText = document.getElementById('sec-status-text');
               const toggleBtn = document.getElementById('sec-toggle-link-btn');
@@ -7723,24 +7728,29 @@
               let autoApprove = false;
 
               if (!snap.exists()) {
-                // Initialize document in Firestore
+                // Initialize document in Firestore only if it still doesn't exist,
+                // so a concurrent open/close is never overwritten back to default ON.
                 try {
-                  await setDoc(docRef, {
-                    slug: slug,
-                    department: deptName,
-                    isOpen: true,
-                    status: 'active',
-                    autoApprove: true,
-                    createdBy: auth.currentUser.email,
-                    departmentSecretaryEmail: auth.currentUser.email,
-                    academicYear: systemYear,
-                    isPermanent: true,
-                    createdAt: firestoreTimestamp(),
-                    updatedAt: firestoreTimestamp()
+                  await runTransaction(db, async (tx) => {
+                    const current = await tx.get(docRef);
+                    if (current.exists()) return;
+                    tx.set(docRef, {
+                      slug: slug,
+                      department: deptName,
+                      isOpen: true,
+                      status: 'active',
+                      autoApprove: true,
+                      createdBy: auth.currentUser.email,
+                      departmentSecretaryEmail: auth.currentUser.email,
+                      academicYear: systemYear,
+                      isPermanent: true,
+                      createdAt: firestoreTimestamp(),
+                      updatedAt: firestoreTimestamp()
+                    });
                   });
                   invalidateDoc(`registration_links/${slug}`);
                   const freshSnap = await cachedGetDoc(docRef, { force: true });
-                  await handleLinkSnap(freshSnap);
+                  if (initSeq === permLinkInitSeq) await handleLinkSnap(freshSnap);
                   return;
                 } catch (e) {
                   console.warn("Auto-init permanent link doc skipped/deferred:", e);
@@ -7824,7 +7834,7 @@
                     }, { merge: true });
                     invalidateDoc(`registration_links/${slug}`);
                     const freshSnap = await cachedGetDoc(docRef, { force: true });
-                    await handleLinkSnap(freshSnap);
+                    if (initSeq === permLinkInitSeq) await handleLinkSnap(freshSnap);
 
                     showCustomAlert("Success!", `Registration link is now ${targetState ? 'ON' : 'OFF'}.`, "success");
                   } catch (err) {
@@ -7837,9 +7847,11 @@
               }
 
             };
-            permLinkUnsubscribe = watchCachedDoc(docRef, handleLinkSnap, (err) => {
+            permLinkUnsubscribe = onSnapshot(docRef, (snap) => {
+              handleLinkSnap(snap).catch((err) => console.warn("Permanent link update error:", err));
+            }, (err) => {
               console.warn("Permanent link listener error:", err);
-            }, { ttl: 60 * 1000 });
+            });
           }
 
           initPermanentLink(activeDept);
@@ -8663,6 +8675,21 @@
               if (cat === "on stage" && regType.toLowerCase() === "individual" && studentOnStageIndCount >= 3) {
                 throw new Error(`Limit Exceeded! This student in ${mainDept} already has ${studentOnStageIndCount} On-Stage Individual events.`);
               }
+            }
+
+            // Final live lock check: admin may have locked this category while the modal was open.
+            const liveSettingsSnap = await cachedGetDoc(doc(db, "settings", "registration"), { ttl: 0, persist: false, force: true, noStale: true });
+            const liveSettings = liveSettingsSnap.exists() ? liveSettingsSnap.data() : {};
+            regSettings = { onStageLocked: false, offStageLocked: false, ...liveSettings };
+            updateRegistrationUI();
+            const lockedNow =
+              (currentCategory === "On Stage" && regSettings.onStageLocked) ||
+              (currentCategory === "Off Stage" && regSettings.offStageLocked);
+            const canBypassLocked =
+              (currentCategory === "On Stage" && userPermissions.canRegisterOnStage) ||
+              (currentCategory === "Off Stage" && userPermissions.canRegisterOffStage);
+            if (lockedNow && !canBypassLocked) {
+              throw new Error(`Registration for ${currentCategory} events is currently closed.`);
             }
 
             const regData = {

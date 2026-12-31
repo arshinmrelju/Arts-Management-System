@@ -3,7 +3,7 @@ import { getFirestore, doc, setDoc, updateDoc, serverTimestamp, collection, quer
 import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 import { firebaseConfig } from "../core/firebase-config.js";
 import { handleEmailAuth, handleForgotPassword, handleGoogleAuth } from "../core/portal-auth-helper.js";
-import { cachedGetDoc, cachedGetDocs, watchCachedQuery, invalidateDoc, invalidateCollection } from "../core/cache.js";
+import { cachedGetDoc, cachedGetDocs, watchCachedDoc, watchCachedQuery, invalidateDoc, invalidateCollection } from "../core/cache.js";
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
@@ -34,7 +34,7 @@ onAuthStateChanged(auth, async (user) => {
 
     if (!isAuthorized) {
         try {
-            const adminDoc = await cachedGetDoc(doc(db, "admin_users", userEmail), { ttl: 5 * 60 * 1000 });
+            const adminDoc = await cachedGetDoc(doc(db, "admin_users", userEmail), { ttl: 0, persist: false, force: true, noStale: true });
             if (adminDoc.exists()) {
                 const role = adminDoc.data().role;
                 if (role === "Main" || role === "Admin") isAuthorized = true;
@@ -232,40 +232,49 @@ async function refreshAnalytics() {
 }
 
 // Maintenance Mode Logic
+let maintenanceUnsubscribe = null;
+let maintenanceActiveState = false;
 window.fetchMaintenanceState = async function () {
     const btn = document.getElementById('maintenance-mode-btn');
     const statusMsg = document.getElementById('maintenance-status-msg');
     const badge = document.querySelector('.badge-active');
 
     try {
-        const configDoc = await cachedGetDoc(doc(db, "system_config", "maintenance"), { ttl: 60 * 1000 });
-        const isActive = configDoc.exists() ? configDoc.data().active : false;
+        if (maintenanceUnsubscribe) return;
+        const configRef = doc(db, "system_config", "maintenance");
+        maintenanceUnsubscribe = watchCachedDoc(configRef, (configDoc) => {
+            const isActive = configDoc.exists() ? configDoc.data().active === true : false;
+            maintenanceActiveState = isActive;
 
-        if (isActive) {
-            btn.innerHTML = '<span class="btn-text">OPEN GATE</span>';
-            btn.className = 'gate-toggle-btn btn-open';
-            statusMsg.textContent = "MAINTENANCE ACTIVE";
-            statusMsg.style.color = "#ef4444";
-            if (badge) {
-                badge.textContent = "UNLOCKED";
-                badge.className = "badge-active role-public"; // Using an existing role class or just reset
-                badge.style.background = "rgba(239,68,68,0.15)";
-                badge.style.color = "#ef4444";
-                badge.style.borderColor = "rgba(239,68,68,0.3)";
+            if (isActive) {
+                btn.innerHTML = '<span class="btn-text">OPEN GATE</span>';
+                btn.className = 'gate-toggle-btn btn-open';
+                statusMsg.textContent = "MAINTENANCE ACTIVE";
+                statusMsg.style.color = "#ef4444";
+                if (badge) {
+                    badge.textContent = "UNLOCKED";
+                    badge.className = "badge-active role-public"; // Using an existing role class or just reset
+                    badge.style.background = "rgba(239,68,68,0.15)";
+                    badge.style.color = "#ef4444";
+                    badge.style.borderColor = "rgba(239,68,68,0.3)";
+                }
+            } else {
+                btn.innerHTML = '<span class="btn-text">LOCK GATE</span>';
+                btn.className = 'gate-toggle-btn btn-locked';
+                statusMsg.textContent = "SYSTEM LIVE";
+                statusMsg.style.color = "#10b981";
+                if (badge) {
+                    badge.textContent = "LOCKED";
+                    badge.className = "badge-active role-admin";
+                    badge.style.background = "rgba(16,185,129,0.15)";
+                    badge.style.color = "#10b981";
+                    badge.style.borderColor = "rgba(16,185,129,0.3)";
+                }
             }
-        } else {
-            btn.innerHTML = '<span class="btn-text">LOCK GATE</span>';
-            btn.className = 'gate-toggle-btn btn-locked';
-            statusMsg.textContent = "SYSTEM LIVE";
-            statusMsg.style.color = "#10b981";
-            if (badge) {
-                badge.textContent = "LOCKED";
-                badge.className = "badge-active role-admin";
-                badge.style.background = "rgba(16,185,129,0.15)";
-                badge.style.color = "#10b981";
-                badge.style.borderColor = "rgba(16,185,129,0.3)";
-            }
-        }
+        }, (e) => {
+            console.error("Error fetching maintenance state:", e);
+            maintenanceUnsubscribe = null;
+        }, { ttl: 0, persist: false });
     } catch (e) {
         console.error("Error fetching maintenance state:", e);
     }
@@ -273,20 +282,18 @@ window.fetchMaintenanceState = async function () {
 
 window.toggleMaintenanceMode = async function () {
     const btn = document.getElementById('maintenance-mode-btn');
-    const originalContent = btn.innerHTML;
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> SYNCING...';
     btn.disabled = true;
 
     try {
-        const configDoc = await cachedGetDoc(doc(db, "system_config", "maintenance"), { ttl: 60 * 1000, force: true });
-        const currentActive = configDoc.exists() ? configDoc.data().active : false;
-        const newActive = !currentActive;
+        const newActive = !maintenanceActiveState;
 
         await setDoc(doc(db, "system_config", "maintenance"), {
             active: newActive,
             updatedAt: serverTimestamp(),
             updatedBy: auth.currentUser.email
         });
+        maintenanceActiveState = newActive;
         invalidateDoc("system_config/maintenance");
 
         await fetchMaintenanceState();

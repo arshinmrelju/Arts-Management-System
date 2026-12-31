@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-import { getFirestore, doc, setDoc, collection, query, where, orderBy, addDoc, deleteDoc, updateDoc, limit, increment, deleteField } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+import { getFirestore, doc, setDoc, collection, query, where, orderBy, addDoc, deleteDoc, updateDoc, limit, increment, deleteField, runTransaction } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 import { getDatabase, ref, set, push, onDisconnect, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
 import { firebaseConfig } from "../core/firebase-config.js";
@@ -273,7 +273,7 @@ let ROLE_PERMISSIONS = {
 
 const fetchGlobalPermissions = async () => {
     try {
-        const permSnap = await cachedGetDoc(doc(db, "admin_settings", "role_permissions"), { ttl: 5 * 60 * 1000 });
+        const permSnap = await cachedGetDoc(doc(db, "admin_settings", "role_permissions"), { ttl: 0, persist: false, force: true, noStale: true });
         if (permSnap.exists()) {
             ROLE_PERMISSIONS = permSnap.data();
             console.log("Live permissions loaded from Firestore");
@@ -571,22 +571,35 @@ const fetchWhitelist = async () => {
 };
 
 let registrationSettings = { onStageLocked: false, offStageLocked: false };
-const fetchSettings = async () => {
-    log("Fetching registration settings...");
-    try {
-        const docRef = doc(db, "settings", "registration");
-        const docSnap = await cachedGetDoc(docRef, { ttl: 60 * 1000 });
-        if (docSnap.exists()) {
-            registrationSettings = docSnap.data();
-        } else {
-            // Initialize
-            await setDoc(docRef, registrationSettings);
-            invalidateDoc("settings/registration");
+let settingsUnsubscribe = null;
+const fetchSettings = () => {
+    if (settingsUnsubscribe) return;
+    log("Listening to registration settings...");
+    const docRef = doc(db, "settings", "registration");
+    settingsUnsubscribe = watchCachedDoc(docRef, async (docSnap) => {
+        try {
+            if (docSnap.exists()) {
+                registrationSettings = { onStageLocked: false, offStageLocked: false, ...docSnap.data() };
+            } else {
+                // Initialize inside a transaction so a concurrent lock toggle is never overwritten.
+                await runTransaction(db, async (tx) => {
+                    const current = await tx.get(docRef);
+                    if (current.exists()) return;
+                    tx.set(docRef, { onStageLocked: false, offStageLocked: false });
+                });
+                invalidateDoc("settings/registration");
+            }
+            updateSettingsUI();
+        } catch (error) {
+            log("Error applying registration settings:", error);
         }
-        updateSettingsUI();
-    } catch (error) {
-        log("Error fetching settings:", error);
-    }
+    }, (error) => {
+        log("Registration settings listener error:", error);
+        if (settingsUnsubscribe) {
+            settingsUnsubscribe();
+            settingsUnsubscribe = null;
+        }
+    }, { ttl: 0, persist: false });
 };
 
 const updateSettingsUI = () => {
@@ -643,7 +656,7 @@ window.toggleRegLock = async (field, isLocked) => {
     log(`Toggling registration lock for ${field} to ${isLocked}`);
     try {
         const docRef = doc(db, "settings", "registration");
-        await updateDoc(docRef, { [field]: isLocked });
+        await setDoc(docRef, { [field]: isLocked }, { merge: true });
         invalidateDoc("settings/registration");
         registrationSettings[field] = isLocked;
         updateSettingsUI();
@@ -2645,6 +2658,28 @@ const applyRoleRestrictions = (role) => {
     }
 };
 
+let rolePermissionsUnsubscribe = null;
+const startRolePermissionsListener = () => {
+    if (rolePermissionsUnsubscribe) return;
+    const permRef = doc(db, "admin_settings", "role_permissions");
+    rolePermissionsUnsubscribe = watchCachedDoc(permRef, (snap) => {
+        if (!snap.exists() || !currentUserRole) return;
+        ROLE_PERMISSIONS = snap.data();
+        applyRoleRestrictions(currentUserRole);
+        const isSuper = currentUserRole === 'Admin' || currentUserRole === 'Main';
+        const allowed = isSuper ? ALL_MODULES : (ROLE_PERMISSIONS[currentUserRole] || []);
+        if (currentView && !allowed.includes(currentView) && allowed.length > 0) {
+            switchView(allowed[0]);
+        }
+    }, (error) => {
+        console.error("Role permissions listener error:", error);
+        if (rolePermissionsUnsubscribe) {
+            rolePermissionsUnsubscribe();
+            rolePermissionsUnsubscribe = null;
+        }
+    }, { ttl: 0, persist: false });
+};
+
 const showDashboard = async (user, role) => {
     currentUserRole = role;
     log(`Authorized as ${role}:`, user.email);
@@ -2666,6 +2701,7 @@ const showDashboard = async (user, role) => {
     }
 
     switchView(initialView);
+    startRolePermissionsListener();
 
     // Ensure year is loaded before refreshing data
     fetchSystemYear().then(() => {
@@ -2680,7 +2716,7 @@ const checkWhitelistStatus = async (email) => {
         // 1. Try year-scoped ID (new format) - Ensure year is fetched first
         if (!systemYear) await fetchSystemYear();
         const yearScopedId = `${emailLower}_${systemYear}`;
-        const yearSnap = await cachedGetDoc(doc(db, "whitelisted_emails", yearScopedId), { ttl: 2 * 60 * 1000 });
+        const yearSnap = await cachedGetDoc(doc(db, "whitelisted_emails", yearScopedId), { ttl: 0, persist: false, force: true, noStale: true });
         if (yearSnap.exists()) {
             const data = yearSnap.data();
             if (!data.academicYear || data.academicYear === systemYear) {
@@ -2689,7 +2725,7 @@ const checkWhitelistStatus = async (email) => {
         }
 
         // 2. Try legacy single document ID (must verify academicYear matches systemYear)
-        const docSnap = await cachedGetDoc(doc(db, "whitelisted_emails", emailLower), { ttl: 2 * 60 * 1000 });
+        const docSnap = await cachedGetDoc(doc(db, "whitelisted_emails", emailLower), { ttl: 0, persist: false, force: true, noStale: true });
         if (docSnap.exists()) {
             const data = docSnap.data();
             if (data.academicYear === systemYear) {
@@ -2703,7 +2739,7 @@ const checkWhitelistStatus = async (email) => {
             where("email", "==", emailLower),
             where("academicYear", "==", systemYear)
         );
-        const querySnapshot = await cachedGetDocs(q, { ttl: 2 * 60 * 1000 });
+        const querySnapshot = await cachedGetDocs(q, { ttl: 0, persist: false, force: true, noStale: true });
         if (!querySnapshot.empty) {
             return querySnapshot.docs[0].data();
         }
@@ -2777,11 +2813,11 @@ onAuthStateChanged(auth, async (user) => {
         try {
             // Check by Email (Standard via Core Admin)
             const adminByEmailRef = doc(db, "admin_users", emailLower);
-            const adminByEmailSnap = await cachedGetDoc(adminByEmailRef, { ttl: 5 * 60 * 1000 });
+            const adminByEmailSnap = await cachedGetDoc(adminByEmailRef, { ttl: 0, persist: false, force: true, noStale: true });
 
             // Check by UID (Legacy/Manual Console Entry)
             const adminByUidRef = doc(db, "admin_users", user.uid);
-            const adminByUidSnap = await cachedGetDoc(adminByUidRef, { ttl: 5 * 60 * 1000 });
+            const adminByUidSnap = await cachedGetDoc(adminByUidRef, { ttl: 0, persist: false, force: true, noStale: true });
 
             if (adminByEmailSnap.exists() || adminByUidSnap.exists()) {
                 const adminDoc = adminByEmailSnap.exists() ? adminByEmailSnap : adminByUidSnap;
@@ -2795,7 +2831,7 @@ onAuthStateChanged(auth, async (user) => {
             // Check by Querying Email field (handling custom UIDs vs Auth UIDs)
             if (!adminByEmailSnap.exists() && !adminByUidSnap.exists()) {
                 const adminQuery = query(collection(db, "admin_users"), where("email", "==", emailLower));
-                const querySnap = await cachedGetDocs(adminQuery, { ttl: 5 * 60 * 1000 });
+                const querySnap = await cachedGetDocs(adminQuery, { ttl: 0, persist: false, force: true, noStale: true });
                 if (!querySnap.empty) {
                     const adminData = querySnap.docs[0].data();
                     currentUserDept = "Main Admin";

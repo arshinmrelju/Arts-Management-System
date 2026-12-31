@@ -66,13 +66,13 @@ onAuthStateChanged(auth, async (user) => {
 
     if (!isAuthorized) {
         try {
-            const adminDoc = await cachedGetDoc(doc(db, "admin_users", userEmail), { ttl: 5 * 60 * 1000 });
+            const adminDoc = await cachedGetDoc(doc(db, "admin_users", userEmail), { ttl: 0, persist: false, force: true, noStale: true });
             if (adminDoc.exists()) {
                 const role = adminDoc.data().role;
                 if (role === "Main" || role === "Admin") isAuthorized = true;
             } else {
                 const q = query(collection(db, "admin_users"), where("email", "==", userEmail));
-                const qSnap = await cachedGetDocs(q, { ttl: 5 * 60 * 1000 });
+                const qSnap = await cachedGetDocs(q, { ttl: 0, persist: false, force: true, noStale: true });
                 if (!qSnap.empty) {
                     const role = qSnap.docs[0].data().role;
                     if (role === "Main" || role === "Admin") isAuthorized = true;
@@ -878,7 +878,7 @@ const SYSTEM_LOCK_DOC = "admin_settings/system_lock";
 // Initialize/Migrate PIN if missing
 window.initPinSystem = async function () {
     try {
-        const docSnap = await cachedGetDoc(doc(db, "admin_settings", "system_lock"), { ttl: 5 * 60 * 1000 });
+        const docSnap = await cachedGetDoc(doc(db, "admin_settings", "system_lock"), { ttl: 0, persist: false, force: true, noStale: true });
         if (!docSnap.exists()) {
             console.log("Initializing System PIN...");
             // Default PIN: 673579
@@ -919,7 +919,7 @@ window.unlockSystemConfig = async function () {
 
     try {
         const inputHash = await hashPIN(enteredPin);
-        const docSnap = await cachedGetDoc(doc(db, "admin_settings", "system_lock"), { ttl: 5 * 60 * 1000 });
+        const docSnap = await cachedGetDoc(doc(db, "admin_settings", "system_lock"), { ttl: 0, persist: false, force: true, noStale: true });
 
         let valid = false;
 
