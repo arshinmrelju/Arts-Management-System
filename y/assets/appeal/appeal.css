@@ -941,10 +941,17 @@ select {
     font-size: 0.95rem;
 }
 
-.custom-option:hover {
+.custom-option:hover,
+.custom-option.keyboard-focused {
     background: rgba(255, 255, 255, 0.05);
     color: #fff;
     padding-left: 1.5rem;
+}
+
+.custom-select-trigger:focus-visible,
+.custom-option:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 2px;
 }
 
 .custom-option.selected {
@@ -1137,10 +1144,17 @@ select {
     font-size: 0.95rem;
 }
 
-.custom-option:hover {
+.custom-option:hover,
+.custom-option.keyboard-focused {
     background: rgba(255, 255, 255, 0.05);
     color: #fff;
     padding-left: 1.5rem;
+}
+
+.custom-select-trigger:focus-visible,
+.custom-option:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 2px;
 }
 
 .custom-option.selected {

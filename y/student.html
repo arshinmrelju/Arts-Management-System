@@ -292,6 +292,10 @@
       display: none !important;
     }
 
+    [tabindex="-1"]:focus {
+      outline: none;
+    }
+
     .custom-dropdown-container {
       position: relative;
     }
@@ -354,9 +358,22 @@
       transition: background 0.14s ease, color 0.14s ease;
     }
 
-    .custom-dropdown-item:hover {
+    .custom-dropdown-item:hover,
+    .custom-dropdown-item.keyboard-active {
       background: var(--inset-bg);
       color: var(--text-primary);
+    }
+
+    .custom-dropdown-trigger:focus-visible,
+    .custom-alert-btn:focus-visible,
+    .cta-btn:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 2px;
+    }
+
+    .custom-dropdown-trigger[aria-expanded="true"] {
+      border-color: var(--text-primary);
+      box-shadow: 0 0 0 3px rgba(17, 20, 28, 0.08);
     }
 
     /* Success Screen */
@@ -665,13 +682,13 @@
 
         <label class="form-label" for="reg-group-name">Group Name</label>
         <input type="text" id="reg-group-name" class="form-input" placeholder="e.g. MARGAMKALI ENGLISH"
-          style="text-transform: uppercase;">
+          autocomplete="organization" style="text-transform: uppercase;">
       </div>
 
       <div class="form-group" id="name-container">
         <label class="form-label" for="reg-name" id="name-label">Full Name</label>
         <input type="text" id="reg-name" required class="form-input" placeholder="ENTER YOUR FULL NAME"
-          style="text-transform: uppercase;">
+          autocomplete="name" autocapitalize="words" style="text-transform: uppercase;">
       </div>
 
       <div id="group-members-container" class="hidden"
@@ -739,7 +756,8 @@
 
       <div class="form-group">
         <label class="form-label" for="reg-phone">Phone Number</label>
-        <input type="tel" id="reg-phone" required class="form-input" placeholder="+91 XXXXX XXXXX">
+        <input type="tel" id="reg-phone" required class="form-input" placeholder="+91 XXXXX XXXXX"
+          inputmode="tel" autocomplete="tel" maxlength="16">
       </div>
 
       <div class="form-group" id="gender-container">
@@ -773,7 +791,7 @@
       </div>
 
       <button type="submit" class="cta-btn" id="submit-btn">Submit for Approval</button>
-      <div id="status-msg"></div>
+      <div id="status-msg" role="status" aria-live="polite"></div>
     </form>
   </div>
 
@@ -796,8 +814,8 @@
       <div id="summary-card" style="text-align: left;"></div>
     </div>
 
-    <button onclick="window.location.reload()" class="cta-btn secondary" style="margin-top: 1.5rem;">Close
-      &amp; Return</button>
+    <button onclick="window.location.reload()" class="cta-btn secondary" style="margin-top: 1.5rem;">Register
+      Another</button>
   </div>
 
   <script type="module">
@@ -939,10 +957,19 @@
     ];
 
     function showScreen(screenId) {
-      ['loading-screen', 'error-screen', 'closed-screen', 'registration-screen'].forEach((id) => {
+      ['loading-screen', 'error-screen', 'closed-screen', 'registration-screen', 'success-screen'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle('hidden', id !== screenId);
       });
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      const active = document.getElementById(screenId);
+      if (active) {
+        const heading = active.querySelector('h2');
+        if (heading) {
+          if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+          try { heading.focus({ preventScroll: true }); } catch (_) { heading.focus(); }
+        }
+      }
     }
 
     function showClosed(message) {
@@ -1306,32 +1333,161 @@
       const menu = document.getElementById(menuId);
       const input = document.getElementById(inputId);
       const text = document.getElementById(textId);
+      if (!trigger || !menu || !input || !text) return;
+
+      trigger.setAttribute('role', 'combobox');
+      trigger.setAttribute('tabindex', '0');
+      trigger.setAttribute('aria-haspopup', 'listbox');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.setAttribute('aria-controls', menuId);
+      menu.setAttribute('role', 'listbox');
+      menu.setAttribute('tabindex', '-1');
+      if (!menu.id) menu.id = menuId;
+
+      let activeIndex = -1;
+      let typeBuffer = '';
+      let typeTimer = null;
+
+      const getItems = () => Array.from(menu.querySelectorAll('.custom-dropdown-item'));
+
+      const decorateMenu = () => {
+        getItems().forEach((item, idx) => {
+          item.setAttribute('role', 'option');
+          item.setAttribute('aria-selected', item.dataset.value === input.value ? 'true' : 'false');
+          if (!item.id) item.id = `${menuId}-opt-${idx}`;
+        });
+      };
+
+      const clearActive = () => {
+        getItems().forEach(item => item.classList.remove('keyboard-active'));
+        trigger.removeAttribute('aria-activedescendant');
+        activeIndex = -1;
+      };
+
+      const setActive = (index) => {
+        const items = getItems();
+        if (!items.length) return;
+        activeIndex = ((index % items.length) + items.length) % items.length;
+        items.forEach((item, idx) => {
+          const isActive = idx === activeIndex;
+          item.classList.toggle('keyboard-active', isActive);
+          item.setAttribute('aria-selected', isActive ? 'true' : (item.dataset.value === input.value ? 'true' : 'false'));
+        });
+        trigger.setAttribute('aria-activedescendant', items[activeIndex].id);
+        items[activeIndex].scrollIntoView({ block: 'nearest' });
+      };
+
+      const closeMenu = (refocus = false) => {
+        menu.classList.remove('show');
+        trigger.classList.remove('active');
+        trigger.setAttribute('aria-expanded', 'false');
+        clearActive();
+        if (refocus) trigger.focus();
+      };
+
+      const selectItem = (item, refocus = false) => {
+        if (!item) return;
+        const val = item.getAttribute('data-value');
+        input.value = val;
+        input.setAttribute('value', val); // For observer
+        text.textContent = item.textContent;
+        trigger.classList.add('has-value');
+        closeMenu(refocus);
+
+        // Trigger manual change event if needed
+        const event = new Event('change');
+        input.dispatchEvent(event);
+      };
+
+      const openMenu = (start = null) => {
+        document.querySelectorAll('.custom-dropdown-menu').forEach(m => m.classList.remove('show'));
+        document.querySelectorAll('.custom-dropdown-trigger').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-expanded', 'false');
+        });
+        document.querySelectorAll('.custom-dropdown-item.keyboard-active').forEach(i => i.classList.remove('keyboard-active'));
+        decorateMenu();
+        menu.classList.add('show');
+        trigger.classList.add('active');
+        trigger.setAttribute('aria-expanded', 'true');
+        const items = getItems();
+        if (!items.length) return;
+        let idx = items.findIndex(item => item.dataset.value === input.value);
+        if (start === 'last') idx = items.length - 1;
+        else if (start === 'first' || idx < 0) idx = 0;
+        setActive(idx);
+      };
 
       trigger.onclick = (e) => {
         e.stopPropagation();
-        const isShow = menu.classList.contains('show');
-        document.querySelectorAll('.custom-dropdown-menu').forEach(m => m.classList.remove('show'));
-        document.querySelectorAll('.custom-dropdown-trigger').forEach(t => t.classList.remove('active'));
-        if (!isShow) {
-          menu.classList.add('show');
-          trigger.classList.add('active');
+        if (menu.classList.contains('show')) closeMenu();
+        else openMenu();
+      };
+
+      trigger.onkeydown = (e) => {
+        const key = e.key;
+        const isOpen = menu.classList.contains('show');
+
+        if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
+          e.preventDefault();
+          if (!isOpen) {
+            openMenu();
+          } else {
+            const items = getItems();
+            if (activeIndex >= 0 && items[activeIndex]) selectItem(items[activeIndex], true);
+            else closeMenu();
+          }
+          return;
+        }
+        if (key === 'ArrowDown') {
+          e.preventDefault();
+          if (!isOpen) openMenu('first');
+          else setActive(activeIndex + 1);
+          return;
+        }
+        if (key === 'ArrowUp') {
+          e.preventDefault();
+          if (!isOpen) openMenu('last');
+          else setActive(activeIndex - 1);
+          return;
+        }
+        if (key === 'Home' && isOpen) {
+          e.preventDefault();
+          setActive(0);
+          return;
+        }
+        if (key === 'End' && isOpen) {
+          e.preventDefault();
+          setActive(getItems().length - 1);
+          return;
+        }
+        if (key === 'Escape' && isOpen) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeMenu(true);
+          return;
+        }
+        if (key === 'Tab' && isOpen) {
+          closeMenu();
+          return;
+        }
+        // Simple type-ahead for long lists (courses, events, roll numbers).
+        if (isOpen && key.length === 1 && /[a-z0-9]/i.test(key)) {
+          typeBuffer += key.toLowerCase();
+          clearTimeout(typeTimer);
+          typeTimer = setTimeout(() => { typeBuffer = ''; }, 600);
+          const items = getItems();
+          const matchIdx = items.findIndex(item => item.textContent.trim().toLowerCase().startsWith(typeBuffer));
+          if (matchIdx >= 0) setActive(matchIdx);
         }
       };
 
-      menu.onclick = (e) => {
-        if (e.target.classList.contains('custom-dropdown-item')) {
-          const val = e.target.getAttribute('data-value');
-          input.value = val;
-          input.setAttribute('value', val); // For observer
-          text.textContent = e.target.textContent;
-          trigger.classList.add('has-value');
-          menu.classList.remove('show');
-          trigger.classList.remove('active');
+      // Keep focus on the trigger while clicking options so keyboard navigation stays reliable.
+      menu.onmousedown = (e) => e.preventDefault();
 
-          // Trigger manual change event if needed
-          const event = new Event('change');
-          input.dispatchEvent(event);
-        }
+      menu.onclick = (e) => {
+        const item = e.target.closest('.custom-dropdown-item');
+        if (item && menu.contains(item)) selectItem(item);
       };
     }
 
@@ -1341,15 +1497,15 @@
       const div = document.createElement('div');
       div.className = 'member-row';
       div.innerHTML = `
-        <input type="text" class="member-input member-name" placeholder="Name" required style="text-transform: uppercase;">
-        <input type="text" class="member-input member-roll" placeholder="Roll No" required>
-        <select class="member-input member-year" required>
+        <input type="text" class="member-input member-name" placeholder="Name" aria-label="Member name" autocomplete="off" autocapitalize="words" required style="text-transform: uppercase;">
+        <input type="text" class="member-input member-roll" placeholder="Roll No" aria-label="Member roll number" autocomplete="off" required>
+        <select class="member-input member-year" aria-label="Member year" required>
           <option value="1">1st Yr</option>
           <option value="2">2nd Yr</option>
           <option value="3">3rd Yr</option>
           <option value="4">4th Yr</option>
         </select>
-        <button type="button" class="remove-member-btn"><i class="fas fa-times"></i></button>
+        <button type="button" class="remove-member-btn" aria-label="Remove member"><i class="fas fa-times"></i></button>
       `;
       div.querySelector('.remove-member-btn').onclick = () => {
         div.remove();
@@ -1366,7 +1522,11 @@
 
     document.addEventListener('click', () => {
       document.querySelectorAll('.custom-dropdown-menu').forEach(m => m.classList.remove('show'));
-      document.querySelectorAll('.custom-dropdown-trigger').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.custom-dropdown-trigger').forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-expanded', 'false');
+      });
+      document.querySelectorAll('.custom-dropdown-item.keyboard-active').forEach(i => i.classList.remove('keyboard-active'));
     });
 
     setupDropdown('year-trigger', 'year-menu', 'reg-year', 'year-selected-text');
@@ -1392,6 +1552,30 @@
           showCustomAlert("Heads Up!", "Please add at least one group member.", "warning");
           return;
         }
+        if (!document.getElementById('reg-group-name').value.trim()) {
+          showCustomAlert("Missing Group Name", "Please enter a name for your group before submitting.", "warning");
+          document.getElementById('reg-group-name').focus();
+          return;
+        }
+      }
+
+      // Validate custom dropdown selections before doing any network work.
+      const missingDropdown = !document.getElementById('reg-category').value
+        ? 'Please select an event category.'
+        : !document.getElementById('reg-course').value
+          ? 'Please select your course / program.'
+          : !document.getElementById('reg-event').value
+            ? 'Please select the program / event.'
+            : (regType === 'Individual' && !document.getElementById('reg-roll').value)
+              ? 'Please select your roll number.'
+              : (regType === 'Individual' && !document.getElementById('reg-year').value)
+                ? 'Please select your year.'
+                : (regType === 'Individual' && !document.getElementById('reg-gender').value)
+                  ? 'Please select your gender.'
+                  : null;
+      if (missingDropdown) {
+        showCustomAlert("Almost There!", missingDropdown, "warning");
+        return;
       }
 
       btn.disabled = true;
@@ -1700,10 +1884,6 @@
           console.warn("SMS trigger failed:", smsErr);
         }
 
-        // Show Success
-        document.getElementById('registration-screen').classList.add('hidden');
-        document.getElementById('success-screen').classList.remove('hidden');
-
         const successTitle = document.getElementById('success-title');
         const successMessage = document.getElementById('success-message');
         if (savedAsApproved) {
@@ -1727,6 +1907,9 @@
           <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 1rem; font-style: italic;">Status: ${savedAsApproved ? 'Approved' : 'Pending Approval'}</div>
         `;
 
+        // Show Success (and reset scroll/focus to the new screen)
+        showScreen('success-screen');
+
       } catch (err) {
         console.error(err);
         showCustomAlert("Registration Update", err.message || "We encountered a small hiccup. Please try submitting again.", "info");
@@ -1736,16 +1919,35 @@
       }
     };
 
+    let lastFocusedBeforeAlert = null;
+
     const closeModal = () => {
       document.getElementById('custom-alert-modal').style.display = 'none';
+      if (lastFocusedBeforeAlert && typeof lastFocusedBeforeAlert.focus === 'function') {
+        try { lastFocusedBeforeAlert.focus(); } catch (_) {}
+      }
+      lastFocusedBeforeAlert = null;
     };
 
     document.getElementById('close-custom-alert').onclick = closeModal;
     document.getElementById('custom-alert-modal').onclick = (e) => {
       if (e.target.id === 'custom-alert-modal') closeModal();
     };
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('custom-alert-modal');
+      if (!modal || modal.style.display !== 'flex') return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal();
+      }
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        document.getElementById('close-custom-alert').focus();
+      }
+    });
 
     function showCustomAlert(title, message, type = 'info') {
+      lastFocusedBeforeAlert = document.activeElement;
       const modal = document.getElementById('custom-alert-modal');
       const titleElem = document.getElementById('custom-alert-title');
       const messageElem = document.getElementById('custom-alert-message');
@@ -1766,13 +1968,15 @@
       }
 
       modal.style.display = 'flex';
+      const closeBtn = document.getElementById('close-custom-alert');
+      if (closeBtn) closeBtn.focus();
     }
 
     init();
   </script>
 
   <!-- Custom Alert Modal -->
-  <div id="custom-alert-modal">
+  <div id="custom-alert-modal" role="dialog" aria-modal="true" aria-labelledby="custom-alert-title" aria-describedby="custom-alert-message">
     <div class="custom-alert-card">
       <div id="custom-alert-icon" class="custom-alert-icon">
         <i class="fas fa-info-circle"></i>

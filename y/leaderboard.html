@@ -1455,22 +1455,23 @@
     </div>
 
     <div class="view-toggle">
-      <button class="toggle-btn active" onclick="switchView('dept')">
+      <button type="button" class="toggle-btn active" aria-pressed="true" onclick="switchView('dept')">
         <i class="fas fa-building"></i> Departments
       </button>
-      <button class="toggle-btn" onclick="switchView('items')">
+      <button type="button" class="toggle-btn" aria-pressed="false" onclick="switchView('items')">
         <i class="fas fa-trophy"></i> Item Winners
       </button>
     </div>
 
     <div id="dept-view">
       <div class="search-container">
-        <i class="fas fa-search search-icon"></i>
-        <input type="text" id="dept-search" placeholder="Search departments..." oninput="filterDepartments()">
-        <i class="fas fa-times clear-search" id="clear-search" onclick="clearSearch()" style="display: none;"></i>
+        <i class="fas fa-search search-icon" aria-hidden="true"></i>
+        <input type="text" id="dept-search" placeholder="Search departments..." aria-label="Search departments" oninput="filterDepartments()">
+        <i class="fas fa-times clear-search" id="clear-search" role="button" tabindex="0" aria-label="Clear search" onclick="clearSearch()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();clearSearch();}" style="display: none;"></i>
       </div>
       <div id="podium-container" class="podium-area"></div>
       <div id="leaderboard-container" class="leaderboard-grid"></div>
+      <div id="search-empty" style="display: none; text-align: center; padding: 2.5rem 1rem; color: var(--text-secondary);">No departments match your search.</div>
     </div>
 
     <div id="items-view" class="hidden">
@@ -1478,11 +1479,11 @@
     </div>
   </main>
 
-  <div id="details-modal" class="modal-overlay">
+  <div id="details-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-dept-name">
     <div class="modal-content">
       <div class="modal-header">
         <h2 id="modal-dept-name" class="modal-title">Department Name</h2>
-        <button class="close-btn" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        <button class="close-btn" type="button" aria-label="Close department details" onclick="closeModal()"><i class="fas fa-times" aria-hidden="true"></i></button>
       </div>
       <div class="modal-body">
         <div id="chart-loader" style="text-align:center; padding: 2rem; color: #94a3b8;">
@@ -1521,11 +1522,15 @@
       if (view === 'dept') {
         deptBtn.classList.add('active');
         itemBtn.classList.remove('active');
+        deptBtn.setAttribute('aria-pressed', 'true');
+        itemBtn.setAttribute('aria-pressed', 'false');
         deptView.classList.remove('hidden');
         itemsView.classList.add('hidden');
       } else {
         deptBtn.classList.remove('active');
         itemBtn.classList.add('active');
+        deptBtn.setAttribute('aria-pressed', 'false');
+        itemBtn.setAttribute('aria-pressed', 'true');
         deptView.classList.add('hidden');
         itemsView.classList.remove('hidden');
       }
@@ -1564,17 +1569,23 @@
       }
 
       const cards = document.querySelectorAll('.leaderboard-grid .rank-card, .podium-area .podium-rank');
+      let visibleCount = 0;
       cards.forEach(card => {
         const deptNameEl = card.querySelector('.dept-name');
         if(deptNameEl) {
           const deptName = deptNameEl.textContent.toLowerCase();
           if (deptName.includes(query)) {
             card.style.display = '';
+            visibleCount++;
           } else {
             card.style.display = 'none';
           }
         }
       });
+      const emptyMsg = document.getElementById('search-empty');
+      if (emptyMsg) {
+        emptyMsg.style.display = (query.trim().length > 0 && visibleCount === 0) ? 'block' : 'none';
+      }
     };
 
     window.clearSearch = () => {
@@ -1884,6 +1895,10 @@
       title.textContent = dept;
       modal.style.display = 'flex';
       setTimeout(() => modal.classList.add('active'), 10);
+      const closeBtn = modal.querySelector('.close-btn');
+      if (closeBtn) {
+        try { closeBtn.focus({ preventScroll: true }); } catch (_) { closeBtn.focus(); }
+      }
 
       chartLoader.style.display = 'block';
       canvas.style.display = 'none';
@@ -1990,6 +2005,16 @@
     // Close on click outside
     document.getElementById('details-modal').addEventListener('click', (e) => {
       if (e.target.id === 'details-modal') window.closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('details-modal');
+        if (modal && (modal.classList.contains('active') || modal.style.display === 'flex')) {
+          e.preventDefault();
+          window.closeModal();
+        }
+      }
     });
 
     init();

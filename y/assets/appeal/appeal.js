@@ -26,18 +26,25 @@ const DEPT_COURSES = {
     "Department of Commerce": ["Department of Commerce", "B.Com", "M.Com", "BBA"]
 };
 
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+}
+
 // Toast System - Premium Version
 function showToast(message, type = 'success') {
     const container = document.getElementById('toast-container');
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
+    toast.setAttribute('role', type === 'success' ? 'status' : 'alert');
 
     const icon = type === 'success' ? 'fa-check-double' : 'fa-triangle-exclamation';
     toast.innerHTML = `
         <i class="fas ${icon}" style="color: ${type === 'success' ? 'var(--success)' : 'var(--error)'}; font-size: 1.25rem;"></i>
         <div style="display: flex; flex-direction: column;">
             <span style="font-weight: 700; font-size: 0.9rem; letter-spacing: 0.02em;">${type.toUpperCase()}</span>
-            <span style="font-size: 0.95rem; opacity: 0.9;">${message}</span>
+            <span style="font-size: 0.95rem; opacity: 0.9;">${escapeHtml(message)}</span>
         </div>
     `;
 
@@ -437,6 +444,9 @@ function showConfirmationDialog(formData) {
         `;
 
         const modal = document.createElement('div');
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-labelledby', 'appeal-confirm-title');
         modal.style.cssText = `
             background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.9) 100%);
             backdrop-filter: blur(30px);
@@ -448,39 +458,40 @@ function showConfirmationDialog(formData) {
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
         `;
 
+        const reasonPreview = formData.reason.substring(0, 200) + (formData.reason.length > 200 ? '...' : '');
         modal.innerHTML = `
             <div style="text-align: center; margin-bottom: 2rem;">
                 <div style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 10px 20px -3px var(--primary-glow);">
                     <i class="fas fa-exclamation-triangle" style="font-size: 1.8rem; color: #fff;"></i>
                 </div>
-                <h2 style="font-family: var(--font-outfit); font-size: 1.5rem; margin-bottom: 0.5rem; color: #fff;">Confirm Appeal Submission</h2>
+                <h2 id="appeal-confirm-title" style="font-family: var(--font-outfit); font-size: 1.5rem; margin-bottom: 0.5rem; color: #fff;">Confirm Appeal Submission</h2>
                 <p style="color: var(--text-dim); font-size: 0.9rem;">Please review your appeal details before submitting</p>
             </div>
             
             <div style="background: rgba(0, 0, 0, 0.3); border: 1px solid var(--glass-border); border-radius: 1rem; padding: 1.5rem; margin-bottom: 2rem;">
                 <div style="margin-bottom: 1rem;">
                     <div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Student Name</div>
-                    <div style="font-weight: 600; color: #fff;">${formData.studentName}</div>
+                    <div style="font-weight: 600; color: #fff;">${escapeHtml(formData.studentName)}</div>
                 </div>
                 <div style="margin-bottom: 1rem;">
                     <div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Program</div>
-                    <div style="font-weight: 600; color: var(--primary-light);">${formData.programName}</div>
+                    <div style="font-weight: 600; color: var(--primary-light);">${escapeHtml(formData.programName)}</div>
                 </div>
                 <div style="margin-bottom: 1rem;">
                     <div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Department</div>
-                    <div style="font-weight: 500; color: #fff;">${formData.department}</div>
+                    <div style="font-weight: 500; color: #fff;">${escapeHtml(formData.department)}</div>
                 </div>
                 <div>
                     <div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Reason</div>
-                    <div style="font-size: 0.9rem; color: var(--text-dim); line-height: 1.5; max-height: 100px; overflow-y: auto;">${formData.reason.substring(0, 200)}${formData.reason.length > 200 ? '...' : ''}</div>
+                    <div style="font-size: 0.9rem; color: var(--text-dim); line-height: 1.5; max-height: 100px; overflow-y: auto;">${escapeHtml(reasonPreview)}</div>
                 </div>
             </div>
             
             <div style="display: flex; gap: 1rem;">
-                <button id="cancel-btn" style="flex: 1; background: rgba(255, 255, 255, 0.05); color: var(--text-dim); border: 1px solid var(--glass-border); border-radius: 0.75rem; padding: 1rem; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                <button id="cancel-btn" type="button" style="flex: 1; background: rgba(255, 255, 255, 0.05); color: var(--text-dim); border: 1px solid var(--glass-border); border-radius: 0.75rem; padding: 1rem; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s;">
                     Cancel
                 </button>
-                <button id="confirm-btn" style="flex: 1; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: #fff; border: none; border-radius: 0.75rem; padding: 1rem; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);">
+                <button id="confirm-btn" type="button" style="flex: 1; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: #fff; border: none; border-radius: 0.75rem; padding: 1rem; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);">
                     Submit Appeal
                 </button>
             </div>
@@ -489,22 +500,42 @@ function showConfirmationDialog(formData) {
         overlay.appendChild(modal);
         document.body.appendChild(overlay);
 
-        modal.querySelector('#cancel-btn').onclick = () => {
-            document.body.removeChild(overlay);
-            resolve(false);
+        const previousFocus = document.activeElement;
+        const cleanup = (result) => {
+            document.removeEventListener('keydown', onKeydown);
+            if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+            if (previousFocus && typeof previousFocus.focus === 'function') {
+                try { previousFocus.focus(); } catch (_) {}
+            }
+            resolve(result);
         };
-
-        modal.querySelector('#confirm-btn').onclick = () => {
-            document.body.removeChild(overlay);
-            resolve(true);
-        };
-
-        overlay.onclick = (e) => {
-            if (e.target === overlay) {
-                document.body.removeChild(overlay);
-                resolve(false);
+        const onKeydown = (e) => {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                cleanup(false);
+            } else if (e.key === 'Tab') {
+                const cancelBtn = modal.querySelector('#cancel-btn');
+                const confirmBtn = modal.querySelector('#confirm-btn');
+                if (e.shiftKey && document.activeElement === cancelBtn) {
+                    e.preventDefault();
+                    confirmBtn.focus();
+                } else if (!e.shiftKey && document.activeElement === confirmBtn) {
+                    e.preventDefault();
+                    cancelBtn.focus();
+                }
             }
         };
+        document.addEventListener('keydown', onKeydown);
+
+        modal.querySelector('#cancel-btn').onclick = () => cleanup(false);
+
+        modal.querySelector('#confirm-btn').onclick = () => cleanup(true);
+
+        overlay.onclick = (e) => {
+            if (e.target === overlay) cleanup(false);
+        };
+
+        modal.querySelector('#confirm-btn').focus();
     });
 }
 
@@ -572,6 +603,7 @@ appealForm.onsubmit = async (e) => {
         formSection.classList.add('hidden');
         successSection.classList.remove('hidden');
         updateJourney('submit');
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
         showToast("Appeal Transmitted Successfully", "success");
     } catch (error) {
         console.error("Submission error:", error);

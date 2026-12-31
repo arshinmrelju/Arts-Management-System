@@ -1388,10 +1388,16 @@
       margin: 0.25rem;
     }
 
-    .custom-dropdown-item:hover {
+    .custom-dropdown-item:hover,
+    .custom-dropdown-item.keyboard-active {
       background: rgba(255, 255, 255, 0.1);
       color: white;
       transform: translateX(5px);
+    }
+
+    .custom-dropdown-trigger:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 2px;
     }
 
     .custom-dropdown-group-label {
@@ -5085,14 +5091,14 @@
   </div>
 
   <!-- Registration Modal -->
-  <div id="reg-modal"
+  <div id="reg-modal" role="dialog" aria-modal="true" aria-labelledby="reg-modal-title" tabindex="-1"
     style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.45); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(8px);">
-    <div class="auth-container"
+    <div class="auth-container" tabindex="-1"
       style="max-width: 500px; width: 95%; position: relative; animation: slideUp 0.3s ease-out; max-height: 90vh; overflow-y: auto;">
-      <button id="close-modal"
+      <button id="close-modal" aria-label="Close registration"
         style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer;">&times;</button>
 
-      <h2 style="margin-top: 0; margin-bottom: 0.5rem; font-size: 1.75rem;">Registration</h2>
+      <h2 id="reg-modal-title" style="margin-top: 0; margin-bottom: 0.5rem; font-size: 1.75rem;">Registration</h2>
       <p id="modal-category"
         style="color: var(--accent-color); margin-bottom: 2rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.8rem; background: rgba(180, 83, 9, 0.08); padding: 0.4rem 1rem; border-radius: 2rem; display: inline-block; border: 1px solid rgba(180, 83, 9, 0.18);">
         Category</p>
@@ -5123,7 +5129,7 @@
             style="display: block; color: var(--text-secondary); margin-bottom: 0.5rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Group
             Name</label>
           <input type="text" id="reg-group-name" placeholder="e.g. MARGAMKALI ENGLISH" class="form-input"
-            style="box-sizing: border-box; text-transform: uppercase;">
+            autocomplete="organization" style="box-sizing: border-box; text-transform: uppercase;">
         </div>
 
         <div>
@@ -5131,7 +5137,7 @@
             style="display: block; color: var(--text-secondary); margin-bottom: 0.5rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Full
             Name</label>
           <input type="text" id="reg-name" placeholder="e.g. JOHN DOE" required class="form-input"
-            style="box-sizing: border-box; text-transform: uppercase;">
+            autocomplete="name" autocapitalize="words" style="box-sizing: border-box; text-transform: uppercase;">
         </div>
 
         <!-- Group Members Section (Hidden by default) -->
@@ -5236,7 +5242,7 @@
             style="display: block; color: var(--text-secondary); margin-bottom: 0.5rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Phone
             Number</label>
           <input type="tel" id="reg-phone" placeholder="+91 XXXXX XXXXX" required class="form-input"
-            style="box-sizing: border-box;">
+            inputmode="tel" autocomplete="tel" maxlength="16" style="box-sizing: border-box;">
         </div>
 
         <!-- Gender Dropdown -->
@@ -5278,16 +5284,16 @@
           style="border: none; cursor: pointer; margin-top: 1rem; width: 100%; font-size: 0.95rem; padding: 1rem; box-sizing: border-box;">Complete
           Registration</button>
       </form>
-      <div id="reg-status" style="margin-top: 1rem; font-size: 0.875rem; min-height: 1.25rem;"></div>
+      <div id="reg-status" role="status" aria-live="polite" style="margin-top: 1rem; font-size: 0.875rem; min-height: 1.25rem;"></div>
     </div>
   </div>
 
   <!-- Complaint Modal -->
-  <div id="complaint-modal"
+  <div id="complaint-modal" role="dialog" aria-modal="true" aria-labelledby="complaint-modal-title" tabindex="-1"
     style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.45); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);">
-    <div class="auth-container"
+    <div class="auth-container" tabindex="-1"
       style="max-width: 500px; width: 95%; position: relative; animation: slideUp 0.3s ease-out; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 2rem; padding: 2.5rem; box-shadow: 0 25px 60px -20px rgba(15, 23, 42, 0.25);">
-      <button onclick="closeComplaintModal()"
+      <button onclick="closeComplaintModal()" aria-label="Close complaint form"
         style="position: absolute; top: 1.5rem; right: 1.5rem; background: #f8fafc; border: 1px solid #e2e8f0; color: #64748b; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;">&times;</button>
 
       <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
@@ -5296,7 +5302,7 @@
           <i class="fas fa-circle-exclamation" style="color: #0f172a; font-size: 1.5rem;"></i>
         </div>
         <div>
-          <h2 style="margin: 0; font-size: 1.5rem; font-family: var(--font-heading); color: #0f172a;">Raise a Complaint
+          <h2 id="complaint-modal-title" style="margin: 0; font-size: 1.5rem; font-family: var(--font-heading); color: #0f172a;">Raise a Complaint
           </h2>
           <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Help us improve your experience</p>
         </div>
@@ -5304,14 +5310,14 @@
 
       <form id="complaint-form" style="display: flex; flex-direction: column; gap: 1.25rem;">
         <div>
-          <label
+          <label for="complaint-subject"
             style="display: block; color: var(--text-secondary); margin-bottom: 0.5rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Subject</label>
-          <input type="text" id="complaint-subject" placeholder="What is the issue?" required class="form-input"
+          <input type="text" id="complaint-subject" placeholder="What is the issue?" required class="form-input" autocomplete="off"
             style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1.5px solid #e2e8f0; padding: 0.8rem; border-radius: 0.75rem; color: #0f172a;">
         </div>
 
         <div>
-          <label
+          <label for="complaint-category"
             style="display: block; color: var(--text-secondary); margin-bottom: 0.5rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Category</label>
           <select id="complaint-category" required class="form-input"
             style="width: 100%; box-sizing: border-box; background: #f8fafc; border: 1.5px solid #e2e8f0; padding: 0.8rem; border-radius: 0.75rem; color: #0f172a; outline: none;">
@@ -5323,7 +5329,7 @@
         </div>
 
         <div>
-          <label
+          <label for="complaint-description"
             style="display: block; color: var(--text-secondary); margin-bottom: 0.5rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Description</label>
           <textarea id="complaint-description" rows="4" placeholder="Please provide details..." required
             class="form-input"
@@ -5335,7 +5341,7 @@
           Submit Complaint
         </button>
       </form>
-      <div id="complaint-status"
+      <div id="complaint-status" role="status" aria-live="polite"
         style="margin-top: 1.25rem; font-size: 0.85rem; text-align: center; min-height: 1.25rem;"></div>
     </div>
   </div>
@@ -5443,9 +5449,9 @@
   </div>
 
   <!-- Success Modal -->
-  <div id="success-modal"
+  <div id="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-modal-title" tabindex="-1"
     style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.45); z-index: 10010; justify-content: center; align-items: center; backdrop-filter: blur(8px);">
-    <div class="auth-container"
+    <div class="auth-container" tabindex="-1"
       style="max-width: 450px; width: 90%; text-align: center; position: relative; animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); max-height: 90vh; overflow-y: auto;">
       <div
         style="width: 80px; height: 80px; background: rgba(5, 150, 105, 0.10); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; border: 2px solid #059669;">
@@ -5454,7 +5460,7 @@
         </svg>
       </div>
 
-      <h2 style="margin-top: 0; margin-bottom: 0.5rem; color: #0f172a; font-family: var(--font-heading);">Registration
+      <h2 id="success-modal-title" style="margin-top: 0; margin-bottom: 0.5rem; color: #0f172a; font-family: var(--font-heading);">Registration
         Confirmed!</h2>
       <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 2rem;">Please take a screenshot of these
         details for your reference.</p>
@@ -5478,7 +5484,7 @@
   </div>
 
   <!-- Custom Alert Modal -->
-  <div id="custom-alert-modal">
+  <div id="custom-alert-modal" role="dialog" aria-modal="true" aria-labelledby="custom-alert-title" aria-describedby="custom-alert-message">
     <div class="custom-alert-card">
       <div id="custom-alert-icon" class="custom-alert-icon">
         <i class="fas fa-info-circle"></i>
@@ -5840,6 +5846,23 @@
       }
     }
 
+    let customAlertPreviousFocus = null;
+    function closeCustomAlert() {
+      const modal = document.getElementById('custom-alert-modal');
+      if (!modal) return;
+      modal.style.display = 'none';
+      if (customAlertPreviousFocus && typeof customAlertPreviousFocus.focus === 'function') {
+        try { customAlertPreviousFocus.focus(); } catch (_) {}
+      }
+      customAlertPreviousFocus = null;
+    }
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('custom-alert-modal');
+      if (e.key === 'Escape' && modal && modal.style.display === 'flex') {
+        e.preventDefault();
+        closeCustomAlert();
+      }
+    });
     function showCustomAlert(title, message, type = 'info') {
       const modal = document.getElementById('custom-alert-modal');
       const titleElem = document.getElementById('custom-alert-title');
@@ -5848,6 +5871,7 @@
 
       if (!modal || !titleElem || !messageElem || !iconElem) return;
 
+      customAlertPreviousFocus = document.activeElement;
       titleElem.textContent = title;
       messageElem.textContent = message;
 
@@ -5862,6 +5886,8 @@
       }
 
       modal.style.display = 'flex';
+      const closeBtn = document.getElementById('close-custom-alert');
+      if (closeBtn) closeBtn.focus();
     }
 
     // In-site confirm dialog. Resolves true when the main button is pressed.
@@ -6744,9 +6770,14 @@
     }
 
     // --- Complaint Management Logic ---
+    let complaintPreviousFocus = null;
     window.openComplaintModal = () => {
       const modal = document.getElementById('complaint-modal');
-      if (modal) modal.style.display = 'flex';
+      if (!modal) return;
+      complaintPreviousFocus = document.activeElement;
+      modal.style.display = 'flex';
+      const subject = document.getElementById('complaint-subject');
+      if (subject) subject.focus();
     };
 
     window.closeComplaintModal = () => {
@@ -6756,7 +6787,19 @@
       if (form) form.reset();
       const status = document.getElementById('complaint-status');
       if (status) status.textContent = '';
+      if (complaintPreviousFocus && typeof complaintPreviousFocus.focus === 'function') {
+        try { complaintPreviousFocus.focus(); } catch (_) {}
+      }
+      complaintPreviousFocus = null;
     };
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('complaint-modal');
+      if (e.key === 'Escape' && modal && modal.style.display === 'flex') {
+        e.preventDefault();
+        window.closeComplaintModal();
+      }
+    });
 
     const complaintForm = document.getElementById('complaint-form');
     if (complaintForm) {
@@ -7175,11 +7218,9 @@
         const closeCustomAlertBtn = document.getElementById('close-custom-alert');
 
         if (closeCustomAlertBtn && customAlertModal) {
-          closeCustomAlertBtn.addEventListener('click', () => {
-            customAlertModal.style.display = 'none';
-          });
+          closeCustomAlertBtn.addEventListener('click', closeCustomAlert);
           customAlertModal.addEventListener('click', (e) => {
-            if (e.target === customAlertModal) customAlertModal.style.display = 'none';
+            if (e.target === customAlertModal) closeCustomAlert();
           });
         }
 
@@ -7355,7 +7396,13 @@
             }
 
             if (modalCategory) modalCategory.textContent = "Registering for: " + title;
-            if (regModal) regModal.style.display = 'flex';
+            if (regModal) {
+              regModal.style.display = 'flex';
+              const dialogCard = regModal.querySelector('.auth-container');
+              if (dialogCard) {
+                try { dialogCard.focus({ preventScroll: true }); } catch (_) { dialogCard.focus(); }
+              }
+            }
             if (regStatus) {
               regStatus.textContent = '';
               regStatus.className = '';
@@ -7473,26 +7520,114 @@
           if (e.target === leaderboardModal) closeLeaderboard();
         });
 
-        // Dropdown Logic (Refactored for Event Delegation)
+        // Dropdown Logic (Event Delegation + Keyboard Accessibility)
+        let dropdownIdCounter = 0;
+        const decorateDropdownMenu = (menu, trigger) => {
+          if (!menu) return;
+          const input = menu.closest('.custom-dropdown-container')?.querySelector('input[type="hidden"]');
+          const currentValue = input ? input.value : '';
+          menu.querySelectorAll('.custom-dropdown-item').forEach((item, idx) => {
+            item.setAttribute('role', 'option');
+            if (!item.id) item.id = `${menu.id || 'dropdown'}-opt-${idx}`;
+            const isSelected = currentValue !== '' && item.getAttribute('data-value') === currentValue;
+            item.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            item.classList.remove('keyboard-active');
+          });
+        };
+
+        const initializeDropdownTrigger = (container) => {
+          if (!container) return null;
+          const trigger = container.querySelector('.custom-dropdown-trigger');
+          const menu = container.querySelector('.custom-dropdown-menu');
+          if (!trigger || !menu) return null;
+          if (!menu.id) menu.id = `custom-menu-${++dropdownIdCounter}`;
+          trigger.setAttribute('role', 'combobox');
+          trigger.setAttribute('tabindex', '0');
+          trigger.setAttribute('aria-haspopup', 'listbox');
+          trigger.setAttribute('aria-controls', menu.id);
+          if (!trigger.hasAttribute('aria-expanded')) trigger.setAttribute('aria-expanded', 'false');
+          menu.setAttribute('role', 'listbox');
+          if (!trigger.hasAttribute('aria-label') && !trigger.hasAttribute('aria-labelledby')) {
+            const label = container.parentElement?.querySelector('label');
+            if (label) {
+              if (!label.id) label.id = `${menu.id}-label`;
+              trigger.setAttribute('aria-labelledby', label.id);
+            } else {
+              trigger.setAttribute('aria-label', 'Select option');
+            }
+          }
+          decorateDropdownMenu(menu, trigger);
+          return { trigger, menu };
+        };
+
+        const setDropdownActive = (trigger, menu, index) => {
+          const items = Array.from(menu.querySelectorAll('.custom-dropdown-item'));
+          if (!items.length) return;
+          const hiddenInput = trigger.closest('.custom-dropdown-container')?.querySelector('input[type="hidden"]');
+          const currentValue = hiddenInput ? hiddenInput.value : '';
+          const next = ((index % items.length) + items.length) % items.length;
+          menu._activeIndex = next;
+          items.forEach((item, idx) => {
+            item.classList.toggle('keyboard-active', idx === next);
+            const selected = idx === next
+              ? 'true'
+              : (currentValue !== '' && item.getAttribute('data-value') === currentValue ? 'true' : 'false');
+            item.setAttribute('aria-selected', selected);
+          });
+          trigger.setAttribute('aria-activedescendant', items[next].id);
+          items[next].scrollIntoView({ block: 'nearest' });
+        };
+
+        const openDropdown = (container, trigger, menu, startIndex = null) => {
+          document.querySelectorAll('.custom-dropdown-menu').forEach(m => {
+            if (m !== menu) m.classList.remove('show');
+          });
+          document.querySelectorAll('.custom-dropdown-trigger').forEach(t => {
+            if (t !== trigger) {
+              t.classList.remove('active');
+              t.setAttribute('aria-expanded', 'false');
+            }
+          });
+          decorateDropdownMenu(menu, trigger);
+          menu.classList.add('show');
+          trigger.classList.add('active');
+          trigger.setAttribute('aria-expanded', 'true');
+          const items = Array.from(menu.querySelectorAll('.custom-dropdown-item'));
+          if (!items.length) return;
+          let idx = items.findIndex(item => item.getAttribute('aria-selected') === 'true');
+          if (startIndex === 'last') idx = items.length - 1;
+          else if (startIndex === 'first' || idx < 0) idx = 0;
+          setDropdownActive(trigger, menu, idx);
+        };
+
+        const closeDropdown = (trigger, menu, refocus = false) => {
+          if (menu) {
+            menu.classList.remove('show');
+            menu._activeIndex = -1;
+            menu.querySelectorAll('.custom-dropdown-item').forEach(item => item.classList.remove('keyboard-active'));
+          }
+          if (trigger) {
+            trigger.classList.remove('active');
+            trigger.setAttribute('aria-expanded', 'false');
+            trigger.removeAttribute('aria-activedescendant');
+            if (refocus) trigger.focus();
+          }
+        };
+
+        document.querySelectorAll('.custom-dropdown-container').forEach(initializeDropdownTrigger);
+
         document.addEventListener('click', (e) => {
           // 1. Handle Trigger Click (Open/Close)
           const trigger = e.target.closest('.custom-dropdown-trigger');
           if (trigger) {
             const container = trigger.closest('.custom-dropdown-container');
             const menu = container.querySelector('.custom-dropdown-menu');
+            if (!menu) return;
 
             e.stopPropagation();
-
-            // Close all other dropdowns
-            document.querySelectorAll('.custom-dropdown-menu').forEach(m => {
-              if (m !== menu) m.classList.remove('show');
-            });
-            document.querySelectorAll('.custom-dropdown-trigger').forEach(t => {
-              if (t !== trigger) t.classList.remove('active');
-            });
-
-            menu.classList.toggle('show');
-            trigger.classList.toggle('active');
+            initializeDropdownTrigger(container);
+            if (menu.classList.contains('show')) closeDropdown(trigger, menu);
+            else openDropdown(container, trigger, menu);
             return;
           }
 
@@ -7504,15 +7639,17 @@
               const trigger = container.querySelector('.custom-dropdown-trigger');
               const input = container.querySelector('input[type="hidden"]');
               const textSpan = trigger.querySelector('span:first-child');
+              const menu = container.querySelector('.custom-dropdown-menu');
 
               e.stopPropagation();
               input.value = item.getAttribute('data-value');
               textSpan.textContent = item.textContent;
               trigger.classList.add('has-value');
 
-              const menu = container.querySelector('.custom-dropdown-menu');
-              menu.classList.remove('show');
-              trigger.classList.remove('active');
+              menu.querySelectorAll('.custom-dropdown-item').forEach(opt => {
+                opt.setAttribute('aria-selected', opt === item ? 'true' : 'false');
+              });
+              closeDropdown(trigger, menu);
 
               // Visual feedback
               textSpan.style.color = "#0f172a";
@@ -7525,11 +7662,66 @@
 
           // 3. Handle Outside Click (Close)
           document.querySelectorAll('.custom-dropdown-menu').forEach(menu => {
-            menu.classList.remove('show');
+            if (menu.classList.contains('show')) {
+              const container = menu.closest('.custom-dropdown-container');
+              closeDropdown(container?.querySelector('.custom-dropdown-trigger'), menu);
+            }
           });
-          document.querySelectorAll('.custom-dropdown-trigger').forEach(trigger => {
-            trigger.classList.remove('active');
-          });
+        });
+
+        document.addEventListener('keydown', (e) => {
+          const trigger = e.target.closest ? e.target.closest('.custom-dropdown-trigger') : null;
+          if (!trigger) return;
+          const container = trigger.closest('.custom-dropdown-container');
+          const menu = container?.querySelector('.custom-dropdown-menu');
+          if (!menu) return;
+          initializeDropdownTrigger(container);
+          const isOpen = menu.classList.contains('show');
+          const key = e.key;
+          const items = Array.from(menu.querySelectorAll('.custom-dropdown-item'));
+
+          if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
+            e.preventDefault();
+            if (!isOpen) {
+              openDropdown(container, trigger, menu);
+            } else {
+              const active = items[menu._activeIndex];
+              if (active) active.click();
+              else closeDropdown(trigger, menu);
+            }
+            return;
+          }
+          if (key === 'ArrowDown') {
+            e.preventDefault();
+            if (!isOpen) openDropdown(container, trigger, menu, 'first');
+            else setDropdownActive(trigger, menu, (menu._activeIndex ?? -1) + 1);
+            return;
+          }
+          if (key === 'ArrowUp') {
+            e.preventDefault();
+            if (!isOpen) openDropdown(container, trigger, menu, 'last');
+            else setDropdownActive(trigger, menu, (menu._activeIndex ?? 0) - 1);
+            return;
+          }
+          if (key === 'Home' && isOpen) {
+            e.preventDefault();
+            setDropdownActive(trigger, menu, 0);
+            return;
+          }
+          if (key === 'End' && isOpen) {
+            e.preventDefault();
+            setDropdownActive(trigger, menu, items.length - 1);
+            return;
+          }
+          if (key === 'Escape' && isOpen) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            closeDropdown(trigger, menu, true);
+            return;
+          }
+          if (key === 'Tab' && isOpen) {
+            closeDropdown(trigger, menu);
+          }
         });
 
         // Deprecated helper but kept simple for initial setup if needed elsewhere
@@ -8201,11 +8393,11 @@
           div.className = 'member-row';
           div.style.cssText = "display: flex; gap: 0.5rem; align-items: center; width: 100%; animation: fadeIn 0.3s ease-out;";
           div.innerHTML = `
-            <input type="text" class="form-input member-name" placeholder="Member Name" required style="flex: 2; box-sizing: border-box; text-transform: uppercase; font-size: 0.8rem; padding: 0.6rem;">
-            <input type="text" class="form-input member-roll" placeholder="Roll No" required style="flex: 1; box-sizing: border-box; text-transform: uppercase; font-size: 0.8rem; padding: 0.6rem;">
+            <input type="text" class="form-input member-name" placeholder="Member Name" aria-label="Member name" autocomplete="off" autocapitalize="words" required style="flex: 2; box-sizing: border-box; text-transform: uppercase; font-size: 0.8rem; padding: 0.6rem;">
+            <input type="text" class="form-input member-roll" placeholder="Roll No" aria-label="Member roll number" autocomplete="off" required style="flex: 1; box-sizing: border-box; text-transform: uppercase; font-size: 0.8rem; padding: 0.6rem;">
             <div class="custom-dropdown-container" style="flex: 1; min-width: 100px;">
               <input type="hidden" class="member-year" value="1" required>
-              <div class="custom-dropdown-trigger has-value" style="padding: 0.6rem; font-size: 0.8rem; border-radius: 0.75rem;">
+              <div class="custom-dropdown-trigger has-value" aria-label="Member year" style="padding: 0.6rem; font-size: 0.8rem; border-radius: 0.75rem;">
                 <span class="member-year-text" style="color: #0f172a;">1st Year</span>
                 <span class="custom-dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
               </div>
@@ -8216,7 +8408,7 @@
                 <div class="custom-dropdown-item" data-value="4">4th Year</div>
               </div>
             </div>
-            <button type="button" class="remove-member-btn" style="background: rgba(220, 38, 38, 0.08); border: none; color: #dc2626; cursor: pointer; border-radius: 0.5rem; width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: background 0.2s;">
+            <button type="button" class="remove-member-btn" aria-label="Remove member" style="background: rgba(220, 38, 38, 0.08); border: none; color: #dc2626; cursor: pointer; border-radius: 0.5rem; width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: background 0.2s;">
               <i class="fas fa-trash" style="font-size: 0.75rem;"></i>
             </button>
           `;
@@ -8466,11 +8658,23 @@
         function closeAll() {
           if (regModal) regModal.style.display = 'none';
           document.querySelectorAll('.custom-dropdown-menu').forEach(m => m.classList.remove('show'));
+          document.querySelectorAll('.custom-dropdown-trigger').forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-expanded', 'false');
+            t.removeAttribute('aria-activedescendant');
+          });
+          document.querySelectorAll('.custom-dropdown-item.keyboard-active').forEach(i => i.classList.remove('keyboard-active'));
         }
 
         if (closeModalBtn) closeModalBtn.addEventListener('click', closeAll);
         if (regModal) regModal.addEventListener('click', (e) => {
           if (e.target === regModal) closeAll();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && regModal && regModal.style.display === 'flex') {
+            e.preventDefault();
+            closeAll();
+          }
         });
 
         // Submit
@@ -8727,38 +8931,44 @@
               const yearText = year === "1" ? "1st Year" : year === "2" ? "2nd Year" : year === "3" ? "3rd Year" : year === "4" ? "4th Year" : year;
               let successHtml = '';
               if (regData.regType !== "Group") {
-                successHtml += `<div class="success-detail-row"><span class="success-detail-label">Name</span><span class="success-detail-value">${name}</span></div>`;
+                successHtml += `<div class="success-detail-row"><span class="success-detail-label">Name</span><span class="success-detail-value">${escapeHtml(name)}</span></div>`;
               }
-              successHtml += `<div class="success-detail-row"><span class="success-detail-label">Category</span><span class="success-detail-value">${currentCategory}</span></div>`;
+              successHtml += `<div class="success-detail-row"><span class="success-detail-label">Category</span><span class="success-detail-value">${escapeHtml(currentCategory)}</span></div>`;
               if (regData.regType === "Group") {
                 successHtml += `
                   <div class="success-detail-row" style="flex-direction: column; align-items: flex-start; gap: 0.25rem;">
                     <span class="success-detail-label">Group Details</span>
                     <div style="width: 100%; background: #ffffff; padding: 0.75rem; border-radius: 0.5rem; margin-top: 0.25rem; border: 1px solid #e2e8f0;">
-                      <div style="color: #b45309; font-weight: 700; margin-bottom: 0.5rem; font-size: 0.9rem;">${regData.groupName}</div>
+                      <div style="color: #b45309; font-weight: 700; margin-bottom: 0.5rem; font-size: 0.9rem;">${escapeHtml(regData.groupName)}</div>
                       <div style="display: grid; gap: 0.25rem; font-size: 0.75rem; border-top: 1px solid #e2e8f0; padding-top: 0.5rem;">
                         <div style="color: var(--text-secondary); font-weight: 600;">Members:</div>
                         ${regData.groupMembers.map(m => {
                   const mYearText = m.year === "1" ? "1st Year" : m.year === "2" ? "2nd Year" : m.year === "3" ? "3rd Year" : m.year === "4" ? "4th Year" : m.year;
-                  return `<div>\u2022 ${m.name} ${m.roll ? `(${m.roll})` : ''} - ${mYearText}</div>`;
+                  return `<div>\u2022 ${escapeHtml(m.name)} ${m.roll ? `(${escapeHtml(m.roll)})` : ''} - ${escapeHtml(mYearText)}</div>`;
                 }).join('')}
                       </div>
                     </div>
                   </div>`;
               }
               successHtml += `
-                <div class="success-detail-row"><span class="success-detail-label">Program</span><span class="success-detail-value">${program}</span></div>
-                <div class="success-detail-row"><span class="success-detail-label">Department</span><span class="success-detail-value">${dept}</span></div>
+                <div class="success-detail-row"><span class="success-detail-label">Program</span><span class="success-detail-value">${escapeHtml(program)}</span></div>
+                <div class="success-detail-row"><span class="success-detail-label">Department</span><span class="success-detail-value">${escapeHtml(dept)}</span></div>
               `;
               if (regData.regType !== "Group") {
-                successHtml += `<div class="success-detail-row"><span class="success-detail-label">Year</span><span class="success-detail-value">${yearText}</span></div>`;
-                successHtml += `<div class="success-detail-row"><span class="success-detail-label">Roll No</span><span class="success-detail-value">${roll}</span></div>`;
+                successHtml += `<div class="success-detail-row"><span class="success-detail-label">Year</span><span class="success-detail-value">${escapeHtml(yearText)}</span></div>`;
+                successHtml += `<div class="success-detail-row"><span class="success-detail-label">Roll No</span><span class="success-detail-value">${escapeHtml(roll)}</span></div>`;
               }
               successDetails.innerHTML = successHtml;
             }
 
             closeAll();
-            if (successModal) successModal.style.display = 'flex';
+            if (successModal) {
+              successModal.style.display = 'flex';
+              const successCard = successModal.querySelector('.auth-container');
+              if (successCard) {
+                try { successCard.focus({ preventScroll: true }); } catch (_) { successCard.focus(); }
+              }
+            }
             regForm.reset();
             document.querySelectorAll('.custom-dropdown-trigger').forEach(t => {
               t.classList.remove('has-value');
@@ -8781,16 +8991,23 @@
           }
         });
 
+        const closeSuccessModal = () => {
+          if (successModal) successModal.style.display = 'none';
+        };
         if (closeSuccessBtn) {
-          closeSuccessBtn.addEventListener('click', () => {
-            if (successModal) successModal.style.display = 'none';
-          });
+          closeSuccessBtn.addEventListener('click', closeSuccessModal);
         }
         if (successModal) {
           successModal.addEventListener('click', (e) => {
-            if (e.target === successModal) successModal.style.display = 'none';
+            if (e.target === successModal) closeSuccessModal();
           });
         }
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && successModal && successModal.style.display === 'flex') {
+            e.preventDefault();
+            closeSuccessModal();
+          }
+        });
 
 
         // My Registrations Section - Fetch and Display
@@ -11796,10 +12013,18 @@
       border-radius: 6px;
     }
 
-    .custom-dropdown-item:hover {
+    .custom-dropdown-item:hover,
+    .custom-dropdown-item.keyboard-active {
       background: #eef4ef;
       color: #17332a;
       transform: none;
+    }
+
+    .auth-container[tabindex="-1"]:focus,
+    #reg-modal[tabindex="-1"]:focus,
+    #complaint-modal[tabindex="-1"]:focus,
+    #success-modal[tabindex="-1"]:focus {
+      outline: none;
     }
 
     .custom-dropdown-group-label {

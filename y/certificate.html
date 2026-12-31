@@ -677,9 +677,9 @@
     </div>
 
     <!-- Search bar -->
-    <div class="search-box">
-      <input type="text" class="search-input" id="portal-search" placeholder="Enter Chest Number (e.g. A-101) or Participant Name..." autocomplete="off">
-      <i class="fas fa-search search-icon"></i>
+    <div class="search-box" role="search">
+      <input type="search" class="search-input" id="portal-search" aria-label="Search certificates by chest number or participant name" placeholder="Enter Chest Number (e.g. A-101) or Participant Name..." autocomplete="off" enterkeyhint="search">
+      <i class="fas fa-search search-icon" aria-hidden="true"></i>
     </div>
 
     <div class="search-tip">
@@ -720,7 +720,7 @@
   </main>
 
   <!-- Dynamic Scaling Preview Modal -->
-  <div id="pdf-preview-modal">
+  <div id="pdf-preview-modal" role="dialog" aria-modal="true" aria-labelledby="toolbar-cert-title">
     <div class="modal-content">
       <div class="pdf-toolbar">
         <div class="toolbar-left">
@@ -736,12 +736,12 @@
             </select>
           </div>
           
-          <button class="btn-download-pdf" id="btn-download-trigger">
-            <i class="fas fa-download"></i> Download PDF
+          <button type="button" class="btn-download-pdf" id="btn-download-trigger">
+            <i class="fas fa-download" aria-hidden="true"></i> Download PDF
           </button>
           
-          <button class="btn-close-modal" id="btn-close-trigger" aria-label="Close Preview">
-            <i class="fas fa-times"></i>
+          <button type="button" class="btn-close-modal" id="btn-close-trigger" aria-label="Close Preview">
+            <i class="fas fa-times" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -1180,6 +1180,10 @@
       // Display Modal and Scale Canvas immediately to fit window size
       modal.style.display = 'flex';
       resizePreviewCanvas();
+      const closeBtn = document.getElementById('btn-close-trigger');
+      if (closeBtn) {
+        try { closeBtn.focus({ preventScroll: true }); } catch (_) { closeBtn.focus(); }
+      }
     }
 
     // Scaling Calculation for the 1123px x 794px canvas
@@ -1305,6 +1309,16 @@
     // Button event listeners
     document.getElementById('btn-close-trigger').addEventListener('click', closePreviewWindow);
     document.getElementById('btn-download-trigger').addEventListener('click', triggerPDFDownload);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('pdf-preview-modal');
+        if (modal && modal.style.display === 'flex') {
+          e.preventDefault();
+          closePreviewWindow();
+        }
+      }
+    });
     
     // Handle scale resizing dynamically
     window.addEventListener('resize', resizePreviewCanvas);
