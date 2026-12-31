@@ -56,6 +56,21 @@
   const SPLASH_AFTER_LOAD_MS = 550;
   const SPLASH_MAX_MS = 3600;
 
+  const PTR_THRESHOLD = 64;
+  const PTR_MAX = 112;
+  const PTR_START_SLOP = 6;
+  const PTR_REFRESH_HOLD = 72;
+
+  let ptrEl = null;
+  let ptrLabel = null;
+  let ptrInit = false;
+  let ptrTracking = false;
+  let ptrDragging = false;
+  let ptrRefreshing = false;
+  let ptrStartX = 0;
+  let ptrStartY = 0;
+  let ptrDistance = 0;
+
   const downloadIconSvg =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
   const closeIconSvg =
@@ -140,6 +155,241 @@
     }
 
     window.setTimeout(dismiss, SPLASH_MAX_MS);
+  }
+
+  function buildPtrIndicator() {
+    if (ptrEl) return ptrEl;
+    if (!document.body) return null;
+
+    const el = document.createElement("div");
+    el.id = "pwa-ptr";
+    el.className = "pwa-ptr";
+    el.setAttribute("role", "status");
+    el.setAttribute("aria-live", "polite");
+    el.innerHTML =
+      '<span class="pwa-ptr-icon" aria-hidden="true">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M21 12a9 9 0 1 1-2.64-6.36"/>' +
+      '<path d="M21 3v6h-6"/>' +
+      "</svg>" +
+      "</span>" +
+      '<span class="pwa-ptr-label">Pull to refresh</span>';
+    el.style.setProperty("--ptr-pull", "0px");
+    el.style.setProperty("--ptr-rotate", "0deg");
+    document.body.appendChild(el);
+    ptrEl = el;
+    ptrLabel = el.querySelector(".pwa-ptr-label");
+    return el;
+  }
+
+  function setPtrDistance(distance) {
+    ptrDistance = distance;
+    if (!ptrEl) return;
+    const progress = Math.min(1, distance / PTR_THRESHOLD);
+    ptrEl.style.setProperty("--ptr-pull", distance + "px");
+    ptrEl.style.setProperty("--ptr-rotate", Math.round(progress * 200) + "deg");
+  }
+
+  function setPtrLabel(text) {
+    if (ptrLabel && ptrLabel.textContent !== text) ptrLabel.textContent = text;
+  }
+
+  function resetPtr() {
+    ptrTracking = false;
+    ptrDragging = false;
+    ptrRefreshing = false;
+    if (!ptrEl) return;
+    ptrEl.classList.remove(
+      "pwa-ptr--dragging",
+      "pwa-ptr--visible",
+      "pwa-ptr--armed",
+      "pwa-ptr--refreshing"
+    );
+    setPtrDistance(0);
+    setPtrLabel("Pull to refresh");
+  }
+
+  function isEditableTarget(target) {
+    if (!(target instanceof Element)) return false;
+    return !!target.closest(
+      "input, textarea, select, [contenteditable=''], [contenteditable='true']"
+    );
+  }
+
+  function hasScrollableAncestor(target) {
+    let node = target instanceof Element ? target : null;
+    while (node && node !== document.body && node !== document.documentElement) {
+      const style = window.getComputedStyle(node);
+      if (
+        (style.overflowY === "auto" || style.overflowY === "scroll") &&
+        node.scrollHeight > node.clientHeight + 1
+      ) {
+        return true;
+      }
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function pageAtTop() {
+    const scrollTop = Math.max(
+      window.scrollY || 0,
+      document.documentElement.scrollTop || 0,
+      document.body ? document.body.scrollTop || 0 : 0
+    );
+    return scrollTop <= 0;
+  }
+
+  function onPtrTouchStart(event) {
+    if (!isStandalone() || ptrRefreshing || !document.body) return;
+    if (document.documentElement.classList.contains("pwa-splashing")) return;
+    if (event.touches.length !== 1) return;
+    if (!pageAtTop()) return;
+
+    const target = event.target;
+    if (isEditableTarget(target) || hasScrollableAncestor(target)) return;
+
+    const touch = event.touches[0];
+    ptrTracking = true;
+    ptrDragging = false;
+    ptrStartX = touch.clientX;
+    ptrStartY = touch.clientY;
+    ptrDistance = 0;
+  }
+
+  function onPtrTouchMove(event) {
+    if (!ptrTracking) return;
+    if (event.touches.length !== 1) {
+      if (ptrDragging) resetPtr();
+      else ptrTracking = false;
+      return;
+    }
+
+    const touch = event.touches[0];
+    const dx = touch.clientX - ptrStartX;
+    const dy = touch.clientY - ptrStartY;
+
+    if (!ptrDragging) {
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) {
+        ptrTracking = false;
+        return;
+      }
+      if (dy < PTR_START_SLOP) {
+        if (dy < 0) ptrTracking = false;
+        return;
+      }
+      if (!pageAtTop()) {
+        ptrTracking = false;
+        return;
+      }
+      ptrDragging = true;
+      const el = buildPtrIndicator();
+      if (!el) {
+        resetPtr();
+        return;
+      }
+      el.classList.add("pwa-ptr--dragging", "pwa-ptr--visible");
+    }
+
+    if (dy <= 0 || !pageAtTop()) {
+      resetPtr();
+      return;
+    }
+
+    if (event.cancelable) event.preventDefault();
+
+    const raw = Math.max(0, dy - PTR_START_SLOP);
+    const distance = Math.min(PTR_MAX, PTR_MAX * (1 - Math.exp(-raw / 110)));
+    setPtrDistance(distance);
+
+    const armed = distance >= PTR_THRESHOLD;
+    if (ptrEl) ptrEl.classList.toggle("pwa-ptr--armed", armed);
+    setPtrLabel(armed ? "Release to refresh" : "Pull to refresh");
+  }
+
+  function startPtrRefresh() {
+    const el = buildPtrIndicator();
+    if (!el) return;
+    ptrRefreshing = true;
+    el.classList.remove("pwa-ptr--dragging", "pwa-ptr--armed");
+    el.classList.add("pwa-ptr--visible", "pwa-ptr--refreshing");
+    setPtrDistance(PTR_REFRESH_HOLD);
+    setPtrLabel("Refreshing…");
+
+    if (navigator.onLine === false) {
+      setPtrLabel("No connection");
+      window.setTimeout(resetPtr, 1200);
+      return;
+    }
+
+    let reloaded = false;
+    const reload = () => {
+      if (reloaded) return;
+      reloaded = true;
+      window.location.reload();
+    };
+
+    const hardTimeout = window.setTimeout(reload, 800);
+
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+        navigator.serviceWorker
+          .getRegistration()
+          .then((registration) => (registration ? registration.update() : null))
+          .catch(() => {})
+          .then(() => {
+            window.clearTimeout(hardTimeout);
+            window.setTimeout(reload, 240);
+          });
+      }
+    } catch (error) {
+      /* fall back to the hard-timeout reload */
+    }
+  }
+
+  function finishPtr(cancelled) {
+    if (!ptrTracking) return;
+    const wasDragging = ptrDragging;
+    ptrTracking = false;
+    ptrDragging = false;
+    if (!wasDragging) return;
+
+    if (cancelled || ptrDistance < PTR_THRESHOLD) {
+      if (ptrEl) {
+        ptrEl.classList.remove(
+          "pwa-ptr--dragging",
+          "pwa-ptr--visible",
+          "pwa-ptr--armed"
+        );
+      }
+      setPtrDistance(0);
+      setPtrLabel("Pull to refresh");
+      return;
+    }
+
+    startPtrRefresh();
+  }
+
+  function onPtrTouchEnd(event) {
+    if (!ptrTracking) return;
+    const wasDragging = ptrDragging;
+    if (wasDragging && event.cancelable) event.preventDefault();
+    finishPtr(false);
+  }
+
+  function onPtrTouchCancel() {
+    finishPtr(true);
+  }
+
+  function setupPtr() {
+    if (ptrInit || !isStandalone()) return;
+    if (!("ontouchstart" in window || navigator.maxTouchPoints > 0)) return;
+    ptrInit = true;
+    document.documentElement.classList.add("pwa-ptr-enabled");
+    document.addEventListener("touchstart", onPtrTouchStart, { passive: true });
+    document.addEventListener("touchmove", onPtrTouchMove, { passive: false });
+    document.addEventListener("touchend", onPtrTouchEnd, { passive: false });
+    document.addEventListener("touchcancel", onPtrTouchCancel, { passive: true });
   }
 
   function buildInstallUi() {
@@ -293,10 +543,15 @@
     document.addEventListener("DOMContentLoaded", maybeShowSplash, { once: true });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", setupInstallUi, { once: true });
-  } else {
+  const setupPageUi = () => {
     setupInstallUi();
+    setupPtr();
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupPageUi, { once: true });
+  } else {
+    setupPageUi();
   }
 
   if ("serviceWorker" in navigator) {
