@@ -288,6 +288,97 @@
       min-height: 1.25rem;
     }
 
+    .student-branding {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .student-managed-by {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .student-managed-logo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .student-managed-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      text-align: left;
+      line-height: 1.25;
+    }
+
+    .student-managed-label {
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .student-managed-name {
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.005em;
+    }
+
+    .student-powered-by {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .student-powered-label {
+      letter-spacing: 0.02em;
+    }
+
+    .student-techsiah-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.005em;
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+
+    .student-techsiah-link:hover {
+      color: var(--text-primary);
+    }
+
+    .student-techsiah-link:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .student-techsiah-logo {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -793,6 +884,24 @@
       <button type="submit" class="cta-btn" id="submit-btn">Submit for Approval</button>
       <div id="status-msg" role="status" aria-live="polite"></div>
     </form>
+
+    <div class="student-branding" aria-label="Credits">
+      <div class="student-managed-by">
+        <img src="/assets/JY%20Logos/yellow.png" alt="Jesus Youth Logo" class="student-managed-logo">
+        <span class="student-managed-text">
+          <span class="student-managed-label">Managed by</span>
+          <span class="student-managed-name">Jesus Youth Pazhassiraja College</span>
+        </span>
+      </div>
+      <div class="student-powered-by">
+        <span class="student-powered-label">Powered by</span>
+        <a href="https://techsiah.web.app/" target="_blank" rel="noopener noreferrer" class="student-techsiah-link"
+          aria-label="Powered by Techsiah">
+          <img src="/assets/techsiah-icon-mark.png" alt="" class="student-techsiah-logo" aria-hidden="true">
+          <span>Techsiah</span>
+        </a>
+      </div>
+    </div>
   </div>
 
   <div class="container hidden" id="success-screen">
