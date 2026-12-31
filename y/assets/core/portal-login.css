@@ -632,6 +632,43 @@
     line-height: 1.45;
 }
 
+.portal-managed-by {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.portal-managed-label {
+    color: #94a3b8;
+    letter-spacing: 0.02em;
+}
+
+.portal-managed-logo {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.portal-managed-name {
+    color: #334155;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+}
+
+@media (max-width: 400px) {
+    .portal-managed-by {
+        white-space: normal;
+        flex-wrap: wrap;
+        gap: 0.3rem 0.4rem;
+    }
+}
+
 /* ==========================================================================
    Mobile & Responsive Breakpoints
    ========================================================================== */
@@ -932,9 +969,10 @@
 
     .portal-auth-footer-note {
         width: 100%;
-        margin-top: 1rem;
+        margin-top: 1.25rem;
         padding-top: 0;
-        font-size: 0.76rem;
+        font-size: 0.77rem;
+        line-height: 1.55;
         text-align: center;
     }
 }
@@ -950,15 +988,15 @@
 
 .portal-access-tag {
     display: inline-block;
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
-    color: #b45309;
-    background: #fdf6ec;
-    border: 1px solid #f0e2cd;
-    padding: 3px 8px;
-    border-radius: 999px;
+    color: #8b7d68;
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
     line-height: 1;
     white-space: nowrap;
 }
@@ -1006,16 +1044,25 @@
         margin: 0.85rem 0.2rem 1.25rem;
     }
 
-    /* Keep the leaderboard link tight to its divider and to the footer,
-       so the phone sheet has no large empty band. */
+    /* Keep the leaderboard link as a proper secondary button on phones,
+       matching the desktop sheet instead of a loose text row. */
     .portal-sheet--refined .portal-btn-secondary {
-        height: auto;
-        margin-top: 0.5rem;
-        padding: 0.8rem 0 0.15rem;
+        height: 48px;
+        margin-top: 0.85rem;
+        padding: 0 1rem;
+        border: 1px solid #e4dccd;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.65);
+        color: #334155;
+        font-size: 0.9rem;
+        font-weight: 600;
     }
 
+    /* Give the attribution row room to breathe under the actions */
     .portal-sheet--refined .portal-auth-footer-note {
-        margin-top: 1rem;
+        margin-top: 1.5rem;
+        padding-top: 1.15rem;
+        border-top: 1px solid #f1ece2;
     }
 }
 
