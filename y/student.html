@@ -288,15 +288,18 @@
     }
 
     #status-msg {
-      margin-top: 1rem;
+      margin-top: 0.85rem;
       text-align: center;
       font-size: 0.875rem;
-      min-height: 1.25rem;
+    }
+
+    #status-msg:empty {
+      display: none;
     }
 
     .student-branding {
-      margin-top: 1.5rem;
-      padding-top: 1.25rem;
+      margin-top: 1.15rem;
+      padding-top: 1rem;
       border-top: 1px solid var(--border-color);
       text-align: center;
       line-height: 1.4;
