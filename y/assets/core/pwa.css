@@ -1,0 +1,562 @@
+/* PWA install prompt and manual install help */
+.pwa-install-wrap[hidden],
+.pwa-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.pwa-install-wrap {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 100001;
+  display: flex;
+  align-items: center;
+  max-width: calc(100vw - 32px);
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(17, 20, 28, 0.96);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: pwaSlideUp 0.35s ease both;
+}
+
+.pwa-install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px 9px 10px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pwa-install-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.pwa-install-btn:focus-visible,
+.pwa-install-close:focus-visible,
+.pwa-modal-close:focus-visible,
+.pwa-modal-dismiss:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+.pwa-install-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #11141c;
+}
+
+.pwa-install-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.pwa-install-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.pwa-install-text strong {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.pwa-install-text small {
+  font-size: 0.66rem;
+  color: #cbd5e1;
+}
+
+.pwa-install-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-right: 2px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.pwa-install-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.pwa-install-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+.pwa-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.pwa-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 24px 24px;
+  border-radius: 24px;
+  background: #111827;
+  border: 1px solid rgba(251, 191, 36, 0.26);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+  color: #f8fafc;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: center;
+}
+
+.pwa-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.pwa-modal-close:hover {
+  background: rgba(255, 255, 255, 0.13);
+  color: #ffffff;
+}
+
+.pwa-modal-close svg {
+  width: 15px;
+  height: 15px;
+}
+
+.pwa-modal-icon {
+  width: 74px;
+  height: 74px;
+  margin: 4px auto 16px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.pwa-modal-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pwa-modal h2 {
+  margin: 0 0 10px;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.pwa-modal p {
+  margin: 0 0 22px;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.pwa-modal p strong {
+  color: #ffffff;
+}
+
+.pwa-modal-dismiss {
+  width: 100%;
+  min-height: 46px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #11141c;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pwa-modal-dismiss:hover {
+  filter: brightness(1.04);
+}
+
+@keyframes pwaSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  body.pwa-has-tabbar .pwa-install-wrap {
+    bottom: calc(86px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 520px) {
+  .pwa-install-wrap {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  body.pwa-has-tabbar .pwa-install-wrap {
+    bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+
+  .pwa-install-text small {
+    display: none;
+  }
+
+  .pwa-install-text strong {
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-install-wrap {
+    animation: none;
+  }
+}
+
+/* Installed-app launch splash ? dark Arts OS splash with animated logo system */
+html.pwa-splashing,
+html.pwa-splashing body {
+  overflow: hidden !important;
+}
+
+.pwa-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+  background-color: #0b091a;
+  background-image:
+    radial-gradient(55vw 55vw at -10% -10%, rgba(180, 83, 9, 0.22), transparent 70%),
+    radial-gradient(55vw 55vw at 110% 110%, rgba(217, 119, 6, 0.16), transparent 70%);
+  color: #ffffff;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  opacity: 1;
+  transform: scale(1);
+  visibility: visible;
+  transition:
+    opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.7s ease;
+  will-change: opacity, transform;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* Smooth zoom-through crossfade into the login screen underneath */
+.pwa-splash.pwa-splash--hide {
+  opacity: 0;
+  transform: scale(1.055);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.pwa-splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: pwaSplashIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pwa-splash--hide .pwa-splash-content {
+  transform: scale(1.07);
+}
+
+/* Partner logo orbit around the college crest */
+.pwa-splash-system {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 192px;
+  height: 192px;
+  margin-bottom: 20px;
+}
+
+.pwa-splash-ring {
+  position: absolute;
+  inset: 24px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  animation: pwaSpin 26s linear infinite;
+}
+
+.pwa-splash-crest {
+  display: block;
+  width: auto;
+  height: 96px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55));
+  animation: pwaCrestIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards;
+}
+
+.pwa-splash-orbit {
+  position: absolute;
+  inset: 0;
+  animation: pwaSpin 11s linear infinite;
+}
+
+.pwa-splash-orbit-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 42px;
+  height: 42px;
+  margin: -21px;
+}
+
+.pwa-splash-orbit-item--jy {
+  transform: translate(72px, 0);
+}
+
+.pwa-splash-orbit-item--tech {
+  transform: translate(-72px, 0);
+}
+
+.pwa-splash-orbit-upright {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  animation: pwaSpinReverse 11s linear infinite;
+}
+
+.pwa-splash-sat {
+  display: block;
+  animation: pwaSatIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.28s backwards;
+}
+
+.pwa-splash-sat--jy {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.pwa-splash-sat--tech {
+  --sat-op: 0.86;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.pwa-splash-title {
+  margin-top: 0;
+  font-family: Outfit, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.pwa-splash-sub {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #94a3b8;
+}
+
+.pwa-splash-bar {
+  width: 120px;
+  height: 2px;
+  margin-top: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.pwa-splash-bar span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: #fbbf24;
+  animation: pwaSplashLoad 1.4s ease-in-out infinite;
+}
+
+.pwa-splash-footer {
+  position: absolute;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(203, 213, 225, 0.45);
+}
+
+@keyframes pwaSplashIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pwaCrestIn {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pwaSatIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  to {
+    opacity: var(--sat-op, 1);
+    transform: scale(1);
+  }
+}
+
+@keyframes pwaSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pwaSpinReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes pwaSplashLoad {
+  0% {
+    transform: translateX(-110%);
+  }
+
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@media (max-width: 520px) {
+  .pwa-splash-system {
+    width: 176px;
+    height: 176px;
+    margin-bottom: 16px;
+  }
+
+  .pwa-splash-ring {
+    inset: 22px;
+  }
+
+  .pwa-splash-crest {
+    height: 88px;
+  }
+
+  .pwa-splash-orbit-item--jy {
+    transform: translate(66px, 0);
+  }
+
+  .pwa-splash-orbit-item--tech {
+    transform: translate(-66px, 0);
+  }
+
+  .pwa-splash-title {
+    font-size: 1.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-splash {
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .pwa-splash.pwa-splash--hide {
+    transform: none;
+  }
+
+  .pwa-splash-content {
+    transition: none;
+  }
+
+  .pwa-splash--hide .pwa-splash-content {
+    transform: none;
+  }
+
+  .pwa-splash-content,
+  .pwa-splash-ring,
+  .pwa-splash-crest,
+  .pwa-splash-orbit,
+  .pwa-splash-orbit-upright,
+  .pwa-splash-sat {
+    animation: none;
+  }
+
+  .pwa-splash-sat--tech {
+    opacity: 0.86;
+  }
+
+  .pwa-splash-bar span {
+    animation: none;
+    width: 100%;
+    background: #fbbf24;
+  }
+}

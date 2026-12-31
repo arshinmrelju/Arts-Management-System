@@ -1,0 +1,319 @@
+/* PWA registration + custom install experience for PRC Arts OS */
+(function () {
+  "use strict";
+
+  const SW_URL = "/sw.js";
+  const DISMISS_KEY = "ams_pwa_install_dismissed_v1";
+  const DISMISS_DAYS = 7;
+
+  let deferredPrompt = null;
+  let installUi = null;
+  let installModal = null;
+  let shown = false;
+
+  const isStandalone = () => {
+    try {
+      return (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        window.matchMedia("(display-mode: minimal-ui)").matches ||
+        window.navigator.standalone === true
+      );
+    } catch (e) {
+      return false;
+    }
+  };
+
+  const isIOS = () => {
+    const ua = navigator.userAgent || "";
+    return /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  };
+
+  const isChromium = () => /Chrome|Chromium|Edg|OPR|SamsungBrowser/i.test(navigator.userAgent || "");
+
+  const isDismissed = () => {
+    try {
+      const raw = localStorage.getItem(DISMISS_KEY);
+      if (!raw) return false;
+      const dismissedAt = Number(raw);
+      if (!Number.isFinite(dismissedAt)) return false;
+      return Date.now() - dismissedAt < DISMISS_DAYS * 24 * 60 * 60 * 1000;
+    } catch (e) {
+      return false;
+    }
+  };
+
+  const rememberDismiss = () => {
+    try {
+      localStorage.setItem(DISMISS_KEY, String(Date.now()));
+    } catch (e) {
+      /* ignore storage errors */
+    }
+  };
+
+  const SPLASH_SESSION_KEY = "ams_pwa_splash_seen_v1";
+  const SPLASH_MIN_MS = 1150;
+  const SPLASH_AFTER_LOAD_MS = 550;
+  const SPLASH_MAX_MS = 3600;
+
+  const downloadIconSvg =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
+  const closeIconSvg =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+
+  function buildSplash() {
+    const splash = document.createElement("div");
+    splash.id = "pwa-splash";
+    splash.className = "pwa-splash";
+    splash.setAttribute("role", "status");
+    splash.setAttribute("aria-live", "polite");
+    splash.setAttribute("aria-label", "Opening PRC Arts");
+    splash.innerHTML =
+      '<div class="pwa-splash-content">' +
+      '<div class="pwa-splash-system">' +
+      '<span class="pwa-splash-ring" aria-hidden="true"></span>' +
+      '<img class="pwa-splash-crest" src="/assets/Pazhassiraja_College_Pulpally_Logo.png" alt="">' +
+      '<div class="pwa-splash-orbit" aria-hidden="true">' +
+      '<div class="pwa-splash-orbit-item pwa-splash-orbit-item--jy">' +
+      '<div class="pwa-splash-orbit-upright">' +
+      '<img class="pwa-splash-sat pwa-splash-sat--jy" src="/assets/JY%20Logos/yellow.png" alt="">' +
+      "</div>" +
+      "</div>" +
+      '<div class="pwa-splash-orbit-item pwa-splash-orbit-item--tech">' +
+      '<div class="pwa-splash-orbit-upright">' +
+      '<img class="pwa-splash-sat pwa-splash-sat--tech" src="/assets/techsiah-icon-mark.png" alt="">' +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      '<div class="pwa-splash-title">PRC Arts</div>' +
+      '<div class="pwa-splash-sub">Pazhassiraja College Pulpally</div>' +
+      '<div class="pwa-splash-bar" aria-hidden="true"><span></span></div>' +
+      "</div>" +
+      '<div class="pwa-splash-footer">College Union PRC</div>';
+    return splash;
+  }
+
+  function maybeShowSplash() {
+    if (!isStandalone() || !document.body) return;
+
+    try {
+      if (sessionStorage.getItem(SPLASH_SESSION_KEY) === "1") return;
+      sessionStorage.setItem(SPLASH_SESSION_KEY, "1");
+    } catch (e) {
+      /* sessionStorage unavailable: still show the splash once */
+    }
+
+    const splash = buildSplash();
+    document.documentElement.classList.add("pwa-splashing");
+    document.body.appendChild(splash);
+
+    const shownAt = Date.now();
+    let dismissed = false;
+
+    const cleanup = () => {
+      document.documentElement.classList.remove("pwa-splashing");
+      if (splash.parentNode) splash.parentNode.removeChild(splash);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+
+    const dismiss = () => {
+      if (dismissed) return;
+      dismissed = true;
+      splash.classList.add("pwa-splash--hide");
+      window.setTimeout(cleanup, 720);
+    };
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape" || event.key === "Enter" || event.key === " ") dismiss();
+    };
+
+    splash.addEventListener("click", dismiss, { once: true });
+    document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("pagehide", cleanup, { once: true });
+
+    const afterLoad = () => {
+      const remaining = Math.max(0, SPLASH_MIN_MS - (Date.now() - shownAt));
+      window.setTimeout(dismiss, remaining + SPLASH_AFTER_LOAD_MS);
+    };
+
+    if (document.readyState === "complete") {
+      afterLoad();
+    } else {
+      window.addEventListener("load", afterLoad, { once: true });
+    }
+
+    window.setTimeout(dismiss, SPLASH_MAX_MS);
+  }
+
+  function buildInstallUi() {
+    if (installUi) return installUi;
+    if (!document.body) return null;
+
+    const wrap = document.createElement("div");
+    wrap.id = "pwa-install-wrap";
+    wrap.className = "pwa-install-wrap";
+    wrap.hidden = true;
+    wrap.innerHTML =
+      '<button type="button" class="pwa-install-btn" id="pwa-install-btn" aria-label="Install Arts OS app">' +
+      '<span class="pwa-install-icon">' + downloadIconSvg + "</span>" +
+      '<span class="pwa-install-text"><strong>Install App</strong><small>Add Arts OS to your device</small></span>' +
+      "</button>" +
+      '<button type="button" class="pwa-install-close" id="pwa-install-close" aria-label="Dismiss install prompt">' +
+      closeIconSvg +
+      "</button>";
+
+    document.body.appendChild(wrap);
+
+    wrap.querySelector("#pwa-install-btn").addEventListener("click", onInstallClick);
+    wrap.querySelector("#pwa-install-close").addEventListener("click", () => {
+      rememberDismiss();
+      hideInstallUi();
+    });
+
+    installUi = wrap;
+    return wrap;
+  }
+
+  function buildInstallModal() {
+    if (installModal) return installModal;
+    if (!document.body) return null;
+
+    const backdrop = document.createElement("div");
+    backdrop.id = "pwa-install-modal";
+    backdrop.className = "pwa-modal-backdrop";
+    backdrop.hidden = true;
+    backdrop.innerHTML =
+      '<div class="pwa-modal" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title">' +
+      '<button type="button" class="pwa-modal-close" id="pwa-modal-close" aria-label="Close install instructions">' +
+      closeIconSvg +
+      "</button>" +
+      '<div class="pwa-modal-icon"><img src="/assets/pwa/icon-192.png" alt="PRC Arts app icon"></div>' +
+      '<h2 id="pwa-modal-title">Install Arts OS</h2>' +
+      '<p id="pwa-modal-instructions"></p>' +
+      '<button type="button" class="pwa-modal-dismiss" id="pwa-modal-dismiss">Got it</button>' +
+      "</div>";
+
+    document.body.appendChild(backdrop);
+
+    const close = () => {
+      backdrop.hidden = true;
+    };
+
+    backdrop.querySelector("#pwa-modal-close").addEventListener("click", close);
+    backdrop.querySelector("#pwa-modal-dismiss").addEventListener("click", close);
+    backdrop.addEventListener("click", (event) => {
+      if (event.target === backdrop) close();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !backdrop.hidden) close();
+    });
+
+    installModal = backdrop;
+    return backdrop;
+  }
+
+  function openInstructions() {
+    const modal = buildInstallModal();
+    if (!modal) return;
+
+    const instructions = modal.querySelector("#pwa-modal-instructions");
+    if (isIOS()) {
+      instructions.innerHTML =
+        "<strong>On iPhone or iPad:</strong> tap the <strong>Share</strong> button in Safari, " +
+        "then choose <strong>Add to Home Screen</strong> and tap <strong>Add</strong>.";
+    } else {
+      instructions.innerHTML =
+        "Open your browser menu (<strong>&#8942;</strong> or <strong>&#8943;</strong>) and choose " +
+        "<strong>Install app</strong> or <strong>Add to Home screen</strong>.";
+    }
+
+    modal.hidden = false;
+    const dismiss = modal.querySelector("#pwa-modal-dismiss");
+    if (dismiss) dismiss.focus();
+  }
+
+  async function onInstallClick() {
+    if (!deferredPrompt) {
+      openInstructions();
+      return;
+    }
+
+    const promptEvent = deferredPrompt;
+    deferredPrompt = null;
+    hideInstallUi();
+
+    try {
+      promptEvent.prompt();
+      await promptEvent.userChoice;
+    } catch (error) {
+      openInstructions();
+    }
+  }
+
+  function showInstallUi() {
+    if (isStandalone() || isDismissed() || shown) return;
+    const wrap = buildInstallUi();
+    if (!wrap) return;
+    wrap.hidden = false;
+    shown = true;
+  }
+
+  function hideInstallUi() {
+    if (installUi) installUi.hidden = true;
+    shown = false;
+  }
+
+  function setupInstallUi() {
+    if (document.body && document.querySelector(".app-tabbar")) {
+      document.body.classList.add("pwa-has-tabbar");
+    }
+
+    buildInstallUi();
+    buildInstallModal();
+
+    if (deferredPrompt) {
+      showInstallUi();
+    } else if (!isStandalone() && !isDismissed() && (isIOS() || isChromium())) {
+      window.setTimeout(showInstallUi, isIOS() ? 1200 : 2200);
+    }
+  }
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    setupInstallUi();
+    showInstallUi();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    hideInstallUi();
+  });
+
+  if (document.body) {
+    maybeShowSplash();
+  } else {
+    document.addEventListener("DOMContentLoaded", maybeShowSplash, { once: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupInstallUi, { once: true });
+  } else {
+    setupInstallUi();
+  }
+
+  if ("serviceWorker" in navigator) {
+    const registerServiceWorker = () => {
+      navigator.serviceWorker.register(SW_URL, { scope: "/" }).catch((error) => {
+        console.warn("PWA service worker registration failed:", error);
+      });
+    };
+
+    if (document.readyState === "complete") {
+      registerServiceWorker();
+    } else {
+      window.addEventListener("load", registerServiceWorker, { once: true });
+    }
+  }
+})();
