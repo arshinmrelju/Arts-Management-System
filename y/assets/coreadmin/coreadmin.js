@@ -404,9 +404,9 @@ window.auditLegacyData = async function () {
                     <td style="padding: 0.75rem 1rem; color: #41718e; font-weight: 600;">${otherYearCount}</td>
                     <td style="padding: 0.75rem 1rem; font-weight: 700; color: ${untaggedCount > 0 ? '#b2525e' : 'var(--success)'}">${untaggedCount}</td>
                     <td style="padding: 0.75rem 1rem;">
-                        ${untaggedCount > 0 
-                            ? '<span style="color: #b2525e; display: inline-flex; align-items: center; gap: 4px;"><i class="fas fa-exclamation-circle"></i> Untagged</span>' 
-                            : '<span style="color: var(--success); display: inline-flex; align-items: center; gap: 4px;"><i class="fas fa-check-circle"></i> Protected</span>'}
+                        ${untaggedCount > 0
+                    ? '<span style="color: #b2525e; display: inline-flex; align-items: center; gap: 4px;"><i class="fas fa-exclamation-circle"></i> Untagged</span>'
+                    : '<span style="color: var(--success); display: inline-flex; align-items: center; gap: 4px;"><i class="fas fa-check-circle"></i> Protected</span>'}
                     </td>
                 </tr>
             `;
@@ -492,7 +492,7 @@ window.fetchAdmins = function () {
             const row = document.createElement('div');
             row.className = 'admin-row';
             const roleClass = `role-${(data.role || 'Admin').toLowerCase().replace(/\s+/g, '')}`;
-            
+
             row.innerHTML = `
                         <div style="display: flex; align-items: center; gap: 1rem;">
                             <span class="admin-email-badge">${email}</span>
@@ -564,7 +564,7 @@ window.removeAdmin = async function (id, email) {
 }
 
 // Role Access Strategy Matrix Rendering
-window.renderRoleAccessStrategy = function() {
+window.renderRoleAccessStrategy = function () {
     const headRow = id('matrix-head-row');
     const matrixBody = id('matrix-body');
     if (!headRow || !matrixBody) return;
@@ -584,12 +584,12 @@ window.renderRoleAccessStrategy = function() {
     ALL_MODULES.forEach(module => {
         const tr = document.createElement('tr');
         tr.innerHTML = `<td>${module.name}</td>`;
-        
+
         roles.forEach(role => {
             const hasAccess = ROLE_PERMISSIONS[role].includes(module.id);
             const cell = document.createElement('td');
             cell.className = 'perm-cell';
-            
+
             if (hasAccess) {
                 cell.innerHTML = '<i class="fas fa-check-circle" style="color: var(--accent);"></i>';
             } else {
@@ -788,72 +788,72 @@ window.saveArtsIdentity = async function () {
         btn.disabled = false;
     }
 };
- 
- 
- // Certificate Settings Logic
- window.fetchCertificateSettings = async function () {
-     try {
-         const docSnap = await cachedGetDoc(doc(db, "system_config", "certificate_settings"), { ttl: 10 * 60 * 1000, persist: true });
-         if (docSnap.exists()) {
-             const data = docSnap.data();
-             id('cert-event-name').value = data.eventName || "NAVARANG";
-             id('cert-event-year').value = data.eventYear || "2025-26";
-             id('cert-fest-subtitle').value = data.festSubtitle || "Fine Arts Fest";
-             
-             id('cert-sig1-title').value = data.sig1Title || "SECRETARY";
-             id('cert-sig1-name').value = data.sig1Name || "";
-             id('cert-sig1-org').value = data.sig1Org || "";
-             id('cert-sig2-title').value = data.sig2Title || "CONVENOR";
-             id('cert-sig2-name').value = data.sig2Name || "";
-             id('cert-sig2-org').value = data.sig2Org || "";
-             id('cert-sig3-title').value = data.sig3Title || "CONVENOR";
-             id('cert-sig3-name').value = data.sig3Name || "";
-             id('cert-sig3-org').value = data.sig3Org || "";
-             id('cert-sig4-title').value = data.sig4Title || "PRINCIPAL";
-             id('cert-sig4-name').value = data.sig4Name || "";
-             id('cert-sig4-org').value = data.sig4Org || "";
-         }
-     } catch (error) {
-         console.error("Error fetching certificate settings:", error);
-     }
- };
- 
- window.saveCertificateSettings = async function () {
-     const status = id('cert-save-status');
-     const btn = document.querySelector('button[onclick="saveCertificateSettings()"]');
- 
-     btn.disabled = true;
-     status.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
- 
-     const settings = {
-         eventName: id('cert-event-name').value,
-         eventYear: id('cert-event-year').value,
-         festSubtitle: id('cert-fest-subtitle').value,
-         sig1Title: id('cert-sig1-title').value,
-         sig1Name: id('cert-sig1-name').value,
-         sig2Title: id('cert-sig2-title').value,
-         sig2Name: id('cert-sig2-name').value,
-         sig3Title: id('cert-sig3-title').value,
-         sig3Name: id('cert-sig3-name').value,
-         sig4Title: id('cert-sig4-title').value,
-         sig4Name: id('cert-sig4-name').value,
-         updatedAt: serverTimestamp(),
-         updatedBy: auth.currentUser.email
-     };
- 
-     try {
-         await setDoc(doc(db, "system_config", "certificate_settings"), settings);
-         invalidateDoc("system_config/certificate_settings");
-         status.innerHTML = '<span style="color: var(--accent);"><i class="fas fa-check-circle"></i> Saved!</span>';
-         setTimeout(() => status.innerHTML = '', 3000);
-     } catch (error) {
-         console.error("Error saving certificate settings:", error);
-         status.innerHTML = '<span style="color: #ef4444;">Error saving</span>';
-         alert("Failed to save: " + error.message);
-     } finally {
-         btn.disabled = false;
-     }
- };
+
+
+// Certificate Settings Logic
+window.fetchCertificateSettings = async function () {
+    try {
+        const docSnap = await cachedGetDoc(doc(db, "system_config", "certificate_settings"), { ttl: 10 * 60 * 1000, persist: true });
+        if (docSnap.exists()) {
+            const data = docSnap.data();
+            id('cert-event-name').value = data.eventName || "NAVARANG";
+            id('cert-event-year').value = data.eventYear || "2025-26";
+            id('cert-fest-subtitle').value = data.festSubtitle || "Fine Arts Fest";
+
+            id('cert-sig1-title').value = data.sig1Title || "SECRETARY";
+            id('cert-sig1-name').value = data.sig1Name || "";
+            id('cert-sig1-org').value = data.sig1Org || "";
+            id('cert-sig2-title').value = data.sig2Title || "CONVENOR";
+            id('cert-sig2-name').value = data.sig2Name || "";
+            id('cert-sig2-org').value = data.sig2Org || "";
+            id('cert-sig3-title').value = data.sig3Title || "CONVENOR";
+            id('cert-sig3-name').value = data.sig3Name || "";
+            id('cert-sig3-org').value = data.sig3Org || "";
+            id('cert-sig4-title').value = data.sig4Title || "PRINCIPAL";
+            id('cert-sig4-name').value = data.sig4Name || "";
+            id('cert-sig4-org').value = data.sig4Org || "";
+        }
+    } catch (error) {
+        console.error("Error fetching certificate settings:", error);
+    }
+};
+
+window.saveCertificateSettings = async function () {
+    const status = id('cert-save-status');
+    const btn = document.querySelector('button[onclick="saveCertificateSettings()"]');
+
+    btn.disabled = true;
+    status.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+    const settings = {
+        eventName: id('cert-event-name').value,
+        eventYear: id('cert-event-year').value,
+        festSubtitle: id('cert-fest-subtitle').value,
+        sig1Title: id('cert-sig1-title').value,
+        sig1Name: id('cert-sig1-name').value,
+        sig2Title: id('cert-sig2-title').value,
+        sig2Name: id('cert-sig2-name').value,
+        sig3Title: id('cert-sig3-title').value,
+        sig3Name: id('cert-sig3-name').value,
+        sig4Title: id('cert-sig4-title').value,
+        sig4Name: id('cert-sig4-name').value,
+        updatedAt: serverTimestamp(),
+        updatedBy: auth.currentUser.email
+    };
+
+    try {
+        await setDoc(doc(db, "system_config", "certificate_settings"), settings);
+        invalidateDoc("system_config/certificate_settings");
+        status.innerHTML = '<span style="color: var(--accent);"><i class="fas fa-check-circle"></i> Saved!</span>';
+        setTimeout(() => status.innerHTML = '', 3000);
+    } catch (error) {
+        console.error("Error saving certificate settings:", error);
+        status.innerHTML = '<span style="color: #ef4444;">Error saving</span>';
+        alert("Failed to save: " + error.message);
+    } finally {
+        btn.disabled = false;
+    }
+};
 
 
 // Click outside to close
@@ -1126,9 +1126,9 @@ window.calculateProjectUsage = async function () {
         // Estimate weight: standard document overhead is ~0.5KB
         const estimatedSizeKB = totalDocs * 0.5;
         const estimatedSizeMB = (estimatedSizeKB / 1024).toFixed(2);
-        
+
         // Firebase Free Tier Limit: 1GB = 1,048,576 KB
-        const totalLimitKB = 1024 * 1024; 
+        const totalLimitKB = 1024 * 1024;
         const usagePercent = ((estimatedSizeKB / totalLimitKB) * 100).toFixed(4);
         const displayPercent = usagePercent < 0.01 ? "< 0.01%" : usagePercent + "%";
 
@@ -1136,7 +1136,7 @@ window.calculateProjectUsage = async function () {
         totalDocCountElem.textContent = totalDocs.toLocaleString();
         firestoreText.textContent = `${estimatedSizeMB} MB of 1 GB`;
         firestoreBar.style.width = `${Math.min(Math.max(usagePercent * 10, 0.5), 100)}%`; // Scale slightly for visibility if very small
-        
+
         // Update color based on usage
         if (usagePercent > 80) firestoreBar.className = 'usage-bar critical';
         else if (usagePercent > 50) firestoreBar.className = 'usage-bar warning';
@@ -1153,4 +1153,4 @@ window.calculateProjectUsage = async function () {
 };
 
 
-
+
