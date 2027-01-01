@@ -281,9 +281,9 @@ html.pwa-splashing body {
   transform: scale(1);
   visibility: visible;
   transition:
-    opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.65s cubic-bezier(0.4, 0, 0.2, 1),
-    visibility 0.65s ease;
+    opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.45s ease;
   will-change: opacity, transform;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
@@ -317,8 +317,8 @@ html.pwa-splashing body {
   width: 100%;
   max-width: 460px;
   text-align: center;
-  animation: pwaSplashIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: pwaSplashIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .pwa-splash--hide .pwa-splash-content {
@@ -331,7 +331,7 @@ html.pwa-splashing body {
   height: 112px;
   object-fit: contain;
   filter: drop-shadow(0 14px 24px rgba(15, 23, 42, 0.16));
-  animation: pwaCrestIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.04s backwards;
+  animation: pwaCrestIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.03s backwards;
 }
 
 .pwa-splash-title {
@@ -383,7 +383,7 @@ html.pwa-splashing body {
   background: rgba(255, 255, 255, 0.64);
   box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.25);
   box-sizing: border-box;
-  animation: pwaPartnerIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s backwards;
+  animation: pwaPartnerIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s backwards;
 }
 
 .pwa-splash-partner {

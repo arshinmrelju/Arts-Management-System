@@ -52,9 +52,10 @@
   };
 
   const SPLASH_SESSION_KEY = "ams_pwa_splash_seen_v1";
-  const SPLASH_MIN_MS = 1150;
-  const SPLASH_AFTER_LOAD_MS = 550;
-  const SPLASH_MAX_MS = 3600;
+  const SPLASH_MIN_MS = 650;
+  const SPLASH_SETTLE_MS = 120;
+  const SPLASH_MAX_MS = 2200;
+  const SPLASH_FADE_MS = 520;
 
   const PTR_THRESHOLD = 64;
   const PTR_MAX = 112;
@@ -132,7 +133,7 @@
       if (dismissed) return;
       dismissed = true;
       splash.classList.add("pwa-splash--hide");
-      window.setTimeout(cleanup, 720);
+      window.setTimeout(cleanup, SPLASH_FADE_MS);
     };
 
     const onKeyDown = (event) => {
@@ -143,15 +144,23 @@
     document.addEventListener("keydown", onKeyDown);
     window.addEventListener("pagehide", cleanup, { once: true });
 
-    const afterLoad = () => {
+    const afterReady = () => {
       const remaining = Math.max(0, SPLASH_MIN_MS - (Date.now() - shownAt));
-      window.setTimeout(dismiss, remaining + SPLASH_AFTER_LOAD_MS);
+      window.setTimeout(dismiss, remaining + SPLASH_SETTLE_MS);
     };
 
-    if (document.readyState === "complete") {
-      afterLoad();
+    // Dismiss once the document is parsed and has painted, instead of waiting for
+    // every remote asset (fonts, CDNs, images) to finish loading.
+    const onReady = () => {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(afterReady);
+      });
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", onReady, { once: true });
     } else {
-      window.addEventListener("load", afterLoad, { once: true });
+      onReady();
     }
 
     window.setTimeout(dismiss, SPLASH_MAX_MS);
