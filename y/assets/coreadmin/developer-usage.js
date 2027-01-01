@@ -22,7 +22,6 @@ const COLLECTIONS = [
   ["score_logs", "Score logs"],
   ["leaderboard", "Leaderboard"],
   ["program_dates", "Program dates"],
-  ["visitor_logs", "Visitor logs"],
   ["complaints", "Complaints"],
   ["appeals", "Appeals"],
   ["pending_results", "Pending results"],

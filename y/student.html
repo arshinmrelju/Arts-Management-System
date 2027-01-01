@@ -2169,18 +2169,6 @@
         invalidateCollection("registrations");
         invalidateCollection("pending_registrations");
 
-        // --- Automated SMS Notification ---
-        try {
-          const studentName = formData.studentName || "Student";
-          const program = formData.program || "the event";
-          const smsMessage = savedAsApproved
-            ? `Dear ${studentName}, your registration for ${program} has been submitted and approved successfully. - College Union PRC`
-            : `Dear ${studentName}, your registration for ${program} has been submitted successfully and is pending approval. - College Union PRC`;
-          window.smsService.send(formData.phone, smsMessage);
-        } catch (smsErr) {
-          console.warn("SMS trigger failed:", smsErr);
-        }
-
         const successTitle = document.getElementById('success-title');
         const successMessage = document.getElementById('success-message');
         if (savedAsApproved) {
@@ -2307,8 +2295,6 @@
     </div>
   </div>
 
-  <script src="/assets/core/sms-service.js"></script>
-  <script type="module" src="/assets/core/analytics.js"></script>
 </body>
 
 </html>

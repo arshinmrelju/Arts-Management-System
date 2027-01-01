@@ -125,12 +125,6 @@ service cloud.firestore {
       allow create: if isAuthenticated();
     }
 
-    match /visitor_logs/{docId} {
-      allow create: if true;
-      allow update: if true; // Allow visitors to add GPS data to their created log
-      allow read, delete: if isAdmin();
-    }
-
     match /complaints/{docId} {
       allow create: if true;
       allow read, update, delete: if isAdmin();

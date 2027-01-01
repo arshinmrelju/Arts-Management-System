@@ -9779,16 +9779,6 @@
             invalidateCollection("registrations");
             invalidateCollection("pending_registrations");
 
-            // --- Automated SMS Notification ---
-            try {
-              const studentName = data.studentName || "Student";
-              const program = data.program || "the event";
-              const smsMessage = `Congratulations ${studentName}! Your registration for ${program} has been APPROVED. See you at the Arts Fest! - College Union PRC`;
-              window.smsService.send(data.phone, smsMessage);
-            } catch (smsErr) {
-              console.warn("SMS trigger failed:", smsErr);
-            }
-
             return { id: mainRegRef.id, data };
           }
         };
@@ -11986,8 +11976,6 @@
       console.log("UI identity not configured or failed to load:", err.message);
     });
   </script>
-  <script src="/assets/core/sms-service.js"></script>
-  <script type="module" src="assets/core/analytics.js"></script>
 
   <style>
     /* ==========================================================================

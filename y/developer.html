@@ -442,7 +442,7 @@
            ================================ */
         .dev-stats {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 0.7rem;
         }
 
@@ -649,13 +649,9 @@
         }
 
         .dev-gate-panel {
-            grid-column: span 4;
+            grid-column: span 12;
             display: flex;
             flex-direction: column;
-        }
-
-        .dev-logs-panel {
-            grid-column: span 8;
         }
 
         .dev-complaints-panel {
@@ -858,17 +854,6 @@
 
         .log-line + .log-line {
             border-top: 1px dashed rgba(47, 125, 240, 0.12);
-        }
-
-        .ip-lookup {
-            color: var(--dev-accent-strong);
-            cursor: pointer;
-            text-decoration: underline dotted;
-            text-underline-offset: 3px;
-        }
-
-        .ip-lookup:hover {
-            color: var(--dev-accent);
         }
 
         /* ================================
@@ -1926,7 +1911,6 @@
 
         @media (max-width: 960px) {
             .dev-gate-panel,
-            .dev-logs-panel,
             .dev-complaints-panel,
             .dev-usage-plan,
             .dev-usage-quotas,
@@ -2577,51 +2561,6 @@
 
                         <!-- Telemetry Stats -->
                         <section class="dev-stats" aria-label="System diagnostics">
-                            <article class="dev-stat tone-green">
-                                <div class="dev-stat-top">
-                                    <span class="dev-stat-label">Total Visitors</span>
-                                    <span class="dev-stat-icon"><i class="fas fa-users"></i></span>
-                                </div>
-                                <div class="dev-stat-value" id="total-visitor-count">--</div>
-                                <div class="dev-stat-bar"><span id="total-visitor-bar"></span></div>
-                            </article>
-
-                            <article class="dev-stat tone-gold">
-                                <div class="dev-stat-top">
-                                    <span class="dev-stat-label">Visitors Today</span>
-                                    <span class="dev-stat-icon"><i class="fas fa-calendar-day"></i></span>
-                                </div>
-                                <div class="dev-stat-value" id="today-visitor-count">--</div>
-                                <div class="dev-stat-bar"><span id="today-visitor-bar"></span></div>
-                            </article>
-
-                            <article class="dev-stat tone-plum">
-                                <div class="dev-stat-top">
-                                    <span class="dev-stat-label">Monthly Visitors</span>
-                                    <span class="dev-stat-icon"><i class="fas fa-calendar-alt"></i></span>
-                                </div>
-                                <div class="dev-stat-value" id="month-visitor-count">--</div>
-                                <div class="dev-stat-bar"><span id="month-visitor-bar"></span></div>
-                            </article>
-
-                            <article class="dev-stat tone-rose">
-                                <div class="dev-stat-top">
-                                    <span class="dev-stat-label">Top Operative</span>
-                                    <span class="dev-stat-icon"><i class="fas fa-user-secret"></i></span>
-                                </div>
-                                <div class="dev-stat-value small" id="top-visitor-ip">--</div>
-                                <div class="dev-stat-sub">Most active address this month</div>
-                            </article>
-
-                            <article class="dev-stat tone-blue">
-                                <div class="dev-stat-top">
-                                    <span class="dev-stat-label">Top Destination</span>
-                                    <span class="dev-stat-icon"><i class="fas fa-compass"></i></span>
-                                </div>
-                                <div class="dev-stat-value small" id="top-page-name">--</div>
-                                <div class="dev-stat-sub">Most requested route</div>
-                            </article>
-
                             <article class="dev-stat tone-teal">
                                 <div class="dev-stat-top">
                                     <span class="dev-stat-label">Network Latency</span>
@@ -2656,7 +2595,7 @@
                                 <div>
                                     <p class="dev-eyebrow">Live controls</p>
                                     <h2>Operations</h2>
-                                    <p class="dev-section-sub">System gate controls, live traffic ledger, and the support queue.</p>
+                                    <p class="dev-section-sub">System gate controls and the support queue.</p>
                                 </div>
                             </div>
 
@@ -2679,20 +2618,6 @@
                                         <button class="gate-toggle-btn btn-locked" id="maintenance-mode-btn" onclick="toggleMaintenanceMode()">
                                             <span class="btn-text">LOCK GATE</span>
                                         </button>
-                                    </div>
-                                </article>
-
-                                <!-- Visitor Ledger -->
-                                <article class="dev-panel dev-logs-panel">
-                                    <div class="dev-panel-head">
-                                        <div class="dev-panel-title">
-                                            <span class="dev-panel-icon blue"><i class="fas fa-scroll"></i></span>
-                                            <h3>Visitor Ledger</h3>
-                                        </div>
-                                        <span class="badge-active" id="total-visitor-badge">-- VISITORS</span>
-                                    </div>
-                                    <div class="dev-terminal" id="log-window">
-                                        <div class="log-line">Initializing telemetry feed...</div>
                                     </div>
                                 </article>
 
@@ -2907,7 +2832,7 @@
                                                 <tr>
                                                     <td>Authentication</td>
                                                     <td>Email/password &amp; Google free</td>
-                                                    <td>Phone / SMS billed per message</td>
+                                                    <td>Free</td>
                                                 </tr>
                                                 <tr>
                                                     <td>Cloud Messaging</td>
@@ -3169,24 +3094,6 @@
     <!-- Console Toast -->
     <div id="dev-toast" class="dev-toast hidden" role="status" aria-live="polite"></div>
 
-    <!-- IP Intelligence Modal -->
-    <div id="ip-info-overlay" class="modal-overlay hidden" onclick="this.classList.add('hidden')">
-        <div class="modal-card" onclick="event.stopPropagation()">
-            <div class="modal-head">
-                <div class="dev-panel-title">
-                    <span class="dev-panel-icon"><i class="fas fa-search-location"></i></span>
-                    <h3>IP Intelligence</h3>
-                </div>
-                <button class="modal-close" onclick="document.getElementById('ip-info-overlay').classList.add('hidden')" aria-label="Close">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div id="ip-info-content" class="modal-body">
-                <div class="log-line">Querying system archives...</div>
-            </div>
-        </div>
-    </div>
-
     <!-- Complaint Action Modal -->
     <div id="complaint-action-overlay" class="modal-overlay hidden" onclick="this.classList.add('hidden')">
         <div class="modal-card wide" onclick="event.stopPropagation()">
@@ -3235,8 +3142,8 @@
     </div>
 
     <!-- Firebase / Developer Logic -->
-    <script type="module" src="assets/coreadmin/developer.js?v=6"></script>
-    <script type="module" src="assets/coreadmin/developer-usage.js?v=1"></script>
+    <script type="module" src="assets/coreadmin/developer.js?v=7"></script>
+    <script type="module" src="assets/coreadmin/developer-usage.js?v=2"></script>
 
     <!-- Inline UI Logic -->
     <script>
@@ -3529,7 +3436,6 @@
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     closeCompose();
-                    document.getElementById('ip-info-overlay')?.classList.add('hidden');
                     document.getElementById('complaint-action-overlay')?.classList.add('hidden');
                 }
             });
