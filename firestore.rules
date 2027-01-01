@@ -136,10 +136,26 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
-    // --- CATCH-ALL ---
-    match /{document=**} {
+    match /app_config/{docId} {
       allow read: if true;
       allow write: if isAdmin();
+    }
+
+    match /admin_settings/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /academic_transitions/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /project_payments/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    // --- CATCH-ALL ---
+    match /{document=**} {
+      allow read, write: if isAdmin();
     }
   }
 }
