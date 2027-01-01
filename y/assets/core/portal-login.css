@@ -2263,3 +2263,117 @@
         margin-left: -0.32rem !important;
     }
 }
+
+/* ==========================================================================
+   Mobile sign-in — polish pass
+   Final tightening of the sign-in sheet. The heading, the promise and the two
+   actions settle on one left rail with a deliberate beat between each meaning
+   group, and the colophon becomes readable fine print with real tap targets
+   instead of three cramped grey lines. Scoped to #auth-overlay so the admin /
+   stage / developer portals (which share the .portal-auth-* classes) stay
+   untouched; appended last, so it wins by source order.
+   ========================================================================== */
+@media (max-width: 900px) {
+    /* --- Heading block: a tight pair, then a wide break before the actions --- */
+    #auth-overlay .portal-sheet--refined .portal-auth-title {
+        margin: 0 0 0.4rem 0 !important;
+        font-size: clamp(26px, 7.2vw, 29px) !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-auth-subtitle {
+        margin: 0 0 1.55rem 0 !important;
+        color: #5c6d64 !important;
+        font-size: 0.92rem !important;
+        line-height: 1.45 !important;
+    }
+
+    /* --- Actions: the primary CTA sits a touch taller than the secondary row
+       so the hierarchy reads at a glance --- */
+    #auth-overlay .portal-sheet--refined .portal-btn-google {
+        height: 54px !important;
+        border-radius: 16px !important;
+        font-size: 0.98rem !important;
+        font-weight: 600 !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-btn-secondary {
+        height: 50px !important;
+        margin-top: 12px !important;
+        border: 1px solid #e4ece7 !important;
+        border-radius: 16px !important;
+        background: #f6faf7 !important;
+    }
+
+    /* --- Colophon --- */
+    #auth-overlay .portal-sheet--refined .portal-auth-footer-note {
+        margin: 1.5rem 0 0 0 !important;
+        padding: 1.05rem 0 0 !important;
+        border-top: 1px solid #eaf0ec !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-managed-by {
+        gap: 0.55rem !important;
+        padding-bottom: 0.6rem !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-managed-logo {
+        width: 20px !important;
+        height: 20px !important;
+    }
+
+    /* Labels recede, names keep the weight — the credits then read as a name
+       list rather than a run of equally-grey captions. */
+    #auth-overlay .portal-sheet--refined .portal-managed-label,
+    #auth-overlay .portal-sheet--refined .portal-powered-label {
+        color: #6c7e73 !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-managed-name {
+        color: #3f5348 !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* Second credit indents past the crest so both credits share one 28px
+       text rail with the legal row beneath them. */
+    #auth-overlay .portal-sheet--refined .portal-powered-by {
+        padding-left: 28px !important;
+        padding-top: 0.25rem !important;
+        color: #6c7e73 !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-auth-footer-note .techsiah-brand-link {
+        color: #6c7e73 !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-auth-footer-note .techsiah-brand-badge,
+    #auth-overlay .portal-sheet--refined .portal-auth-footer-note .techsiah-brand-badge strong {
+        color: #3f5348 !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* Legal row: same rail, roomier spacing and a comfortable tap target on
+       each link, so it stops reading as one cramped string of fine print. */
+    #auth-overlay .portal-sheet--refined .portal-legal-links {
+        margin-top: 0.9rem !important;
+        padding-top: 0 !important;
+        padding-left: 28px !important;
+        border-top: none !important;
+        gap: 0 0.12rem !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-legal-links a {
+        padding: 0.5rem 0.34rem !important;
+        color: #6c7e73 !important;
+        font-size: 0.72rem !important;
+        font-weight: 500 !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-legal-links a:first-child {
+        margin-left: -0.34rem !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-legal-links span {
+        color: #c6d1ca !important;
+        font-size: 0.58rem !important;
+    }
+}
