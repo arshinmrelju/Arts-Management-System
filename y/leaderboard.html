@@ -1453,22 +1453,29 @@
       <p class="hero-eyebrow">College Union Fine Arts</p>
       <h1 class="hero-title">Leaderboard</h1>
       <p class="hero-subtitle">Live department scores for the academic year</p>
+      <p class="hero-meta" id="hero-meta"></p>
     </div>
 
-    <div class="view-toggle">
-      <button type="button" class="toggle-btn active" aria-pressed="true" onclick="switchView('dept')">
-        <i class="fas fa-building"></i> Departments
-      </button>
-      <button type="button" class="toggle-btn" aria-pressed="false" onclick="switchView('items')">
-        <i class="fas fa-trophy"></i> Item Winners
-      </button>
-    </div>
+    <div class="lb-toolbar">
+      <div class="view-toggle" role="group" aria-label="Leaderboard view">
+        <button type="button" class="toggle-btn active" aria-pressed="true" onclick="switchView('dept')">
+          <i class="fas fa-building" aria-hidden="true"></i> Departments
+        </button>
+        <button type="button" class="toggle-btn" aria-pressed="false" onclick="switchView('items')">
+          <i class="fas fa-trophy" aria-hidden="true"></i> Item Winners
+        </button>
+      </div>
 
-    <div id="dept-view">
-      <div class="search-container">
+      <div class="search-container" id="dept-search-wrap">
         <i class="fas fa-search search-icon" aria-hidden="true"></i>
         <input type="text" id="dept-search" placeholder="Search departments..." aria-label="Search departments" oninput="filterDepartments()">
         <i class="fas fa-times clear-search" id="clear-search" role="button" tabindex="0" aria-label="Clear search" onclick="clearSearch()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();clearSearch();}" style="display: none;"></i>
+      </div>
+    </div>
+
+    <div id="dept-view">
+      <div id="standings-notice" class="lb-notice" role="status" hidden>
+        <span><strong>The stage is set.</strong> No points have been awarded yet — standings will update live as results come in.</span>
       </div>
       <div id="podium-container" class="podium-area"></div>
       <div id="leaderboard-container" class="leaderboard-grid"></div>
@@ -1589,6 +1596,9 @@
         deptView.classList.add('hidden');
         itemsView.classList.remove('hidden');
       }
+
+      const searchWrap = document.getElementById('dept-search-wrap');
+      if (searchWrap) searchWrap.style.display = view === 'dept' ? '' : 'none';
     };
 
     // Mobile Nav Logic
@@ -1625,11 +1635,12 @@
 
       const cards = document.querySelectorAll('.leaderboard-grid .rank-card, .podium-area .podium-rank');
       let visibleCount = 0;
+      const term = query.trim();
       cards.forEach(card => {
         const deptNameEl = card.querySelector('.dept-name');
         if(deptNameEl) {
-          const deptName = deptNameEl.textContent.toLowerCase();
-          if (deptName.includes(query)) {
+          const deptName = (deptNameEl.dataset.deptName || deptNameEl.textContent).toLowerCase();
+          if (term === '' || deptName.includes(term)) {
             card.style.display = '';
             visibleCount++;
           } else {
@@ -1653,10 +1664,18 @@
     };
 
     const animateCounters = () => {
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const counters = document.querySelectorAll('.counter');
       counters.forEach(counter => {
         const target = +counter.getAttribute('data-target');
-        if (target === 0) return;
+        if (target === 0) {
+          counter.innerText = 0;
+          return;
+        }
+        if (reduceMotion) {
+          counter.innerText = target;
+          return;
+        }
         const duration = 1500;
         const stepTime = Math.max(10, Math.floor(duration / target));
         let current = 0;
@@ -1672,12 +1691,17 @@
         }, stepTime);
       });
       
-      setTimeout(() => {
+      const setBars = () => {
         const progressBars = document.querySelectorAll('.progress-bar');
         progressBars.forEach(bar => {
           bar.style.width = bar.getAttribute('data-width');
         });
-      }, 100);
+      };
+      if (reduceMotion) {
+        setBars();
+      } else {
+        setTimeout(setBars, 100);
+      }
     };
 
     window.toggleExpand = async (event, deptId, deptName) => {
@@ -1687,9 +1711,11 @@
       const loader = card.querySelector('.expand-loader');
       
       const isExpanded = card.classList.contains('expanded');
+      const header = card.querySelector('.rank-card-header');
       
       if (!isExpanded) {
         card.classList.add('expanded');
+        if (header) header.setAttribute('aria-expanded', 'true');
         if (itemsContainer.innerHTML === '') {
           loader.style.display = 'block';
           try {
@@ -1708,15 +1734,15 @@
               logs.sort((a, b) => (b.timestamp ? new Date(b.timestamp).getTime() : 0) - (a.timestamp ? new Date(a.timestamp).getTime() : 0));
               
               logs.slice(0, 6).forEach(log => {
-                let posClass = 'color: var(--text-secondary);';
-                if (log.position === '1st' || log.position === '1') posClass = 'color: #fbbf24; font-weight: bold;';
-                else if (log.position === '2nd' || log.position === '2') posClass = 'color: #94a3b8; font-weight: bold;';
-                else if (log.position === '3rd' || log.position === '3') posClass = 'color: #d97706; font-weight: bold;';
+                let posClass = 'color: #64748b;';
+                if (log.position === '1st' || log.position === '1') posClass = 'color: #b45309; font-weight: bold;';
+                else if (log.position === '2nd' || log.position === '2') posClass = 'color: #64748b; font-weight: bold;';
+                else if (log.position === '3rd' || log.position === '3') posClass = 'color: #9a4a16; font-weight: bold;';
                 
                 html += `
-                  <div style="background: rgba(255,255,255,0.05); padding: 0.8rem; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.05); text-align: left;">
+                  <div style="background: #fbf8f1; padding: 0.8rem; border-radius: 0.5rem; border: 1px solid #e2ddd2; text-align: left;">
                     <div style="float: right; text-align: right;">
-                      <div style="color: #fbbf24; font-weight: bold;">+${log.points || 0} pts</div>
+                      <div style="color: #b45309; font-weight: bold;">+${log.points || 0} pts</div>
                       <div style="font-size: 0.75rem; ${posClass}">${log.position || '-'}</div>
                     </div>
                     <div style="font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;">${log.itemName || 'Item'}</div>
@@ -1739,6 +1765,7 @@
         }
       } else {
         card.classList.remove('expanded');
+        if (header) header.setAttribute('aria-expanded', 'false');
       }
     };
 
@@ -1765,7 +1792,12 @@
         const container = document.getElementById('leaderboard-container');
         const podiumArea = document.getElementById('podium-container');
 
+        const metaEl = document.getElementById('hero-meta');
+        const noticeEl = document.getElementById('standings-notice');
+
         if (snapshot.empty) {
+          if (metaEl) metaEl.textContent = `0 departments · Academic year ${systemYear}`;
+          if (noticeEl) noticeEl.hidden = true;
           container.innerHTML = '<div style="text-align:center; grid-column: 1/-1; color: var(--text-secondary); padding: 4rem;">No scores generated for this year yet.</div>';
           podiumArea.innerHTML = '';
           return;
@@ -1789,60 +1821,116 @@
         });
 
         const leaderboardData = Array.from(leaderboardMap.values());
-        leaderboardData.sort((a, b) => b.score - a.score);
+        leaderboardData.sort((a, b) => b.score - a.score || (a.department || '').localeCompare(b.department || ''));
 
         const filteredData = leaderboardData.filter(d =>
           d.id !== "B.A Economics" && d.id !== "B.A Econometrics and Data Management"
         );
 
+        if (filteredData.length === 0) {
+          if (metaEl) metaEl.textContent = '';
+          if (noticeEl) noticeEl.hidden = true;
+          podiumArea.innerHTML = '';
+          container.innerHTML = '<div style="text-align:center; grid-column: 1/-1; color: var(--text-secondary); padding: 4rem;">No departments to display.</div>';
+          return;
+        }
+
         let podiumHtml = '';
         let gridHtml = '';
-        const maxScore = filteredData.length > 0 ? filteredData[0].score : 1;
+        const maxScore = filteredData[0].score;
+        const hasScores = maxScore > 0;
+        if (noticeEl) noticeEl.hidden = hasScores;
+
+        if (metaEl) {
+          if (hasScores) {
+            const leaderName = (filteredData[0].department || filteredData[0].id || '')
+              .replace(/^Department of\s+/i, '');
+            metaEl.textContent = `${filteredData.length} departments · ${leaderName} leads`;
+          } else {
+            metaEl.textContent = `${filteredData.length} departments · Live standings`;
+          }
+        }
+
+        const scoreCounts = new Map();
+        filteredData.forEach(d => {
+          scoreCounts.set(d.score, (scoreCounts.get(d.score) || 0) + 1);
+        });
+
+        // Competition ranking: tied scores share a rank and the next rank is skipped.
+        let previousScore = null;
+        let previousRank = 1;
 
         filteredData.forEach((data, index) => {
-          const rank = index + 1;
           const score = data.score;
-          const isTie = (index > 0 && filteredData[index - 1].score === score) ||
-            (index < filteredData.length - 1 && filteredData[index + 1].score === score);
+          if (score !== previousScore) {
+            previousRank = index + 1;
+            previousScore = score;
+          }
+          const rank = previousRank;
+          const isTie = (scoreCounts.get(score) || 0) > 1;
 
-          let rankIcon = `<span style="font-size: 0.8rem; font-weight: 500;">#</span>${rank}`;
+          let rankIcon = '';
           let rankClass = '';
-          if (isTie) {
-            rankIcon = '<i class="fas fa-equals" style="font-size: 1.2rem; opacity: 0.7;"></i>';
-          } else if (rank === 1) {
-            rankIcon = '<i class="fas fa-trophy"></i>';
-            rankClass = 'rank-1';
-          } else if (rank === 2) {
-            rankIcon = '<i class="fas fa-medal"></i>';
-            rankClass = 'rank-2';
-          } else if (rank === 3) {
-            rankIcon = '<i class="fas fa-medal"></i>';
-            rankClass = 'rank-3';
+          let tieNote = '';
+          const showMedal = hasScores && score > 0 && rank <= 3;
+
+          if (!hasScores) {
+            rankIcon = '<span class="rank-dash" aria-hidden="true">–</span>';
+          } else if (isTie) {
+            rankIcon = `<span class="rank-number">${rank}</span>`;
+            tieNote = '<span class="tie-note">Tied</span>';
+            if (showMedal) rankClass = `rank-${rank}`;
+          } else if (showMedal) {
+            rankIcon = rank === 1
+              ? '<i class="fas fa-trophy" aria-hidden="true"></i>'
+              : '<i class="fas fa-medal" aria-hidden="true"></i>';
+            rankClass = `rank-${rank}`;
+          } else {
+            rankIcon = `<span class="rank-number">${rank}</span>`;
           }
 
-          const deptSafe = (data.department || data.id).replace(/'/g, "\\'");
+          const rankTitle = !hasScores
+            ? 'Not ranked yet'
+            : (isTie ? `Tied for rank ${rank}` : `Rank ${rank}`);
+          const srRank = !hasScores
+            ? 'Unranked. '
+            : (isTie ? `Tied for rank ${rank}. ` : `Rank ${rank}. `);
+
+          const fullName = data.department || data.id;
+          const displayName = fullName.replace(/^Department of\s+/i, '') || fullName;
+          const deptSafe = fullName.replace(/'/g, "\\'");
           const deptIdSafe = data.id.replace(/'/g, "\\'").replace(/[^a-zA-Z0-9]/g, '');
-          const trendHtml = score > 0 ? `<div class="trend-indicator trend-up"><i class="fas fa-arrow-trend-up"></i></div>` : `<div class="trend-indicator trend-down" style="color: #94a3b8; background: transparent;"><i class="fas fa-minus"></i></div>`;
-          const widthPct = maxScore > 0 ? (score / maxScore) * 100 : 0;
+          const widthPct = maxScore > 0 && score > 0
+            ? Math.max(4, (score / maxScore) * 100)
+            : 0;
+
+          const cardClasses = [
+            'rank-card',
+            rankClass,
+            !hasScores ? 'no-scores' : '',
+            score <= 0 ? 'zero-score' : ''
+          ].filter(Boolean).join(' ');
 
           const cardHtml = `
-            <div class="rank-card ${rankClass}" onclick="toggleExpand(event, '${deptIdSafe}', '${deptSafe}')" style="animation: dropIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) ${index * 0.08}s both; flex-direction: column; align-items: stretch; gap: 0;">
-              <div class="rank-card-header" style="display: flex; width: 100%; align-items: center; gap: 1.5rem; cursor: pointer; text-align: left;">
-                <div class="rank-badge">${rankIcon}</div>
+            <div class="${cardClasses}" onclick="toggleExpand(event, '${deptIdSafe}', '${deptSafe}')" style="animation: dropIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) ${Math.min(index, 8) * 0.045}s both; flex-direction: column; align-items: stretch; gap: 0;">
+              <div class="rank-card-header" role="button" tabindex="0" aria-expanded="false" aria-controls="expand-${deptIdSafe}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.currentTarget.parentElement.click();}" style="display: flex; width: 100%; align-items: center; gap: 1.5rem; cursor: pointer; text-align: left;">
+                <span class="sr-only">${srRank}</span>
+                <div class="rank-badge" title="${rankTitle}" aria-hidden="true">${rankIcon}</div>
                 <div class="dept-info">
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                    <h3 class="dept-name" style="margin: 0; font-size: 1.1rem; color: white;">${data.department || data.id}</h3>
-                    ${trendHtml}
+                    <h3 class="dept-name" data-dept-name="${fullName}" title="${fullName}" style="margin: 0; font-size: 1.1rem; color: white;">${displayName}</h3>
+                    ${tieNote}
                   </div>
+                  ${hasScores ? `
                   <div class="progress-container">
                     <div class="progress-bar" style="width: 0%" data-width="${widthPct}%"></div>
-                  </div>
+                  </div>` : ''}
                 </div>
                 <div class="dept-score" style="display: flex; align-items: baseline; justify-content: flex-end; gap: 4px; font-size: 1.75rem;">
                   <span class="counter" data-target="${score}">0</span> 
                   <span style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">pts</span>
                 </div>
-                <i class="fas fa-chevron-down expand-icon" style="color: var(--text-secondary); margin-left: 0.5rem;"></i>
+                <i class="fas fa-chevron-down expand-icon" aria-hidden="true" style="color: var(--text-secondary); margin-left: 0.5rem;"></i>
               </div>
               <div class="expandable-content" id="expand-${deptIdSafe}" onclick="event.stopPropagation()">
                 <div class="expand-loader" style="display: none; text-align: center; color: #94a3b8; padding: 1rem;"><i class="fas fa-circle-notch fa-spin"></i> Loading...</div>
@@ -1852,7 +1940,8 @@
           `;
 
           if (index < 3) {
-            podiumHtml += `<div class="podium-rank rank-${index + 1}-box">${cardHtml}</div>`;
+            const podiumClass = hasScores ? `podium-rank rank-${index + 1}-box` : 'podium-rank';
+            podiumHtml += `<div class="${podiumClass}">${cardHtml}</div>`;
           } else {
             gridHtml += cardHtml;
           }
@@ -1938,6 +2027,7 @@
     }
 
     let currentScoreChart = null;
+    let lastFocusedBeforeModal = null;
 
     window.openDetails = async (dept) => {
       const modal = document.getElementById('details-modal');
@@ -1947,6 +2037,7 @@
       const chartLoader = document.getElementById('chart-loader');
       const canvas = document.getElementById('scoreChart');
 
+      lastFocusedBeforeModal = document.activeElement;
       title.textContent = dept;
       modal.style.display = 'flex';
       setTimeout(() => modal.classList.add('active'), 10);
@@ -2003,8 +2094,8 @@
             datasets: [{
               label: 'Points Earned',
               data: values,
-              backgroundColor: 'rgba(23, 51, 42, 0.72)',
-              borderColor: '#17332a',
+              backgroundColor: 'rgba(15, 23, 42, 0.78)',
+              borderColor: '#0f172a',
               borderWidth: 1,
               borderRadius: 6
             }]
@@ -2016,8 +2107,8 @@
               legend: { display: false }
             },
             scales: {
-              y: { beginAtZero: true, grid: { color: 'rgba(15, 23, 42, 0.06)' }, ticks: { color: '#5d6b64' } },
-              x: { grid: { display: false }, ticks: { color: '#5d6b64' } }
+              y: { beginAtZero: true, grid: { color: 'rgba(15, 23, 42, 0.06)' }, ticks: { color: '#64748b' } },
+              x: { grid: { display: false }, ticks: { color: '#64748b' } }
             }
           }
         });
@@ -2055,6 +2146,13 @@
       const modal = document.getElementById('details-modal');
       modal.classList.remove('active');
       setTimeout(() => modal.style.display = 'none', 300);
+      const restoreFocus = lastFocusedBeforeModal;
+      lastFocusedBeforeModal = null;
+      if (restoreFocus && typeof restoreFocus.focus === 'function' && document.body.contains(restoreFocus)) {
+        setTimeout(() => {
+          try { restoreFocus.focus({ preventScroll: true }); } catch (_) { restoreFocus.focus(); }
+        }, 0);
+      }
     };
 
     // Close on click outside
@@ -2351,33 +2449,44 @@
   </style>
   <style id="portal-leaderboard-theme">
     /* ==========================================================================
-       Portal design system — warm paper, forest evergreen & amber
+       Index palette — warm ivory #fbf8f1, crisp white, navy #0f172a & burnt amber #b45309
        ========================================================================== */
     :root {
-      --bg-color: #f7f4ee;
-      --card-bg: #fffdf9;
+      --bg-color: #fbf8f1;
+      --card-bg: #ffffff;
       --text-primary: #0f172a;
-      --text-secondary: #5d6b64;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
       --accent-color: #b45309;
+      --accent-secondary: #92400e;
       --accent-hover: #92400e;
-      --prc-forest: #17332a;
-      --prc-forest-hover: #1e4538;
-      --prc-paper: #f7f4ee;
-      --prc-surface: #fffdf9;
-      --prc-line: #e9e1d3;
-      --prc-line-soft: #f0e9dc;
+      --input-bg: #fbf8f1;
+      --input-border: #e2ddd2;
+      --success: #059669;
+      --prc-forest: #0f172a;
+      --prc-forest-hover: #1e293b;
+      --prc-paper: #fbf8f1;
+      --prc-surface: #ffffff;
+      --prc-line: #e2ddd2;
+      --prc-line-soft: #eee8dc;
+      --prc-accent: #b45309;
+      --prc-gold: #e5a93c;
     }
 
     html {
-      background: #f7f4ee !important;
+      background: #fbf8f1 !important;
     }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-      background-color: #f7f4ee !important;
-      background-image: radial-gradient(860px 520px at 100% 0%, rgba(180, 83, 9, 0.06), transparent 62%), radial-gradient(760px 520px at 0% 100%, rgba(23, 51, 42, 0.06), transparent 62%) !important;
+      background-color: #fbf8f1 !important;
+      background-image:
+        radial-gradient(at 20% 0%, rgba(253, 245, 228, 0.85) 0px, transparent 55%),
+        radial-gradient(at 85% 70%, rgba(245, 239, 226, 0.55) 0px, transparent 55%),
+        radial-gradient(at 50% 100%, rgba(15, 23, 42, 0.025) 0px, transparent 60%) !important;
+      background-attachment: fixed !important;
       color: #0f172a !important;
-      scrollbar-color: #cbbda3 #f7f4ee;
+      scrollbar-color: #cbd5e1 #fbf8f1;
     }
 
     body::before,
@@ -2393,17 +2502,17 @@
       width: min(1120px, calc(100% - 2rem)) !important;
       padding: 0.5rem 0.65rem 0.5rem 1rem !important;
       border-radius: 18px !important;
-      background: rgba(255, 253, 249, 0.92) !important;
-      border: 1px solid var(--prc-line) !important;
-      box-shadow: 0 12px 32px -20px rgba(23, 51, 42, 0.4) !important;
-      backdrop-filter: blur(18px) saturate(140%) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+      background: rgba(255, 255, 255, 0.94) !important;
+      border: 1px solid #e2d8c5 !important;
+      box-shadow: 0 12px 30px -16px rgba(15, 23, 42, 0.18), 0 1px 0 rgba(255, 255, 255, 0.9) inset !important;
+      backdrop-filter: blur(20px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
     }
 
     .logo {
-      color: #17332a !important;
+      color: #0f172a !important;
       background: none !important;
-      -webkit-text-fill-color: #17332a !important;
+      -webkit-text-fill-color: #0f172a !important;
       font-family: 'Outfit', sans-serif !important;
       font-weight: 800 !important;
       font-size: 1.12rem !important;
@@ -2425,7 +2534,7 @@
       background: transparent !important;
       border: none !important;
       border-radius: 0 !important;
-      color: #1f5d3f !important;
+      color: #047857 !important;
       padding: 0 !important;
       font-family: 'Inter', sans-serif !important;
       font-size: 0.58rem !important;
@@ -2436,8 +2545,8 @@
     .live-indicator .pulsate {
       width: 5px !important;
       height: 5px !important;
-      background: #2f9e6a !important;
-      box-shadow: 0 0 0 3px rgba(47, 158, 106, 0.14) !important;
+      background: #059669 !important;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16) !important;
     }
 
     header nav {
@@ -2445,7 +2554,7 @@
     }
 
     header nav a {
-      color: #5d6b64 !important;
+      color: #475569 !important;
       font-family: 'Inter', sans-serif !important;
       font-size: 0.86rem !important;
       font-weight: 600 !important;
@@ -2459,19 +2568,19 @@
     }
 
     header nav a:hover {
-      color: #17332a !important;
-      background: #f2ede4 !important;
+      color: #0f172a !important;
+      background: #f5efe2 !important;
       text-shadow: none !important;
     }
 
     header nav a.active-nav-link {
       color: #ffffff !important;
-      background: #17332a !important;
+      background: #0f172a !important;
       text-shadow: none !important;
     }
 
     .hamburger {
-      background: #fffdf9 !important;
+      background: #ffffff !important;
       border: 1px solid var(--prc-line) !important;
       border-radius: 12px !important;
       width: 42px;
@@ -2482,37 +2591,43 @@
     }
 
     .hamburger span {
-      background: #17332a !important;
+      background: #0f172a !important;
       width: 18px !important;
       height: 2px !important;
     }
 
     .mobile-nav {
-      background: #fffdf9 !important;
-      border-left: 1px solid var(--prc-line) !important;
-      box-shadow: -20px 0 50px -30px rgba(23, 51, 42, 0.35) !important;
-      padding: 5.5rem 1.5rem 2rem !important;
+      background: #0b1120 !important;
+      border-left: 1px solid rgba(255, 255, 255, 0.12) !important;
+      box-shadow: -20px 0 50px -20px rgba(0, 0, 0, 0.55) !important;
+      padding: 5.5rem 1.5rem calc(2rem + env(safe-area-inset-bottom, 0px)) !important;
       gap: 0.25rem !important;
     }
 
     .mobile-nav a {
       font-family: 'Inter', sans-serif !important;
-      font-size: 0.98rem !important;
-      font-weight: 600 !important;
-      color: #3f4b45 !important;
-      padding: 0.85rem 0 !important;
-      border-bottom: 1px solid var(--prc-line-soft) !important;
+      font-size: 0.96rem !important;
+      font-weight: 500 !important;
+      color: rgba(241, 245, 249, 0.86) !important;
+      padding: 0 0.25rem !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
       min-height: 46px !important;
+      display: flex !important;
+      align-items: center !important;
     }
 
-    .mobile-nav a:hover,
+    .mobile-nav a:hover {
+      color: #ffffff !important;
+      border-bottom-color: rgba(255, 255, 255, 0.18) !important;
+    }
+
     .mobile-nav a.active-nav-link {
-      color: #17332a !important;
-      border-bottom-color: #17332a !important;
+      color: #e5a93c !important;
+      border-bottom-color: #e5a93c !important;
     }
 
     .nav-overlay {
-      background: rgba(15, 23, 42, 0.42) !important;
+      background: rgba(11, 13, 20, 0.52) !important;
     }
 
     /* Page frame & hero */
@@ -2548,7 +2663,7 @@
       font-family: 'Inter', sans-serif !important;
       font-size: 0.92rem !important;
       font-weight: 500 !important;
-      color: #5d6b64 !important;
+      color: #475569 !important;
       text-transform: none !important;
       letter-spacing: 0 !important;
       line-height: 1.5 !important;
@@ -2568,7 +2683,7 @@
       width: fit-content !important;
       margin: 1.15rem auto 1.35rem !important;
       padding: 4px !important;
-      background: #f1ece2 !important;
+      background: #efe9de !important;
       border: 1px solid var(--prc-line) !important;
       border-radius: 14px !important;
       box-shadow: none !important;
@@ -2586,7 +2701,7 @@
       font-family: 'Inter', sans-serif !important;
       font-weight: 600 !important;
       font-size: 0.82rem !important;
-      color: #5d6b64 !important;
+      color: #475569 !important;
       background: transparent !important;
       box-shadow: none !important;
       transition: background 160ms ease, color 160ms ease !important;
@@ -2599,13 +2714,13 @@
 
     .toggle-btn:hover:not(.active) {
       background: rgba(255, 255, 255, 0.7) !important;
-      color: #17332a !important;
+      color: #0f172a !important;
     }
 
     .toggle-btn.active {
-      background: #17332a !important;
+      background: #0f172a !important;
       color: #ffffff !important;
-      box-shadow: 0 8px 18px -10px rgba(23, 51, 42, 0.65) !important;
+      box-shadow: 0 8px 18px -10px rgba(15, 23, 42, 0.65) !important;
     }
 
     /* Search */
@@ -2623,23 +2738,23 @@
       padding: 0 2.9rem 0 2.85rem !important;
       border-radius: 14px !important;
       background: var(--prc-surface) !important;
-      border: 1px solid #e3dac9 !important;
+      border: 1px solid #e2d8c5 !important;
       color: #0f172a !important;
       font-family: 'Inter', sans-serif !important;
       font-size: 0.9rem !important;
-      box-shadow: 0 1px 2px rgba(23, 51, 42, 0.04) !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
       backdrop-filter: none !important;
     }
 
     .search-container input::placeholder {
-      color: #8a8478 !important;
+      color: #64748b !important;
       opacity: 1 !important;
     }
 
     .search-container input:focus {
       background: #ffffff !important;
-      border-color: #b7c9be !important;
-      box-shadow: 0 0 0 3px rgba(23, 51, 42, 0.08) !important;
+      border-color: #c8b89a !important;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08) !important;
       outline: none !important;
     }
 
@@ -2647,7 +2762,7 @@
       left: 1rem !important;
       top: 50% !important;
       transform: translateY(-50%) !important;
-      color: #8a8478 !important;
+      color: #64748b !important;
       font-size: 0.88rem !important;
       pointer-events: none !important;
       z-index: 2 !important;
@@ -2657,14 +2772,14 @@
       right: 1rem !important;
       top: 50% !important;
       transform: translateY(-50%) !important;
-      color: #8a8478 !important;
+      color: #64748b !important;
       font-size: 0.85rem !important;
       z-index: 2 !important;
       cursor: pointer !important;
     }
 
     .clear-search:hover {
-      color: #17332a !important;
+      color: #0f172a !important;
     }
 
     /* Podium & department list — one uniform, calm ranking list */
@@ -2704,10 +2819,10 @@
       display: block !important;
       width: 100% !important;
       background: var(--prc-surface) !important;
-      border: 1px solid #ece4d6 !important;
+      border: 1px solid #e2ddd2 !important;
       border-radius: 16px !important;
       padding: 0 !important;
-      box-shadow: 0 1px 2px rgba(23, 51, 42, 0.04) !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
       transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease !important;
       cursor: pointer !important;
       overflow: hidden !important;
@@ -2723,30 +2838,30 @@
     .leaderboard-grid .rank-card:hover,
     .rank-card:hover {
       background: #ffffff !important;
-      border-color: #d9c9b1 !important;
-      box-shadow: 0 10px 24px -18px rgba(23, 51, 42, 0.35) !important;
+      border-color: #c8b89a !important;
+      box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.35) !important;
       transform: none !important;
     }
 
     .podium-rank.rank-1-box .rank-card,
     .leaderboard-grid .rank-card.rank-1,
     .rank-card.rank-1 {
-      background: #fffbf2 !important;
-      border: 1px solid #f1dcb4 !important;
-      border-top: 1px solid #f1dcb4 !important;
+      background: #fffaf0 !important;
+      border: 1px solid #ead2a4 !important;
+      border-top: 1px solid #ead2a4 !important;
       border-radius: 16px !important;
     }
 
     .leaderboard-grid .rank-card.rank-2,
     .rank-card.rank-2 {
-      background: #fbfbf9 !important;
-      border-color: #e5e1d8 !important;
+      background: #fafbfc !important;
+      border-color: #e2e6ea !important;
     }
 
     .leaderboard-grid .rank-card.rank-3,
     .rank-card.rank-3 {
-      background: #fdf7ef !important;
-      border-color: #efd9bf !important;
+      background: #fdf8f1 !important;
+      border-color: #ead9c5 !important;
     }
 
     .podium-rank .rank-card-header,
@@ -2778,9 +2893,9 @@
       font-family: 'Outfit', sans-serif !important;
       font-size: 0.9rem !important;
       font-weight: 800 !important;
-      background: #f0eade !important;
-      border: 1px solid #e6ddcf !important;
-      color: #4b5a52 !important;
+      background: #efe9de !important;
+      border: 1px solid #e2ddd2 !important;
+      color: #475569 !important;
       box-shadow: none !important;
       font-variant-numeric: tabular-nums !important;
     }
@@ -2794,8 +2909,8 @@
 
     .podium-rank.rank-1-box .rank-badge,
     .rank-card.rank-1 .rank-badge {
-      background: linear-gradient(135deg, #e8b94e, #bd7a12) !important;
-      border-color: #c58a22 !important;
+      background: linear-gradient(135deg, #e5a93c, #b45309) !important;
+      border-color: #b45309 !important;
       color: #ffffff !important;
       box-shadow: 0 6px 14px -8px rgba(180, 83, 9, 0.55) !important;
     }
@@ -2808,8 +2923,8 @@
     }
 
     .rank-card.rank-3 .rank-badge {
-      background: linear-gradient(135deg, #e2a56e, #bd6a25) !important;
-      border-color: #c98245 !important;
+      background: linear-gradient(135deg, #d99b6c, #a85a1f) !important;
+      border-color: #b86a2e !important;
       color: #ffffff !important;
       box-shadow: 0 6px 14px -8px rgba(180, 83, 9, 0.4) !important;
     }
@@ -2850,19 +2965,19 @@
       width: 100% !important;
       height: 5px !important;
       margin-top: 7px !important;
-      background: #f1ece2 !important;
+      background: #efe9de !important;
       border-radius: 999px !important;
       overflow: hidden !important;
     }
 
     .progress-bar {
       border-radius: 999px !important;
-      background: linear-gradient(90deg, #3d7f5f, #17332a) !important;
+      background: linear-gradient(90deg, #475569, #0f172a) !important;
       box-shadow: none !important;
     }
 
     .rank-1 .progress-bar {
-      background: linear-gradient(90deg, #e3b45c, #b45309) !important;
+      background: linear-gradient(90deg, #e5a93c, #b45309) !important;
     }
 
     .rank-2 .progress-bar {
@@ -2870,7 +2985,7 @@
     }
 
     .rank-3 .progress-bar {
-      background: linear-gradient(90deg, #dfaa76, #b86622) !important;
+      background: linear-gradient(90deg, #d9a373, #a85a1f) !important;
     }
 
     .trend-indicator {
@@ -2903,8 +3018,8 @@
       font-weight: 700 !important;
       letter-spacing: 0.08em !important;
       text-transform: uppercase !important;
-      color: #8a7a63 !important;
-      -webkit-text-fill-color: #8a7a63 !important;
+      color: #64748b !important;
+      -webkit-text-fill-color: #64748b !important;
     }
 
     .podium-rank .dept-score .counter,
@@ -2920,7 +3035,7 @@
     }
 
     .expand-icon {
-      color: #b3ac9d !important;
+      color: #94a3b8 !important;
       font-size: 0.68rem !important;
       margin-left: 0.15rem !important;
       transition: transform 0.25s ease !important;
@@ -2945,13 +3060,13 @@
       opacity: 1 !important;
       margin-top: 0 !important;
       padding: 0.85rem 1rem 1rem !important;
-      border-top: 1px solid #efe7da !important;
+      border-top: 1px solid #eee8dc !important;
     }
 
     .rank-card.expanded,
     .leaderboard-grid .rank-card.expanded {
-      background: #fffdf9 !important;
-      border-color: #d9c9b1 !important;
+      background: #ffffff !important;
+      border-color: #c8b89a !important;
     }
 
     .expandable-grid {
@@ -2960,8 +3075,8 @@
     }
 
     .expand-items > div {
-      background: #f8f4ec !important;
-      border: 1px solid #ede4d6 !important;
+      background: #fbf8f1 !important;
+      border: 1px solid #e2ddd2 !important;
       border-radius: 12px !important;
       padding: 0.75rem 0.85rem !important;
       text-align: left !important;
@@ -2976,11 +3091,11 @@
     }
 
     .expand-items > div > div[style*="float: right"] > div + div {
-      color: #5d6b64 !important;
+      color: #475569 !important;
     }
 
     .expand-items > div > div[style*="color: #94a3b8"] {
-      color: #5d6b64 !important;
+      color: #475569 !important;
     }
 
     .expand-items > div > div[style*="font-weight: 600"] {
@@ -2988,8 +3103,8 @@
     }
 
     .expand-items button {
-      background: #17332a !important;
-      border: 1px solid #17332a !important;
+      background: #0f172a !important;
+      border: 1px solid #0f172a !important;
       color: #ffffff !important;
       border-radius: 11px !important;
       padding: 0.55rem 1rem !important;
@@ -3020,10 +3135,10 @@
 
     .item-card {
       background: var(--prc-surface) !important;
-      border: 1px solid #ece4d6 !important;
+      border: 1px solid #e2ddd2 !important;
       border-radius: 16px !important;
       padding: 1.1rem !important;
-      box-shadow: 0 1px 2px rgba(23, 51, 42, 0.04) !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       animation: none !important;
@@ -3033,8 +3148,8 @@
 
     .item-card:hover {
       background: #ffffff !important;
-      border-color: #d9c9b1 !important;
-      box-shadow: 0 10px 24px -18px rgba(23, 51, 42, 0.35) !important;
+      border-color: #c8b89a !important;
+      box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.35) !important;
       transform: none !important;
     }
 
@@ -3055,8 +3170,8 @@
     }
 
     .winner-row {
-      background: #f8f4ec !important;
-      border: 1px solid #efe7da !important;
+      background: #fbf8f1 !important;
+      border: 1px solid #eee8dc !important;
       border-radius: 12px !important;
       margin-bottom: 0.5rem !important;
       padding: 0.6rem 0.7rem !important;
@@ -3069,7 +3184,7 @@
 
     .winner-row:hover {
       background: #ffffff !important;
-      border-color: #d9c9b1 !important;
+      border-color: #c8b89a !important;
     }
 
     .winner-pos {
@@ -3111,7 +3226,7 @@
 
     .winner-dept {
       font-size: 0.72rem !important;
-      color: #5d6b64 !important;
+      color: #475569 !important;
       text-transform: none !important;
       line-height: 1.35 !important;
     }
@@ -3129,7 +3244,7 @@
     #podium-container > div[style]:not(.podium-rank),
     #items-container > div[style]:not(.item-card) {
       padding: 2rem 1rem !important;
-      color: #5d6b64 !important;
+      color: #475569 !important;
       font-family: 'Inter', sans-serif !important;
       font-size: 0.88rem !important;
     }
@@ -3145,7 +3260,7 @@
       background: var(--prc-surface) !important;
       border: 1px solid var(--prc-line) !important;
       border-radius: 20px !important;
-      box-shadow: 0 30px 70px -30px rgba(23, 51, 42, 0.45) !important;
+      box-shadow: 0 30px 70px -30px rgba(15, 23, 42, 0.45) !important;
       color: #0f172a !important;
     }
 
@@ -3168,14 +3283,14 @@
       width: 38px !important;
       height: 38px !important;
       border-radius: 11px !important;
-      background: #f4efe6 !important;
+      background: #f1ece2 !important;
       border: 1px solid var(--prc-line) !important;
-      color: #5d6b64 !important;
+      color: #475569 !important;
     }
 
     .close-btn:hover {
-      background: #ede5d8 !important;
-      color: #17332a !important;
+      background: #e8e1d5 !important;
+      color: #0f172a !important;
       transform: none !important;
     }
 
@@ -3203,8 +3318,8 @@
     }
 
     .achievement-card {
-      background: #f8f4ec !important;
-      border: 1px solid #efe7da !important;
+      background: #fbf8f1 !important;
+      border: 1px solid #eee8dc !important;
       border-radius: 12px !important;
       padding: 0.8rem 0.85rem !important;
       color: #0f172a !important;
@@ -3224,7 +3339,7 @@
 
     .achievement-student {
       font-size: 0.74rem !important;
-      color: #5d6b64 !important;
+      color: #475569 !important;
     }
 
     .achievement-position {
@@ -3241,12 +3356,12 @@
 
     #chart-loader,
     #no-data-msg {
-      color: #5d6b64 !important;
+      color: #475569 !important;
     }
 
     .spinner {
-      border-color: rgba(23, 51, 42, 0.15) !important;
-      border-top-color: #17332a !important;
+      border-color: rgba(15, 23, 42, 0.15) !important;
+      border-top-color: #0f172a !important;
     }
 
     @media (max-width: 768px) {
@@ -3398,7 +3513,7 @@
       border: none;
       border-radius: 0;
       background: none;
-      color: #1f5d3f;
+      color: #b45309;
       font-family: 'Inter', sans-serif;
       font-size: 0.66rem;
       font-weight: 700;
@@ -3412,7 +3527,7 @@
       content: "";
       width: 18px;
       height: 1px;
-      background: #c7d5cb;
+      background: #e0d5c2;
     }
 
     /* Public branding footer */
@@ -3427,11 +3542,11 @@
     }
 
     .lb-footer-card {
-      background: #fffdf9;
-      border: 1px solid #e9e1d3;
+      background: #ffffff;
+      border: 1px solid #e2ddd2;
       border-radius: 20px;
       padding: 1.5rem 1.6rem 1.05rem;
-      box-shadow: 0 20px 44px -34px rgba(23, 51, 42, 0.4);
+      box-shadow: 0 20px 44px -34px rgba(15, 23, 42, 0.4);
     }
 
     .lb-footer-top {
@@ -3441,7 +3556,7 @@
       align-items: flex-start;
       gap: 1.25rem 2.5rem;
       padding-bottom: 1.1rem;
-      border-bottom: 1px solid #f0e9dc;
+      border-bottom: 1px solid #eee8dc;
     }
 
     .lb-footer-brand {
@@ -3468,7 +3583,7 @@
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.15;
-      color: #17332a;
+      color: #0f172a;
     }
 
     .lb-footer-sub {
@@ -3478,11 +3593,11 @@
       margin-top: 0.25rem;
       font-size: 0.72rem;
       line-height: 1.45;
-      color: #5d6b64;
+      color: #475569;
     }
 
     .lb-footer-sub-sep {
-      color: #b0a897;
+      color: #cbd5e1;
     }
 
     .lb-footer-desc {
@@ -3490,7 +3605,7 @@
       max-width: 350px;
       font-size: 0.79rem;
       line-height: 1.55;
-      color: #5d6b64;
+      color: #475569;
     }
 
     .lb-footer-brands {
@@ -3531,7 +3646,7 @@
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #8a8478;
+      color: #64748b;
     }
 
     .lb-brand-name {
@@ -3546,8 +3661,8 @@
       gap: 0.38rem;
       padding: 0.28rem 0.62rem;
       border-radius: 999px;
-      background: #f4efe6;
-      border: 1px solid #e6ddcf;
+      background: #f1ece2;
+      border: 1px solid #e2ddd2;
       color: #0f172a;
       font-size: 0.78rem;
       font-weight: 700;
@@ -3556,8 +3671,8 @@
     }
 
     .lb-techsiah-link:hover {
-      background: #17332a;
-      border-color: #17332a;
+      background: #0f172a;
+      border-color: #0f172a;
       color: #ffffff;
     }
 
@@ -3579,13 +3694,13 @@
       display: inline-flex;
       align-items: center;
       gap: 0.38rem;
-      color: #5d6b64;
+      color: #475569;
       text-decoration: none;
       transition: color 160ms ease;
     }
 
     .lb-footer-contact a:hover {
-      color: #17332a;
+      color: #0f172a;
     }
 
     .lb-footer-contact i {
@@ -3601,7 +3716,7 @@
     }
 
     .lb-footer-legal a {
-      color: #5d6b64;
+      color: #475569;
       font-size: 0.75rem;
       font-weight: 600;
       text-decoration: none;
@@ -3609,7 +3724,7 @@
     }
 
     .lb-footer-legal a:hover {
-      color: #17332a;
+      color: #0f172a;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
@@ -3622,14 +3737,14 @@
       gap: 0.45rem 1.5rem;
       padding: 0.85rem 0.35rem 0;
       font-size: 0.72rem;
-      color: #7a766c;
+      color: #64748b;
     }
 
     .lb-footer-home {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      color: #17332a;
+      color: #0f172a;
       font-weight: 700;
       text-decoration: none;
     }
@@ -3716,7 +3831,7 @@
         gap: 1rem;
         margin-top: 1.2rem;
         padding-top: 1.2rem;
-        border-top: 1px solid #f0e9dc;
+        border-top: 1px solid #eee8dc;
       }
 
       .lb-brand-row {
@@ -3755,7 +3870,7 @@
         width: 100%;
         margin-top: 1rem;
         padding-top: 1rem;
-        border-top: 1px solid #f0e9dc;
+        border-top: 1px solid #eee8dc;
         font-size: 0.79rem;
       }
 
@@ -3776,7 +3891,7 @@
         gap: 0.7rem 1rem;
         margin-top: 1.1rem;
         padding-top: 1.1rem;
-        border-top: 1px solid #f0e9dc;
+        border-top: 1px solid #eee8dc;
       }
 
       .lb-footer-legal a {
@@ -3797,6 +3912,176 @@
       .lb-footer-home {
         min-height: 24px;
         font-size: 0.76rem;
+      }
+    }
+  </style>
+  <style id="portal-leaderboard-states">
+    /* ==========================================================================
+       Ranking states, muted first-run, and toolbar polish
+       ========================================================================== */
+
+    /* Quiet plain-text context line under the hero */
+    .hero-meta {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 0.78rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.01em !important;
+      color: #64748b !important;
+      margin: 0.55rem 0 0 !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+
+    .hero-meta:empty {
+      display: none !important;
+    }
+
+    /* "The stage is set" — quiet editorial status line, hairline accent */
+    .lb-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      max-width: 760px;
+      margin: 0 auto 0.9rem;
+      padding: 0.8rem 1rem;
+      background: #fdfbf7;
+      border: 1px solid #eee8dc;
+      border-left: 2px solid #b45309;
+      border-radius: 12px;
+      color: #475569;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.83rem;
+      font-weight: 500;
+      line-height: 1.55;
+      letter-spacing: 0.005em;
+    }
+
+    .lb-notice strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .lb-notice[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .lb-notice {
+        margin-bottom: 0.75rem;
+        padding: 0.7rem 0.85rem;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* Shared-rank tie note — typography, not extra chrome */
+    .tie-note {
+      flex: 0 0 auto;
+      margin-left: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    .rank-number,
+    .rank-dash {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* "No points yet" — muted directory state */
+    .rank-card.no-scores,
+    .rank-card.no-scores.rank-1,
+    .rank-card.no-scores.rank-2,
+    .rank-card.no-scores.rank-3,
+    .podium-rank.rank-1-box .rank-card.no-scores {
+      background: var(--prc-surface) !important;
+      border: 1px solid #e2ddd2 !important;
+      border-top: 1px solid #e2ddd2 !important;
+    }
+
+    .rank-card.no-scores:hover {
+      background: #ffffff !important;
+      border-color: #c8b89a !important;
+    }
+
+    .rank-card.no-scores .rank-badge,
+    .rank-card.no-scores.rank-1 .rank-badge,
+    .rank-card.no-scores.rank-2 .rank-badge,
+    .rank-card.no-scores.rank-3 .rank-badge,
+    .podium-rank.rank-1-box .rank-card.no-scores .rank-badge {
+      background: #f2ede4 !important;
+      border-color: #e2ddd2 !important;
+      color: #94a3b8 !important;
+      box-shadow: none !important;
+    }
+
+    .rank-card.no-scores .rank-dash {
+      color: #94a3b8 !important;
+    }
+
+    /* Zero scores read as slate; amber is reserved for earned points */
+    .rank-card.zero-score .dept-score,
+    .rank-card.zero-score .dept-score .counter,
+    .rank-card.zero-score .dept-score span {
+      color: #94a3b8 !important;
+      -webkit-text-fill-color: #94a3b8 !important;
+    }
+
+    /* Compact desktop toolbar — toggle and search on one row */
+    .lb-toolbar {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 1rem !important;
+      max-width: 760px !important;
+      margin: 0.85rem auto 1.1rem !important;
+    }
+
+    .lb-toolbar .view-toggle {
+      margin: 0 !important;
+    }
+
+    .lb-toolbar .search-container {
+      flex: 1 1 auto !important;
+      max-width: 320px !important;
+      margin: 0 !important;
+    }
+
+    @media (max-width: 768px) {
+      .lb-toolbar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.7rem !important;
+        margin: 0.7rem auto 0.9rem !important;
+      }
+
+      .lb-toolbar .view-toggle {
+        width: 100% !important;
+        max-width: 340px !important;
+        margin: 0 auto !important;
+      }
+
+      .lb-toolbar .search-container {
+        max-width: none !important;
+        margin: 0 !important;
+      }
+
+      .hero-meta {
+        margin-top: 0.45rem !important;
+      }
+    }
+
+    /* Respect reduced-motion for the staggered rows */
+    @media (prefers-reduced-motion: reduce) {
+      .rank-card {
+        animation: none !important;
+      }
+
+      .rank-card .expand-icon,
+      .rank-card .expandable-content {
+        transition: none !important;
       }
     }
   </style>
