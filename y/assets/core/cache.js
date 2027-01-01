@@ -11,6 +11,51 @@ const DEFAULT_QUERY_TTL = 60 * 1000;
 const memoryStore = new Map();
 const inflight = new Map();
 
+// ---------------------------------------------------------------------------
+// Lightweight daily Firestore read usage tracker (for the Developer Console).
+// Counts only requests that go through this cache helper on this browser.
+// Stored in localStorage under a single day-stamped key.
+// ---------------------------------------------------------------------------
+const USAGE_KEY = "firebase_usage_v1";
+
+function usageDayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function emptyUsage() {
+  return { day: usageDayKey(), reads: 0, cacheHits: 0, requests: 0, queries: 0, snapshots: 0 };
+}
+
+function readUsageState() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(USAGE_KEY) || "null");
+    if (!parsed || parsed.day !== usageDayKey()) return emptyUsage();
+    return {
+      day: parsed.day,
+      reads: Number(parsed.reads) || 0,
+      cacheHits: Number(parsed.cacheHits) || 0,
+      requests: Number(parsed.requests) || 0,
+      queries: Number(parsed.queries) || 0,
+      snapshots: Number(parsed.snapshots) || 0
+    };
+  } catch (e) {
+    return emptyUsage();
+  }
+}
+
+function trackUsage(patch) {
+  try {
+    const state = readUsageState();
+    Object.keys(patch).forEach(k => { state[k] = (state[k] || 0) + patch[k]; });
+    state.updatedAt = Date.now();
+    localStorage.setItem(USAGE_KEY, JSON.stringify(state));
+    try {
+      window.dispatchEvent(new CustomEvent("firebase-usage-updated", { detail: state }));
+    } catch (e) { /* ignore */ }
+  } catch (e) { /* storage unavailable: ignore */ }
+}
+
 function safeStorage(persist) {
   try {
     const s = persist ? window.localStorage : window.sessionStorage;
@@ -310,6 +355,7 @@ export async function cachedGetDoc(docRef, options = {}) {
   if (!options.force) {
     const cached = readEntry(key, persist);
     if (isFresh(cached, ttl)) {
+      trackUsage({ cacheHits: 1, requests: 1 });
       const payload = cached.v;
       return makeDocSnap(payload.id, payload.exists ? payload.data : null);
     }
@@ -320,6 +366,7 @@ export async function cachedGetDoc(docRef, options = {}) {
   const promise = (async () => {
     try {
       const snap = await getDoc(docRef);
+      trackUsage({ reads: 1, requests: 1, queries: 1 });
       const payload = {
         id: snap.id,
         exists: snap.exists(),
@@ -352,6 +399,7 @@ export async function cachedGetDocs(q, options = {}) {
   if (!options.force) {
     const cached = readEntry(key, persist);
     if (isFresh(cached, ttl)) {
+      trackUsage({ cacheHits: 1, requests: 1 });
       return makeQuerySnap(cached.v);
     }
   }
@@ -365,6 +413,7 @@ export async function cachedGetDocs(q, options = {}) {
       snap.forEach(d => {
         docs.push({ id: d.id, data: d.data() });
       });
+      trackUsage({ reads: Math.max(1, docs.length), requests: 1, queries: 1 });
       writeEntry(key, docs, persist);
       return makeQuerySnap(docs);
     } catch (err) {
@@ -445,6 +494,7 @@ export function watchCachedDoc(docRef, onNext, onError, options = {}) {
   try {
     unsub = onSnapshot(docRef, (snap) => {
       if (!active) return;
+      trackUsage({ reads: 1, snapshots: 1 });
       const payload = {
         id: snap.id,
         exists: snap.exists(),
@@ -495,6 +545,7 @@ export function watchCachedQuery(q, onNext, onError, options = {}) {
       snap.forEach((d) => {
         docs.push({ id: d.id, data: d.data() });
       });
+      trackUsage({ reads: Math.max(1, docs.length), snapshots: 1 });
       writeEntry(key, docs, persist);
       onNext(makeQuerySnap(docs));
     }, (err) => {

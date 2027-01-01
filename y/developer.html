@@ -3,132 +3,2496 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Central Archives | Union Arts PRC</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Developer Console | Pazhassiraja College Fine Arts</title>
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
-  <!-- iOS launch screens -->
-  <link rel="apple-touch-startup-image" href="/assets/pwa/splash/apple-splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="/assets/pwa/splash/apple-splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="/assets/pwa/splash/apple-splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="/assets/pwa/splash/apple-splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="/assets/pwa/splash/apple-splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="/assets/pwa/splash/apple-splash-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="/assets/pwa/splash/apple-splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="/assets/pwa/splash/apple-splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="/assets/pwa/splash/apple-splash-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="/assets/pwa/splash/apple-splash-1536x2048.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="/assets/pwa/splash/apple-splash-1640x2360.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="/assets/pwa/splash/apple-splash-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="/assets/pwa/splash/apple-splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=Playfair+Display:wght@700&family=Montserrat:wght@700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 
+    <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="assets/coreadmin/coreadmin.css?v=5">
-    <link rel="stylesheet" href="assets/coreadmin/developer_terminal.css?v=13">
-    <link rel="stylesheet" href="assets/core/portal-login.css">
-<!-- PWA -->
-<meta name="theme-color" content="#0b091a">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="PRC Arts">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/core/pwa.css">
-<script src="/assets/core/pwa.js" defer></script>
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="assets/core/portal-login.css?v=64">
+    <link rel="stylesheet" href="assets/core/portal-app-shell.css?v=37">
+
+    <!-- PWA -->
+    <meta name="theme-color" content="#ffd9ef">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PRC Arts">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/assets/core/pwa.css">
+    <script src="/assets/core/pwa.js" defer></script>
+
+    <style>
+        :root {
+            --font-heading: 'Outfit', sans-serif;
+            --font-hero: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+            --bg-color: #ffd9ef;
+            --text-primary: #55163f;
+            --text-secondary: #a54d84;
+            --accent-color: #ff5cb1;
+            --accent-hover: #ff2e9a;
+
+            /* Workspace palette — same botanical story colours as portal-app-shell.css */
+            --dev-ink: #55163f;
+            --dev-ink-soft: #7b2860;
+            --dev-muted: #a54d84;
+            --dev-faint: #d183b3;
+            --dev-accent: #ff4fa8;
+            --dev-accent-strong: #e61f8c;
+            --dev-accent-soft: #ffe0f2;
+            --dev-canvas: #ffd9ef;
+            --dev-line: #ffbde2;
+            --dev-line-strong: #ff8fce;
+            --dev-paper: #fff6fc;
+
+            --dev-green: #ff4fa8;
+            --dev-green-soft: #ffe0f2;
+            --dev-green-line: #ffb3dc;
+            --dev-plum: #9d5cf5;
+            --dev-plum-soft: #f3e6ff;
+            --dev-plum-line: #ddc2ff;
+            --dev-teal: #1fb8d4;
+            --dev-teal-soft: #dffaff;
+            --dev-teal-line: #a9ecff;
+            --dev-gold: #bb7300;
+            --dev-gold-soft: #fff6c7;
+            --dev-gold-line: #ffe36b;
+            --dev-rose: #ff4b74;
+            --dev-rose-soft: #ffe2ea;
+            --dev-rose-line: #ffadc2;
+            --dev-blue: #3d9bff;
+            --dev-blue-soft: #e3f2ff;
+            --dev-blue-line: #b3dbff;
+            --dev-sage: #b06ee0;
+            --dev-sage-soft: #f6e9ff;
+            --dev-sage-line: #e5ccff;
+
+            /* Hooks used by developer.js inline markup */
+            --dev-primary: #ff4fa8;
+            --dev-text-muted: #a54d84;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        button,
+        input,
+        textarea {
+            font-family: inherit;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        ::selection {
+            background: rgba(255, 79, 168, 0.25);
+            color: var(--dev-ink);
+        }
+
+        section[id] {
+            scroll-margin-top: 96px;
+        }
+
+        /* ================================
+           Boot Screen — matches workspace canvas
+           ================================ */
+        .boot-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            background:
+                radial-gradient(62% 46% at 10% 0%, rgba(255, 214, 242, 0.92) 0%, rgba(255, 214, 242, 0) 70%),
+                radial-gradient(52% 46% at 96% 4%, rgba(214, 196, 255, 0.9) 0%, rgba(214, 196, 255, 0) 70%),
+                linear-gradient(180deg, #fff0f9 0%, #ffd9ef 52%, #ffb3e2 100%);
+            color: var(--dev-muted);
+            font-family: var(--font-heading);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .boot-screen img {
+            width: 64px;
+            height: auto;
+            animation: bootPulse 1.6s ease-in-out infinite;
+        }
+
+        .boot-spinner {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 79, 168, 0.16);
+            border-top-color: var(--dev-accent);
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes bootPulse {
+            0%, 100% { opacity: 0.65; transform: scale(0.96); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+
+        /* ================================
+           Auth Denied — light cream/green
+           ================================ */
+        .auth-denied {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background:
+                radial-gradient(62% 46% at 10% 0%, rgba(255, 214, 242, 0.92) 0%, rgba(255, 214, 242, 0) 70%),
+                radial-gradient(74% 58% at 50% 112%, rgba(178, 226, 255, 0.9) 0%, rgba(178, 226, 255, 0) 72%),
+                linear-gradient(180deg, #fff0f9 0%, #ffd9ef 52%, #ffb3e2 100%);
+            color: var(--dev-ink);
+            text-align: center;
+        }
+
+        .auth-denied-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 40px 32px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 28px;
+            box-shadow: 0 28px 60px -36px rgba(214, 38, 135, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .auth-denied-icon {
+            width: 78px;
+            height: 78px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 22px;
+            background: var(--dev-rose-soft);
+            border: 1px solid var(--dev-rose-line);
+            color: var(--dev-rose);
+            font-size: 1.55rem;
+        }
+
+        .auth-denied-card h1 {
+            margin: 0 0 12px;
+            font-family: var(--font-heading);
+            font-size: 1.7rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--dev-ink);
+        }
+
+        .auth-denied-card p {
+            margin: 0 0 24px;
+            color: var(--dev-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .auth-denied-card p strong {
+            color: var(--dev-ink);
+        }
+
+        .auth-denied-card button {
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #ff8ac9 0%, #ff4fa8 52%, #e61f8c 100%);
+            color: #ffffff;
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 16px 30px -18px rgba(230, 31, 140, 0.7);
+        }
+
+        .auth-denied-card button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 34px -18px rgba(230, 31, 140, 0.8);
+        }
+
+        /* ================================
+           Developer Workspace Content
+           ================================ */
+        #main-content {
+            color: var(--dev-ink);
+        }
+
+        #main-content a {
+            color: inherit;
+        }
+
+        .dev-top-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .dev-uptime {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            color: var(--dev-muted);
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+            box-shadow: 0 8px 18px -14px rgba(214, 38, 135, 0.45);
+        }
+
+        .dev-uptime::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ff4fa8;
+            box-shadow: 0 0 0 3px rgba(255, 79, 168, 0.12);
+        }
+
+        .dev-topbar-logout:hover {
+            background: var(--dev-rose-soft) !important;
+            border-color: var(--dev-rose-line) !important;
+            color: var(--dev-rose) !important;
+        }
+
+        .dev-action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            height: 42px;
+            padding: 0 0.85rem;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            color: var(--dev-ink-soft);
+            font-family: var(--font-heading);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            box-shadow: 0 8px 18px -14px rgba(214, 38, 135, 0.45), inset 0 0 0 1px rgba(255, 180, 225, 0.85);
+            transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+            white-space: nowrap;
+        }
+
+        .dev-action-btn i {
+            font-size: 0.8rem;
+        }
+
+        .dev-action-btn:hover:not(:disabled) {
+            background: var(--dev-green-soft);
+            border-color: var(--dev-green-line);
+            color: var(--dev-accent-strong);
+            transform: translateY(-1px);
+        }
+
+        .dev-action-btn:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        .dev-action-btn:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        .dev-action-btn.restart:hover:not(:disabled) {
+            background: var(--dev-gold-soft);
+            border-color: var(--dev-gold-line);
+            color: var(--dev-gold);
+        }
+
+        .dev-toast {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%);
+            z-index: 10001;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            max-width: calc(100vw - 32px);
+            padding: 0.7rem 1rem;
+            border-radius: 14px;
+            border: 1px solid var(--dev-green-line);
+            background: rgba(255, 255, 255, 0.96);
+            color: var(--dev-accent-strong);
+            font-family: var(--font-heading);
+            font-size: 0.78rem;
+            font-weight: 700;
+            box-shadow: 0 18px 40px -20px rgba(105, 25, 78, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            animation: toastIn 0.22s ease-out;
+        }
+
+        .dev-toast.error {
+            border-color: var(--dev-rose-line);
+            color: var(--dev-rose);
+        }
+
+        .dev-toast.info {
+            border-color: var(--dev-gold-line);
+            color: var(--dev-gold);
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translate(-50%, 10px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+        /* Hero card — reuses .home-id styling from the app shell */
+        .dev-hero {
+            margin-bottom: 1.1rem;
+        }
+
+        .dev-hero .home-greeting {
+            font-family: var(--font-heading);
+        }
+
+        .dev-hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            margin-top: 0.55rem;
+        }
+
+        .dev-hero-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            color: #7b2860;
+            font-size: 0.68rem;
+            font-weight: 700;
+            box-shadow: 0 6px 14px -12px rgba(230, 31, 140, 0.5);
+        }
+
+        .dev-hero-chip i {
+            color: var(--dev-accent);
+        }
+
+        .dev-hero-date {
+            margin-left: auto;
+            padding: 0.22rem 0.62rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            color: #7b2860;
+            font-size: 0.68rem;
+            font-weight: 650;
+            white-space: nowrap;
+        }
+
+        /* ================================
+           Stats Grid
+           ================================ */
+        .dev-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.7rem;
+        }
+
+        .dev-stat {
+            --tone-c: var(--dev-sage);
+            --tone-soft: var(--dev-sage-soft);
+            --tone-line: var(--dev-sage-line);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            min-height: 132px;
+            padding: 0.95rem;
+            border-radius: 18px;
+            background: linear-gradient(158deg, #ffffff 42%, var(--tone-soft) 150%);
+            border: 1px solid #ffbde2;
+            box-shadow: 0 10px 22px -22px rgba(214, 38, 135, 0.42);
+            transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+            min-width: 0;
+        }
+
+        .dev-stat::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 16px;
+            width: 22px;
+            height: 3px;
+            border-radius: 0 0 999px 999px;
+            background: var(--tone-c);
+            opacity: 0.8;
+        }
+
+        .dev-stat:hover {
+            transform: translateY(-2px);
+            border-color: var(--tone-line);
+            box-shadow: 0 14px 26px -20px rgba(214, 38, 135, 0.45);
+        }
+
+        .dev-stat.tone-green { --tone-c: var(--dev-green); --tone-soft: var(--dev-green-soft); --tone-line: var(--dev-green-line); }
+        .dev-stat.tone-plum { --tone-c: var(--dev-plum); --tone-soft: var(--dev-plum-soft); --tone-line: var(--dev-plum-line); }
+        .dev-stat.tone-teal { --tone-c: var(--dev-teal); --tone-soft: var(--dev-teal-soft); --tone-line: var(--dev-teal-line); }
+        .dev-stat.tone-gold { --tone-c: var(--dev-gold); --tone-soft: var(--dev-gold-soft); --tone-line: var(--dev-gold-line); }
+        .dev-stat.tone-rose { --tone-c: var(--dev-rose); --tone-soft: var(--dev-rose-soft); --tone-line: var(--dev-rose-line); }
+        .dev-stat.tone-blue { --tone-c: var(--dev-blue); --tone-soft: var(--dev-blue-soft); --tone-line: var(--dev-blue-line); }
+        .dev-stat.tone-sage { --tone-c: var(--dev-sage); --tone-soft: var(--dev-sage-soft); --tone-line: var(--dev-sage-line); }
+
+        .dev-stat-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .dev-stat-label {
+            padding-top: 0.15rem;
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--dev-muted);
+            line-height: 1.35;
+        }
+
+        .dev-stat-icon {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background: var(--tone-soft);
+            color: var(--tone-c);
+            font-size: 0.88rem;
+            box-shadow: inset 0 0 0 1px var(--tone-line);
+            flex-shrink: 0;
+        }
+
+        .dev-stat-value {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--dev-ink);
+            line-height: 1.05;
+            word-break: break-word;
+        }
+
+        .dev-stat-value.small {
+            font-size: 0.94rem;
+            font-weight: 750;
+            letter-spacing: -0.015em;
+            line-height: 1.35;
+            margin-top: 0.2rem;
+        }
+
+        .dev-stat-bar {
+            height: 5px;
+            border-radius: 999px;
+            background: rgba(255, 79, 168, 0.09);
+            overflow: hidden;
+        }
+
+        .dev-stat-bar > span {
+            display: block;
+            width: 0%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--tone-c), var(--tone-c));
+            opacity: 0.85;
+            transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .dev-stat-sub {
+            margin-top: auto;
+            font-size: 0.66rem;
+            color: var(--dev-muted);
+            line-height: 1.35;
+        }
+
+        /* ================================
+           Sections
+           ================================ */
+        .dev-section {
+            margin-top: 2rem;
+        }
+
+        .dev-section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.85rem;
+        }
+
+        .dev-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0;
+            font-family: var(--font-heading);
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--dev-accent);
+        }
+
+        .dev-eyebrow::before {
+            content: '';
+            width: 18px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--dev-accent);
+        }
+
+        .dev-section-head h2 {
+            margin: 0.28rem 0 0;
+            font-family: var(--font-heading);
+            font-size: clamp(1.3rem, 2.2vw, 1.58rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--dev-ink);
+        }
+
+        .dev-section-sub {
+            margin: 0.3rem 0 0;
+            max-width: 62ch;
+            color: var(--dev-muted);
+            font-size: 0.84rem;
+            line-height: 1.5;
+        }
+
+        .dev-count-pill {
+            padding: 0.32rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid var(--dev-line);
+            color: var(--dev-muted);
+            font-family: var(--font-heading);
+            font-size: 0.63rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+        }
+
+        /* ================================
+           Panels / Operations
+           ================================ */
+        .dev-ops-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 0.85rem;
+        }
+
+        .dev-panel {
+            padding: 1.15rem;
+            border-radius: 22px;
+            border: 1px solid #ffbde2;
+            background: linear-gradient(158deg, #ffffff 52%, #fff0f9 145%);
+            box-shadow: 0 18px 36px -32px rgba(214, 38, 135, 0.45);
+            min-width: 0;
+        }
+
+        .dev-gate-panel {
+            grid-column: span 4;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dev-logs-panel {
+            grid-column: span 8;
+        }
+
+        .dev-complaints-panel {
+            grid-column: span 12;
+        }
+
+        .dev-panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .dev-panel-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            min-width: 0;
+        }
+
+        .dev-panel-icon {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background: var(--dev-green-soft);
+            color: var(--dev-green);
+            font-size: 0.85rem;
+            box-shadow: inset 0 0 0 1px var(--dev-green-line);
+            flex-shrink: 0;
+        }
+
+        .dev-panel-icon.plum { background: var(--dev-plum-soft); color: var(--dev-plum); box-shadow: inset 0 0 0 1px var(--dev-plum-line); }
+        .dev-panel-icon.rose { background: var(--dev-rose-soft); color: var(--dev-rose); box-shadow: inset 0 0 0 1px var(--dev-rose-line); }
+        .dev-panel-icon.blue { background: var(--dev-blue-soft); color: var(--dev-blue); box-shadow: inset 0 0 0 1px var(--dev-blue-line); }
+        .dev-panel-icon.gold { background: var(--dev-gold-soft); color: var(--dev-gold); box-shadow: inset 0 0 0 1px var(--dev-gold-line); }
+
+        .dev-panel-title h3 {
+            margin: 0;
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: -0.015em;
+            color: var(--dev-ink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .badge-active,
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.28rem 0.62rem;
+            border-radius: 999px;
+            border: 1px solid var(--dev-green-line);
+            background: var(--dev-green-soft);
+            color: var(--dev-green);
+            font-family: var(--font-heading);
+            font-size: 0.59rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .role-public { color: var(--dev-green); background: var(--dev-green-soft); border-color: var(--dev-green-line); }
+        .role-admin { color: var(--dev-gold); background: var(--dev-gold-soft); border-color: var(--dev-gold-line); }
+        .role-restricted { color: var(--dev-plum); background: var(--dev-plum-soft); border-color: var(--dev-plum-line); }
+        .role-system { color: var(--dev-blue); background: var(--dev-blue-soft); border-color: var(--dev-blue-line); }
+        .role-lead { color: var(--dev-teal); background: var(--dev-teal-soft); border-color: var(--dev-teal-line); }
+
+        .dev-gate-body {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            flex: 1;
+        }
+
+        .dev-gate-state {
+            flex: 1;
+            padding: 1.05rem 1rem;
+            border-radius: 16px;
+            border: 1px solid var(--dev-green-line);
+            background:
+                radial-gradient(90% 120% at 100% 0%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 55%),
+                linear-gradient(135deg, #fff0f9 0%, #ffe0f2 100%);
+        }
+
+        .dev-gate-label {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 0.6rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--dev-accent);
+        }
+
+        #maintenance-status-msg {
+            margin: 0.45rem 0 0.35rem;
+            font-family: var(--font-heading);
+            font-size: 1.42rem;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            color: #0b9a70;
+            line-height: 1.15;
+        }
+
+        .dev-gate-state p {
+            margin: 0;
+            color: var(--dev-ink-soft);
+            font-size: 0.75rem;
+            line-height: 1.55;
+        }
+
+        .gate-toggle-btn {
+            width: 100%;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.7rem 0.95rem;
+            border-radius: 14px;
+            font-family: var(--font-heading);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.07em;
+            cursor: pointer;
+            transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+        }
+
+        .gate-toggle-btn:disabled {
+            opacity: 0.62;
+            cursor: wait;
+        }
+
+        .gate-toggle-btn.btn-locked {
+            border: 1px solid var(--dev-rose-line);
+            background: var(--dev-rose-soft);
+            color: var(--dev-rose);
+        }
+
+        .gate-toggle-btn.btn-locked:hover:not(:disabled) {
+            background: #ffbfe2;
+            box-shadow: 0 12px 22px -18px rgba(255, 75, 116, 0.75);
+            transform: translateY(-1px);
+        }
+
+        .gate-toggle-btn.btn-open {
+            border: 1px solid var(--dev-green-line);
+            background: var(--dev-green-soft);
+            color: var(--dev-accent-strong);
+        }
+
+        .gate-toggle-btn.btn-open:hover:not(:disabled) {
+            background: #ffb8de;
+            box-shadow: 0 12px 22px -18px rgba(230, 31, 140, 0.7);
+            transform: translateY(-1px);
+        }
+
+        /* Terminal windows — light sage paper instead of dark hacker box */
+        .dev-terminal {
+            height: 220px;
+            padding: 0.7rem 0.85rem;
+            border-radius: 16px;
+            border: 1px solid var(--dev-line);
+            background: #fff0f9;
+            color: #7b2860;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            line-height: 1.7;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 79, 168, 0.25) transparent;
+        }
+
+        .dev-terminal.height-sm {
+            height: 185px;
+        }
+
+        .dev-terminal::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .dev-terminal::-webkit-scrollbar-thumb {
+            background: rgba(255, 79, 168, 0.25);
+            border-radius: 999px;
+        }
+
+        .log-line {
+            padding: 3px 0;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+
+        .log-line + .log-line {
+            border-top: 1px dashed rgba(255, 79, 168, 0.12);
+        }
+
+        .ip-lookup {
+            color: var(--dev-accent-strong);
+            cursor: pointer;
+            text-decoration: underline dotted;
+            text-underline-offset: 3px;
+        }
+
+        .ip-lookup:hover {
+            color: var(--dev-accent);
+        }
+
+        /* ================================
+           Route Cards
+           ================================ */
+        .dev-routes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.7rem;
+        }
+
+        .dev-route-card {
+            --tone-c: var(--dev-sage);
+            --tone-soft: var(--dev-sage-soft);
+            --tone-line: var(--dev-sage-line);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 0.42rem;
+            min-height: 158px;
+            padding: 0.95rem;
+            border-radius: 18px;
+            background: linear-gradient(158deg, #ffffff 42%, var(--tone-soft) 150%);
+            border: 1px solid #ffbde2;
+            box-shadow: 0 10px 22px -22px rgba(214, 38, 135, 0.42);
+            transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+            min-width: 0;
+        }
+
+        .dev-route-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 16px;
+            width: 22px;
+            height: 3px;
+            border-radius: 0 0 999px 999px;
+            background: var(--tone-c);
+            opacity: 0.8;
+        }
+
+        .dev-route-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--tone-line);
+            box-shadow: 0 14px 26px -20px rgba(214, 38, 135, 0.45);
+        }
+
+        .dev-route-card.tone-green { --tone-c: var(--dev-green); --tone-soft: var(--dev-green-soft); --tone-line: var(--dev-green-line); }
+        .dev-route-card.tone-plum { --tone-c: var(--dev-plum); --tone-soft: var(--dev-plum-soft); --tone-line: var(--dev-plum-line); }
+        .dev-route-card.tone-teal { --tone-c: var(--dev-teal); --tone-soft: var(--dev-teal-soft); --tone-line: var(--dev-teal-line); }
+        .dev-route-card.tone-gold { --tone-c: var(--dev-gold); --tone-soft: var(--dev-gold-soft); --tone-line: var(--dev-gold-line); }
+        .dev-route-card.tone-rose { --tone-c: var(--dev-rose); --tone-soft: var(--dev-rose-soft); --tone-line: var(--dev-rose-line); }
+        .dev-route-card.tone-blue { --tone-c: var(--dev-blue); --tone-soft: var(--dev-blue-soft); --tone-line: var(--dev-blue-line); }
+        .dev-route-card.tone-sage { --tone-c: var(--dev-sage); --tone-soft: var(--dev-sage-soft); --tone-line: var(--dev-sage-line); }
+
+        .dev-route-card.current {
+            border-color: var(--dev-green-line);
+            box-shadow: 0 0 0 1px rgba(255, 79, 168, 0.12), 0 14px 26px -22px rgba(255, 79, 168, 0.55);
+        }
+
+        .dev-route-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .dev-route-icon {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background: var(--tone-soft);
+            color: var(--tone-c);
+            font-size: 0.86rem;
+            box-shadow: inset 0 0 0 1px var(--tone-line);
+            flex-shrink: 0;
+        }
+
+        .dev-route-name {
+            margin-top: 0.15rem;
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: -0.015em;
+            color: var(--dev-ink);
+            line-height: 1.25;
+        }
+
+        .dev-route-path {
+            font-family: var(--mono);
+            font-size: 0.64rem;
+            color: var(--tone-c);
+            letter-spacing: 0.01em;
+        }
+
+        .dev-route-desc {
+            margin: 0;
+            color: var(--dev-muted);
+            font-size: 0.74rem;
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        .dev-route-meta {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            margin-top: 0.2rem;
+            padding-top: 0.55rem;
+            border-top: 1px solid rgba(255, 79, 168, 0.09);
+        }
+
+        .dev-current-tag {
+            display: inline-block;
+            margin-left: 0.35rem;
+            padding: 0.12rem 0.42rem;
+            border-radius: 999px;
+            background: var(--dev-green-soft);
+            border: 1px solid var(--dev-green-line);
+            color: var(--dev-green);
+            font-family: var(--font-heading);
+            font-size: 0.54rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            vertical-align: middle;
+        }
+
+        .dev-route-open {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.32rem 0.65rem;
+            border-radius: 999px;
+            border: 1px solid var(--tone-line);
+            background: rgba(255, 255, 255, 0.82);
+            color: var(--tone-c);
+            font-family: var(--font-heading);
+            font-size: 0.59rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-decoration: none;
+            transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+            white-space: nowrap;
+        }
+
+        .dev-route-open:hover {
+            background: var(--tone-c);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .dev-route-open.disabled {
+            background: rgba(255, 255, 255, 0.6);
+            color: var(--dev-muted);
+            cursor: default;
+        }
+
+        .dev-route-open.disabled:hover {
+            background: rgba(255, 255, 255, 0.6);
+            color: var(--dev-muted);
+            transform: none;
+        }
+
+        /* ================================
+           Dev Notes
+           ================================ */
+        .dev-add-note-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.58rem 0.95rem;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, #ff8ac9 0%, #ff4fa8 52%, #e61f8c 100%);
+            color: #ffffff;
+            font-family: var(--font-heading);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            box-shadow: 0 12px 24px -18px rgba(230, 31, 140, 0.7);
+            transition: transform 160ms ease, box-shadow 160ms ease;
+        }
+
+        .dev-add-note-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 28px -18px rgba(230, 31, 140, 0.8);
+        }
+
+        .dev-composer {
+            margin-bottom: 0.85rem;
+            padding: 1.1rem;
+            border-radius: 22px;
+            border: 1px solid #ffbde2;
+            background: #ffffff;
+            box-shadow: 0 18px 36px -32px rgba(214, 38, 135, 0.45);
+        }
+
+        .dev-composer-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.7rem;
+            font-family: var(--font-heading);
+            font-size: 0.94rem;
+            font-weight: 800;
+            color: var(--dev-ink);
+        }
+
+        .dev-icon-btn {
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--dev-muted);
+            cursor: pointer;
+            transition: background 160ms ease, color 160ms ease;
+        }
+
+        .dev-icon-btn:hover {
+            background: var(--dev-sage-soft);
+            color: var(--dev-ink);
+        }
+
+        .dev-input,
+        .dev-textarea {
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid var(--dev-line);
+            background: var(--dev-paper);
+            color: var(--dev-ink);
+            outline: none;
+            transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+        }
+
+        .dev-input {
+            padding: 0.72rem 0.85rem;
+            font-family: var(--font-heading);
+            font-size: 0.88rem;
+            font-weight: 650;
+        }
+
+        .dev-textarea {
+            margin-top: 0.6rem;
+            padding: 0.72rem 0.85rem;
+            min-height: 108px;
+            resize: vertical;
+            font-size: 0.82rem;
+            line-height: 1.6;
+        }
+
+        .dev-input::placeholder,
+        .dev-textarea::placeholder {
+            color: var(--dev-faint);
+        }
+
+        .dev-input:focus,
+        .dev-textarea:focus {
+            background: #ffffff;
+            border-color: rgba(255, 79, 168, 0.55);
+            box-shadow: 0 0 0 3px rgba(255, 79, 168, 0.12);
+        }
+
+        .dev-composer-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-top: 0.75rem;
+        }
+
+        .dev-color-picker {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .color-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 0 1px var(--dev-line);
+            transition: transform 160ms ease, box-shadow 160ms ease;
+        }
+
+        .color-dot:hover {
+            transform: scale(1.1);
+        }
+
+        .color-dot.active {
+            box-shadow: 0 0 0 2px var(--dev-accent);
+            transform: scale(1.08);
+        }
+
+        .dev-composer-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dev-btn-ghost {
+            padding: 0.55rem 0.85rem;
+            border-radius: 12px;
+            border: 1px solid var(--dev-line);
+            background: transparent;
+            color: var(--dev-muted);
+            font-family: var(--font-heading);
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: color 160ms ease, background 160ms ease;
+        }
+
+        .dev-btn-ghost:hover {
+            color: var(--dev-ink);
+            background: var(--dev-sage-soft);
+        }
+
+        .dev-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.56rem 0.9rem;
+            border-radius: 12px;
+            border: 1px solid var(--dev-green-line);
+            background: var(--dev-green-soft);
+            color: var(--dev-accent-strong);
+            font-family: var(--font-heading);
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 160ms ease, transform 160ms ease;
+        }
+
+        .dev-btn-primary:hover {
+            background: #ffb8de;
+            transform: translateY(-1px);
+        }
+
+        .dev-notes-board {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.7rem;
+        }
+
+        .dev-note-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 0.9rem 0.95rem 0.85rem;
+            border-radius: 16px;
+            border: 1px solid #ffbde2;
+            border-left: 3px solid var(--note-accent, var(--dev-accent));
+            background: linear-gradient(158deg, #ffffff 55%, #fff0f9 140%);
+            box-shadow: 0 10px 22px -22px rgba(214, 38, 135, 0.42);
+            transition: transform 160ms ease, box-shadow 160ms ease;
+            min-width: 0;
+        }
+
+        .dev-note-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 26px -20px rgba(214, 38, 135, 0.45);
+        }
+
+        .dev-note-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.45rem;
+        }
+
+        .dev-note-title {
+            font-family: var(--font-heading);
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--dev-ink);
+            line-height: 1.3;
+            word-break: break-word;
+        }
+
+        .dev-note-delete {
+            width: 26px;
+            height: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9px;
+            border: none;
+            background: transparent;
+            color: var(--dev-faint);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 160ms ease, color 160ms ease;
+        }
+
+        .dev-note-delete:hover {
+            background: var(--dev-rose-soft);
+            color: var(--dev-rose);
+        }
+
+        .dev-note-body {
+            color: var(--dev-ink-soft);
+            font-size: 0.79rem;
+            line-height: 1.65;
+            white-space: pre-wrap;
+            word-break: break-word;
+            flex: 1;
+        }
+
+        .dev-note-time {
+            font-size: 0.63rem;
+            color: var(--dev-faint);
+            letter-spacing: 0.01em;
+        }
+
+        .dev-notes-empty {
+            grid-column: 1 / -1;
+            padding: 2.2rem 1rem;
+            border-radius: 18px;
+            border: 1px dashed var(--dev-line-strong);
+            background: rgba(255, 255, 255, 0.55);
+            text-align: center;
+            color: var(--dev-muted);
+        }
+
+        .dev-notes-empty i {
+            font-size: 1.35rem;
+            color: var(--dev-accent);
+            margin-bottom: 0.55rem;
+        }
+
+        .dev-notes-empty p {
+            margin: 0;
+            font-size: 0.8rem;
+        }
+
+        .dev-footer-note {
+            margin-top: 1.8rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--dev-line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            color: var(--dev-faint);
+            font-size: 0.65rem;
+            letter-spacing: 0.04em;
+        }
+
+        /* ================================
+           Modals — light paper cards
+           ================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(105, 25, 78, 0.42);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            overflow-y: auto;
+        }
+
+        .modal-card {
+            width: min(480px, 100%);
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 1.25rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            background: #ffffff;
+            box-shadow: 0 28px 70px -30px rgba(105, 25, 78, 0.55);
+        }
+
+        .modal-card.wide {
+            width: min(560px, 100%);
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .modal-head .dev-panel-title h3 {
+            font-size: 1.02rem;
+        }
+
+        .modal-close {
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            border: 1px solid var(--dev-line);
+            background: var(--dev-paper);
+            color: var(--dev-muted);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 160ms ease, color 160ms ease;
+        }
+
+        .modal-close:hover {
+            background: var(--dev-rose-soft);
+            color: var(--dev-rose);
+        }
+
+        .modal-body {
+            min-height: 120px;
+            padding: 0.9rem;
+            border-radius: 16px;
+            border: 1px solid var(--dev-line);
+            background: var(--dev-paper);
+            color: var(--dev-ink-soft);
+            font-family: var(--mono);
+            font-size: 0.76rem;
+            line-height: 1.8;
+            word-break: break-word;
+        }
+
+        .ca-meta {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.55rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .ca-meta-item {
+            padding: 0.65rem 0.75rem;
+            border-radius: 14px;
+            border: 1px solid var(--dev-line);
+            background: var(--dev-paper);
+            min-width: 0;
+        }
+
+        .ca-meta-item span,
+        .ca-desc span {
+            display: block;
+            margin-bottom: 0.22rem;
+            font-family: var(--font-heading);
+            font-size: 0.58rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--dev-accent);
+        }
+
+        .ca-meta-item strong {
+            display: block;
+            color: var(--dev-ink);
+            font-size: 0.82rem;
+            font-weight: 650;
+            word-break: break-word;
+        }
+
+        .ca-desc {
+            padding: 0.75rem;
+            border-radius: 14px;
+            border: 1px solid var(--dev-line);
+            background: var(--dev-green-soft);
+        }
+
+        .ca-desc p {
+            margin: 0.35rem 0 0;
+            color: var(--dev-ink-soft);
+            font-size: 0.82rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .ca-label {
+            display: block;
+            margin: 0.75rem 0 0.35rem;
+            font-family: var(--font-heading);
+            font-size: 0.6rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--dev-muted);
+        }
+
+        #ca-note {
+            width: 100%;
+            min-height: 92px;
+            padding: 0.75rem;
+            border-radius: 14px;
+            border: 1px solid var(--dev-line);
+            background: var(--dev-paper);
+            color: var(--dev-ink);
+            font-size: 0.84rem;
+            line-height: 1.55;
+            resize: vertical;
+            outline: none;
+            transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+        }
+
+        #ca-note:focus {
+            background: #ffffff;
+            border-color: rgba(255, 79, 168, 0.55);
+            box-shadow: 0 0 0 3px rgba(255, 79, 168, 0.12);
+        }
+
+        .ca-actions {
+            display: flex;
+            gap: 0.55rem;
+            margin-top: 0.8rem;
+        }
+
+        .ca-actions button {
+            flex: 1;
+            min-height: 44px;
+            border-radius: 14px;
+            font-family: var(--font-heading);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.07em;
+            cursor: pointer;
+            transition: background 160ms ease, transform 160ms ease;
+        }
+
+        .ca-actions button:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .ca-actions button:disabled {
+            opacity: 0.62;
+            cursor: wait;
+        }
+
+        #ca-resolve-btn {
+            border: 1px solid var(--dev-green-line);
+            background: var(--dev-green-soft);
+            color: var(--dev-accent-strong);
+        }
+
+        #ca-resolve-btn:hover:not(:disabled) {
+            background: #ffb8de;
+        }
+
+        #ca-dismiss-btn {
+            border: 1px solid var(--dev-rose-line);
+            background: var(--dev-rose-soft);
+            color: var(--dev-rose);
+        }
+
+        #ca-dismiss-btn:hover:not(:disabled) {
+            background: #ffbfe2;
+        }
+
+        /* ================================
+           Usage — Firebase consumption & billing
+           ================================ */
+        .dev-panel-icon.teal {
+            background: var(--dev-teal-soft);
+            color: var(--dev-teal);
+            box-shadow: inset 0 0 0 1px var(--dev-teal-line);
+        }
+
+        .dev-usage-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 0.85rem;
+        }
+
+        .dev-usage-plan { grid-column: span 4; display: flex; flex-direction: column; }
+        .dev-usage-quotas { grid-column: span 8; }
+        .dev-usage-collections { grid-column: span 5; }
+        .dev-usage-limits { grid-column: span 7; }
+
+        .usage-head-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        #usage-refresh-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.42rem 0.75rem;
+            font-size: 0.7rem;
+            border-radius: 999px;
+        }
+
+        #usage-refresh-btn:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        .usage-project {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .usage-project-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.7rem;
+            padding: 0.5rem 0.65rem;
+            border-radius: 12px;
+            border: 1px solid var(--dev-line);
+            background: var(--dev-paper);
+            min-width: 0;
+        }
+
+        .usage-project-row span {
+            font-size: 0.68rem;
+            color: var(--dev-muted);
+            letter-spacing: 0.02em;
+        }
+
+        .usage-project-row strong {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--dev-ink);
+            text-align: right;
+            word-break: break-word;
+        }
+
+        .usage-note {
+            display: flex;
+            gap: 0.5rem;
+            margin: 0.85rem 0 0;
+            padding: 0.65rem 0.75rem;
+            border-radius: 14px;
+            border: 1px solid var(--dev-gold-line);
+            background: var(--dev-gold-soft);
+            color: #7b2860;
+            font-size: 0.71rem;
+            line-height: 1.55;
+        }
+
+        .usage-note i {
+            margin-top: 0.18rem;
+            color: var(--dev-gold);
+            flex-shrink: 0;
+        }
+
+        .usage-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: auto;
+            padding-top: 0.9rem;
+        }
+
+        .usage-actions a {
+            flex: 1;
+            min-width: 110px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.6rem 0.8rem;
+            border-radius: 12px;
+            font-family: var(--font-heading);
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+        }
+
+        .usage-actions a:hover {
+            transform: translateY(-1px);
+        }
+
+        #main-content .usage-actions a.dev-btn-primary {
+            color: var(--dev-accent-strong);
+        }
+
+        #main-content .usage-actions a.dev-btn-ghost {
+            color: var(--dev-ink-soft);
+        }
+
+        #main-content .usage-actions a.dev-btn-ghost:hover {
+            color: var(--dev-ink);
+            background: var(--dev-sage-soft);
+        }
+
+        .usage-gauges {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.7rem;
+        }
+
+        .usage-gauge {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            padding: 0.85rem 0.9rem;
+            border-radius: 16px;
+            border: 1px solid var(--dev-line);
+            background: linear-gradient(158deg, #ffffff 52%, #fff0f9 150%);
+            min-width: 0;
+        }
+
+        .usage-gauge--muted {
+            background: var(--dev-paper);
+            opacity: 0.86;
+        }
+
+        .usage-gauge-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.6rem;
+        }
+
+        .usage-gauge-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-family: var(--font-heading);
+            font-size: 0.69rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: var(--dev-ink-soft);
+            line-height: 1.35;
+        }
+
+        .usage-gauge-label i {
+            color: var(--dev-accent);
+            font-size: 0.72rem;
+        }
+
+        .usage-gauge--muted .usage-gauge-label i {
+            color: var(--dev-faint);
+        }
+
+        .usage-gauge-value {
+            font-family: var(--mono);
+            font-size: 0.69rem;
+            font-weight: 600;
+            color: var(--dev-ink);
+            white-space: nowrap;
+        }
+
+        .usage-gauge-track {
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(255, 79, 168, 0.1);
+            overflow: hidden;
+        }
+
+        .usage-gauge-fill {
+            display: block;
+            width: 0%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #ff8ac9, var(--dev-green));
+            transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+        }
+
+        .usage-gauge-fill.is-warn {
+            background: linear-gradient(90deg, #ff5cb1, var(--dev-gold));
+        }
+
+        .usage-gauge-fill.is-crit {
+            background: linear-gradient(90deg, #ff4b74, var(--dev-rose));
+        }
+
+        .usage-gauge-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-size: 0.63rem;
+            color: var(--dev-muted);
+            line-height: 1.4;
+        }
+
+        .usage-gauge-foot span:last-child {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--dev-ink-soft);
+            white-space: nowrap;
+        }
+
+        .usage-disclaimer {
+            margin: 0.8rem 0 0;
+            font-size: 0.65rem;
+            line-height: 1.55;
+            color: var(--dev-faint);
+        }
+
+        .usage-collections {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.4rem;
+            max-height: 310px;
+            overflow-y: auto;
+            padding-right: 0.15rem;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 79, 168, 0.25) transparent;
+        }
+
+        .usage-collections::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .usage-collections::-webkit-scrollbar-thumb {
+            background: rgba(255, 79, 168, 0.25);
+            border-radius: 999px;
+        }
+
+        .usage-collection {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.5rem 0.6rem;
+            border-radius: 12px;
+            border: 1px solid var(--dev-line);
+            background: var(--dev-paper);
+            min-width: 0;
+        }
+
+        .usage-collection.is-muted {
+            opacity: 0.65;
+        }
+
+        .usage-collection-name {
+            font-size: 0.7rem;
+            color: var(--dev-ink-soft);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .usage-collection-count {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--dev-accent-strong);
+            white-space: nowrap;
+        }
+
+        .usage-collections-empty {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 0.85rem;
+            border-radius: 14px;
+            border: 1px dashed var(--dev-line-strong);
+            background: var(--dev-paper);
+            color: var(--dev-muted);
+            font-size: 0.74rem;
+            line-height: 1.5;
+        }
+
+        .usage-collections-empty i {
+            color: var(--dev-gold);
+        }
+
+        .usage-table-wrap {
+            overflow-x: auto;
+            border-radius: 14px;
+            border: 1px solid var(--dev-line);
+            background: var(--dev-paper);
+        }
+
+        .usage-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.71rem;
+            min-width: 400px;
+        }
+
+        .usage-table th {
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+            font-family: var(--font-heading);
+            font-size: 0.6rem;
+            font-weight: 800;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--dev-muted);
+            background: rgba(255, 79, 168, 0.05);
+            border-bottom: 1px solid var(--dev-line);
+            white-space: nowrap;
+        }
+
+        .usage-table td {
+            padding: 0.52rem 0.75rem;
+            border-top: 1px dashed rgba(255, 79, 168, 0.12);
+            color: var(--dev-ink-soft);
+            vertical-align: top;
+            line-height: 1.45;
+        }
+
+        .usage-table tr:first-child td {
+            border-top: none;
+        }
+
+        .usage-table td:first-child {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--dev-ink);
+            white-space: nowrap;
+        }
+
+        .usage-table td:nth-child(2) {
+            color: var(--dev-accent-strong);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .usage-table td:nth-child(3) {
+            color: var(--dev-muted);
+        }
+
+        /* ================================
+           Responsive
+           ================================ */
+        @media (max-width: 1100px) {
+            .dev-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .dev-routes-grid,
+            .dev-notes-board {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .dev-usage-collections,
+            .dev-usage-limits {
+                grid-column: span 12;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .dev-gate-panel,
+            .dev-logs-panel,
+            .dev-complaints-panel,
+            .dev-usage-plan,
+            .dev-usage-quotas,
+            .dev-usage-collections,
+            .dev-usage-limits {
+                grid-column: span 12;
+            }
+
+            .dev-action-btn {
+                width: 38px;
+                height: 38px;
+                padding: 0;
+                border-radius: 13px;
+            }
+
+            .dev-action-btn span {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dev-uptime {
+                display: none;
+            }
+
+            .dev-hero-date {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .dev-stats,
+            .dev-routes-grid,
+            .dev-notes-board {
+                grid-template-columns: 1fr;
+            }
+
+            .ca-meta {
+                grid-template-columns: 1fr;
+            }
+
+            .usage-gauges,
+            .usage-collections {
+                grid-template-columns: 1fr;
+            }
+
+            .dev-panel {
+                padding: 0.95rem;
+                border-radius: 18px;
+            }
+
+            .dev-footer-note {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.3rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    
+        /* ================================
+           Candy Bubblegum Theme ? colour-only overrides
+           (shared workspace shell + auth chrome, scoped to this page)
+           ================================ */
+        #main-content {
+            --shell-surface: #fff6fc;
+            --shell-paper: #fff0f9;
+            --shell-canvas: #ffd9ef;
+            --shell-line: #ffc2e5;
+            --shell-line-strong: #ff96d2;
+            --shell-text: #55163f;
+            --shell-muted: #a54d84;
+            --shell-faint: #d183b3;
+            --shell-accent: #ff4fa8;
+            --shell-accent-strong: #e61f8c;
+            --shell-accent-soft: #ffe0f2;
+            --shell-amber: #ffb703;
+            --shell-shadow: 0 24px 50px -34px rgba(214, 38, 135, 0.42);
+
+            --c-festival: #ff4fa8;
+            --c-festival-soft: #ffe0f2;
+            --c-festival-line: #ffb3dc;
+            --c-events: #9d5cf5;
+            --c-events-soft: #f3e6ff;
+            --c-events-line: #ddc2ff;
+            --c-regs: #1fb8d4;
+            --c-regs-soft: #dffaff;
+            --c-regs-line: #a9ecff;
+            --c-trophy: #bb7300;
+            --c-trophy-soft: #fff6c7;
+            --c-trophy-line: #ffe36b;
+            --c-appeal: #ff4b74;
+            --c-appeal-soft: #ffe2ea;
+            --c-appeal-line: #ffadc2;
+            --c-hub: #3d9bff;
+            --c-hub-soft: #e3f2ff;
+            --c-hub-line: #b3dbff;
+            --c-about: #b06ee0;
+            --c-about-soft: #f6e9ff;
+            --c-about-line: #e5ccff;
+
+            --contour-warm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300' fill='none'%3E%3Cg stroke='%23ff4fa8' stroke-opacity='0.16' stroke-width='1.4'%3E%3Cpath d='M-40 90 C 60 40, 130 120, 220 80 S 380 20, 520 80'/%3E%3Cpath d='M-40 130 C 70 75, 140 160, 240 115 S 390 60, 520 120'/%3E%3Cpath d='M-40 175 C 80 115, 150 205, 260 155 S 400 105, 520 165'/%3E%3Cpath d='M-40 225 C 90 160, 160 255, 280 200 S 410 155, 520 215'/%3E%3Cpath d='M-40 280 C 100 210, 180 300, 300 250 S 420 210, 520 270'/%3E%3C/g%3E%3Ccircle cx='402' cy='84' r='6' fill='%23ff4fa8' fill-opacity='0.22'/%3E%3C/svg%3E");
+            --contour-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300' fill='none'%3E%3Cg stroke='%23ff4fa8' stroke-opacity='0.16' stroke-width='1.4'%3E%3Cpath d='M-40 90 C 60 40, 130 120, 220 80 S 380 20, 520 80'/%3E%3Cpath d='M-40 130 C 70 75, 140 160, 240 115 S 390 60, 520 120'/%3E%3Cpath d='M-40 175 C 80 115, 150 205, 260 155 S 400 105, 520 165'/%3E%3Cpath d='M-40 225 C 90 160, 160 255, 280 200 S 410 155, 520 215'/%3E%3Cpath d='M-40 280 C 100 210, 180 300, 300 250 S 420 210, 520 270'/%3E%3C/g%3E%3Ccircle cx='402' cy='84' r='6' fill='%23ff4fa8' fill-opacity='0.22'/%3E%3C/svg%3E");
+        }
+
+        body:has(#main-content:not(.hidden)) {
+            background-color: #ffd9ef !important;
+            background-image:
+                radial-gradient(62% 46% at 10% 0%, rgba(255, 214, 242, 0.94) 0%, rgba(255, 214, 242, 0) 70%),
+                radial-gradient(52% 46% at 96% 4%, rgba(214, 196, 255, 0.92) 0%, rgba(214, 196, 255, 0) 70%),
+                radial-gradient(74% 58% at 50% 112%, rgba(178, 226, 255, 0.92) 0%, rgba(178, 226, 255, 0) 72%),
+                linear-gradient(180deg, #fff0f9 0%, #ffd9ef 52%, #ffb3e2 100%) !important;
+            background-attachment: fixed !important;
+        }
+
+        #main-content .app-sidebar {
+            background: linear-gradient(180deg, rgba(255, 246, 252, 0.9) 0%, rgba(255, 224, 244, 0.84) 100%);
+            border-color: rgba(255, 255, 255, 0.82);
+            box-shadow: 0 28px 60px -36px rgba(214, 38, 135, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+        }
+
+        #main-content .app-sidebar-brand {
+            border-bottom-color: rgba(214, 38, 135, 0.14);
+        }
+
+        #main-content .app-sidebar-brand img,
+        #main-content .app-topbar-logo,
+        #main-content .app-user-avatar.has-photo {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 8px 18px -14px rgba(214, 38, 135, 0.42);
+        }
+
+        #main-content .app-nav-item {
+            color: #7b2860;
+        }
+
+        #main-content .app-nav-item i {
+            color: #d183b3;
+        }
+
+        #main-content .app-nav-item:hover {
+            background: rgba(255, 255, 255, 0.68);
+            color: var(--shell-text);
+        }
+
+        #main-content .app-nav-item.is-active,
+        #main-content .app-nav-item.is-active:hover {
+            background: #ffffff;
+            color: var(--shell-text);
+            box-shadow: 0 10px 22px -16px rgba(214, 38, 135, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.92);
+        }
+
+        #main-content .app-sidebar-foot {
+            border-top-color: rgba(214, 38, 135, 0.14);
+        }
+
+        #main-content .app-user {
+            background: rgba(255, 255, 255, 0.66);
+            border-color: rgba(255, 255, 255, 0.88);
+            box-shadow: 0 8px 20px -18px rgba(214, 38, 135, 0.42);
+        }
+
+        #main-content .app-user-avatar {
+            color: #e61f8c;
+            background: #ffe0f2;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.92);
+        }
+
+        #main-content .app-logout {
+            color: #e11d74;
+            border-color: rgba(255, 75, 116, 0.28);
+        }
+
+        #main-content .app-topbar {
+            background: linear-gradient(180deg, rgba(255, 246, 252, 0.94) 0%, rgba(255, 221, 243, 0.88) 100%);
+            border-color: rgba(255, 255, 255, 0.88);
+            box-shadow: 0 18px 40px -30px rgba(214, 38, 135, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        }
+
+        #main-content .app-icon-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(255, 255, 255, 0.96);
+            color: var(--shell-muted);
+            box-shadow: 0 8px 18px -14px rgba(214, 38, 135, 0.4), inset 0 0 0 1px rgba(255, 194, 229, 0.85);
+        }
+
+        #main-content .app-icon-btn:hover {
+            background: var(--shell-accent-soft);
+            border-color: var(--c-festival-line);
+            color: var(--shell-accent);
+            box-shadow: 0 8px 16px -12px rgba(214, 38, 135, 0.42);
+        }
+
+        #main-content .app-topbar-actions .app-icon-btn:first-child {
+            background: var(--c-trophy-soft);
+            border-color: var(--c-trophy-line);
+            color: var(--c-trophy);
+        }
+
+        #main-content .app-topbar-actions .app-icon-btn:first-child:hover {
+            background: #fff3b0;
+            border-color: #ffe36b;
+            color: #8a5a00;
+        }
+
+        #main-content #topbar-logout:hover {
+            background: var(--c-appeal-soft);
+            border-color: var(--c-appeal-line);
+            color: var(--c-appeal);
+        }
+
+        #main-content .app-main {
+            background: rgba(255, 248, 253, 0.95);
+            border-color: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 28px 60px -44px rgba(214, 38, 135, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        #main-content .home-id {
+            background:
+                var(--contour-ink) right -24px bottom -46px / 420px 280px no-repeat,
+                radial-gradient(90% 120% at 100% 0%, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0) 55%),
+                linear-gradient(135deg, #ffe6f5 0%, #ffc1e8 48%, #ff8fd2 100%);
+            border-color: rgba(255, 255, 255, 0.78);
+            box-shadow: 0 20px 40px -30px rgba(214, 38, 135, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+        }
+
+        #main-content .home-id::before {
+            background: radial-gradient(circle, rgba(255, 245, 190, 0.7) 0%, rgba(255, 245, 190, 0) 68%);
+        }
+
+        #main-content .home-id::after {
+            color: rgba(230, 31, 140, 0.09);
+        }
+
+        #main-content .home-greeting {
+            color: #55163f;
+        }
+
+        #main-content .home-greeting span {
+            color: #e61f8c;
+        }
+
+        #main-content .home-id-meta {
+            color: #8a316d;
+        }
+
+        #main-content .home-id-meta > span:first-child {
+            background: rgba(255, 255, 255, 0.86);
+            border-color: rgba(255, 255, 255, 0.96);
+            color: #7b2860;
+            box-shadow: 0 6px 14px -12px rgba(214, 38, 135, 0.45);
+        }
+
+        #main-content .app-tile {
+            background: linear-gradient(158deg, #ffffff 42%, var(--tile-soft) 150%);
+            border-color: #ffbde2;
+            box-shadow: 0 10px 22px -22px rgba(214, 38, 135, 0.42);
+            color: var(--shell-text);
+        }
+
+        #main-content .app-tile-meta {
+            color: #a54d84;
+        }
+
+        #main-content .app-tile--register {
+            background:
+                radial-gradient(120% 170% at 100% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 55%),
+                linear-gradient(135deg, #ff8ac9 0%, #ff4fa8 52%, #e61f8c 100%);
+            box-shadow: 0 16px 30px -18px rgba(230, 31, 140, 0.65);
+        }
+
+        #main-content .app-tabbar {
+            background: rgba(255, 246, 252, 0.9);
+            border-top-color: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 -18px 38px -30px rgba(214, 38, 135, 0.42);
+        }
+
+        #main-content .app-tabbar .app-tab {
+            color: var(--shell-muted) !important;
+            -webkit-text-fill-color: var(--shell-muted) !important;
+        }
+
+        #main-content .app-tabbar .app-tab:hover {
+            color: var(--shell-text) !important;
+            -webkit-text-fill-color: var(--shell-text) !important;
+            background: rgba(255, 255, 255, 0.68) !important;
+        }
+
+        /* Auth gate ? candy pink login slab */
+        #auth-guard {
+            background: #ffd9ef;
+            color: #55163f;
+        }
+
+        #auth-guard .portal-auth-card {
+            background: #fff6fc;
+        }
+
+        #auth-guard .portal-auth-card::-webkit-scrollbar-thumb {
+            background: rgba(255, 79, 168, 0.35);
+        }
+
+        #auth-guard .portal-auth-hero-overlay {
+            background: linear-gradient(to top,
+                    rgba(98, 18, 72, 0.82) 0%,
+                    rgba(214, 38, 135, 0.24) 42%,
+                    rgba(157, 92, 245, 0.16) 100%);
+        }
+
+        #auth-guard .portal-auth-hero-badge {
+            color: rgba(255, 240, 250, 0.86);
+        }
+
+        #auth-guard .portal-auth-form-container {
+            background: linear-gradient(180deg, #fff6fc 0%, #ffe6f4 100%);
+            border-left-color: #ffd0ea;
+        }
+
+        #auth-guard .portal-sheet-brand {
+            color: #e61f8c;
+        }
+
+        #auth-guard .portal-auth-title {
+            color: #55163f;
+        }
+
+        #auth-guard .portal-auth-subtitle {
+            color: #a54d84;
+        }
+
+        #auth-guard .portal-input-icon-left {
+            color: #b05f96;
+        }
+
+        #auth-guard .portal-input-pill-wrapper:focus-within .portal-input-icon-left {
+            color: #ff2e9a;
+        }
+
+        #auth-guard .portal-form-input {
+            background: #fffafd;
+            border-color: #ffc2e5;
+            color: #55163f;
+        }
+
+        #auth-guard .portal-form-input::placeholder {
+            color: #c986ae;
+        }
+
+        #auth-guard .portal-form-input:hover {
+            background: #ffffff;
+            border-color: #ff9fd5;
+        }
+
+        #auth-guard .portal-form-input:focus {
+            background: #ffffff;
+            border-color: #ff4fa8;
+            box-shadow: 0 0 0 4px rgba(255, 79, 168, 0.16);
+        }
+
+        #auth-guard .portal-password-toggle-btn {
+            color: #b05f96;
+        }
+
+        #auth-guard .portal-password-toggle-btn:hover {
+            color: #e61f8c;
+            background: rgba(255, 79, 168, 0.1);
+        }
+
+        #auth-guard .portal-checkbox-label {
+            color: #7b2860;
+        }
+
+        #auth-guard .portal-checkbox-label:hover {
+            color: #55163f;
+        }
+
+        #auth-guard .portal-checkbox-input {
+            border-color: #ff9fd5;
+            background: #ffffff;
+        }
+
+        #auth-guard .portal-checkbox-input:checked {
+            background: #ff4fa8;
+            border-color: #ff4fa8;
+        }
+
+        #auth-guard .portal-forgot-link {
+            color: #a54d84;
+        }
+
+        #auth-guard .portal-forgot-link:hover {
+            color: #e61f8c;
+        }
+
+        #auth-guard .portal-btn-primary {
+            background: linear-gradient(135deg, #ff8ac9 0%, #ff4fa8 52%, #e61f8c 100%);
+            color: #ffffff;
+            box-shadow: 0 10px 20px -8px rgba(230, 31, 140, 0.55);
+        }
+
+        #auth-guard .portal-btn-primary:hover {
+            background: linear-gradient(135deg, #ff6fbd 0%, #ff2e9a 52%, #d61580 100%);
+            box-shadow: 0 14px 25px -8px rgba(230, 31, 140, 0.6);
+        }
+
+        #auth-guard .portal-divider {
+            color: #b05f96;
+        }
+
+        #auth-guard .portal-divider::before,
+        #auth-guard .portal-divider::after {
+            border-bottom-color: #ffcfe8;
+        }
+
+        #auth-guard .portal-btn-google {
+            background: #ffffff;
+            border-color: #ffc2e5;
+            color: #55163f;
+        }
+
+        #auth-guard .portal-btn-google:hover {
+            background: #fff0f9;
+            border-color: #ff9fd5;
+        }
+
+        #auth-guard .portal-btn-google.is-loading .portal-google-chip::after {
+            border-color: rgba(255, 79, 168, 0.25);
+            border-top-color: #ff4fa8;
+        }
+
+        #auth-guard .portal-auth-status.info,
+        #auth-guard .portal-auth-status.loading {
+            background: rgba(255, 79, 168, 0.08);
+            color: #e61f8c;
+            border-color: rgba(255, 79, 168, 0.2);
+        }
+
+        #auth-guard .portal-auth-status.warning {
+            background: #fff6c7;
+            color: #9a5c00;
+            border-color: #ffe36b;
+        }
+
+        #auth-guard .portal-auth-status.error {
+            background: rgba(255, 75, 116, 0.1);
+            color: #e11d5f;
+            border-color: rgba(255, 75, 116, 0.22);
+        }
+
+        #auth-guard .portal-auth-status.success {
+            background: rgba(11, 154, 112, 0.1);
+            color: #0b8f6b;
+            border-color: rgba(11, 154, 112, 0.22);
+        }
+
+        #auth-guard .portal-auth-footer-note {
+            color: #a54d84;
+        }
+</style>
 </head>
 
-<body class="developer-terminal">
-
-    <!-- Background Blobs (Managed via CSS) -->
+<body>
+    <!-- Boot Screen -->
+    <div id="boot-screen" class="boot-screen">
+        <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="PRC Logo">
+        <div class="boot-spinner"></div>
+        <span>Opening developer console</span>
+    </div>
 
     <!-- Auth Guard Overlay -->
-    <div id="auth-guard" class="management-scene portal-auth-wrapper hidden">
-        <div class="developer-area" style="width: 100%; max-width: 1020px; padding: 0; background: transparent; border: none; box-shadow: none;">
-            <div id="auth-unauthorized" class="hidden" style="max-width: 440px; margin: 0 auto; padding: 4rem; background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(30px); border-radius: 2rem; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 0 80px rgba(14, 165, 233, 0.1); text-align: center;">
-                <div style="width: 80px; height: 80px; background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 2rem; box-shadow: 0 0 30px rgba(239,68,68,0.1);">
-                    <i class="fas fa-lock fa-2x" style="color: #ef4444;"></i>
+    <div id="auth-guard" class="portal-auth-wrapper hidden">
+        <div id="auth-unauthorized" class="auth-denied hidden">
+            <div class="auth-denied-card">
+                <div class="auth-denied-icon">
+                    <i class="fas fa-lock"></i>
                 </div>
-                <h1 style="font-family:'Outfit',sans-serif; font-size: 1.8rem; font-weight: 800; margin-bottom: 1rem; letter-spacing:-0.02em; color: #fff;">Restricted Access</h1>
-                <p id="auth-error-msg" style="opacity: 0.55; font-size: 0.95rem; line-height: 1.7; margin-bottom: 2.5rem; color: #fff;">This sanctum is reserved for the sovereign administrators.</p>
-                <button onclick="auth.signOut()" style="background: linear-gradient(135deg, #d97706, #0ea5e9); color: white; border: none; padding: 1.1rem 2rem; border-radius: 1rem; font-family:'Outfit',sans-serif; font-weight: 700; font-size:0.9rem; letter-spacing:0.05em; cursor: pointer; display: block; width: 100%; transition: 0.3s; box-shadow: 0 10px 20px rgba(217, 119, 6, 0.3);">SIGN OUT & TRY ANOTHER</button>
+                <h1>Restricted Access</h1>
+                <p id="auth-error-msg">This console is reserved for authorized developers only.</p>
+                <button onclick="auth.signOut()">SIGN OUT &amp; TRY ANOTHER</button>
+            </div>
+        </div>
+
+        <div id="auth-login" class="portal-auth-card">
+            <!-- Left Hero Showcase -->
+            <div class="portal-auth-hero">
+                <img src="assets/college.jpg" alt="Pazhassiraja College, Pulpally" class="hero-bg" style="object-position: 34% 48%;" onerror="this.onerror=null; this.src='assets/Pazhassiraja_College_Pulpally_Logo.png'; this.style.objectFit='contain'; this.style.padding='3rem';">
+                <div class="portal-auth-hero-overlay">
+                    <div class="portal-auth-hero-badge"><i class="fas fa-terminal"></i> Developer Console</div>
+                    <div class="portal-auth-hero-caption">
+                        <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="PRC Logo" class="portal-auth-hero-logo">
+                        <div class="portal-auth-hero-caption-text">
+                            <h2 class="portal-auth-hero-title">Central Archives</h2>
+                            <p class="portal-auth-hero-desc">System telemetry, maintenance controls, incident queues, and core developer tooling.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div id="auth-login" class="portal-auth-card" style="text-align: left;">
-                <!-- Left Hero Showcase -->
-                <div class="portal-auth-hero">
-                    <img src="assets/college.jpg" alt="Pazhassiraja College, Pulpally" class="hero-bg" style="object-position: 34% 48%;" onerror="this.onerror=null; this.src='assets/Pazhassiraja_College_Pulpally_Logo.png'; this.style.objectFit='contain'; this.style.padding='3rem';">
-                    <div class="portal-auth-hero-overlay">
-                        <div class="portal-auth-hero-badge"><i class="fas fa-terminal"></i> Sovereign Developer</div>
-                        <div class="portal-auth-hero-caption">
-                            <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="PRC Logo" class="portal-auth-hero-logo">
-                            <div class="portal-auth-hero-caption-text">
-                                <h2 class="portal-auth-hero-title">Central Archives</h2>
-                                <p class="portal-auth-hero-desc">System telemetry, database operations, real-time metrics, and core developer tools.</p>
-                            </div>
-                        </div>
-                    </div>
+            <!-- Right Auth Form -->
+            <div class="portal-auth-form-container">
+                <div class="portal-sheet-head">
+                    <h2 class="portal-sheet-brand">Arts OS</h2>
+                    <div class="portal-sheet-divider"><span>Developer Portal</span></div>
                 </div>
 
-                <!-- Right Auth Form -->
-                <div class="portal-auth-form-container">
-                    <div class="portal-sheet-head">
-                        <h2 class="portal-sheet-brand">Arts OS</h2>
-                        <div class="portal-sheet-divider"><span>Developer Portal</span></div>
+                <h1 class="portal-auth-title">Login to continue</h1>
+                <p class="portal-auth-subtitle">Sign in with developer credentials to access technical tools and system archives.</p>
+
+                <form id="email-auth-form" onsubmit="return false;">
+                    <div class="portal-form-group">
+                        <div class="portal-input-pill-wrapper">
+                            <span class="portal-input-icon-left"><i class="fa-solid fa-envelope"></i></span>
+                            <input type="email" id="auth-email-input" class="portal-form-input" placeholder="Developer Email / Username" required autocomplete="email">
+                        </div>
                     </div>
 
-                    <h1 class="portal-auth-title">Login to continue</h1>
-                    <p class="portal-auth-subtitle">Sign in with developer credentials to access technical tools and system archives.</p>
-
-                    <form id="email-auth-form" onsubmit="return false;">
-                        <div class="portal-form-group">
-                            <div class="portal-input-pill-wrapper">
-                                <span class="portal-input-icon-left"><i class="fa-solid fa-envelope"></i></span>
-                                <input type="email" id="auth-email-input" class="portal-form-input" placeholder="Developer Email / Username" required autocomplete="email">
-                            </div>
+                    <div class="portal-form-group">
+                        <div class="portal-input-pill-wrapper">
+                            <span class="portal-input-icon-left"><i class="fa-solid fa-lock"></i></span>
+                            <input type="password" id="auth-password-input" class="portal-form-input has-toggle" placeholder="Password" required autocomplete="current-password">
+                            <button type="button" class="portal-password-toggle-btn" data-target="auth-password-input" aria-label="Toggle password visibility">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
                         </div>
-
-                        <div class="portal-form-group">
-                            <div class="portal-input-pill-wrapper">
-                                <span class="portal-input-icon-left"><i class="fa-solid fa-lock"></i></span>
-                                <input type="password" id="auth-password-input" class="portal-form-input has-toggle" placeholder="Password" required autocomplete="current-password">
-                                <button type="button" class="portal-password-toggle-btn" data-target="auth-password-input" aria-label="Toggle password visibility">
-                                    <i class="fa-solid fa-eye"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="portal-options-row">
-                            <label class="portal-checkbox-label">
-                                <input type="checkbox" id="remember-me-checkbox" class="portal-checkbox-input">
-                                <span>Remember me</span>
-                            </label>
-                            <a id="forgot-password-link" href="#" class="portal-forgot-link">Forgot password?</a>
-                        </div>
-
-                        <button type="submit" id="email-signin-btn" class="portal-btn-primary">
-                            Login
-                        </button>
-                    </form>
-
-                    <div class="portal-divider">
-                        <span>or sign in using</span>
                     </div>
 
-                    <button type="button" id="google-login-btn" class="portal-btn-google">
-                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
-                        <span>Continue with Google</span>
+                    <div class="portal-options-row">
+                        <label class="portal-checkbox-label">
+                            <input type="checkbox" id="remember-me-checkbox" class="portal-checkbox-input">
+                            <span>Remember me</span>
+                        </label>
+                        <a id="forgot-password-link" href="#" class="portal-forgot-link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" id="email-signin-btn" class="portal-btn-primary">
+                        Login
                     </button>
+                </form>
 
-                    <div id="login-status" class="portal-auth-status"></div>
+                <div class="portal-divider">
+                    <span>or sign in using</span>
+                </div>
 
-                    <div class="portal-auth-footer-note">
-                        Need help? Contact lead developer for override token.
-                    </div>
+                <button type="button" id="google-login-btn" class="portal-btn-google">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                    <span>Continue with Google</span>
+                </button>
+
+                <div id="login-status" class="portal-auth-status"></div>
+
+                <div class="portal-auth-footer-note">
+                    Need help? Contact the lead developer for override access.
                 </div>
             </div>
         </div>
@@ -136,587 +2500,1051 @@
 
     <!-- Main Developer Content -->
     <div id="developer-content" class="hidden">
-        <div class="developer-container">
+        <div id="main-content" class="hidden">
+            <div class="app-shell">
+                <!-- Workspace sidebar -->
+                <aside class="app-sidebar">
+                    <div class="app-sidebar-brand">
+                        <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="PRC Logo">
+                        <div class="app-sidebar-brand-text">
+                            <strong>PRC Fine Arts</strong>
+                            <span>College Union Portal</span>
+                        </div>
+                    </div>
 
-            <!-- Modern Floating Header -->
-            <header style="padding: 0.75rem 1.5rem; display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); position: sticky; top: 1.5rem; width: 95%; max-width: 1200px; margin: 0 auto; z-index: 1000; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 100px; box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);">
-                <a href="index.html" class="logo" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
-                    <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="PRC Logo" style="height: 38px; width: auto;">
-                    <span style="font-family: 'Outfit', sans-serif; font-size: 1.2rem; font-weight: 800; background: linear-gradient(to right, #f59e0b, #0ea5e9, #38bdf8); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Developer Portal</span>
-                </a>
-                <nav style="display: flex; align-items: center; gap: 1rem;">
-                    <span id="system-uptime" style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #94a3b8; background: rgba(255,255,255,0.05); padding: 0.4rem 0.8rem; border-radius: 2rem; border: 1px solid rgba(255,255,255,0.1);">00:00:00</span>
-                    <button onclick="auth.signOut()" style="background: rgba(239, 68, 68, 0.1); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.2); padding: 0.5rem 1.2rem; border-radius: 2rem; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: 0.3s;">
-                        <i class="fas fa-power-off"></i> EXIT
-                    </button>
-                </nav>
-            </header>
+                    <div class="app-nav" role="navigation" aria-label="Workspace">
+                        <span class="app-nav-label">Console</span>
+                        <a href="#overview" class="app-nav-item is-active" data-dev-nav="overview"><i class="fas fa-grip"></i><span>Overview</span></a>
+                        <a href="#operations" class="app-nav-item" data-dev-nav="operations"><i class="fas fa-sliders"></i><span>Operations</span></a>
+                        <a href="#usage" class="app-nav-item" data-dev-nav="usage"><i class="fas fa-chart-pie"></i><span>Usage</span></a>
+                        <a href="#routes" class="app-nav-item" data-dev-nav="routes"><i class="fas fa-map"></i><span>Routes</span></a>
+                        <a href="#notes" class="app-nav-item" data-dev-nav="notes"><i class="fas fa-thumbtack"></i><span>Dev Notes</span></a>
 
+                        <span class="app-nav-label" style="margin-top:0.45rem;">Portal</span>
+                        <a href="index.html" class="app-nav-item"><i class="fas fa-house"></i><span>Back to Home</span></a>
+                    </div>
 
-            <!-- Hero -->
-            <main class="terminal-body">
-                <section class="hero-section">
-                    <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="College Logo" style="height: 120px; margin: 0 auto 1.5rem; display: block; filter: drop-shadow(0 0 20px rgba(14, 165, 233, 0.3));">
-                    <div class="leader-greeting">Strategic Command Center</div>
-                    <h1 class="glitch-title">Central Archives</h1>
-                    <div id="archive-date" style="font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.1em; color: var(--text-secondary); margin-top: 1rem; text-transform: uppercase; opacity: 0.7;">UNION ARTS CORE v5.2 — SYSTEM ARCHIVES</div>
-                    <p class="hero-subtitle">
-                        Ancillary records of all architecture, events, and data.
-                        This is the main ledger.
-                    </p>
-                    <div class="royal-divider">
-                        <span class="royal-divider-gem">◆</span>
+                    <div class="app-sidebar-foot">
+                        <div class="app-user">
+                            <span class="app-user-avatar" aria-hidden="true">D</span>
+                            <div class="app-user-meta">
+                                <strong>Developer</strong>
+                                <span>Lead Access</span>
+                            </div>
+                        </div>
+                        <button type="button" class="app-logout" onclick="auth.signOut()">
+                            <i class="fas fa-arrow-right-from-bracket"></i> Logout
+                        </button>
                     </div>
-                </section>
+                </aside>
 
-                <!-- Diagnostics (Top Tier Analytics) -->
-                <div class="diag-group" style="margin-bottom: 2rem;">
-                    <div class="diag-card">
-                        <div class="diag-icon"><i class="fas fa-users"></i></div>
-                        <div class="diag-info">
-                            <span class="diag-label">Total Visitors</span>
-                            <span class="diag-value" id="total-visitor-count">--</span>
+                <div class="app-body">
+                    <!-- Workspace top bar -->
+                    <div class="app-topbar">
+                        <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="" class="app-topbar-logo">
+                        <div class="app-topbar-title">
+                            <h1>Developer Console</h1>
+                            <span>PRC ARTS · College Union</span>
                         </div>
-                        <div class="diag-bar"><div class="bar-fill" id="total-visitor-bar" style="width: 0%; background: linear-gradient(90deg,#0ea5e9,#38bdf8); box-shadow: 0 0 12px rgba(14, 165, 233,0.5);"></div></div>
-                    </div>
-                    <div class="diag-card">
-                        <div class="diag-icon"><i class="fas fa-calendar-day"></i></div>
-                        <div class="diag-info">
-                            <span class="diag-label">Visitors Today</span>
-                            <span class="diag-value" id="today-visitor-count">--</span>
+                        <div class="app-topbar-actions dev-top-actions">
+                            <button type="button" class="dev-action-btn" id="dev-refresh-btn" title="Refresh console data (R)" aria-label="Refresh console data">
+                                <i class="fas fa-rotate-right"></i><span>Refresh</span>
+                            </button>
+                            <button type="button" class="dev-action-btn restart" id="dev-restart-btn" title="Restart console (Shift + R)" aria-label="Restart console">
+                                <i class="fas fa-arrows-rotate"></i><span>Restart</span>
+                            </button>
+                            <span id="system-uptime" class="dev-uptime">UPTIME: 00:00:00</span>
+                            <a href="index.html" class="app-icon-btn" aria-label="Back to Home" title="Back to Home">
+                                <i class="fas fa-house"></i>
+                            </a>
+                            <button type="button" class="app-icon-btn dev-topbar-logout" onclick="auth.signOut()" aria-label="Logout" title="Logout">
+                                <i class="fas fa-arrow-right-from-bracket"></i>
+                            </button>
                         </div>
-                        <div class="diag-bar"><div class="bar-fill" id="today-visitor-bar" style="width: 0%; background: linear-gradient(90deg,#f43f5e,#fb7185); box-shadow: 0 0 12px rgba(244,63,94,0.5);"></div></div>
                     </div>
-                    <div class="diag-card">
-                        <div class="diag-icon"><i class="fas fa-calendar-alt"></i></div>
-                        <div class="diag-info">
-                            <span class="diag-label">Monthly Visitors</span>
-                            <span class="diag-value" id="month-visitor-count">--</span>
-                        </div>
-                        <div class="diag-bar"><div class="bar-fill" id="month-visitor-bar" style="width: 0%; background: linear-gradient(90deg,#f59e0b,#fbbf24); box-shadow: 0 0 12px rgba(245,158,11,0.5);"></div></div>
-                    </div>
-                    <div class="diag-card">
-                        <div class="diag-icon"><i class="fas fa-user-secret"></i></div>
-                        <div class="diag-info">
-                            <span class="diag-label">Top Operative</span>
-                            <span class="diag-value" id="top-visitor-ip" style="font-size: 0.85rem;">--</span>
-                        </div>
-                        <div class="diag-bar"><div class="bar-fill" style="width: 100%; background: linear-gradient(90deg,#10b981,#34d399); box-shadow: 0 0 12px rgba(16,185,129,0.5);"></div></div>
-                    </div>
-                    <div class="diag-card">
-                        <div class="diag-icon"><i class="fas fa-compass"></i></div>
-                        <div class="diag-info">
-                            <span class="diag-label">Top Destination</span>
-                            <span class="diag-value" id="top-page-name" style="font-size: 0.9rem;">--</span>
-                        </div>
-                        <div class="diag-bar"><div class="bar-fill" style="width: 100%; background: linear-gradient(90deg,#0ea5e9,#38bdf8); box-shadow: 0 0 12px rgba(14,165,233,0.5);"></div></div>
-                    </div>
-                    <div class="diag-card">
-                        <div class="diag-icon"><i class="fas fa-bolt"></i></div>
-                        <div class="diag-info">
-                            <span class="diag-label">Network Latency</span>
-                            <span class="diag-value" id="dev-latency">-- ms</span>
-                        </div>
-                        <div class="diag-bar"><div class="bar-fill" style="width: 65%; background: linear-gradient(90deg,#3b82f6,#d97706); box-shadow: 0 0 12px rgba(212,196,168,0.5);"></div></div>
-                    </div>
-                    <div class="diag-card">
-                        <div class="diag-icon"><i class="fas fa-database"></i></div>
-                        <div class="diag-info">
-                            <span class="diag-label">Database Uptime</span>
-                            <span class="diag-value">99.99% (V1)</span>
-                        </div>
-                        <div class="diag-bar"><div class="bar-fill" style="width: 99%; background: linear-gradient(90deg,#10b981,#34d399); box-shadow: 0 0 12px rgba(16,185,129,0.5);"></div></div>
-                    </div>
-                    <div class="diag-card">
-                        <div class="diag-icon"><i class="fas fa-globe-asia"></i></div>
-                        <div class="diag-info">
-                            <span class="diag-label">Service Region</span>
-                            <span class="diag-value">ASIA-SOUTH1</span>
-                        </div>
-                        <div class="diag-bar"><div class="bar-fill" style="width: 100%; background: linear-gradient(90deg,#f5c842,#b8922e); box-shadow: 0 0 12px rgba(212,196,168,0.5);"></div></div>
-                    </div>
-                </div>
 
-                <div class="dev-grid">
-                    <!-- System Gate -->
-                    <div class="glass-card maintenance-card">
-                        <div class="card-inner">
-                            <div class="card-header-premium">
-                                <div class="title-wrap">
-                                    <div class="icon-box"><i class="fas fa-power-off"></i></div>
-                                    <h3>System Gate</h3>
+                    <div class="app-main">
+                        <!-- Hero -->
+                        <section id="overview" class="home-id dev-hero" aria-label="Overview">
+                            <div class="home-id-text">
+                                <h2 class="home-greeting">Developer Console</h2>
+                                <div class="dev-hero-meta">
+                                    <span class="dev-hero-chip"><i class="fas fa-shield-halved"></i> Central Archives</span>
+                                    <span class="dev-hero-chip"><i class="fas fa-circle-check"></i> System Online</span>
+                                    <span class="dev-hero-date" id="dev-today"></span>
                                 </div>
-                                <span class="badge-active">STABLE</span>
+                            </div>
+                        </section>
+
+                        <!-- Telemetry Stats -->
+                        <section class="dev-stats" aria-label="System diagnostics">
+                            <article class="dev-stat tone-green">
+                                <div class="dev-stat-top">
+                                    <span class="dev-stat-label">Total Visitors</span>
+                                    <span class="dev-stat-icon"><i class="fas fa-users"></i></span>
+                                </div>
+                                <div class="dev-stat-value" id="total-visitor-count">--</div>
+                                <div class="dev-stat-bar"><span id="total-visitor-bar"></span></div>
+                            </article>
+
+                            <article class="dev-stat tone-gold">
+                                <div class="dev-stat-top">
+                                    <span class="dev-stat-label">Visitors Today</span>
+                                    <span class="dev-stat-icon"><i class="fas fa-calendar-day"></i></span>
+                                </div>
+                                <div class="dev-stat-value" id="today-visitor-count">--</div>
+                                <div class="dev-stat-bar"><span id="today-visitor-bar"></span></div>
+                            </article>
+
+                            <article class="dev-stat tone-plum">
+                                <div class="dev-stat-top">
+                                    <span class="dev-stat-label">Monthly Visitors</span>
+                                    <span class="dev-stat-icon"><i class="fas fa-calendar-alt"></i></span>
+                                </div>
+                                <div class="dev-stat-value" id="month-visitor-count">--</div>
+                                <div class="dev-stat-bar"><span id="month-visitor-bar"></span></div>
+                            </article>
+
+                            <article class="dev-stat tone-rose">
+                                <div class="dev-stat-top">
+                                    <span class="dev-stat-label">Top Operative</span>
+                                    <span class="dev-stat-icon"><i class="fas fa-user-secret"></i></span>
+                                </div>
+                                <div class="dev-stat-value small" id="top-visitor-ip">--</div>
+                                <div class="dev-stat-sub">Most active address this month</div>
+                            </article>
+
+                            <article class="dev-stat tone-blue">
+                                <div class="dev-stat-top">
+                                    <span class="dev-stat-label">Top Destination</span>
+                                    <span class="dev-stat-icon"><i class="fas fa-compass"></i></span>
+                                </div>
+                                <div class="dev-stat-value small" id="top-page-name">--</div>
+                                <div class="dev-stat-sub">Most requested route</div>
+                            </article>
+
+                            <article class="dev-stat tone-teal">
+                                <div class="dev-stat-top">
+                                    <span class="dev-stat-label">Network Latency</span>
+                                    <span class="dev-stat-icon"><i class="fas fa-bolt"></i></span>
+                                </div>
+                                <div class="dev-stat-value small" id="dev-latency">-- ms</div>
+                                <div class="dev-stat-sub">Firestore heartbeat response</div>
+                            </article>
+
+                            <article class="dev-stat tone-green">
+                                <div class="dev-stat-top">
+                                    <span class="dev-stat-label">Database Uptime</span>
+                                    <span class="dev-stat-icon"><i class="fas fa-database"></i></span>
+                                </div>
+                                <div class="dev-stat-value">99.99%</div>
+                                <div class="dev-stat-sub">Cloud Firestore · V1</div>
+                            </article>
+
+                            <article class="dev-stat tone-gold">
+                                <div class="dev-stat-top">
+                                    <span class="dev-stat-label">Service Region</span>
+                                    <span class="dev-stat-icon"><i class="fas fa-globe-asia"></i></span>
+                                </div>
+                                <div class="dev-stat-value small">ASIA-SOUTH1</div>
+                                <div class="dev-stat-sub">Primary hosting region</div>
+                            </article>
+                        </section>
+
+                        <!-- Operations -->
+                        <section id="operations" class="dev-section">
+                            <div class="dev-section-head">
+                                <div>
+                                    <p class="dev-eyebrow">Live controls</p>
+                                    <h2>Operations</h2>
+                                    <p class="dev-section-sub">System gate controls, live traffic ledger, and the support queue.</p>
+                                </div>
                             </div>
 
-                            <div class="gate-status-panel">
-                                <div class="status-main">
-                                    <h2 id="maintenance-status-msg" style="color: #10b981;">SYSTEM LIVE</h2>
+                            <div class="dev-ops-grid">
+                                <!-- System Gate -->
+                                <article class="dev-panel dev-gate-panel">
+                                    <div class="dev-panel-head">
+                                        <div class="dev-panel-title">
+                                            <span class="dev-panel-icon"><i class="fas fa-power-off"></i></span>
+                                            <h3>System Gate</h3>
+                                        </div>
+                                        <span class="badge-active">LOCKED</span>
+                                    </div>
+                                    <div class="dev-gate-body">
+                                        <div class="dev-gate-state">
+                                            <span class="dev-gate-label">Gate Status</span>
+                                            <h2 id="maintenance-status-msg">SYSTEM LIVE</h2>
+                                            <p>Controls public access to the platform. Locking the gate redirects visitors to maintenance mode.</p>
+                                        </div>
+                                        <button class="gate-toggle-btn btn-locked" id="maintenance-mode-btn" onclick="toggleMaintenanceMode()">
+                                            <span class="btn-text">LOCK GATE</span>
+                                        </button>
+                                    </div>
+                                </article>
+
+                                <!-- Visitor Ledger -->
+                                <article class="dev-panel dev-logs-panel">
+                                    <div class="dev-panel-head">
+                                        <div class="dev-panel-title">
+                                            <span class="dev-panel-icon blue"><i class="fas fa-scroll"></i></span>
+                                            <h3>Visitor Ledger</h3>
+                                        </div>
+                                        <span class="badge-active" id="total-visitor-badge">-- VISITORS</span>
+                                    </div>
+                                    <div class="dev-terminal" id="log-window">
+                                        <div class="log-line">Initializing telemetry feed...</div>
+                                    </div>
+                                </article>
+
+                                <!-- System Complaints -->
+                                <article class="dev-panel dev-complaints-panel">
+                                    <div class="dev-panel-head">
+                                        <div class="dev-panel-title">
+                                            <span class="dev-panel-icon rose"><i class="fas fa-headset"></i></span>
+                                            <h3>System Complaints</h3>
+                                        </div>
+                                        <span class="badge-active" id="complaint-count-badge">-- PENDING</span>
+                                    </div>
+                                    <div class="dev-terminal height-sm" id="complaint-list">
+                                        <div class="log-line">Initializing support channel...</div>
+                                    </div>
+                                </article>
+                            </div>
+                        </section>
+
+                        <!-- Usage -->
+                        <section id="usage" class="dev-section">
+                            <div class="dev-section-head">
+                                <div>
+                                    <p class="dev-eyebrow">Firebase consumption</p>
+                                    <h2>Usage</h2>
+                                    <p class="dev-section-sub">Free-tier quota headroom, Firestore collection footprint, and billing guardrails for the <strong>unionartsprc</strong> project.</p>
                                 </div>
-                                <button class="gate-toggle-btn" id="maintenance-mode-btn" onclick="toggleMaintenanceMode()">
-                                    LOCK GATE
+                                <div class="usage-head-actions">
+                                    <span class="dev-count-pill" id="usage-last-sync">SPARK LIMITS</span>
+                                    <button type="button" class="dev-btn-ghost" id="usage-refresh-btn" title="Recount collections and refresh usage">
+                                        <i class="fas fa-rotate-right"></i> Recount
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="dev-usage-grid">
+                                <!-- Billing & Plan -->
+                                <article class="dev-panel dev-usage-plan">
+                                    <div class="dev-panel-head">
+                                        <div class="dev-panel-title">
+                                            <span class="dev-panel-icon gold"><i class="fas fa-file-invoice-dollar"></i></span>
+                                            <h3>Billing &amp; Plan</h3>
+                                        </div>
+                                        <span class="role-badge role-admin" id="usage-project-pill">UNIONARTSPRC</span>
+                                    </div>
+                                    <div class="usage-project">
+                                        <div class="usage-project-row">
+                                            <span>Project ID</span>
+                                            <strong id="usage-project-id">unionartsprc</strong>
+                                        </div>
+                                        <div class="usage-project-row">
+                                            <span>Free-tier guardrails</span>
+                                            <strong>Spark quotas</strong>
+                                        </div>
+                                        <div class="usage-project-row">
+                                            <span>Firestore location</span>
+                                            <strong>asia-south1</strong>
+                                        </div>
+                                        <div class="usage-project-row">
+                                            <span>Live billing readout</span>
+                                            <strong>Console only</strong>
+                                        </div>
+                                    </div>
+                                    <p class="usage-note">
+                                        <i class="fas fa-circle-info"></i>
+                                        <span>The client SDK cannot read your live plan, invoices or budget alerts. This panel tracks what this browser observes; use the Firebase Console for authoritative billing and usage.</span>
+                                    </p>
+                                    <div class="usage-actions">
+                                        <a class="dev-btn-primary" id="usage-console-usage-link" href="https://console.firebase.google.com/project/unionartsprc/usage" target="_blank" rel="noopener">
+                                            <i class="fas fa-chart-column"></i> Usage
+                                        </a>
+                                        <a class="dev-btn-ghost" id="usage-console-billing-link" href="https://console.firebase.google.com/project/unionartsprc/settings/billing" target="_blank" rel="noopener">
+                                            <i class="fas fa-credit-card"></i> Billing
+                                        </a>
+                                    </div>
+                                </article>
+
+                                <!-- Firestore Quotas -->
+                                <article class="dev-panel dev-usage-quotas">
+                                    <div class="dev-panel-head">
+                                        <div class="dev-panel-title">
+                                            <span class="dev-panel-icon teal"><i class="fas fa-gauge-high"></i></span>
+                                            <h3>Firestore Quotas</h3>
+                                        </div>
+                                        <span class="role-badge role-public" id="usage-cache-rate">NO TRAFFIC YET</span>
+                                    </div>
+                                    <div class="usage-gauges">
+                                        <div class="usage-gauge" id="usage-gauge-reads">
+                                            <div class="usage-gauge-head">
+                                                <span class="usage-gauge-label"><i class="fas fa-book-open-reader"></i> Document reads · today</span>
+                                                <span class="usage-gauge-value" id="usage-reads-value">0 / 50,000</span>
+                                            </div>
+                                            <div class="usage-gauge-track"><span class="usage-gauge-fill" id="usage-reads-bar"></span></div>
+                                            <div class="usage-gauge-foot">
+                                                <span id="usage-reads-foot">No cached reads observed yet today</span>
+                                                <span id="usage-reads-pct">0%</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="usage-gauge" id="usage-gauge-storage">
+                                            <div class="usage-gauge-head">
+                                                <span class="usage-gauge-label"><i class="fas fa-database"></i> Storage · estimated</span>
+                                                <span class="usage-gauge-value" id="usage-storage-value">— / 1 GiB</span>
+                                            </div>
+                                            <div class="usage-gauge-track"><span class="usage-gauge-fill" id="usage-storage-bar"></span></div>
+                                            <div class="usage-gauge-foot">
+                                                <span id="usage-storage-foot">Counting collections...</span>
+                                                <span id="usage-storage-pct">—</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="usage-gauge usage-gauge--muted">
+                                            <div class="usage-gauge-head">
+                                                <span class="usage-gauge-label"><i class="fas fa-pen-to-square"></i> Document writes · today</span>
+                                                <span class="usage-gauge-value">— / 20,000</span>
+                                            </div>
+                                            <div class="usage-gauge-track"><span class="usage-gauge-fill" style="width:0%"></span></div>
+                                            <div class="usage-gauge-foot">
+                                                <span>Not measurable from the client SDK — see console</span>
+                                                <span>—</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="usage-gauge usage-gauge--muted">
+                                            <div class="usage-gauge-head">
+                                                <span class="usage-gauge-label"><i class="fas fa-trash-can"></i> Document deletes · today</span>
+                                                <span class="usage-gauge-value">— / 20,000</span>
+                                            </div>
+                                            <div class="usage-gauge-track"><span class="usage-gauge-fill" style="width:0%"></span></div>
+                                            <div class="usage-gauge-foot">
+                                                <span>Not measurable from the client SDK — see console</span>
+                                                <span>—</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="usage-disclaimer">
+                                        Reads are counted from the shared Firestore cache helper on this browser only (cache hits are free; network reads are estimated per document). Other devices, admin actions and server-side traffic are not included.
+                                    </p>
+                                </article>
+
+                                <!-- Collection Footprint -->
+                                <article class="dev-panel dev-usage-collections">
+                                    <div class="dev-panel-head">
+                                        <div class="dev-panel-title">
+                                            <span class="dev-panel-icon blue"><i class="fas fa-layer-group"></i></span>
+                                            <h3>Collection Footprint</h3>
+                                        </div>
+                                        <span class="role-badge role-system" id="usage-total-badge">— DOCS</span>
+                                    </div>
+                                    <div class="usage-collections" id="usage-collections-list">
+                                        <div class="usage-collections-empty">
+                                            <i class="fas fa-spinner fa-spin"></i>
+                                            <span>Counting collections...</span>
+                                        </div>
+                                    </div>
+                                </article>
+
+                                <!-- Limits & Billing Reference -->
+                                <article class="dev-panel dev-usage-limits">
+                                    <div class="dev-panel-head">
+                                        <div class="dev-panel-title">
+                                            <span class="dev-panel-icon"><i class="fas fa-scale-balanced"></i></span>
+                                            <h3>Free Tier &amp; Billing Reference</h3>
+                                        </div>
+                                        <span class="role-badge role-public">SPARK</span>
+                                    </div>
+                                    <div class="usage-table-wrap">
+                                        <table class="usage-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Service</th>
+                                                    <th>Free (Spark)</th>
+                                                    <th>Beyond free (Blaze)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Firestore reads</td>
+                                                    <td>50,000 / day</td>
+                                                    <td>~$0.03 / 100K reads</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Firestore writes</td>
+                                                    <td>20,000 / day</td>
+                                                    <td>~$0.09 / 100K writes</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Firestore deletes</td>
+                                                    <td>20,000 / day</td>
+                                                    <td>~$0.01 / 100K deletes</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Firestore storage</td>
+                                                    <td>1 GiB</td>
+                                                    <td>~$0.18 / GiB·month</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Network egress</td>
+                                                    <td>10 GiB / month</td>
+                                                    <td>~$0.12 / GiB</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Cloud Hosting</td>
+                                                    <td>10 GB · 360 MB/day</td>
+                                                    <td>~$0.026/GB·mo · ~$0.15/GB</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Cloud Storage</td>
+                                                    <td>5 GB · 1 GB/day download</td>
+                                                    <td>~$0.026 / GB·month</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Authentication</td>
+                                                    <td>Email/password &amp; Google free</td>
+                                                    <td>Phone / SMS billed per message</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Cloud Messaging</td>
+                                                    <td>Unlimited</td>
+                                                    <td>Free</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Cloud Functions</td>
+                                                    <td>2M invocations / month</td>
+                                                    <td>~$0.40 / million (Blaze required)</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p class="usage-disclaimer">
+                                        Free Spark quotas and indicative Blaze USD list prices (us-central1). Region (asia-south1), taxes and current pricing vary — confirm actual charges in the Firebase Console.
+                                    </p>
+                                </article>
+                            </div>
+                        </section>
+
+                        <!-- Routes -->
+                        <section id="routes" class="dev-section">
+                            <div class="dev-section-head">
+                                <div>
+                                    <p class="dev-eyebrow">Festival platform</p>
+                                    <h2>Project Architecture</h2>
+                                    <p class="dev-section-sub">Every route under strategic orchestration.</p>
+                                </div>
+                                <span class="dev-count-pill">12 ROUTES</span>
+                            </div>
+
+                            <div class="dev-routes-grid">
+                                <article class="dev-route-card tone-green">
+                                    <div class="dev-route-top">
+                                        <span class="dev-route-icon"><i class="fas fa-house"></i></span>
+                                        <span class="role-badge role-public">PUBLIC</span>
+                                    </div>
+                                    <div class="dev-route-name">Home Portal</div>
+                                    <div class="dev-route-path">/ index.html</div>
+                                    <p class="dev-route-desc">Main public landing page with events, registration, and announcements.</p>
+                                    <div class="dev-route-meta">
+                                        <a href="index.html" target="_blank" rel="noopener" class="dev-route-open">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                    </div>
+                                </article>
+
+                                <article class="dev-route-card tone-gold">
+                                    <div class="dev-route-top">
+                                        <span class="dev-route-icon"><i class="fas fa-user-shield"></i></span>
+                                        <span class="role-badge role-admin">ADMIN</span>
+                                    </div>
+                                    <div class="dev-route-name">Admin Panel</div>
+                                    <div class="dev-route-path">/ admin.html</div>
+                                    <p class="dev-route-desc">Full administration panel for registrations, events, and user management.</p>
+                                    <div class="dev-route-meta">
+                                        <a href="admin.html" target="_blank" rel="noopener" class="dev-route-open">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                    </div>
+                                </article>
+
+                                <article class="dev-route-card tone-teal">
+                                    <div class="dev-route-top">
+                                        <span class="dev-route-icon"><i class="fas fa-graduation-cap"></i></span>
+                                        <span class="role-badge role-public">PUBLIC</span>
+                                    </div>
+                                    <div class="dev-route-name">Student Portal</div>
+                                    <div class="dev-route-path">/ student.html</div>
+                                    <p class="dev-route-desc">Student dashboard for event results, scores, and personal records.</p>
+                                    <div class="dev-route-meta">
+                                        <a href="student.html" target="_blank" rel="noopener" class="dev-route-open">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                    </div>
+                                </article>
+
+                                <article class="dev-route-card tone-gold">
+                                    <div class="dev-route-top">
+                                        <span class="dev-route-icon"><i class="fas fa-trophy"></i></span>
+                                        <span class="role-badge role-public">PUBLIC</span>
+                                    </div>
+                                    <div class="dev-route-name">Leaderboard</div>
+                                    <div class="dev-route-path">/ leaderboard.html</div>
+                                    <p class="dev-route-desc">Live department rankings and point standings across all events.</p>
+                                    <div class="dev-route-meta">
+                                        <a href="leaderboard.html" target="_blank" rel="noopener" class="dev-route-open">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                    </div>
+                                </article>
+
+                                <article class="dev-route-card tone-blue">
+                                    <div class="dev-route-top">
+                                        <span class="dev-route-icon"><i class="fas fa-layer-group"></i></span>
+                                        <span class="role-badge role-admin">ADMIN</span>
+                                    </div>
+                                    <div class="dev-route-name">Core Admin</div>
+                                    <div class="dev-route-path">/ coreadmin.html</div>
+                                    <p class="dev-route-desc">Restricted dashboard with core metrics, access controls, and settings.</p>
+                                    <div class="dev-route-meta">
+                                        <a href="coreadmin.html" target="_blank" rel="noopener" class="dev-route-open">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                    </div>
+                                </article>
+
+                                <article class="dev-route-card tone-plum">
+                                    <div class="dev-route-top">
+                                        <span class="dev-route-icon"><i class="fas fa-sliders"></i></span>
+                                        <span class="role-badge role-restricted">RESTRICTED</span>
+                                    </div>
+                                    <div class="dev-route-name">Stage Manager</div>
+                                    <div class="dev-route-path">/ stagemanager.html</div>
+                                    <p class="dev-route-desc">Live stage control for on-stage scoring and event transitions.</p>
+                                    <div class="dev-route-meta">
+                                        <a href="stagemanager.html" target="_blank" rel="noopener" class="dev-route-open">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                    </div>
+                                </article>
+
+                                <article class="dev-route-card tone-rose">
+                                    <div class="dev-route-top">
+                                        <span class="dev-route-icon"><i class="fas fa-file-pen"></i></span>
+                                        <span class="role-badge role-public">PUBLIC</span>
+                                    </div>
+                                    <div class="dev-route-name">Appeals Portal</div>
+                                    <div class="dev-route-path">/ appeal.html</div>
+                                    <p class="dev-route-desc">Score dispute and appeal submission form for registered participants.</p>
+                                    <div class="dev-route-meta">
+                                        <a href="appeal.html" target="_blank" rel="noopener" class="dev-route-open">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                    </div>
+                                </article>
+
+                                <article class="dev-route-card tone-gold">
+                                    <div class="dev-route-top">
+                                        <span class="dev-route-icon"><i class="fas fa-certificate"></i></span>
+                                        <span class="role-badge role-public">PUBLIC</span>
+                                    </div>
+                                    <div class="dev-route-name">Certificates</div>
+                                    <div class="dev-route-path">/ certificate.html</div>
+                                    <p class="dev-route-desc">Participant certificate generation and verification portal.</p>
+                                    <div class="dev-route-meta">
+                                        <a href="certificate.html" target="_blank" rel="noopener" class="dev-route-open">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                    </div>
+                                </article>
+
+                                <article class="dev-route-card tone-green current">
+                                    <div class="dev-route-top">
+                                        <span class="dev-route-icon"><i class="fas fa-terminal"></i></span>
+                                        <span class="role-badge role-lead">LEAD</span>
+                                    </div>
+                                    <div class="dev-route-name">Developer Console <span class="dev-current-tag">YOU</span></div>
+                                    <div class="dev-route-path">/ developer.html</div>
+                                    <p class="dev-route-desc">Strategic command center with diagnostics, gates, and core controls.</p>
+                                    <div class="dev-route-meta">
+                                        <span class="dev-route-open disabled">CURRENT</span>
+                                    </div>
+                                </article>
+
+                                <article class="dev-route-card tone-sage">
+                                    <div class="dev-route-top">
+                                        <span class="dev-route-icon"><i class="fas fa-triangle-exclamation"></i></span>
+                                        <span class="role-badge role-system">SYSTEM</span>
+                                    </div>
+                                    <div class="dev-route-name">Error Page</div>
+                                    <div class="dev-route-path">/ 404.html</div>
+                                    <p class="dev-route-desc">Custom not-found page shown when a route does not exist.</p>
+                                    <div class="dev-route-meta">
+                                        <a href="404.html" target="_blank" rel="noopener" class="dev-route-open">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                    </div>
+                                </article>
+
+                                <article class="dev-route-card tone-sage">
+                                    <div class="dev-route-top">
+                                        <span class="dev-route-icon"><i class="fas fa-screwdriver-wrench"></i></span>
+                                        <span class="role-badge role-system">SYSTEM</span>
+                                    </div>
+                                    <div class="dev-route-name">Maintenance</div>
+                                    <div class="dev-route-path">/ maintenance.html</div>
+                                    <p class="dev-route-desc">Public standby page shown while maintenance mode is active.</p>
+                                    <div class="dev-route-meta">
+                                        <a href="maintenance.html" target="_blank" rel="noopener" class="dev-route-open">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                    </div>
+                                </article>
+
+                                <article class="dev-route-card tone-blue">
+                                    <div class="dev-route-top">
+                                        <span class="dev-route-icon"><i class="fas fa-scale-balanced"></i></span>
+                                        <span class="role-badge role-public">PUBLIC</span>
+                                    </div>
+                                    <div class="dev-route-name">Legal Center</div>
+                                    <div class="dev-route-path">/ legal.html</div>
+                                    <p class="dev-route-desc">Central index for policies, privacy, terms, and data requests.</p>
+                                    <div class="dev-route-meta">
+                                        <a href="legal.html" target="_blank" rel="noopener" class="dev-route-open">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                    </div>
+                                </article>
+                            </div>
+                        </section>
+
+                        <!-- Dev Notes -->
+                        <section id="notes" class="dev-section">
+                            <div class="dev-section-head">
+                                <div>
+                                    <p class="dev-eyebrow">Private workspace</p>
+                                    <h2>Dev Notes</h2>
+                                    <p class="dev-section-sub">Private notes stored in this browser only — never synced.</p>
+                                </div>
+                                <button class="dev-add-note-btn" id="devwall-add-btn" onclick="devWall.openCompose()">
+                                    <i class="fas fa-plus"></i> New Note
                                 </button>
                             </div>
 
-                        </div>
-                    </div>
-
-                    <!-- Visitor Ledger (Logs) -->
-                    <div class="glass-card logs-card">
-                        <div class="card-inner">
-                            <div class="card-header-premium">
-                                <div class="title-wrap">
-                                    <div class="icon-box"><i class="fas fa-scroll"></i></div>
-                                    <h3>Visitor Ledger</h3>
+                            <!-- Composer -->
+                            <div class="dev-composer hidden" id="devwall-compose-overlay">
+                                <div class="dev-composer-head">
+                                    <span>Pin a Note</span>
+                                    <button class="dev-icon-btn" onclick="devWall.closeCompose()" aria-label="Close composer">
+                                        <i class="fas fa-times"></i>
+                                    </button>
                                 </div>
-                                <span class="badge-active" id="total-visitor-badge">-- VISITORS</span>
-                            </div>
-                            <div class="terminal-log-window" id="log-window" style="height: 180px;">
-                                <div class="log-line">Initializing telemetry feed...</div>
-                            </div>
-
-                        </div>
-                    </div>
-
-
-                    <!-- System Complaints (New) -->
-                    <div class="glass-card complaints-card">
-                        <div class="card-inner">
-                            <div class="card-header-premium">
-                                <div class="title-wrap">
-                                    <div class="icon-box"><i class="fas fa-headset"></i></div>
-                                    <h3>System Complaints</h3>
+                                <input type="text" id="note-title-input" class="dev-input" placeholder="Title (optional)..." maxlength="60">
+                                <textarea id="note-body-input" class="dev-textarea" placeholder="What's on your mind..." rows="5" maxlength="800"></textarea>
+                                <div class="dev-composer-foot">
+                                    <div class="dev-color-picker" id="color-picker">
+                                        <span class="color-dot active" data-color="gold" title="Amber" style="background:#ffb703;" onclick="devWall.pickColor(this)"></span>
+                                        <span class="color-dot" data-color="green" title="Green" style="background:#20c997;" onclick="devWall.pickColor(this)"></span>
+                                        <span class="color-dot" data-color="blue" title="Blue" style="background:#4dabf7;" onclick="devWall.pickColor(this)"></span>
+                                        <span class="color-dot" data-color="red" title="Rose" style="background:#ff5c8a;" onclick="devWall.pickColor(this)"></span>
+                                        <span class="color-dot" data-color="purple" title="Purple" style="background:#9d5cf5;" onclick="devWall.pickColor(this)"></span>
+                                        <span class="color-dot" data-color="slate" title="Sage" style="background:#ff8ac9;" onclick="devWall.pickColor(this)"></span>
+                                    </div>
+                                    <div class="dev-composer-actions">
+                                        <button class="dev-btn-ghost" onclick="devWall.closeCompose()">Cancel</button>
+                                        <button class="dev-btn-primary" onclick="devWall.saveNote()"><i class="fas fa-thumbtack"></i> Pin Note</button>
+                                    </div>
                                 </div>
-                                <span class="badge-active" id="complaint-count-badge">-- PENDING</span>
-                            </div>
-                            <div class="terminal-log-window" id="complaint-list" style="height: 180px; overflow-y: auto;">
-                                <div class="log-line">Initializing support channel...</div>
                             </div>
 
-                        </div>
+                            <!-- Board -->
+                            <div class="dev-notes-board" id="devwall-grid"></div>
+                            <div class="dev-notes-empty hidden" id="devwall-empty">
+                                <i class="fas fa-thumbtack"></i>
+                                <p>Your wall is empty — pin your first note.</p>
+                            </div>
+                        </section>
+
+                        <footer class="dev-footer-note">
+                            <span>Union Arts Core v5.2 — Developer Build</span>
+                            <span>Connected as Head Archivist</span>
+                        </footer>
                     </div>
-
                 </div>
+            </div>
 
-                <!-- ✦ Project Architecture -->
-                <section class="pages-section">
-                    <div class="pages-section-header">
-                        <div class="title-wrap">
-                            <div class="icon-box"><i class="fas fa-map"></i></div>
-                            <div>
-                                <h2 class="pages-section-title">Project Architecture</h2>
-                                <p class="pages-section-sub">All routes under strategic orchestration</p>
-                            </div>
-                        </div>
-                        <div class="pages-count-badge">10 PAGES</div>
-                    </div>
-
-                    <div class="pages-grid">
-
-                        <!-- index.html -->
-                        <div class="page-card">
-                            <div class="page-card-top">
-                                <div class="page-icon"><i class="fas fa-home"></i></div>
-                                <span class="page-role-badge role-public">PUBLIC</span>
-                            </div>
-                            <div class="page-name">Home Portal</div>
-                            <div class="page-route">/ index.html</div>
-                            <p class="page-desc">Main public landing page. Event info, registration, and announcements.</p>
-                            <div class="page-meta">
-                                <span class="page-size"><i class="fas fa-weight-hanging"></i> 327 KB</span>
-                                <a href="index.html" target="_blank" class="page-open-btn">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-
-                        <!-- admin.html -->
-                        <div class="page-card">
-                            <div class="page-card-top">
-                                <div class="page-icon"><i class="fas fa-user-shield"></i></div>
-                                <span class="page-role-badge role-admin">ADMIN</span>
-                            </div>
-                            <div class="page-name">Admin Panel</div>
-                            <div class="page-route">/ admin.html</div>
-                            <p class="page-desc">Full admin control panel — registrations, events, user management.</p>
-                            <div class="page-meta">
-                                <span class="page-size"><i class="fas fa-weight-hanging"></i> 95 KB</span>
-                                <a href="admin.html" target="_blank" class="page-open-btn">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-
-                        <!-- student.html -->
-                        <div class="page-card">
-                            <div class="page-card-top">
-                                <div class="page-icon"><i class="fas fa-graduation-cap"></i></div>
-                                <span class="page-role-badge role-public">PUBLIC</span>
-                            </div>
-                            <div class="page-name">Student Portal</div>
-                            <div class="page-route">/ student.html</div>
-                            <p class="page-desc">Student-facing dashboard — event results, scores, and personal records.</p>
-                            <div class="page-meta">
-                                <span class="page-size"><i class="fas fa-weight-hanging"></i> 50 KB</span>
-                                <a href="student.html" target="_blank" class="page-open-btn">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-
-                        <!-- leaderboard.html -->
-                        <div class="page-card">
-                            <div class="page-card-top">
-                                <div class="page-icon"><i class="fas fa-trophy"></i></div>
-                                <span class="page-role-badge role-public">PUBLIC</span>
-                            </div>
-                            <div class="page-name">Leaderboard</div>
-                            <div class="page-route">/ leaderboard.html</div>
-                            <p class="page-desc">Live department rankings and point standings across all events.</p>
-                            <div class="page-meta">
-                                <span class="page-size"><i class="fas fa-weight-hanging"></i> 44 KB</span>
-                                <a href="leaderboard.html" target="_blank" class="page-open-btn">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-
-                        <!-- coreadmin.html -->
-                        <div class="page-card">
-                            <div class="page-card-top">
-                                <div class="page-icon"><i class="fas fa-layer-group"></i></div>
-                                <span class="page-role-badge role-admin">ADMIN</span>
-                            </div>
-                            <div class="page-name">Core Admin</div>
-                            <div class="page-route">/ coreadmin.html</div>
-                            <p class="page-desc">Restricted admin dashboard — core metrics, access controls, settings.</p>
-                            <div class="page-meta">
-                                <span class="page-size"><i class="fas fa-weight-hanging"></i> 30 KB</span>
-                                <a href="coreadmin.html" target="_blank" class="page-open-btn">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-
-                        <!-- appeal.html -->
-                        <div class="page-card">
-                            <div class="page-card-top">
-                                <div class="page-icon"><i class="fas fa-file-pen"></i></div>
-                                <span class="page-role-badge role-public">PUBLIC</span>
-                            </div>
-                            <div class="page-name">Appeals Portal</div>
-                            <div class="page-route">/ appeal.html</div>
-                            <p class="page-desc">Score dispute and appeal submission form for registered participants.</p>
-                            <div class="page-meta">
-                                <span class="page-size"><i class="fas fa-weight-hanging"></i> 13 KB</span>
-                                <a href="appeal.html" target="_blank" class="page-open-btn">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-
-                        <!-- 404.html -->
-                        <div class="page-card">
-                            <div class="page-card-top">
-                                <div class="page-icon"><i class="fas fa-triangle-exclamation"></i></div>
-                                <span class="page-role-badge role-system">SYSTEM</span>
-                            </div>
-                            <div class="page-name">Error Page</div>
-                            <div class="page-route">/ 404.html</div>
-                            <p class="page-desc">Custom 404 not-found page shown when a route doesn't exist.</p>
-                            <div class="page-meta">
-                                <span class="page-size"><i class="fas fa-weight-hanging"></i> 15 KB</span>
-                                <a href="404.html" target="_blank" class="page-open-btn">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-
-                        <!-- maintenance.html -->
-                        <div class="page-card">
-                            <div class="page-card-top">
-                                <div class="page-icon"><i class="fas fa-screwdriver-wrench"></i></div>
-                                <span class="page-role-badge role-system">SYSTEM</span>
-                            </div>
-                            <div class="page-name">Maintenance</div>
-                            <div class="page-route">/ maintenance.html</div>
-                            <p class="page-desc">Public standby page shown when maintenance mode is active.</p>
-                            <div class="page-meta">
-                                <span class="page-size"><i class="fas fa-weight-hanging"></i> 12 KB</span>
-                                <a href="maintenance.html" target="_blank" class="page-open-btn">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-
-                        <!-- stagemanager.html -->
-                        <div class="page-card">
-                            <div class="page-card-top">
-                                <div class="page-icon"><i class="fas fa-sliders"></i></div>
-                                <span class="page-role-badge role-restricted">RESTRICTED</span>
-                            </div>
-                            <div class="page-name">Stage Manager</div>
-                            <div class="page-route">/ stagemanager.html</div>
-                            <p class="page-desc">Live event stage control — manage on-stage scoring and transitions.</p>
-                            <div class="page-meta">
-                                <span class="page-size"><i class="fas fa-weight-hanging"></i> 11 KB</span>
-                                <a href="stagemanager.html" target="_blank" class="page-open-btn">OPEN <i class="fas fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-
-                        <!-- developer.html -->
-                        <div class="page-card page-card-current">
-                            <div class="page-card-top">
-                                <div class="page-icon"><i class="fas fa-terminal"></i></div>
-                                <span class="page-role-badge role-lead">LEAD</span>
-                            </div>
-                            <div class="page-name">Developer Terminal <span class="current-tag">YOU ARE HERE</span></div>
-                            <div class="page-route">/ developer.html</div>
-                            <p class="page-desc">Strategic command center — system gates, diagnostics, and core controls.</p>
-                            <div class="page-meta">
-                                <span class="page-size"><i class="fas fa-weight-hanging"></i> 11 KB</span>
-                                <span class="page-open-btn page-open-disabled">CURRENT</span>
-                            </div>
-                        </div>
-
-                    </div>
-                </section>
-
-                <!-- ✦ Dev Wall — Private Notes -->
-                <section class="devwall-section">
-                    <div class="devwall-header">
-                        <div class="title-wrap">
-                            <div class="icon-box"><i class="fas fa-thumbtack"></i></div>
-                            <div>
-                                <h2 class="devwall-title">Dev Wall</h2>
-                                <p class="devwall-sub">Private · Lives in your browser · Never synced</p>
-                            </div>
-                        </div>
-                        <button class="devwall-add-btn" id="devwall-add-btn" onclick="devWall.openCompose()">
-                            <i class="fas fa-plus"></i> New Note
-                        </button>
-                    </div>
-
-                    <!-- Compose Modal -->
-                    <div class="devwall-compose-overlay hidden" id="devwall-compose-overlay" onclick="devWall.closeOnOverlay(event)">
-                        <div class="devwall-compose" id="devwall-compose">
-                            <div class="compose-header">
-                                <span class="compose-title">Pin a Note</span>
-                                <button class="compose-close" onclick="devWall.closeCompose()"><i class="fas fa-times"></i></button>
-                            </div>
-                            <input type="text" id="note-title-input" class="note-title-input" placeholder="Title (optional)..." maxlength="60">
-                            <textarea id="note-body-input" class="note-body-input" placeholder="What's on your mind..." rows="6" maxlength="800"></textarea>
-                            <div class="compose-footer">
-                                <div class="color-picker" id="color-picker">
-                                    <span class="color-dot active" data-color="gold"   style="background:#93c5fd;" onclick="devWall.pickColor(this)"></span>
-                                    <span class="color-dot"        data-color="green"  style="background:#b6f0b0;" onclick="devWall.pickColor(this)"></span>
-                                    <span class="color-dot"        data-color="blue"   style="background:#a8d8f8;" onclick="devWall.pickColor(this)"></span>
-                                    <span class="color-dot"        data-color="red"    style="background:#ffaaaa;" onclick="devWall.pickColor(this)"></span>
-                                    <span class="color-dot"        data-color="purple" style="background:#dbb6f8;" onclick="devWall.pickColor(this)"></span>
-                                    <span class="color-dot"        data-color="slate"  style="background:#e2e8f0;" onclick="devWall.pickColor(this)"></span>
-                                </div>
-                                <button class="compose-save-btn" onclick="devWall.saveNote()"><i class="fas fa-thumbtack"></i> Pin it</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- The Board -->
-                    <div class="devwall-board">
-                        <div class="devwall-grid" id="devwall-grid"></div>
-                        <div class="devwall-empty hidden" id="devwall-empty">
-                            <i class="fas fa-thumbtack"></i>
-                            <p>Your wall is empty — pin your first thought</p>
-                        </div>
-                    </div>
-                </section>
-            </main>
-
-            <footer class="terminal-footer">
-                <div class="footer-left">UNION ARTS CORE v5.2 — ARCHIVE BUILD</div>
-                <div class="footer-right">CONNECTED AS HEAD ARCHIVIST</div>
-            </footer>
+            <!-- Mobile bottom tab bar -->
+            <nav class="app-tabbar" aria-label="Primary">
+                <a href="#overview" class="app-tab is-active" data-dev-nav="overview"><i class="fas fa-grip"></i><span>Overview</span></a>
+                <a href="#operations" class="app-tab" data-dev-nav="operations"><i class="fas fa-sliders"></i><span>Ops</span></a>
+                <a href="#usage" class="app-tab" data-dev-nav="usage"><i class="fas fa-chart-pie"></i><span>Usage</span></a>
+                <a href="#routes" class="app-tab" data-dev-nav="routes"><i class="fas fa-map"></i><span>Routes</span></a>
+                <a href="#notes" class="app-tab" data-dev-nav="notes"><i class="fas fa-thumbtack"></i><span>Notes</span></a>
+                <button type="button" class="app-tab" onclick="auth.signOut()"><i class="fas fa-arrow-right-from-bracket"></i><span>Exit</span></button>
+            </nav>
         </div>
     </div>
 
-    <!-- Particles Removed for Performance & Aesthetics -->
+    <!-- Console Toast -->
+    <div id="dev-toast" class="dev-toast hidden" role="status" aria-live="polite"></div>
 
-    <!-- Firebase SDKs -->
+    <!-- IP Intelligence Modal -->
+    <div id="ip-info-overlay" class="modal-overlay hidden" onclick="this.classList.add('hidden')">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-head">
+                <div class="dev-panel-title">
+                    <span class="dev-panel-icon"><i class="fas fa-search-location"></i></span>
+                    <h3>IP Intelligence</h3>
+                </div>
+                <button class="modal-close" onclick="document.getElementById('ip-info-overlay').classList.add('hidden')" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="ip-info-content" class="modal-body">
+                <div class="log-line">Querying system archives...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complaint Action Modal -->
+    <div id="complaint-action-overlay" class="modal-overlay hidden" onclick="this.classList.add('hidden')">
+        <div class="modal-card wide" onclick="event.stopPropagation()">
+            <div class="modal-head">
+                <div class="dev-panel-title">
+                    <span class="dev-panel-icon rose"><i class="fas fa-headset"></i></span>
+                    <h3 id="ca-subject">Complaint Details</h3>
+                </div>
+                <button class="modal-close" onclick="document.getElementById('complaint-action-overlay').classList.add('hidden')" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="ca-meta">
+                <div class="ca-meta-item">
+                    <span>User</span>
+                    <strong id="ca-user">--</strong>
+                </div>
+                <div class="ca-meta-item">
+                    <span>Category</span>
+                    <strong id="ca-category">--</strong>
+                </div>
+                <div class="ca-meta-item">
+                    <span>Time</span>
+                    <strong id="ca-time">--</strong>
+                </div>
+                <div class="ca-meta-item">
+                    <span>Status</span>
+                    <strong id="ca-status">--</strong>
+                </div>
+            </div>
+
+            <div class="ca-desc">
+                <span>Description</span>
+                <p id="ca-description">--</p>
+            </div>
+
+            <label class="ca-label" for="ca-note">Developer Response / Note</label>
+            <textarea id="ca-note" rows="3" placeholder="Enter resolution notes..."></textarea>
+
+            <div class="ca-actions">
+                <button id="ca-resolve-btn">RESOLVE</button>
+                <button id="ca-dismiss-btn">DISMISS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase / Developer Logic -->
     <script type="module" src="assets/coreadmin/developer.js?v=6"></script>
+    <script type="module" src="assets/coreadmin/developer-usage.js?v=1"></script>
 
-    <!-- Dev Wall — Private Notes (localStorage only) -->
+    <!-- Inline UI Logic -->
     <script>
-    const devWall = (() => {
-        const STORAGE_KEY = 'devwall_notes_v1';
-        let notes = [];
-        let selectedColor = 'gold';
+        /* ==========================================
+           Workspace Shell Sync + Boot Screen
+           ========================================== */
+        (() => {
+            const boot = document.getElementById('boot-screen');
+            const authGuard = document.getElementById('auth-guard');
+            const devContent = document.getElementById('developer-content');
+            const mainContent = document.getElementById('main-content');
 
-        // Random rotation sets for note variety
-        const ROTATIONS = [-3, -2, -1.5, -1, 0.5, 1, 1.5, 2, 2.5, 3];
+            const showMain = () => {
+                if (!devContent || !mainContent) return;
+                mainContent.classList.toggle('hidden', devContent.classList.contains('hidden'));
+            };
 
-        function load() {
-            try { notes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
-            catch { notes = []; }
-        }
+            const hideBoot = () => {
+                const authVisible = authGuard && !authGuard.classList.contains('hidden');
+                const contentVisible = devContent && !devContent.classList.contains('hidden');
+                if (authVisible || contentVisible) boot && boot.classList.add('hidden');
+            };
 
-        function save() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
-        }
+            const observer = new MutationObserver(() => {
+                showMain();
+                hideBoot();
+            });
 
-        function fmt(ts) {
-            const d = new Date(ts);
-            return d.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' })
-                + ' · ' + d.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
-        }
+            if (authGuard) observer.observe(authGuard, { attributes: true, attributeFilter: ['class'] });
+            if (devContent) observer.observe(devContent, { attributes: true, attributeFilter: ['class'] });
 
-        function render() {
-            const grid  = document.getElementById('devwall-grid');
-            const empty = document.getElementById('devwall-empty');
-            if (!grid) return;
-            grid.innerHTML = '';
+            showMain();
+            hideBoot();
+        })();
 
-            if (notes.length === 0) {
-                empty && empty.classList.remove('hidden');
-                return;
+        /* ==========================================
+           Hero Date + Section Nav Highlight
+           ========================================== */
+        (() => {
+            const dateEl = document.getElementById('dev-today');
+            if (dateEl) {
+                dateEl.textContent = new Date().toLocaleDateString('en-IN', {
+                    weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+                });
             }
-            empty && empty.classList.add('hidden');
 
-            [...notes].reverse().forEach((n, i) => {
-                const rot      = ROTATIONS[i % ROTATIONS.length];
-                const hoverRot = rot > 0 ? rot - 1 : rot + 1;
-                const card = document.createElement('div');
-                card.className = `sticky-note nc-${n.color}`;
-                card.style.setProperty('--note-rotate',       `rotate(${rot}deg)`);
-                card.style.setProperty('--note-hover-rotate', `rotate(${hoverRot}deg)`);
-                card.style.transform = `rotate(${rot}deg)`;
-                card.innerHTML = `
-                    <div class="note-paper"></div>
-                    <div class="note-pin">
-                        <div class="pin-head"></div>
-                        <div class="pin-shaft"></div>
-                    </div>
-                    <div class="note-content">
-                        <div class="note-header">
-                            ${n.title ? `<div class="note-card-title">${escHtml(n.title)}</div>` : '<div></div>'}
-                            <button class="note-delete-btn" title="Remove" onclick="devWall.deleteNote('${n.id}')">
+            const navLinks = document.querySelectorAll('[data-dev-nav]');
+            const sections = ['overview', 'operations', 'usage', 'routes', 'notes']
+                .map(id => document.getElementById(id))
+                .filter(Boolean);
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const key = link.dataset.devNav;
+                    navLinks.forEach(l => l.classList.toggle('is-active', l.dataset.devNav === key));
+                });
+            });
+
+            if ('IntersectionObserver' in window && sections.length) {
+                const io = new IntersectionObserver((entries) => {
+                    const visible = entries
+                        .filter(e => e.isIntersecting)
+                        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+                    if (!visible) return;
+                    const key = visible.target.id;
+                    navLinks.forEach(l => l.classList.toggle('is-active', l.dataset.devNav === key));
+                }, { rootMargin: '-30% 0px -55% 0px', threshold: [0, 0.15, 0.4] });
+
+                sections.forEach(section => io.observe(section));
+            }
+        })();
+
+        /* ==========================================
+           Refresh / Restart Console Controls
+           ========================================== */
+        (() => {
+            // Clean the restart cache-busting marker from the URL after load
+            try {
+                const current = new URL(window.location.href);
+                if (current.searchParams.has('restart')) {
+                    current.searchParams.delete('restart');
+                    window.history.replaceState(null, '', current.pathname + current.search + current.hash);
+                }
+            } catch (_) { /* ignore */ }
+
+            const refreshBtn = document.getElementById('dev-refresh-btn');
+            const restartBtn = document.getElementById('dev-restart-btn');
+            const toast = document.getElementById('dev-toast');
+            let toastTimer = null;
+
+            function showToast(message, type = 'success') {
+                if (!toast) return;
+                toast.textContent = message;
+                toast.className = 'dev-toast' + (type === 'success' ? '' : ' ' + type);
+                toast.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+            }
+
+            async function refreshConsole() {
+                if (!refreshBtn || refreshBtn.disabled) return;
+                refreshBtn.disabled = true;
+                const icon = refreshBtn.querySelector('i');
+                if (icon) icon.classList.add('fa-spin');
+
+                try {
+                    if (typeof window.refreshDeveloperConsole === 'function') {
+                        await window.refreshDeveloperConsole();
+                        showToast('Console data refreshed', 'success');
+                    } else {
+                        showToast('Refreshing console...', 'info');
+                        setTimeout(() => window.location.reload(), 250);
+                    }
+                } catch (err) {
+                    console.error('Console refresh failed:', err);
+                    showToast('Refresh failed — reloading...', 'error');
+                    setTimeout(() => window.location.reload(), 700);
+                } finally {
+                    setTimeout(() => {
+                        if (icon) icon.classList.remove('fa-spin');
+                        refreshBtn.disabled = false;
+                    }, 450);
+                }
+            }
+
+            function restartConsole() {
+                if (!restartBtn || restartBtn.disabled) return;
+                restartBtn.disabled = true;
+                const icon = restartBtn.querySelector('i');
+                if (icon) icon.classList.add('fa-spin');
+                showToast('Restarting console...', 'info');
+
+                setTimeout(() => {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set('restart', Date.now().toString(36));
+                    window.location.replace(url.toString());
+                }, 450);
+            }
+
+            if (refreshBtn) refreshBtn.addEventListener('click', refreshConsole);
+            if (restartBtn) restartBtn.addEventListener('click', restartConsole);
+
+            // Keyboard keys: R = refresh, Shift + R = restart
+            document.addEventListener('keydown', (e) => {
+                if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+                const target = e.target;
+                const tag = (target && target.tagName ? target.tagName : '').toLowerCase();
+                if (tag === 'input' || tag === 'textarea' || tag === 'select' || (target && target.isContentEditable)) return;
+                if (e.key === 'r' || e.key === 'R') {
+                    e.preventDefault();
+                    if (e.shiftKey) restartConsole();
+                    else refreshConsole();
+                }
+            });
+        })();
+
+        /* ==========================================
+           Dev Notes — Private localStorage Notes
+           ========================================== */
+        const devWall = (() => {
+            const STORAGE_KEY = 'devwall_notes_v1';
+            const COLORS = {
+            gold: '#ffb703',
+            green: '#20c997',
+            blue: '#4dabf7',
+            red: '#ff5c8a',
+            purple: '#9d5cf5',
+            slate: '#ff8ac9',
+        };
+            let notes = [];
+            let selectedColor = 'gold';
+
+            function load() {
+                try { notes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+                catch { notes = []; }
+                if (!Array.isArray(notes)) notes = [];
+            }
+
+            function save() {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+            }
+
+            function fmt(ts) {
+                const d = new Date(ts);
+                return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+                    + ' · ' + d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+            }
+
+            function escHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function render() {
+                const grid = document.getElementById('devwall-grid');
+                const empty = document.getElementById('devwall-empty');
+                if (!grid) return;
+                grid.innerHTML = '';
+
+                if (notes.length === 0) {
+                    empty && empty.classList.remove('hidden');
+                    return;
+                }
+                empty && empty.classList.add('hidden');
+
+                [...notes].reverse().forEach((n) => {
+                    const card = document.createElement('article');
+                    card.className = 'dev-note-card';
+                    card.style.setProperty('--note-accent', COLORS[n.color] || COLORS.gold);
+                    card.innerHTML = `
+                        <div class="dev-note-head">
+                            <div class="dev-note-title">${n.title ? escHtml(n.title) : 'Untitled Note'}</div>
+                            <button class="dev-note-delete" title="Remove" aria-label="Remove note" onclick="devWall.deleteNote('${escHtml(n.id)}')">
                                 <i class="fas fa-times"></i>
                             </button>
                         </div>
-                        <div class="note-body">${escHtml(n.body)}</div>
-                        <div class="note-timestamp">${fmt(n.ts)}</div>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function escHtml(str) {
-            return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-        }
-
-        function openCompose() {
-            const overlay = document.getElementById('devwall-compose-overlay');
-            document.getElementById('note-title-input').value = '';
-            document.getElementById('note-body-input').value = '';
-            pickColorByKey('gold');
-            overlay.classList.remove('hidden');
-            setTimeout(() => document.getElementById('note-body-input').focus(), 120);
-        }
-
-        function closeCompose() {
-            document.getElementById('devwall-compose-overlay').classList.add('hidden');
-        }
-
-        function closeOnOverlay(e) {
-            if (e.target === document.getElementById('devwall-compose-overlay')) closeCompose();
-        }
-
-        function pickColor(dotEl) {
-            document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
-            dotEl.classList.add('active');
-            selectedColor = dotEl.dataset.color;
-        }
-
-        function pickColorByKey(key) {
-            selectedColor = key;
-            document.querySelectorAll('.color-dot').forEach(d => {
-                d.classList.toggle('active', d.dataset.color === key);
-            });
-        }
-
-        function saveNote() {
-            const title = document.getElementById('note-title-input').value.trim();
-            const body  = document.getElementById('note-body-input').value.trim();
-            if (!body) {
-                document.getElementById('note-body-input').focus();
-                document.getElementById('note-body-input').style.borderColor = 'rgba(239,68,68,0.4)';
-                setTimeout(() => document.getElementById('note-body-input').style.borderColor = '', 1200);
-                return;
+                        <div class="dev-note-body">${escHtml(n.body)}</div>
+                        <div class="dev-note-time">${fmt(n.ts)}</div>
+                    `;
+                    grid.appendChild(card);
+                });
             }
-            notes.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2), title, body, color: selectedColor, ts: Date.now() });
-            save();
-            render();
-            closeCompose();
-        }
 
-        function deleteNote(id) {
-            notes = notes.filter(n => n.id !== id);
-            save();
-            render();
-        }
+            function pickColorByKey(key) {
+                selectedColor = COLORS[key] ? key : 'gold';
+                document.querySelectorAll('.color-dot').forEach(dot => {
+                    dot.classList.toggle('active', dot.dataset.color === selectedColor);
+                });
+            }
 
-        // Keyboard shortcut: Escape closes compose
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') closeCompose();
-        });
+            function openCompose() {
+                const panel = document.getElementById('devwall-compose-overlay');
+                if (!panel) return;
+                document.getElementById('note-title-input').value = '';
+                document.getElementById('note-body-input').value = '';
+                pickColorByKey('gold');
+                panel.classList.remove('hidden');
+                setTimeout(() => document.getElementById('note-body-input').focus(), 120);
+            }
 
-        // Init on page load
-        document.addEventListener('DOMContentLoaded', () => { load(); render(); });
-        // Also init if DOM is already ready (module timing)
-        if (document.readyState !== 'loading') { load(); render(); }
+            function closeCompose() {
+                document.getElementById('devwall-compose-overlay')?.classList.add('hidden');
+            }
 
-        return { openCompose, closeCompose, closeOnOverlay, pickColor, saveNote, deleteNote };
-    })();
+            function closeOnOverlay(e) {
+                if (e.target === document.getElementById('devwall-compose-overlay')) closeCompose();
+            }
+
+            function pickColor(dotEl) {
+                document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+                dotEl.classList.add('active');
+                selectedColor = dotEl.dataset.color || 'gold';
+            }
+
+            function saveNote() {
+                const titleEl = document.getElementById('note-title-input');
+                const bodyEl = document.getElementById('note-body-input');
+                const title = titleEl.value.trim();
+                const body = bodyEl.value.trim();
+
+                if (!body) {
+                    bodyEl.focus();
+                    bodyEl.style.borderColor = 'var(--dev-rose)';
+                    setTimeout(() => { bodyEl.style.borderColor = ''; }, 1200);
+                    return;
+                }
+
+                notes.push({
+                    id: Date.now().toString(36) + Math.random().toString(36).slice(2),
+                    title,
+                    body,
+                    color: selectedColor,
+                    ts: Date.now()
+                });
+                save();
+                render();
+                closeCompose();
+            }
+
+            function deleteNote(id) {
+                notes = notes.filter(n => n.id !== id);
+                save();
+                render();
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeCompose();
+                    document.getElementById('ip-info-overlay')?.classList.add('hidden');
+                    document.getElementById('complaint-action-overlay')?.classList.add('hidden');
+                }
+            });
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', () => { load(); render(); });
+            } else {
+                load();
+                render();
+            }
+
+            return { openCompose, closeCompose, closeOnOverlay, pickColor, saveNote, deleteNote };
+        })();
     </script>
-    <!-- IP Info Overlay -->
-    <div id="ip-info-overlay" class="hidden" style="position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 9999; display: flex; justify-content: center; align-items: center; padding: 2rem;" onclick="this.classList.add('hidden')">
-        <div class="glass-card" style="max-width: 440px; width: 100%; border-radius: 2rem; border: 1px solid rgba(255, 255, 255, 0.15);" onclick="event.stopPropagation()">
-            <div class="card-inner">
-                <div class="card-header-premium">
-                    <div class="title-wrap">
-                        <div class="icon-box"><i class="fas fa-search-location"></i></div>
-                        <h3 style="font-family:'Outfit',sans-serif; font-size: 1.1rem; letter-spacing:0.05em;">IP Intelligence</h3>
-                    </div>
-                    <button class="ntb-exit-btn" onclick="document.getElementById('ip-info-overlay').classList.add('hidden')"><i class="fas fa-times"></i></button>
-                </div>
-                <div id="ip-info-content" style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; line-height: 1.8; color: var(--dev-text-muted); min-height: 100px;">
-                    <div class="log-line">Querying system archives...</div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Complaint Action Overlay -->
-    <div id="complaint-action-overlay" class="hidden" style="position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 9999; display: flex; justify-content: center; align-items: center; padding: 2rem;" onclick="this.classList.add('hidden')">
-        <div class="glass-card" style="max-width: 500px; width: 100%; border-radius: 2rem; border: 1px solid rgba(255, 255, 255, 0.15);" onclick="event.stopPropagation()">
-            <div class="card-inner">
-                <div class="card-header-premium" style="margin-bottom: 1.5rem;">
-                    <div class="title-wrap">
-                        <div class="icon-box"><i class="fas fa-headset"></i></div>
-                        <h3 id="ca-subject" style="font-family:'Outfit',sans-serif; font-size: 1.1rem; letter-spacing:0.05em;">Complaint Details</h3>
-                    </div>
-                    <button class="ntb-exit-btn" onclick="document.getElementById('complaint-action-overlay').classList.add('hidden')"><i class="fas fa-times"></i></button>
-                </div>
-                
-                <div style="font-family: 'Inter', sans-serif; font-size: 0.9rem; color: var(--dev-text-muted); display: flex; flex-direction: column; gap: 1rem;">
-                    <div style="display: grid; grid-template-columns: 100px 1fr; gap: 0.5rem; background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 0.75rem; border: 1px solid rgba(255,255,255,0.05);">
-                        <span style="color: var(--dev-primary); font-weight: bold; font-family: 'JetBrains Mono'; font-size: 0.75rem;">USER:</span> <span id="ca-user">--</span>
-                        <span style="color: var(--dev-primary); font-weight: bold; font-family: 'JetBrains Mono'; font-size: 0.75rem;">CATEGORY:</span> <span id="ca-category">--</span>
-                        <span style="color: var(--dev-primary); font-weight: bold; font-family: 'JetBrains Mono'; font-size: 0.75rem;">TIME:</span> <span id="ca-time">--</span>
-                        <span style="color: var(--dev-primary); font-weight: bold; font-family: 'JetBrains Mono'; font-size: 0.75rem;">STATUS:</span> <span id="ca-status">--</span>
-                    </div>
-
-                    <div style="padding: 1rem; background: rgba(14, 165, 233, 0.05); border-radius: 0.75rem; border: 1px solid rgba(14, 165, 233, 0.1); min-height: 80px;">
-                        <div style="color: var(--dev-primary); font-weight: bold; font-size: 0.7rem; margin-bottom: 0.5rem; text-transform: uppercase;">Description:</div>
-                        <div id="ca-description" style="line-height: 1.6; color: white;">--</div>
-                    </div>
-
-                    <div style="margin-top: 0.5rem;">
-                        <label style="display: block; color: var(--dev-primary); font-weight: bold; font-size: 0.7rem; margin-bottom: 0.5rem; text-transform: uppercase;">Developer Response / Note:</label>
-                        <textarea id="ca-note" rows="3" placeholder="Enter resolution notes..." style="width: 100%; background: rgba(0,0,0,0.3); border: 1px solid rgba(14, 165, 233, 0.2); color: white; padding: 0.8rem; border-radius: 0.75rem; outline: none; resize: none; font-family: inherit; font-size: 0.9rem;"></textarea>
-                    </div>
-
-                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
-                        <button id="ca-resolve-btn" style="flex: 1; background: #10b981; color: white; border: none; padding: 0.8rem; border-radius: 0.75rem; font-weight: 700; cursor: pointer; transition: 0.3s;">RESOLVE</button>
-                        <button id="ca-dismiss-btn" style="flex: 1; background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 0.8rem; border-radius: 0.75rem; font-weight: 700; cursor: pointer; transition: 0.3s;">DISMISS</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 </body>
-
 
 </html>

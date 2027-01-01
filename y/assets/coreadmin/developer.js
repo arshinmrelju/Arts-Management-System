@@ -231,6 +231,19 @@ async function refreshAnalytics() {
     }
 }
 
+// Exposed for the topbar Refresh action — re-reads analytics without a full reload
+window.refreshDeveloperConsole = async function () {
+    await refreshAnalytics();
+    if (typeof window.refreshUsageSection === 'function') {
+        try {
+            await window.refreshUsageSection();
+        } catch (err) {
+            console.error("Usage refresh error:", err);
+        }
+    }
+    return true;
+};
+
 // Maintenance Mode Logic
 let maintenanceUnsubscribe = null;
 let maintenanceActiveState = false;
@@ -250,25 +263,25 @@ window.fetchMaintenanceState = async function () {
                 btn.innerHTML = '<span class="btn-text">OPEN GATE</span>';
                 btn.className = 'gate-toggle-btn btn-open';
                 statusMsg.textContent = "MAINTENANCE ACTIVE";
-                statusMsg.style.color = "#ef4444";
+                statusMsg.style.color = "#e11d74";
                 if (badge) {
                     badge.textContent = "UNLOCKED";
                     badge.className = "badge-active role-public"; // Using an existing role class or just reset
-                    badge.style.background = "rgba(239,68,68,0.15)";
-                    badge.style.color = "#ef4444";
-                    badge.style.borderColor = "rgba(239,68,68,0.3)";
+                    badge.style.background = "rgba(225, 29, 116, 0.15)";
+                    badge.style.color = "#e11d74";
+                    badge.style.borderColor = "rgba(225, 29, 116, 0.3)";
                 }
             } else {
                 btn.innerHTML = '<span class="btn-text">LOCK GATE</span>';
                 btn.className = 'gate-toggle-btn btn-locked';
                 statusMsg.textContent = "SYSTEM LIVE";
-                statusMsg.style.color = "#10b981";
+                statusMsg.style.color = "#0b9a70";
                 if (badge) {
                     badge.textContent = "LOCKED";
                     badge.className = "badge-active role-admin";
-                    badge.style.background = "rgba(16,185,129,0.15)";
-                    badge.style.color = "#10b981";
-                    badge.style.borderColor = "rgba(16,185,129,0.3)";
+                    badge.style.background = "rgba(11, 154, 112, 0.15)";
+                    badge.style.color = "#0b9a70";
+                    badge.style.borderColor = "rgba(11, 154, 112, 0.3)";
                 }
             }
         }, (e) => {
@@ -333,7 +346,7 @@ window.lookupIP = async function(ip) {
 
     // Validate IP
     if (!ip || ip === "Unknown IP" || ip === "Unknown") {
-        content.innerHTML = `<div class="log-line" style="color: #ef4444;">ERROR: Identification Failed. This IP address is masked or invalid.</div>`;
+        content.innerHTML = `<div class="log-line" style="color: #e11d74;">ERROR: Identification Failed. This IP address is masked or invalid.</div>`;
         return;
     }
     
@@ -361,9 +374,9 @@ window.lookupIP = async function(ip) {
             if (!data.success) throw new Error(data.message || 'Service Error');
             
             content.innerHTML = `
-                <div style="margin-bottom: 1rem; border-bottom: 1px solid rgba(212,196,168,0.1); padding-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                <div style="margin-bottom: 1rem; border-bottom: 1px solid rgba(255, 79, 168, 0.16); padding-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
                     <div><span style="color: var(--dev-primary);">ADDRESS:</span> ${ip}</div>
-                    <button onclick="navigator.clipboard.writeText('${ip}'); this.innerHTML='<i class=&quot;fas fa-check&quot;></i>'; setTimeout(()=>this.innerHTML='<i class=&quot;fas fa-copy&quot;></i>', 2000)" style="background: rgba(212,196,168,0.1); border: 1px solid rgba(212,196,168,0.2); color: var(--dev-primary); padding: 2px 8px; border-radius: 4px; cursor: pointer; font-size: 0.7rem;"><i class="fas fa-copy"></i></button>
+                    <button onclick="navigator.clipboard.writeText('${ip}'); this.innerHTML='<i class=&quot;fas fa-check&quot;></i>'; setTimeout(()=>this.innerHTML='<i class=&quot;fas fa-copy&quot;></i>', 2000)" style="background: rgba(255, 79, 168, 0.16); border: 1px solid rgba(255, 79, 168, 0.34); color: var(--dev-primary); padding: 2px 8px; border-radius: 4px; cursor: pointer; font-size: 0.7rem;"><i class="fas fa-copy"></i></button>
                 </div>
                 <div style="display: grid; grid-template-columns: 100px 1fr; gap: 0.5rem;">
                     <span style="color: var(--dev-primary);">ISP:</span> <span>${data.connection.isp}</span>
@@ -374,11 +387,11 @@ window.lookupIP = async function(ip) {
                     <span style="color: var(--dev-primary);">COORDS:</span> <span>${data.latitude}, ${data.longitude}</span>
                 </div>
                 <div style="margin-top: 1rem;">
-                    <a href="https://www.google.com/maps?q=${data.latitude},${data.longitude}" target="_blank" style="display: block; width: 100%; text-align: center; background: rgba(212,196,168,0.1); border: 1px solid rgba(212,196,168,0.2); color: var(--dev-primary); padding: 8px; border-radius: 8px; text-decoration: none; font-size: 0.8rem; transition: all 0.3s;">
+                    <a href="https://www.google.com/maps?q=${data.latitude},${data.longitude}" target="_blank" style="display: block; width: 100%; text-align: center; background: rgba(255, 79, 168, 0.16); border: 1px solid rgba(255, 79, 168, 0.34); color: var(--dev-primary); padding: 8px; border-radius: 8px; text-decoration: none; font-size: 0.8rem; transition: all 0.3s;">
                         <i class="fas fa-map-marked-alt"></i> VIEW ON SYSTEM MAP
                     </a>
                 </div>
-                <div style="margin-top: 1.5rem; padding: 0.75rem; background: rgba(212,196,168,0.03); border-radius: 8px; border-left: 2px solid var(--dev-primary);">
+                <div style="margin-top: 1.5rem; padding: 0.75rem; background: rgba(255, 79, 168, 0.1); border-radius: 8px; border-left: 2px solid var(--dev-primary);">
                     <div style="font-size: 0.7rem; color: var(--dev-primary); font-weight: bold; margin-bottom: 0.2rem;">TELEMETRY NOTE:</div>
                     <div style="font-size: 0.7rem; opacity: 0.7; line-height: 1.4;">Location is estimated via ISP routing hubs. Accuracy may vary for rural or mobile connections.</div>
                 </div>
@@ -398,9 +411,9 @@ window.lookupIP = async function(ip) {
             if (data.error) throw new Error(data.reason || 'Service Error');
 
             content.innerHTML = `
-                <div style="margin-bottom: 1rem; border-bottom: 1px solid rgba(212,196,168,0.1); padding-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                <div style="margin-bottom: 1rem; border-bottom: 1px solid rgba(255, 79, 168, 0.16); padding-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
                     <div><span style="color: var(--dev-primary);">ADDRESS:</span> ${ip}</div>
-                    <button onclick="navigator.clipboard.writeText('${ip}'); this.innerHTML='<i class=&quot;fas fa-check&quot;></i>'; setTimeout(()=>this.innerHTML='<i class=&quot;fas fa-copy&quot;></i>', 2000)" style="background: rgba(212,196,168,0.1); border: 1px solid rgba(212,196,168,0.2); color: var(--dev-primary); padding: 2px 8px; border-radius: 4px; cursor: pointer; font-size: 0.7rem;"><i class="fas fa-copy"></i></button>
+                    <button onclick="navigator.clipboard.writeText('${ip}'); this.innerHTML='<i class=&quot;fas fa-check&quot;></i>'; setTimeout(()=>this.innerHTML='<i class=&quot;fas fa-copy&quot;></i>', 2000)" style="background: rgba(255, 79, 168, 0.16); border: 1px solid rgba(255, 79, 168, 0.34); color: var(--dev-primary); padding: 2px 8px; border-radius: 4px; cursor: pointer; font-size: 0.7rem;"><i class="fas fa-copy"></i></button>
                 </div>
                 <div style="display: grid; grid-template-columns: 100px 1fr; gap: 0.5rem;">
                     <span style="color: var(--dev-primary);">ORG:</span> <span>${data.org || 'N/A'}</span>
@@ -410,11 +423,11 @@ window.lookupIP = async function(ip) {
                     <span style="color: var(--dev-primary);">COORDS:</span> <span>${data.latitude}, ${data.longitude}</span>
                 </div>
                 <div style="margin-top: 1rem;">
-                    <a href="https://www.google.com/maps?q=${data.latitude},${data.longitude}" target="_blank" style="display: block; width: 100%; text-align: center; background: rgba(212,196,168,0.1); border: 1px solid rgba(212,196,168,0.2); color: var(--dev-primary); padding: 8px; border-radius: 8px; text-decoration: none; font-size: 0.8rem; transition: all 0.3s;">
+                    <a href="https://www.google.com/maps?q=${data.latitude},${data.longitude}" target="_blank" style="display: block; width: 100%; text-align: center; background: rgba(255, 79, 168, 0.16); border: 1px solid rgba(255, 79, 168, 0.34); color: var(--dev-primary); padding: 8px; border-radius: 8px; text-decoration: none; font-size: 0.8rem; transition: all 0.3s;">
                         <i class="fas fa-map-marked-alt"></i> VIEW ON SYSTEM MAP
                     </a>
                 </div>
-                <div style="margin-top: 1.5rem; padding: 0.75rem; background: rgba(212,196,168,0.03); border-radius: 8px; border-left: 2px solid var(--dev-primary);">
+                <div style="margin-top: 1.5rem; padding: 0.75rem; background: rgba(255, 79, 168, 0.1); border-radius: 8px; border-left: 2px solid var(--dev-primary);">
                     <div style="font-size: 0.7rem; color: var(--dev-primary); font-weight: bold; margin-bottom: 0.2rem;">TELEMETRY NOTE:</div>
                     <div style="font-size: 0.7rem; opacity: 0.7; line-height: 1.4;">Estimated via ISP exit node. Granularity is limited for regional hubs.</div>
                 </div>
@@ -433,7 +446,7 @@ window.lookupIP = async function(ip) {
             data = await attemptFetch(`https://get.geojs.io/v1/ip/geo/${ip}.json`);
             
             content.innerHTML = `
-                <div style="margin-bottom: 1rem; border-bottom: 1px solid rgba(212,196,168,0.1); padding-bottom: 0.5rem;">
+                <div style="margin-bottom: 1rem; border-bottom: 1px solid rgba(255, 79, 168, 0.16); padding-bottom: 0.5rem;">
                     <span style="color: var(--dev-primary);">ADDRESS:</span> ${ip}
                 </div>
                 <div style="display: grid; grid-template-columns: 100px 1fr; gap: 0.5rem;">
@@ -442,7 +455,7 @@ window.lookupIP = async function(ip) {
                     <span style="color: var(--dev-primary);">LAT/LON:</span> <span>${data.latitude}, ${data.longitude}</span>
                 </div>
                 <div style="margin-top: 1rem;">
-                    <a href="https://www.google.com/maps?q=${data.latitude},${data.longitude}" target="_blank" style="display: block; width: 100%; text-align: center; background: rgba(212,196,168,0.1); border: 1px solid rgba(212,196,168,0.2); color: var(--dev-primary); padding: 8px; border-radius: 8px; text-decoration: none; font-size: 0.8rem; transition: all 0.3s;">
+                    <a href="https://www.google.com/maps?q=${data.latitude},${data.longitude}" target="_blank" style="display: block; width: 100%; text-align: center; background: rgba(255, 79, 168, 0.16); border: 1px solid rgba(255, 79, 168, 0.34); color: var(--dev-primary); padding: 8px; border-radius: 8px; text-decoration: none; font-size: 0.8rem; transition: all 0.3s;">
                         <i class="fas fa-map-marked-alt"></i> VIEW ON SYSTEM MAP
                     </a>
                 </div>
@@ -456,7 +469,7 @@ window.lookupIP = async function(ip) {
 
     } catch (error) {
         console.error("All IP Lookup attempts failed:", error);
-        content.innerHTML = `<div class="log-line" style="color: #ef4444;">ERROR: All telemetry archives are currently unreachable. Connection severed or service blocked.</div>`;
+        content.innerHTML = `<div class="log-line" style="color: #e11d74;">ERROR: All telemetry archives are currently unreachable. Connection severed or service blocked.</div>`;
     }
 };
 
@@ -478,14 +491,14 @@ window.sendSMS = async function() {
     // 1. Validation
     if (!/^\d{10}$/.test(number)) {
         showSMSStatus("Invalid Number: Must be 10 digits.", "error");
-        numInput.style.borderColor = "#ef4444";
+        numInput.style.borderColor = "#e11d74";
         return;
     }
     numInput.style.borderColor = "";
 
     if (!message) {
         showSMSStatus("Payload Empty: Message required.", "error");
-        msgInput.style.borderColor = "#ef4444";
+        msgInput.style.borderColor = "#e11d74";
         return;
     }
     msgInput.style.borderColor = "";
@@ -530,9 +543,9 @@ function showSMSStatus(text, type) {
     if (!status) return;
     status.textContent = `> ${text}`;
     
-    if (type === "error") status.style.color = "#ef4444";
-    else if (type === "success") status.style.color = "#10b981";
-    else status.style.color = "#d4c4a8";
+    if (type === "error") status.style.color = "#e11d74";
+    else if (type === "success") status.style.color = "#0b9a70";
+    else status.style.color = "#9d5cf5";
 }
 
 // ==========================================
@@ -571,7 +584,7 @@ function initComplaints() {
             line.onclick = () => viewComplaintDetails(id, data);
 
             const timeStr = data.timestamp ? new Date(data.timestamp.toDate()).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : "---";
-            const statusColor = data.status === 'pending' ? '#ef4444' : (data.status === 'resolved' ? '#10b981' : '#f59e0b');
+            const statusColor = data.status === 'pending' ? '#e11d74' : (data.status === 'resolved' ? '#0b9a70' : '#b06ee0');
             
             line.innerHTML = `[${timeStr}] <span style="color: ${statusColor};">[${data.status.toUpperCase()}]</span> ${data.subject} <span style="opacity: 0.5;">- ${data.userName}</span>`;
             list.appendChild(line);
@@ -580,11 +593,11 @@ function initComplaints() {
         badge.textContent = `${pendingCount} PENDING`;
         badge.className = pendingCount > 0 ? 'badge-active' : 'badge-active role-public';
         if (pendingCount > 0) {
-            badge.style.background = "rgba(239,68,68,0.15)";
-            badge.style.color = "#ef4444";
+            badge.style.background = "rgba(225, 29, 116, 0.15)";
+            badge.style.color = "#e11d74";
         } else {
-            badge.style.background = "rgba(16,185,129,0.15)";
-            badge.style.color = "#10b981";
+            badge.style.background = "rgba(11, 154, 112, 0.15)";
+            badge.style.color = "#0b9a70";
         }
     }, (error) => {
         console.error("Error fetching complaints:", error);
@@ -607,9 +620,9 @@ function viewComplaintDetails(id, data) {
 
     // Set status color
     const statusElem = document.getElementById('ca-status');
-    if (data.status === 'resolved') statusElem.style.color = '#10b981';
-    else if (data.status === 'pending') statusElem.style.color = '#ef4444';
-    else statusElem.style.color = '#f59e0b';
+    if (data.status === 'resolved') statusElem.style.color = '#0b9a70';
+    else if (data.status === 'pending') statusElem.style.color = '#e11d74';
+    else statusElem.style.color = '#b06ee0';
 
     overlay.classList.remove('hidden');
 }
