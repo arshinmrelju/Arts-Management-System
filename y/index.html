@@ -10,12 +10,16 @@
   <meta name="keywords"
     content="Pazhassiraja College Fine Arts, College Arts Day, Pulpally, PRC Union, Arts Festival, Student Talent, Wayanad College Events, Arts and Culture, PRC Pulpally">
   <meta name="robots" content="index, follow">
+  <meta name="application-name" content="Pazhassiraja College Fine Arts">
   <link rel="canonical" href="https://unionartsprc.web.app/">
   <meta name="google-site-verification" content="qtFsvqbENnG317f0K3yIj3pI7aIG_CMqdm23kloUDzg" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/pwa/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
   <!-- iOS launch screens -->
   <link rel="apple-touch-startup-image" href="/assets/pwa/splash/apple-splash-750x1334.png"
@@ -49,28 +53,61 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Pazhassiraja College Fine Arts",
-      "alternateName": ["PRC Fine Arts", "College Arts Day", "Union Arts PRC"],
-      "url": "https://unionartsprc.web.app/"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://unionartsprc.web.app/#website",
+          "name": "Pazhassiraja College Fine Arts",
+          "alternateName": ["PRC Fine Arts", "PRC Union Arts", "Union Arts PRC", "College Arts Day", "Arts OS"],
+          "url": "https://unionartsprc.web.app/",
+          "description": "Official arts festival portal of Pazhassiraja College, Pulpally (PRC Union) — events, registrations, results and leaderboard.",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://unionartsprc.web.app/#organization" }
+        },
+        {
+          "@type": "EducationalOrganization",
+          "@id": "https://unionartsprc.web.app/#organization",
+          "name": "Pazhassiraja College Fine Arts",
+          "alternateName": "PRC Union, Pazhassiraja College Pulpally",
+          "url": "https://unionartsprc.web.app/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://unionartsprc.web.app/assets/pwa/icon-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Pulpally",
+            "addressRegion": "Wayanad, Kerala",
+            "addressCountry": "IN"
+          }
+        }
+      ]
     }
   </script>
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pazhassiraja College Fine Arts">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:url" content="https://unionartsprc.web.app/">
-  <meta property="og:title" content="Pazhassiraja College Fine Arts">
+  <meta property="og:title" content="Pazhassiraja College Fine Arts | PRC Union">
   <meta property="og:description"
-    content="Celebrate creativity and talent at the Pazhassiraja College Fine Arts Festival.">
-  <meta property="og:image" content="/assets/Pazhassiraja_College_Pulpally_Logo.png">
+    content="Join the Pazhassiraja College Fine Arts celebration at Pulpally (PRC). Discover talent, creativity, and unforgettable artistic experiences organized by the PRC Union.">
+  <meta property="og:image" content="https://unionartsprc.web.app/assets/college.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pazhassiraja College, Pulpally campus">
 
   <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://unionartsprc.web.app/">
-  <meta property="twitter:title" content="Pazhassiraja College Fine Arts">
-  <meta property="twitter:description"
-    content="Celebrate creativity and talent at the Pazhassiraja College Fine Arts Festival.">
-  <meta property="twitter:image" content="/assets/Pazhassiraja_College_Pulpally_Logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://unionartsprc.web.app/">
+  <meta name="twitter:title" content="Pazhassiraja College Fine Arts | PRC Union">
+  <meta name="twitter:description"
+    content="Join the Pazhassiraja College Fine Arts celebration at Pulpally (PRC). Discover talent, creativity, and unforgettable artistic experiences organized by the PRC Union.">
+  <meta name="twitter:image" content="https://unionartsprc.web.app/assets/college.jpg">
+  <meta name="twitter:image:alt" content="Pazhassiraja College, Pulpally campus">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1458,6 +1495,18 @@
 
     .hidden {
       display: none !important;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     .flip-card {
@@ -4803,6 +4852,13 @@
 </head>
 
 <body>
+
+  <!-- Site identity for search engines (visually hidden; the landing view is a login gate) -->
+  <div class="sr-only">
+    <h1>Pazhassiraja College Fine Arts — PRC Union</h1>
+    <p>Official fine arts festival portal of Pazhassiraja College, Pulpally, Wayanad (PRC Union). Register for
+      events, check results and follow the department leaderboard for the annual college arts day.</p>
+  </div>
 
   <!-- Registration Guide Popup Overlay -->
   <div class="guide-container" id="reg-guide-modal">

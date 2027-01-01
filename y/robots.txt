@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /coreadmin
+Disallow: /stagemanager
+Disallow: /developer
+Disallow: /student
+Disallow: /appeal
+
+Sitemap: https://unionartsprc.web.app/sitemap.xml
