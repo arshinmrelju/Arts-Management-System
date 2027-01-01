@@ -11,7 +11,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=Playfair+Display:wght@700&family=Baloo+Chettan+2:wght@600;700;800&display=swap" rel="stylesheet">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -2395,6 +2395,1669 @@
         #auth-guard .portal-auth-footer-note {
             color: #526b84;
         }
+
+        /* ==========================================================================
+           MISTY HILLS POSTER THEME
+           Misty tea hills, aged paper, deep pine green and mustard yellow ink.
+           Scoped to developer.html and layered over the shared portal styles.
+           ========================================================================== */
+        :root {
+            --font-heading: 'Baloo Chettan 2', 'Outfit', sans-serif;
+            --font-display: 'Baloo Chettan 2', 'Outfit', sans-serif;
+            --font-hero: 'Baloo Chettan 2', 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+
+            --bg-color: #091c15;
+            --text-primary: #edf3f0;
+            --text-secondary: #adc4b9;
+            --accent-color: #0e7f76;
+            --accent-hover: #13a092;
+
+            --poster-ink: #14251e;
+            --poster-ink-soft: #35493f;
+            --poster-muted: #5b7065;
+            --poster-paper: #edf3f0;
+            --poster-paper-strong: #f7faf8;
+            --poster-paper-deep: #dde8e2;
+            --poster-line: #bfd0c7;
+            --poster-line-strong: #93ada1;
+            --poster-accent: #0e7f76;
+            --poster-accent-bright: #13a092;
+            --poster-accent-deep: #0a5f58;
+            --poster-forest: #0d2a20;
+            --poster-forest-soft: #12382b;
+            --poster-cream: #f1f7f4;
+            --poster-rust: #a84533;
+            --poster-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+
+            /* Workspace palette */
+            --dev-ink: #12251d;
+            --dev-ink-soft: #35493f;
+            --dev-muted: #5c7167;
+            --dev-faint: #8aa096;
+            --dev-accent: #0a5f58;
+            --dev-accent-strong: #09524c;
+            --dev-accent-soft: #d8ede8;
+            --dev-canvas: #dfeae4;
+            --dev-line: #bfd0c7;
+            --dev-line-strong: #93ada1;
+            --dev-paper: #eef4f1;
+
+            --dev-green: #2e6b51;
+            --dev-green-soft: #dcebe3;
+            --dev-green-line: #b3cdbf;
+            --dev-plum: #7b5e2a;
+            --dev-plum-soft: #f3ead2;
+            --dev-plum-line: #dccb9d;
+            --dev-teal: #0e7f76;
+            --dev-teal-soft: #d6ece7;
+            --dev-teal-line: #a6d4cc;
+            --dev-gold: #0b6f67;
+            --dev-gold-soft: #d6ece7;
+            --dev-gold-line: #a5d2ca;
+            --dev-rose: #a84533;
+            --dev-rose-soft: #f7e3df;
+            --dev-rose-line: #e3b8b0;
+            --dev-blue: #3c6e82;
+            --dev-blue-soft: #e0edf2;
+            --dev-blue-line: #b7d1dc;
+            --dev-sage: #5f756d;
+            --dev-sage-soft: #e7efec;
+            --dev-sage-line: #c4d5cf;
+
+            --dev-primary: #0a5f58;
+            --dev-text-muted: #5c7167;
+        }
+
+        ::selection {
+            background: rgba(14, 127, 118, 0.35);
+            color: var(--poster-ink);
+        }
+
+        /* The install pill floats above the login CTA on phones; keep the
+           auth screen clean and let it return once the console is open. */
+        body:has(#auth-guard:not(.hidden)) .pwa-install-wrap {
+            display: none !important;
+        }
+
+        /* -------------------- Boot + denied screens -------------------- */
+        .boot-screen {
+            background:
+                var(--poster-grain),
+                radial-gradient(70% 55% at 50% 0%, rgba(14, 127, 118, 0.16) 0%, transparent 60%),
+                linear-gradient(180deg, #e6efeb 0%, #a6c0b5 48%, #1c4437 78%, #0a1d16 100%);
+            color: var(--poster-cream);
+            letter-spacing: 0.22em;
+            font-family: var(--font-display);
+        }
+
+        .boot-screen img {
+            width: 74px;
+            padding: 7px;
+            border-radius: 50%;
+            background: var(--poster-paper);
+            border: 2px solid var(--poster-ink);
+            box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .boot-spinner {
+            border-color: rgba(14, 127, 118, 0.25);
+            border-top-color: var(--poster-accent);
+        }
+
+        .auth-denied {
+            background:
+                var(--poster-grain),
+                radial-gradient(70% 55% at 50% 0%, rgba(14, 127, 118, 0.14) 0%, transparent 60%),
+                linear-gradient(180deg, #e4eeea 0%, #8fafa2 44%, #1c4437 82%, #0a1d16 100%);
+            color: var(--poster-cream);
+        }
+
+        .auth-denied-card {
+            background:
+                var(--poster-grain),
+                var(--poster-paper);
+            border: 2px solid var(--poster-ink);
+            border-radius: 20px;
+            box-shadow: 7px 7px 0 rgba(8, 25, 18, 0.55), 0 32px 60px -34px rgba(0, 0, 0, 0.8);
+            color: var(--poster-ink);
+        }
+
+        .auth-denied-icon {
+            background: var(--dev-gold-soft);
+            border: 2px solid var(--poster-ink);
+            color: var(--poster-accent-deep);
+        }
+
+        .auth-denied-card h1 {
+            font-family: var(--font-display);
+            color: var(--poster-ink);
+            letter-spacing: 0;
+        }
+
+        .auth-denied-card p {
+            color: var(--dev-ink-soft);
+        }
+
+        .auth-denied-card p strong {
+            color: var(--poster-ink);
+        }
+
+        .auth-denied-card button {
+            background: var(--poster-accent);
+            border: 2px solid var(--poster-ink);
+            color: var(--poster-ink);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--poster-ink);
+            font-family: var(--font-display);
+            letter-spacing: 0.04em;
+        }
+
+        .auth-denied-card button:hover {
+            background: var(--poster-accent-bright);
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--poster-ink);
+        }
+
+        /* -------------------- Login gate -------------------- */
+        #auth-guard {
+            background:
+                var(--poster-grain),
+                linear-gradient(180deg, #e4eeea 0%, #9db7ac 44%, #1c4437 82%, #0a1d16 100%);
+            color: var(--poster-cream);
+        }
+
+        #auth-guard .portal-auth-card {
+            background: var(--poster-paper);
+        }
+
+        #auth-guard .portal-auth-card::-webkit-scrollbar-thumb {
+            background: rgba(14, 127, 118, 0.45);
+        }
+
+        #auth-guard .portal-auth-card::-webkit-scrollbar-thumb:hover {
+            background: rgba(14, 127, 118, 0.75);
+        }
+
+        #auth-guard .portal-auth-hero {
+            background: #2c3a2f;
+        }
+
+        #auth-guard .portal-auth-hero img.hero-bg {
+            object-fit: cover;
+            object-position: center center !important;
+            filter: saturate(1.12) contrast(1.04) brightness(1.02);
+        }
+
+        #auth-guard .portal-auth-card:hover .portal-auth-hero img.hero-bg {
+            transform: scale(1.025);
+        }
+
+        #auth-guard .portal-auth-hero-overlay {
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            padding: clamp(22px, 3vw, 34px) clamp(20px, 3vw, 32px) clamp(26px, 3.4vw, 38px);
+            background:
+                linear-gradient(180deg,
+                    rgba(8, 12, 9, 0.44) 0%,
+                    rgba(8, 12, 9, 0.08) 28%,
+                    rgba(8, 12, 9, 0.05) 54%,
+                    rgba(5, 9, 7, 0.72) 100%);
+        }
+
+        #auth-guard .portal-auth-hero-badge {
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin: 0;
+            padding: 0.42rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(8, 25, 18, 0.58);
+            border: 1px solid rgba(14, 127, 118, 0.55);
+            color: var(--poster-cream);
+            font-family: var(--font-heading);
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .poster-banner {
+            position: relative;
+            width: min(100%, 460px);
+            margin: auto 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            container-type: inline-size;
+            filter: drop-shadow(0 10px 18px rgba(4, 14, 10, 0.5));
+        }
+
+        .poster-banner__art {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        .poster-banner__text {
+            position: absolute;
+            left: 50%;
+            top: 47%;
+            width: 78%;
+            transform: translate(-50%, -50%) rotate(-1deg);
+            text-align: center;
+            font-family: var(--font-display);
+            font-size: clamp(1.65rem, 13.5cqw, 3.3rem);
+            font-weight: 800;
+            line-height: 0.95;
+            letter-spacing: 0.01em;
+            color: #f7fdfb;
+            -webkit-text-fill-color: #f7fdfb;
+            text-shadow:
+                0 2px 0 #073d38,
+                0 5px 0 rgba(7, 61, 56, 0.55),
+                0 10px 18px rgba(4, 14, 10, 0.55);
+            pointer-events: none;
+        }
+
+        .poster-caption {
+            margin: 0;
+            max-width: none;
+            white-space: nowrap;
+            font-family: var(--font-body);
+            font-size: 0.62rem;
+            font-weight: 600;
+            line-height: 2.05;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #e9c21b;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        #auth-guard .portal-auth-form-container {
+            background:
+                var(--poster-grain),
+                linear-gradient(180deg, #eff5f2 0%, #dfeae4 100%);
+            border-left: 2px solid var(--poster-ink);
+            box-shadow: inset 10px 0 24px -22px rgba(20, 37, 30, 0.65);
+            color: var(--poster-ink);
+        }
+
+        #auth-guard .portal-sheet-head {
+            border: none;
+        }
+
+        #auth-guard .portal-sheet-brand {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            letter-spacing: 0.01em;
+            color: var(--poster-ink);
+        }
+
+        #auth-guard .portal-sheet-divider {
+            color: var(--dev-gold);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        #auth-guard .portal-sheet-divider::before,
+        #auth-guard .portal-sheet-divider::after {
+            background: linear-gradient(90deg, transparent, var(--poster-line));
+        }
+
+        #auth-guard .portal-auth-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 0;
+            color: var(--poster-ink);
+        }
+
+        #auth-guard .portal-auth-subtitle {
+            color: var(--poster-ink-soft);
+        }
+
+        #auth-guard .portal-input-icon-left {
+            color: #7e9489;
+        }
+
+        #auth-guard .portal-input-pill-wrapper:focus-within .portal-input-icon-left {
+            color: var(--poster-accent-deep);
+        }
+
+        #auth-guard .portal-form-input {
+            background: #f3f8f5;
+            border: 1.5px solid var(--poster-line);
+            color: var(--poster-ink);
+            box-shadow: inset 0 1px 2px rgba(20, 37, 30, 0.06);
+        }
+
+        #auth-guard .portal-form-input::placeholder {
+            color: #8ea398;
+        }
+
+        #auth-guard .portal-form-input:hover {
+            background: #fbfdfc;
+            border-color: var(--poster-line-strong);
+        }
+
+        #auth-guard .portal-form-input:focus {
+            background: #ffffff;
+            border-color: var(--poster-accent-deep);
+            box-shadow: 0 0 0 4px rgba(14, 127, 118, 0.22);
+        }
+
+        #auth-guard .portal-password-toggle-btn {
+            color: #7e9489;
+        }
+
+        #auth-guard .portal-password-toggle-btn:hover {
+            color: var(--poster-accent-deep);
+            background: rgba(14, 127, 118, 0.14);
+        }
+
+        #auth-guard .portal-checkbox-label {
+            color: var(--poster-ink-soft);
+        }
+
+        #auth-guard .portal-checkbox-label:hover {
+            color: var(--poster-ink);
+        }
+
+        #auth-guard .portal-checkbox-input {
+            border-color: var(--poster-line-strong);
+            background: #f3f8f5;
+        }
+
+        #auth-guard .portal-checkbox-input:checked {
+            background: var(--poster-accent);
+            border-color: var(--poster-ink);
+        }
+
+        #auth-guard .portal-forgot-link {
+            color: var(--dev-gold);
+            font-weight: 600;
+        }
+
+        #auth-guard .portal-forgot-link:hover {
+            color: var(--poster-ink);
+        }
+
+        #auth-guard .portal-btn-primary {
+            background: linear-gradient(135deg, #13a092 0%, #0b6f66 100%);
+            border: 2px solid var(--poster-ink);
+            border-radius: 14px;
+            color: var(--poster-ink);
+            font-family: var(--font-display);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            box-shadow: 4px 4px 0 var(--poster-ink);
+        }
+
+        #auth-guard .portal-btn-primary:hover {
+            background: linear-gradient(135deg, #22b8a9 0%, #0e7f76 100%);
+            box-shadow: 5px 5px 0 var(--poster-ink);
+            transform: translate(-1px, -1px);
+            color: var(--poster-ink);
+        }
+
+        #auth-guard .portal-divider {
+            color: var(--poster-muted);
+        }
+
+        #auth-guard .portal-divider::before,
+        #auth-guard .portal-divider::after {
+            border-bottom-color: var(--poster-line);
+        }
+
+        #auth-guard .portal-btn-google {
+            background: #f3f8f5;
+            border: 1.5px solid var(--poster-line-strong);
+            color: var(--poster-ink);
+            box-shadow: 2px 2px 0 rgba(20, 37, 30, 0.16);
+        }
+
+        #auth-guard .portal-btn-google:hover {
+            background: #e8f0ec;
+            border-color: var(--poster-ink);
+        }
+
+        #auth-guard .portal-btn-google.is-loading .portal-google-chip::after {
+            border-color: rgba(14, 127, 118, 0.25);
+            border-top-color: var(--poster-accent-deep);
+        }
+
+        #auth-guard .portal-auth-status.info,
+        #auth-guard .portal-auth-status.loading {
+            background: rgba(14, 127, 118, 0.14);
+            color: #09524c;
+            border-color: rgba(14, 127, 118, 0.3);
+        }
+
+        #auth-guard .portal-auth-status.warning {
+            background: #f6efd8;
+            color: #09524c;
+            border-color: #d9c88a;
+        }
+
+        #auth-guard .portal-auth-status.error {
+            background: rgba(168, 69, 51, 0.12);
+            color: #8e3a2b;
+            border-color: rgba(168, 69, 51, 0.3);
+        }
+
+        #auth-guard .portal-auth-status.success {
+            background: rgba(46, 107, 81, 0.12);
+            color: #2c6149;
+            border-color: rgba(46, 107, 81, 0.3);
+        }
+
+        #auth-guard .portal-auth-footer-note {
+            color: var(--poster-muted);
+        }
+
+        /* -------------------- Workspace canvas + shell -------------------- */
+        html body:has(#main-content:not(.hidden)) {
+            background-color: #122a20 !important;
+            background-image:
+                var(--poster-grain),
+                radial-gradient(70% 44% at 50% 0%, rgba(210, 226, 218, 0.16) 0%, transparent 62%),
+                linear-gradient(180deg, #244b3c 0%, #0d2a20 52%, #071711 100%) !important;
+            background-attachment: fixed !important;
+        }
+
+        #main-content .app-shell {
+            color: var(--poster-ink);
+        }
+
+        #main-content .app-sidebar {
+            background:
+                var(--poster-grain),
+                linear-gradient(180deg, #0f3127 0%, #0a241c 100%);
+            border-color: rgba(14, 127, 118, 0.24);
+            box-shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        #main-content .app-sidebar-brand {
+            border-bottom-color: rgba(14, 127, 118, 0.22);
+        }
+
+        #main-content .app-sidebar-brand img,
+        #main-content .app-topbar-logo,
+        #main-content .app-user-avatar.has-photo {
+            background: var(--poster-paper);
+            border-color: var(--poster-line-strong);
+            box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+        }
+
+        #main-content .app-sidebar-brand-text strong {
+            color: var(--poster-cream);
+            font-family: var(--font-display);
+        }
+
+        #main-content .app-sidebar-brand-text span {
+            color: #a9c0b5;
+        }
+
+        #main-content .app-nav-label {
+            color: #7ec9bf;
+            letter-spacing: 0.18em;
+        }
+
+        #main-content .app-nav-item {
+            color: #c9dcd3;
+        }
+
+        #main-content .app-nav-item i {
+            color: #89afa1;
+        }
+
+        #main-content .app-nav-item:hover {
+            background: rgba(14, 127, 118, 0.1);
+            color: #f2faf6;
+        }
+
+        #main-content .app-nav-item.is-active,
+        #main-content .app-nav-item.is-active:hover {
+            background: linear-gradient(135deg, #13a092 0%, #0c766d 100%);
+            color: var(--poster-ink);
+            box-shadow: 3px 3px 0 rgba(4, 14, 10, 0.55);
+        }
+
+        #main-content .app-nav-item.is-active i {
+            color: var(--poster-ink);
+        }
+
+        #main-content .app-tabbar {
+            background: rgba(9, 29, 22, 0.95);
+            border-top: 1px solid rgba(14, 127, 118, 0.28);
+            box-shadow: 0 -18px 38px -26px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        #main-content .app-tabbar .app-tab,
+        #main-content .app-tabbar .app-tab span,
+        #main-content .app-tabbar .app-tab i {
+            color: #a9c0b5 !important;
+            -webkit-text-fill-color: #a9c0b5 !important;
+        }
+
+        #main-content .app-tabbar .app-tab,
+        #main-content .app-tabbar .app-tab span {
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        #main-content .app-tabbar .app-tab:hover {
+            color: #f2faf6 !important;
+            -webkit-text-fill-color: #f2faf6 !important;
+            background: rgba(14, 127, 118, 0.1) !important;
+        }
+
+        #main-content .app-tabbar .app-tab.is-active,
+        #main-content .app-tabbar .app-tab.is-active:hover {
+            background: linear-gradient(135deg, #13a092 0%, #0c766d 100%) !important;
+            color: var(--poster-ink) !important;
+            -webkit-text-fill-color: var(--poster-ink) !important;
+            box-shadow: inset 0 0 0 1px rgba(20, 37, 30, 0.4), 0 4px 10px -6px rgba(0, 0, 0, 0.5);
+        }
+
+        #main-content .app-tabbar .app-tab.is-active span,
+        #main-content .app-tabbar .app-tab.is-active i {
+            color: var(--poster-ink) !important;
+            -webkit-text-fill-color: var(--poster-ink) !important;
+        }
+
+        #main-content .app-sidebar-foot {
+            border-top-color: rgba(14, 127, 118, 0.22);
+        }
+
+        #main-content .app-user {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(14, 127, 118, 0.22);
+            box-shadow: none;
+        }
+
+        #main-content .app-user-avatar {
+            color: var(--poster-ink);
+            background: var(--poster-accent);
+            box-shadow: inset 0 0 0 1px rgba(20, 37, 30, 0.4);
+            font-family: var(--font-display);
+            font-weight: 800;
+        }
+
+        #main-content .app-user-meta strong {
+            color: var(--poster-cream);
+        }
+
+        #main-content .app-user-meta span {
+            color: #a9c0b5;
+        }
+
+        #main-content .app-logout {
+            color: #dce9e2;
+            border-color: rgba(14, 127, 118, 0.28);
+            background: transparent;
+        }
+
+        #main-content .app-logout:hover {
+            background: rgba(14, 127, 118, 0.14);
+            border-color: rgba(14, 127, 118, 0.55);
+            color: #f2faf6;
+        }
+
+        #main-content .app-topbar {
+            background:
+                var(--poster-grain),
+                #0d2e25;
+            border-color: rgba(14, 127, 118, 0.26);
+            box-shadow: 0 12px 30px -22px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        #main-content .app-topbar-title h1 {
+            color: var(--poster-cream);
+            font-family: var(--font-display);
+            letter-spacing: 0.01em;
+        }
+
+        #main-content .app-topbar-title span {
+            color: #79c8be;
+            letter-spacing: 0.16em;
+        }
+
+        #main-content .app-icon-btn {
+            background: var(--poster-paper);
+            border-color: var(--poster-line-strong);
+            color: var(--poster-ink);
+            box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.32);
+        }
+
+        #main-content .app-icon-btn:hover {
+            background: var(--poster-accent);
+            border-color: var(--poster-ink);
+            color: var(--poster-ink);
+        }
+
+        #main-content .app-topbar-actions .app-icon-btn:first-child,
+        #main-content .app-topbar-actions .app-icon-btn:first-child:hover {
+            background: var(--poster-paper);
+            border-color: var(--poster-line-strong);
+            color: var(--poster-ink);
+        }
+
+        #main-content .app-topbar-actions .app-icon-btn:first-child:hover {
+            background: var(--poster-accent);
+            border-color: var(--poster-ink);
+        }
+
+        #main-content #topbar-logout:hover {
+            background: var(--poster-rust);
+            border-color: #5c2016;
+            color: #eef8f4;
+        }
+
+        #main-content .app-main {
+            background:
+                var(--poster-grain),
+                linear-gradient(180deg, #eef4f1 0%, #dfeae4 100%);
+            border: 1px solid var(--poster-line);
+            box-shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            color: var(--poster-ink);
+        }
+
+        .dev-action-btn {
+            background: var(--poster-paper);
+            border: 1px solid var(--poster-line-strong);
+            color: var(--poster-ink);
+            box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.32);
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        .dev-action-btn:hover:not(:disabled) {
+            background: var(--poster-accent);
+            border-color: var(--poster-ink);
+            color: var(--poster-ink);
+        }
+
+        .dev-action-btn.restart:hover:not(:disabled) {
+            background: var(--dev-gold-soft);
+            border-color: var(--poster-ink);
+            color: var(--poster-accent-deep);
+        }
+
+        .dev-uptime {
+            background: rgba(14, 127, 118, 0.12);
+            border-color: rgba(14, 127, 118, 0.4);
+            color: #ebf5f1;
+            box-shadow: none;
+        }
+
+        .dev-uptime::before {
+            background: var(--poster-accent);
+            box-shadow: 0 0 0 3px rgba(14, 127, 118, 0.18);
+        }
+
+        .dev-toast {
+            background: var(--poster-paper);
+            border: 1.5px solid var(--poster-ink);
+            color: var(--poster-ink);
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+        }
+
+        .dev-toast.error {
+            border-color: var(--poster-rust);
+            color: var(--poster-rust);
+        }
+
+        .dev-toast.info {
+            border-color: var(--poster-accent-deep);
+            color: var(--poster-accent-deep);
+        }
+
+        /* -------------------- Poster hero card -------------------- */
+        #main-content .home-id {
+            min-height: 208px;
+            background:
+                linear-gradient(180deg, rgba(7, 11, 8, 0.42) 0%, rgba(7, 11, 8, 0.14) 38%, rgba(5, 9, 6, 0.78) 100%),
+                url("assets/developer-fog-hills.svg") center 54% / cover no-repeat;
+            border: 2px solid var(--poster-ink);
+            border-radius: 22px;
+            box-shadow: 5px 5px 0 rgba(20, 37, 30, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        #main-content .home-id::before {
+            background: radial-gradient(circle, rgba(14, 127, 118, 0.26) 0%, rgba(14, 127, 118, 0) 68%);
+        }
+
+        #main-content .home-id::after {
+            display: none;
+        }
+
+        #main-content .home-greeting {
+            font-family: var(--font-display);
+            font-size: clamp(2.35rem, 4.8vw, 3.7rem);
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            color: #eef4f1;
+            text-shadow:
+                0 3px 0 #0b1712,
+                0 6px 0 rgba(8, 25, 18, 0.62),
+                0 14px 24px rgba(0, 0, 0, 0.6);
+        }
+
+        #main-content .home-greeting span {
+            color: var(--poster-accent);
+        }
+
+        .dev-hero-tagline {
+            margin: 0.5rem 0 0;
+            font-family: var(--font-body);
+            font-size: 0.61rem;
+            font-weight: 600;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: #e9c21b;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+        }
+
+        #main-content .home-id-meta {
+            color: #e5dcc3;
+        }
+
+        .dev-hero-chip,
+        .dev-hero-date {
+            background: rgba(8, 25, 18, 0.55) !important;
+            border: 1px solid rgba(14, 127, 118, 0.5) !important;
+            color: #f0f8f4 !important;
+            font-family: var(--font-heading);
+            letter-spacing: 0.03em;
+            box-shadow: none !important;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .dev-hero-chip i {
+            color: var(--poster-accent) !important;
+        }
+
+        /* -------------------- Stat + route cards -------------------- */
+        .dev-stat,
+        .dev-route-card,
+        .dev-panel,
+        .dev-gate-state,
+        .dev-composer,
+        .dev-note-card,
+        .usage-gauge,
+        .usage-collection,
+        .usage-table-wrap {
+            background: var(--poster-paper-strong);
+            border-color: var(--poster-line);
+            color: var(--poster-ink);
+            box-shadow: 3px 3px 0 rgba(20, 37, 30, 0.16);
+        }
+
+        .dev-gate-state {
+            background: linear-gradient(180deg, #fcf8ee 0%, #efe7d4 100%);
+        }
+
+        .dev-usage-collections .usage-collection,
+        .usage-gauge--muted,
+        .usage-collection,
+        .usage-table-wrap {
+            background: var(--dev-paper);
+        }
+
+        .dev-stat::before,
+        .dev-route-card::before {
+            width: 30px;
+            background: var(--poster-accent);
+            opacity: 1;
+        }
+
+        .dev-stat:hover,
+        .dev-route-card:hover,
+        .dev-note-card:hover {
+            border-color: var(--poster-ink);
+            box-shadow: 4px 4px 0 rgba(20, 37, 30, 0.24);
+        }
+
+        .dev-stat-icon,
+        .dev-panel-icon,
+        .dev-route-icon {
+            background: var(--dev-gold-soft);
+            color: var(--poster-accent-deep);
+            box-shadow: inset 0 0 0 1px var(--dev-gold-line);
+        }
+
+        .dev-stat-label,
+        .dev-stat-sub,
+        .dev-route-desc {
+            color: var(--dev-muted);
+        }
+
+        .dev-stat-value,
+        .dev-route-name,
+        .dev-panel-title h3,
+        .dev-gate-state p,
+        .dev-route-path {
+            color: var(--dev-ink);
+        }
+
+        .dev-stat-bar {
+            background: rgba(14, 127, 118, 0.14);
+        }
+
+        .dev-eyebrow {
+            color: var(--dev-gold);
+            letter-spacing: 0.18em;
+        }
+
+        .dev-eyebrow::before {
+            background: var(--poster-accent);
+        }
+
+        .dev-section-head h2,
+        .dev-section-sub {
+            color: var(--dev-ink);
+        }
+
+        .dev-section-sub {
+            color: var(--dev-muted);
+        }
+
+        .dev-count-pill {
+            background: var(--poster-paper);
+            border-color: var(--poster-line);
+            color: var(--dev-muted);
+        }
+
+        .dev-panel-icon.plum { background: var(--dev-plum-soft); color: var(--dev-plum); box-shadow: inset 0 0 0 1px var(--dev-plum-line); }
+        .dev-panel-icon.rose { background: var(--dev-rose-soft); color: var(--dev-rose); box-shadow: inset 0 0 0 1px var(--dev-rose-line); }
+        .dev-panel-icon.blue { background: var(--dev-blue-soft); color: var(--dev-blue); box-shadow: inset 0 0 0 1px var(--dev-blue-line); }
+        .dev-panel-icon.gold { background: var(--dev-gold-soft); color: var(--dev-gold); box-shadow: inset 0 0 0 1px var(--dev-gold-line); }
+        .dev-panel-icon.teal { background: var(--dev-teal-soft); color: var(--dev-teal); box-shadow: inset 0 0 0 1px var(--dev-teal-line); }
+
+        .dev-gate-label {
+            color: var(--dev-gold);
+        }
+
+        #maintenance-status-msg {
+            font-family: var(--font-display);
+            color: var(--poster-accent-deep);
+        }
+
+        .gate-toggle-btn.btn-locked {
+            border-color: var(--dev-rose-line);
+            background: var(--dev-rose-soft);
+            color: var(--dev-rose);
+        }
+
+        .gate-toggle-btn.btn-locked:hover:not(:disabled) {
+            background: #f0d5cf;
+            border-color: var(--poster-rust);
+        }
+
+        .gate-toggle-btn.btn-open {
+            border-color: var(--dev-green-line);
+            background: var(--dev-green-soft);
+            color: var(--dev-green);
+        }
+
+        .gate-toggle-btn.btn-open:hover:not(:disabled) {
+            background: #cfe2d8;
+            border-color: var(--dev-green);
+        }
+
+        .badge-active,
+        .role-badge {
+            border-color: var(--dev-green-line);
+            background: var(--dev-green-soft);
+            color: var(--dev-green);
+        }
+
+        .role-public { color: var(--dev-green); background: var(--dev-green-soft); border-color: var(--dev-green-line); }
+        .role-admin { color: var(--dev-gold); background: var(--dev-gold-soft); border-color: var(--dev-gold-line); }
+        .role-restricted { color: var(--dev-plum); background: var(--dev-plum-soft); border-color: var(--dev-plum-line); }
+        .role-system { color: var(--dev-blue); background: var(--dev-blue-soft); border-color: var(--dev-blue-line); }
+        .role-lead { color: var(--dev-teal); background: var(--dev-teal-soft); border-color: var(--dev-teal-line); }
+
+        /* -------------------- Terminal -------------------- */
+        .dev-terminal {
+            background: #0b2119;
+            border-color: #1d4738;
+            color: #d8ebe2;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+            scrollbar-color: rgba(14, 127, 118, 0.3) transparent;
+        }
+
+        .dev-terminal::-webkit-scrollbar-thumb {
+            background: rgba(14, 127, 118, 0.3);
+        }
+
+        .log-line + .log-line {
+            border-top-color: rgba(14, 127, 118, 0.14);
+        }
+
+        .ip-lookup {
+            color: var(--poster-accent-bright);
+        }
+
+        .ip-lookup:hover {
+            color: #a8efe4;
+        }
+
+        /* -------------------- Route cards + notes + inputs -------------------- */
+        .dev-route-card.current {
+            border-color: var(--poster-ink);
+            box-shadow: 0 0 0 1px rgba(14, 127, 118, 0.35), 4px 4px 0 rgba(20, 37, 30, 0.22);
+        }
+
+        .dev-route-meta {
+            border-top-color: rgba(14, 127, 118, 0.18);
+        }
+
+        .dev-current-tag {
+            background: var(--dev-gold-soft);
+            border-color: var(--dev-gold-line);
+            color: var(--poster-accent-deep);
+        }
+
+        .dev-route-open {
+            border-color: var(--tone-line);
+            background: var(--poster-paper);
+            color: var(--tone-c);
+        }
+
+        .dev-route-open:hover {
+            background: var(--tone-c);
+            color: #f5fbf8;
+        }
+
+        .dev-add-note-btn,
+        .dev-btn-primary,
+        #ca-resolve-btn {
+            background: linear-gradient(135deg, #13a092 0%, #0b6f66 100%);
+            border: 2px solid var(--poster-ink);
+            color: var(--poster-ink);
+            font-family: var(--font-display);
+            box-shadow: 3px 3px 0 var(--poster-ink);
+        }
+
+        .dev-add-note-btn:hover,
+        .dev-btn-primary:hover,
+        #ca-resolve-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #22b8a9 0%, #0e7f76 100%);
+            box-shadow: 4px 4px 0 var(--poster-ink);
+            transform: translate(-1px, -1px);
+        }
+
+        .dev-btn-ghost {
+            border-color: var(--poster-line-strong);
+            color: var(--dev-ink-soft);
+        }
+
+        .dev-btn-ghost:hover {
+            background: var(--poster-paper-deep);
+            color: var(--poster-ink);
+        }
+
+        .dev-input,
+        .dev-textarea,
+        #ca-note {
+            background: #fcf8ee;
+            border-color: var(--poster-line);
+            color: var(--dev-ink);
+        }
+
+        .dev-input::placeholder,
+        .dev-textarea::placeholder {
+            color: var(--dev-faint);
+        }
+
+        .dev-input:focus,
+        .dev-textarea:focus,
+        #ca-note:focus {
+            background: #ffffff;
+            border-color: var(--poster-accent-deep);
+            box-shadow: 0 0 0 3px rgba(14, 127, 118, 0.22);
+        }
+
+        .dev-icon-btn {
+            color: var(--dev-muted);
+        }
+
+        .dev-icon-btn:hover {
+            background: var(--poster-paper-deep);
+            color: var(--poster-ink);
+        }
+
+        .dev-note-delete:hover {
+            background: var(--dev-rose-soft);
+            color: var(--dev-rose);
+        }
+
+        .dev-notes-empty {
+            border-color: var(--poster-line-strong);
+            background: rgba(247, 250, 248, 0.7);
+            color: var(--dev-muted);
+        }
+
+        .dev-notes-empty i {
+            color: var(--dev-gold);
+        }
+
+        .dev-footer-note {
+            border-top-color: var(--poster-line);
+            color: var(--dev-muted);
+        }
+
+        /* -------------------- Modals -------------------- */
+        .modal-overlay {
+            background: rgba(8, 25, 18, 0.62);
+        }
+
+        .modal-card {
+            background: var(--poster-paper-strong);
+            border: 2px solid var(--poster-ink);
+            border-radius: 20px;
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45), 0 32px 64px -30px rgba(0, 0, 0, 0.7);
+        }
+
+        .modal-close {
+            background: var(--poster-paper);
+            border-color: var(--poster-line);
+            color: var(--dev-muted);
+        }
+
+        .modal-close:hover {
+            background: var(--dev-rose-soft);
+            color: var(--dev-rose);
+        }
+
+        .modal-body {
+            background: var(--poster-paper);
+            border-color: var(--poster-line);
+            color: var(--dev-ink-soft);
+        }
+
+        .ca-meta-item {
+            background: var(--poster-paper);
+            border-color: var(--poster-line);
+        }
+
+        .ca-meta-item span,
+        .ca-desc span,
+        .ca-label {
+            color: var(--dev-gold);
+        }
+
+        .ca-meta-item strong {
+            color: var(--dev-ink);
+        }
+
+        .ca-desc {
+            background: var(--dev-green-soft);
+            border-color: var(--dev-green-line);
+        }
+
+        .ca-desc p {
+            color: var(--dev-ink-soft);
+        }
+
+        #ca-dismiss-btn {
+            border-color: var(--dev-rose-line);
+            background: var(--poster-paper);
+            color: var(--dev-rose);
+        }
+
+        #ca-dismiss-btn:hover:not(:disabled) {
+            background: var(--dev-rose-soft);
+        }
+
+        /* -------------------- Usage -------------------- */
+        .usage-project-row,
+        .usage-collection,
+        .usage-gauge--muted {
+            background: var(--dev-paper);
+            border-color: var(--poster-line);
+        }
+
+        .usage-project-row span,
+        .usage-gauge-foot,
+        .usage-disclaimer,
+        .usage-table td:nth-child(3) {
+            color: var(--dev-muted);
+        }
+
+        .usage-project-row strong,
+        .usage-gauge-value,
+        .usage-table td:first-child,
+        .usage-collection-name {
+            color: var(--dev-ink);
+        }
+
+        .usage-project-row {
+            background: var(--poster-paper);
+        }
+
+        .usage-note {
+            background: var(--dev-gold-soft);
+            border-color: var(--dev-gold-line);
+            color: var(--dev-ink-soft);
+        }
+
+        .usage-note i {
+            color: var(--dev-gold);
+        }
+
+        .usage-gauge-label i,
+        .usage-collection-count,
+        .usage-table td:nth-child(2) {
+            color: var(--dev-gold);
+        }
+
+        .usage-gauge-track {
+            background: rgba(14, 127, 118, 0.14);
+        }
+
+        .usage-gauge-fill {
+            background: linear-gradient(90deg, #13a092, #0b6f66);
+        }
+
+        .usage-gauge-fill.is-warn {
+            background: linear-gradient(90deg, #9db8ac, #6f8d80);
+        }
+
+        .usage-gauge-fill.is-crit {
+            background: linear-gradient(90deg, #b98783, #a84533);
+        }
+
+        .usage-collections {
+            scrollbar-color: rgba(14, 127, 118, 0.3) transparent;
+        }
+
+        .usage-collections::-webkit-scrollbar-thumb {
+            background: rgba(14, 127, 118, 0.3);
+        }
+
+        .usage-table th {
+            background: rgba(14, 127, 118, 0.08);
+            border-bottom-color: var(--poster-line);
+            color: var(--dev-muted);
+        }
+
+        .usage-table td {
+            border-top-color: rgba(14, 127, 118, 0.18);
+            color: var(--dev-ink-soft);
+        }
+
+        #main-content .usage-actions a.dev-btn-primary {
+            color: var(--poster-ink);
+        }
+
+        #main-content .usage-actions a.dev-btn-ghost {
+            color: var(--dev-ink-soft);
+        }
+
+        #main-content .usage-actions a.dev-btn-ghost:hover {
+            background: var(--poster-paper-deep);
+            color: var(--poster-ink);
+        }
+
+        /* -------------------- Poster finish for the workspace -------------------- */
+        #main-content .app-main {
+            background:
+                var(--poster-grain),
+                radial-gradient(90% 42% at 50% 0%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 62%),
+                linear-gradient(180deg, #eef4f1 0%, #dfeae4 100%);
+            border: 2px solid rgba(20, 37, 30, 0.78);
+            box-shadow:
+                6px 6px 0 rgba(4, 14, 10, 0.38),
+                0 26px 52px -30px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+
+        /* Hero: reuse the torn-paper strip motif from the login screen */
+        .dev-hero-banner {
+            position: relative;
+            width: min(100%, 430px);
+            margin: 0 0 0.1rem;
+            container-type: inline-size;
+            filter: drop-shadow(0 8px 14px rgba(4, 14, 10, 0.5));
+        }
+
+        .dev-hero-banner .poster-banner__art {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        .dev-hero-banner .poster-banner__text {
+            position: absolute;
+            left: 50%;
+            top: 47%;
+            width: 90%;
+            margin: 0;
+            transform: translate(-50%, -50%) rotate(-1deg);
+            text-align: center;
+            font-family: var(--font-display);
+            font-size: clamp(1.1rem, 8.4cqw, 2.15rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+            color: #f7fdfb;
+            -webkit-text-fill-color: #f7fdfb;
+            text-shadow:
+                0 2px 0 #073d38,
+                0 4px 0 rgba(7, 61, 56, 0.6),
+                0 8px 14px rgba(4, 14, 10, 0.45);
+            pointer-events: none;
+        }
+
+        #main-content .dev-hero {
+            min-height: 248px;
+            padding: 1.3rem 1.4rem 1.35rem;
+            display: flex;
+            align-items: center;
+        }
+
+        #main-content .dev-hero .home-id-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.55rem;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        #main-content .dev-hero-tagline {
+            margin: 0;
+        }
+
+        #main-content .dev-hero-meta {
+            margin-top: 0.1rem;
+        }
+
+        .dev-hero-chip,
+        .dev-hero-date {
+            border: 1.5px solid rgba(20, 37, 30, 0.8) !important;
+            box-shadow: 2px 2px 0 rgba(4, 14, 10, 0.35) !important;
+        }
+
+        /* Paper cards with ink outlines + hard offset shadows, like the login sheet */
+        #main-content .dev-stat,
+        #main-content .dev-route-card,
+        #main-content .dev-panel,
+        #main-content .dev-composer,
+        #main-content .dev-note-card,
+        #main-content .usage-gauge,
+        #main-content .usage-collection,
+        #main-content .usage-table-wrap {
+            background-color: var(--poster-paper-strong);
+            background-image: var(--poster-grain);
+            border: 2px solid var(--poster-ink);
+            border-radius: 18px;
+            box-shadow: 4px 4px 0 rgba(20, 37, 30, 0.3);
+        }
+
+        #main-content .dev-stat:hover,
+        #main-content .dev-route-card:hover,
+        #main-content .dev-note-card:hover {
+            transform: translate(-1px, -1px);
+            border-color: var(--poster-ink);
+            box-shadow: 6px 6px 0 rgba(20, 37, 30, 0.34);
+        }
+
+        #main-content .dev-stat::before,
+        #main-content .dev-route-card::before {
+            left: 14px;
+            width: 34px;
+            height: 5px;
+            border-radius: 0 0 4px 4px;
+            background: var(--poster-accent);
+            opacity: 1;
+            box-shadow: 0 1px 0 rgba(20, 37, 30, 0.4);
+        }
+
+        #main-content .dev-stat-icon,
+        #main-content .dev-panel-icon,
+        #main-content .dev-route-icon {
+            border: 1.5px solid var(--poster-ink);
+            border-radius: 10px;
+            box-shadow: 2px 2px 0 rgba(20, 37, 30, 0.28);
+        }
+
+        /* Sticky-note gate status */
+        #main-content .dev-gate-state {
+            background: var(--poster-grain), linear-gradient(180deg, #f8f0d9 0%, #ecdfbd 100%);
+            border: 1.5px solid var(--poster-ink);
+            border-radius: 14px;
+            box-shadow: 3px 3px 0 rgba(20, 37, 30, 0.2);
+        }
+
+        #main-content .dev-gate-label {
+            color: var(--poster-accent-deep);
+        }
+
+        /* Yellow ink-stamp eyebrows, echoing the paper plane */
+        #main-content .dev-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            margin: 0;
+            padding: 0.26rem 0.55rem;
+            border: 1.5px solid var(--poster-ink);
+            border-radius: 6px;
+            background: #f2cd24;
+            color: var(--poster-ink);
+            box-shadow: 2px 2px 0 rgba(20, 37, 30, 0.35);
+            letter-spacing: 0.14em;
+        }
+
+        #main-content .dev-eyebrow::before {
+            display: none;
+        }
+
+        #main-content .dev-section-head h2 {
+            margin-top: 0.5rem;
+            font-family: var(--font-display);
+            font-size: clamp(1.55rem, 2.5vw, 1.95rem);
+            font-weight: 800;
+            color: var(--poster-ink);
+        }
+
+        #main-content .dev-count-pill {
+            background: var(--poster-paper-strong);
+            border: 1.5px solid var(--poster-ink);
+            border-radius: 8px;
+            color: var(--poster-ink);
+            box-shadow: 2px 2px 0 rgba(20, 37, 30, 0.24);
+        }
+
+        /* Status stamps */
+        #main-content .badge-active,
+        #main-content .role-badge {
+            border: 1.5px solid var(--poster-ink);
+            border-radius: 8px;
+            box-shadow: 2px 2px 0 rgba(20, 37, 30, 0.24);
+            font-weight: 800;
+        }
+
+        /* Terminal: dark forest paper with ink frame */
+        #main-content .dev-terminal {
+            background-color: #0b2119;
+            background-image: var(--poster-grain);
+            border: 2px solid var(--poster-ink);
+            border-radius: 14px;
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+                3px 3px 0 rgba(20, 37, 30, 0.22);
+        }
+
+        /* Gate + primary buttons get the same chunky ink offset as login */
+        #main-content .gate-toggle-btn.btn-locked,
+        #main-content .gate-toggle-btn.btn-open {
+            border: 2px solid var(--poster-ink);
+            box-shadow: 3px 3px 0 rgba(20, 37, 30, 0.85);
+            font-family: var(--font-display);
+            letter-spacing: 0.05em;
+        }
+
+        #main-content .gate-toggle-btn.btn-locked:hover:not(:disabled),
+        #main-content .gate-toggle-btn.btn-open:hover:not(:disabled) {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0 rgba(20, 37, 30, 0.85);
+        }
+
+        /* Topbar buttons: paper cutouts on the dark forest bar */
+        #main-content .dev-action-btn,
+        #main-content .app-topbar .app-icon-btn,
+        #main-content .app-topbar-actions .app-icon-btn:first-child {
+            background: var(--poster-paper-strong);
+            border: 1.5px solid var(--poster-ink);
+            border-radius: 12px;
+            color: var(--poster-ink);
+            box-shadow: 3px 3px 0 rgba(4, 14, 10, 0.55);
+        }
+
+        #main-content .dev-action-btn:hover:not(:disabled),
+        #main-content .app-topbar .app-icon-btn:hover,
+        #main-content .app-topbar-actions .app-icon-btn:first-child:hover {
+            background: var(--poster-accent-bright);
+            border-color: var(--poster-ink);
+            color: var(--poster-ink);
+            box-shadow: 4px 4px 0 rgba(4, 14, 10, 0.55);
+        }
+
+        /* Sidebar active tab + user card echo the teal paper strips */
+        #main-content .app-nav-item.is-active,
+        #main-content .app-nav-item.is-active:hover {
+            border: 1.5px solid rgba(4, 14, 10, 0.55);
+            box-shadow: 3px 3px 0 rgba(4, 14, 10, 0.55);
+        }
+
+        #main-content .app-user {
+            background-color: rgba(255, 255, 255, 0.05);
+            background-image: var(--poster-grain);
+            border: 1px solid rgba(242, 205, 36, 0.35);
+            box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+        }
+
+        #main-content .app-logout {
+            border: 1px solid rgba(242, 205, 36, 0.35);
+            font-family: var(--font-display);
+            letter-spacing: 0.03em;
+        }
+
+        #main-content .dev-footer-note {
+            color: var(--poster-ink-soft);
+        }
+
+        /* Inputs sit on the same pale paper as the login form */
+        #main-content .dev-input,
+        #main-content .dev-textarea,
+        #main-content #ca-note {
+            background-color: #f3f8f5;
+            background-image: var(--poster-grain);
+            border: 1.5px solid var(--poster-line-strong);
+            border-radius: 12px;
+        }
+
+        #main-content .dev-input:focus,
+        #main-content .dev-textarea:focus,
+        #main-content #ca-note:focus {
+            border-color: var(--poster-accent-deep);
+            box-shadow: 0 0 0 4px rgba(14, 127, 118, 0.22);
+        }
+
+        @media (max-width: 900px) {
+            #main-content .dev-hero-banner {
+                width: 100%;
+            }
+        }
+
+        /* -------------------- Responsive poster tweaks -------------------- */
+        @media (max-width: 900px) {
+            /* The shared portal stylesheet switches the auth card to an
+               absolutely positioned hero with a full-height white form. For the
+               developer poster we keep hero + form as a normal flowing
+               column so the form is never hidden behind the artwork and the
+               page can scroll naturally on short devices. */
+            #auth-guard .portal-auth-card {
+                display: flex !important;
+                flex-direction: column !important;
+                width: 100% !important;
+                height: 100dvh !important;
+                min-height: 100dvh !important;
+                max-height: 100dvh !important;
+                background: var(--poster-paper) !important;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
+            }
+
+            #auth-guard .portal-auth-hero {
+                position: relative !important;
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                bottom: auto !important;
+                flex: 0 0 auto !important;
+                width: 100% !important;
+                height: clamp(236px, 36dvh, 320px) !important;
+                min-height: 236px !important;
+                max-height: 320px !important;
+                background: #2c3a2f !important;
+            }
+
+            #auth-guard .portal-auth-hero img.hero-bg {
+                transform: none !important;
+                object-fit: cover !important;
+                object-position: center 56% !important;
+            }
+
+            #auth-guard .portal-auth-card:hover .portal-auth-hero img.hero-bg {
+                transform: none !important;
+            }
+
+            #auth-guard .portal-auth-hero-overlay {
+                position: absolute !important;
+                inset: 0 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 0.35rem;
+                padding: max(0.85rem, env(safe-area-inset-top)) 1rem 1rem !important;
+                background:
+                    linear-gradient(180deg,
+                        rgba(8, 12, 9, 0.46) 0%,
+                        rgba(8, 12, 9, 0.1) 34%,
+                        rgba(8, 12, 9, 0.06) 58%,
+                        rgba(5, 9, 7, 0.78) 100%) !important;
+            }
+
+            #auth-guard .portal-auth-hero-badge {
+                align-self: flex-start !important;
+                font-size: 0.58rem;
+                padding: 0.36rem 0.72rem;
+            }
+
+            .poster-caption {
+                font-size: 0.52rem;
+                letter-spacing: 0.2em;
+            }
+
+            #auth-guard .portal-auth-form-container {
+                flex: 1 0 auto !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                margin: 0 !important;
+                padding: 1.45rem 1.25rem 1.75rem !important;
+                border-left: none !important;
+                border-top: 2px solid var(--poster-ink) !important;
+                border-radius: 0 !important;
+                background:
+                    var(--poster-grain),
+                    linear-gradient(180deg, #eff5f2 0%, #dfeae4 100%) !important;
+                box-shadow: none !important;
+            }
+
+            #auth-guard .portal-sheet-head {
+                margin-bottom: 0.7rem;
+            }
+
+            #auth-guard .portal-auth-title {
+                font-size: 1.75rem;
+            }
+
+            #auth-guard .portal-auth-subtitle {
+                margin-bottom: 1.15rem;
+            }
+
+            #auth-guard .portal-form-group {
+                margin-bottom: 0.9rem;
+            }
+
+            #auth-guard .portal-options-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.6rem;
+                flex-wrap: wrap;
+                margin: 0.2rem 0.1rem 1.15rem;
+            }
+
+            #auth-guard .portal-btn-primary {
+                width: 100%;
+                height: 48px;
+            }
+
+            #auth-guard .portal-divider {
+                margin: 1.05rem 0 0.85rem;
+            }
+
+            #auth-guard .portal-btn-google {
+                width: 100%;
+                height: 48px;
+            }
+
+            #auth-guard .portal-auth-status:not(:empty) {
+                margin-top: 0.75rem;
+            }
+
+            #auth-guard .portal-auth-footer-note {
+                margin-top: 1.25rem;
+                padding-top: 1rem;
+                border-top: 1px solid var(--poster-line);
+            }
+
+            #main-content .home-id {
+                min-height: 176px;
+            }
+
+            .dev-hero-tagline {
+                font-size: 0.55rem;
+                line-height: 1.65;
+                letter-spacing: 0.2em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #auth-guard .portal-auth-hero {
+                height: clamp(222px, 34dvh, 290px) !important;
+                min-height: 222px !important;
+            }
+
+            #auth-guard .portal-auth-hero-overlay {
+                padding: max(0.8rem, env(safe-area-inset-top)) 1rem 0.9rem !important;
+            }
+
+            #auth-guard .portal-auth-hero-badge {
+                font-size: 0.52rem;
+                padding: 0.3rem 0.62rem;
+            }
+
+            .poster-caption {
+                font-size: 0.47rem;
+                letter-spacing: 0.16em;
+            }
+
+            #auth-guard .portal-auth-form-container {
+                padding: 1.3rem 1.1rem 1.6rem !important;
+            }
+
+            #auth-guard .portal-auth-title {
+                font-size: 1.62rem;
+            }
+        }
 </style>
 </head>
 
@@ -2420,18 +4083,41 @@
         </div>
 
         <div id="auth-login" class="portal-auth-card">
-            <!-- Left Hero Showcase -->
+            <!-- Left Hero Showcase: foggy hills poster -->
             <div class="portal-auth-hero">
-                <img src="assets/college.jpg" alt="Pazhassiraja College, Pulpally" class="hero-bg" style="object-position: 34% 48%;" onerror="this.onerror=null; this.src='assets/Pazhassiraja_College_Pulpally_Logo.png'; this.style.objectFit='contain'; this.style.padding='3rem';">
+                <img src="assets/developer-fog-hills.svg" alt="Misty green hills and tall grass" class="hero-bg">
                 <div class="portal-auth-hero-overlay">
                     <div class="portal-auth-hero-badge"><i class="fas fa-terminal"></i> Developer Console</div>
-                    <div class="portal-auth-hero-caption">
-                        <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="PRC Logo" class="portal-auth-hero-logo">
-                        <div class="portal-auth-hero-caption-text">
-                            <h2 class="portal-auth-hero-title">Central Archives</h2>
-                            <p class="portal-auth-hero-desc">System telemetry, maintenance controls, incident queues, and core developer tooling.</p>
-                        </div>
+                    <div class="poster-banner" role="img" aria-label="Developer">
+                        <svg class="poster-banner__art" viewBox="0 0 460 160" aria-hidden="true" focusable="false">
+                            <path d="M14 96 C 26 80 42 74 52 84 C 60 92 50 102 42 96 C 32 88 44 68 66 70 C 82 72 88 86 102 82"
+                                  fill="none" stroke="#17332a" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" opacity="0.8"/>
+                            <!-- torn teal paper strips -->
+                            <g stroke="#073d38" stroke-width="2.4" stroke-linejoin="round">
+                                <path d="M20 48 L124 34 L138 42 L132 54 L146 62 L138 78 L150 92 L140 110 L34 122 L22 108 L30 92 L18 80 L26 64 L14 54 Z"
+                                      fill="#0b6f67" transform="rotate(-2 82 78)"/>
+                                <path d="M134 36 L262 28 L276 40 L268 52 L284 66 L274 82 L286 98 L272 114 L150 118 L138 104 L146 88 L132 74 L142 58 L128 46 Z"
+                                      fill="#0e857a" transform="rotate(1.8 206 74)"/>
+                                <path d="M278 42 L426 30 L438 42 L430 56 L444 68 L434 84 L446 96 L434 112 L292 118 L278 102 L286 86 L272 72 L284 56 Z"
+                                      fill="#0b756c" transform="rotate(-1.2 356 76)"/>
+                            </g>
+                            <!-- subtle torn paper fibres -->
+                            <g fill="none" stroke="#f2faf6" stroke-width="1.2" stroke-linecap="round" opacity="0.28">
+                                <path d="M30 54 L58 50 M100 42 L124 38"/>
+                                <path d="M160 44 L196 40 M236 38 L258 36"/>
+                                <path d="M304 50 L344 46 M390 40 L420 37"/>
+                                <path d="M44 110 L92 105 M160 108 L220 104 M310 106 L392 100"/>
+                            </g>
+                            <!-- yellow paper plane -->
+                            <g transform="translate(396 16) rotate(-12)">
+                                <path d="M0 20 L48 0 L35 30 L25 19 L18 32 L14 18 Z" fill="#f2cd24" stroke="#0a4a45" stroke-width="2.4" stroke-linejoin="round"/>
+                                <path d="M0 20 L35 30 L25 19 Z" fill="#d4ad12" opacity="0.85"/>
+                                <path d="M25 19 L48 0 L18 32" fill="none" stroke="#0a4a45" stroke-width="1.8" stroke-linejoin="round" opacity="0.7"/>
+                            </g>
+                        </svg>
+                        <span class="poster-banner__text">Developer</span>
                     </div>
+                    <p class="poster-caption">Central Archives · PRC Arts OS</p>
                 </div>
             </div>
 
@@ -2563,7 +4249,33 @@
                         <!-- Hero -->
                         <section id="overview" class="home-id dev-hero" aria-label="Overview">
                             <div class="home-id-text">
-                                <h2 class="home-greeting">Developer Console</h2>
+                                <div class="dev-hero-banner" role="group" aria-label="Developer Console">
+                                    <svg class="poster-banner__art" viewBox="0 0 460 160" aria-hidden="true" focusable="false">
+                                        <path d="M14 96 C 26 80 42 74 52 84 C 60 92 50 102 42 96 C 32 88 44 68 66 70 C 82 72 88 86 102 82"
+                                              fill="none" stroke="#0b1d16" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 6" opacity="0.85"/>
+                                        <g stroke="#073d38" stroke-width="2.4" stroke-linejoin="round">
+                                            <path d="M20 48 L124 34 L138 42 L132 54 L146 62 L138 78 L150 92 L140 110 L34 122 L22 108 L30 92 L18 80 L26 64 L14 54 Z"
+                                                  fill="#0b6f67" transform="rotate(-2 82 78)"/>
+                                            <path d="M134 36 L262 28 L276 40 L268 52 L284 66 L274 82 L286 98 L272 114 L150 118 L138 104 L146 88 L132 74 L142 58 L128 46 Z"
+                                                  fill="#0e857a" transform="rotate(1.8 206 74)"/>
+                                            <path d="M278 42 L426 30 L438 42 L430 56 L444 68 L434 84 L446 96 L434 112 L292 118 L278 102 L286 86 L272 72 L284 56 Z"
+                                                  fill="#0b756c" transform="rotate(-1.2 356 76)"/>
+                                        </g>
+                                        <g fill="none" stroke="#f2faf6" stroke-width="1.2" stroke-linecap="round" opacity="0.28">
+                                            <path d="M30 54 L58 50 M100 42 L124 38"/>
+                                            <path d="M160 44 L196 40 M236 38 L258 36"/>
+                                            <path d="M304 50 L344 46 M390 40 L420 37"/>
+                                            <path d="M44 110 L92 105 M160 108 L220 104 M310 106 L392 100"/>
+                                        </g>
+                                        <g transform="translate(396 16) rotate(-12)">
+                                            <path d="M0 20 L48 0 L35 30 L25 19 L18 32 L14 18 Z" fill="#f2cd24" stroke="#0a4a45" stroke-width="2.4" stroke-linejoin="round"/>
+                                            <path d="M0 20 L35 30 L25 19 Z" fill="#d4ad12" opacity="0.85"/>
+                                            <path d="M25 19 L48 0 L18 32" fill="none" stroke="#0a4a45" stroke-width="1.8" stroke-linejoin="round" opacity="0.7"/>
+                                        </g>
+                                    </svg>
+                                    <h2 class="poster-banner__text">Developer Console</h2>
+                                </div>
+                                <p class="dev-hero-tagline">Where the fog rolls and the wild grass listens.</p>
                                 <div class="dev-hero-meta">
                                     <span class="dev-hero-chip"><i class="fas fa-shield-halved"></i> Central Archives</span>
                                     <span class="dev-hero-chip"><i class="fas fa-circle-check"></i> System Online</span>
