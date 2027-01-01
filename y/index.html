@@ -80,7 +80,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="assets/core/portal-login.css?v=35">
+  <link rel="stylesheet" href="assets/core/portal-login.css?v=64">
+  <link rel="stylesheet" href="assets/core/artsos-login.css?v=9">
   <title>Pazhassiraja College Fine Arts | PRC Union</title>
   <style>
     * {
@@ -1173,7 +1174,7 @@
       line-height: 1.6;
     }
 
-    /* Login Overlay uses shared portal-login.css via .portal-auth-wrapper */
+    /* Login overlay is styled by artsos-login.css (.aos-login); the public leaderboard panel keeps portal-login.css */
 
     /* Re-using same style for Modal as cards */
     .auth-container {
@@ -1350,6 +1351,25 @@
     .custom-dropdown-menu.show {
       display: block;
       animation: slideUp 0.2s ease-out;
+    }
+
+    /* Flip upward when the menu would overflow the bottom of its scroll container */
+    .custom-dropdown-menu.drop-up {
+      top: auto;
+      bottom: calc(100% + 8px);
+      animation: dropUpIn 0.2s ease-out;
+    }
+
+    @keyframes dropUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
 
     /* Dropdown - Enhanced */
@@ -2665,6 +2685,26 @@
       color: rgba(255, 255, 255, 0.4);
       font-size: 0.85rem;
       margin: 0;
+    }
+
+    .footer-legal-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.1rem;
+    }
+
+    .footer-legal-links a {
+      color: rgba(255, 255, 255, 0.52);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .footer-legal-links a:hover {
+      color: #fbbf24;
     }
 
     .footer-dev-tag {
@@ -4312,6 +4352,34 @@
       font-size: 0.88rem;
     }
 
+    .portal-leaderboard-error {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .portal-leaderboard-error i {
+      font-size: 1.1rem;
+      color: #b45309;
+    }
+
+    .portal-leaderboard-retry {
+      margin-top: 0.15rem;
+      padding: 0.5rem 0.95rem;
+      border: 1px solid #b7d3c3;
+      border-radius: 10px;
+      background: #f3f8f5;
+      color: #17332a;
+      font: 600 0.8rem 'Inter', sans-serif;
+      cursor: pointer;
+    }
+
+    .portal-leaderboard-retry:hover {
+      background: #e8f2ec;
+      border-color: #96bda6;
+    }
+
     @media (max-width: 480px) {
       .portal-leaderboard-panel-header {
         padding: 1.25rem 1.25rem 0.5rem;
@@ -4328,6 +4396,389 @@
 
       .portal-leaderboard-footer {
         padding: 0.85rem 1.25rem 1.25rem;
+      }
+    }
+
+    /* ==========================================================================
+       Leaderboard panel — refined portal design system
+       Warm paper surfaces, forest evergreen, calm rank rows & amber scores
+       ========================================================================== */
+    #leaderboard-panel {
+      background: #fdfcf9 !important;
+      border: 1px solid #e9e1d3 !important;
+      box-shadow:
+        0 34px 76px -38px rgba(15, 23, 42, 0.5),
+        0 14px 30px -20px rgba(180, 83, 9, 0.18) !important;
+    }
+
+    #leaderboard-panel .portal-leaderboard-panel-header {
+      padding: 1.9rem 2rem 0.9rem !important;
+    }
+
+    #leaderboard-panel .portal-leaderboard-panel-header .portal-brand-header {
+      margin-bottom: 1.15rem !important;
+    }
+
+    #leaderboard-panel .portal-leaderboard-heading {
+      margin-bottom: 0.35rem !important;
+      align-items: center !important;
+    }
+
+    #leaderboard-panel .portal-auth-title {
+      font-family: 'Outfit', sans-serif !important;
+      font-size: 1.95rem !important;
+      font-weight: 800 !important;
+      line-height: 1.08 !important;
+      letter-spacing: -0.035em !important;
+      color: #0f172a !important;
+    }
+
+    #leaderboard-panel .portal-auth-subtitle {
+      margin-top: 0.2rem !important;
+      color: #5d6b64 !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 0.87rem !important;
+      line-height: 1.5 !important;
+    }
+
+    #leaderboard-panel .portal-live-badge {
+      gap: 0.4rem !important;
+      padding: 0.32rem 0.7rem !important;
+      background: #edf6f0 !important;
+      border: 1px solid #c7e0d1 !important;
+      color: #1f5d3f !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 0.64rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.08em !important;
+    }
+
+    #leaderboard-panel .portal-live-badge .live-dot {
+      width: 6px !important;
+      height: 6px !important;
+      background: #2f9e6a !important;
+      box-shadow: 0 0 0 3px rgba(47, 158, 106, 0.16) !important;
+    }
+
+    #leaderboard-panel .portal-share-btn {
+      width: 40px !important;
+      height: 40px !important;
+      border: 1px solid #e6ddcf !important;
+      border-radius: 12px !important;
+      background: #ffffff !important;
+      color: #4b5a52 !important;
+      transition: color 160ms ease, border-color 160ms ease, background 160ms ease !important;
+    }
+
+    #leaderboard-panel .portal-share-btn:hover {
+      color: #b45309 !important;
+      border-color: #e3c28f !important;
+      background: #fffaf1 !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content {
+      padding: 0.95rem 1.5rem 1rem !important;
+      max-height: min(360px, 48vh) !important;
+      scrollbar-color: rgba(120, 112, 98, 0.28) transparent !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content::-webkit-scrollbar {
+      width: 6px !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content::-webkit-scrollbar-thumb {
+      background: rgba(120, 112, 98, 0.28) !important;
+      border-radius: 999px !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content::-webkit-scrollbar-thumb:hover {
+      background: rgba(120, 112, 98, 0.45) !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content > div:not(.skeleton-loader) {
+      gap: 0.6rem !important;
+      padding: 0 !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .leaderboard-item {
+      display: flex !important;
+      align-items: center !important;
+      gap: 0.8rem !important;
+      padding: 0.68rem 0.85rem !important;
+      background: #faf7f1 !important;
+      border: 1px solid #ede4d6 !important;
+      border-radius: 15px !important;
+      box-shadow: none !important;
+      transform: none !important;
+      animation: portalLbRowIn 0.42s ease forwards !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .leaderboard-item:hover {
+      background: #ffffff !important;
+      border-color: #e2cba6 !important;
+      box-shadow: 0 8px 20px -14px rgba(180, 83, 9, 0.3) !important;
+      transform: none !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .rank-number {
+      width: 36px !important;
+      height: 36px !important;
+      flex: 0 0 36px !important;
+      margin: 0 !important;
+      border-radius: 11px !important;
+      background: #efe8db !important;
+      color: #4b5a52 !important;
+      font-family: 'Outfit', sans-serif !important;
+      font-size: 0.88rem !important;
+      font-weight: 800 !important;
+      box-shadow: none !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .dept-name {
+      flex: 1 !important;
+      min-width: 0 !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 0.9rem !important;
+      font-weight: 600 !important;
+      line-height: 1.35 !important;
+      letter-spacing: -0.005em !important;
+      color: #0f172a !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .score-value {
+      font-family: 'Outfit', sans-serif !important;
+      font-size: 1.02rem !important;
+      font-weight: 800 !important;
+      line-height: 1 !important;
+      color: #b45309 !important;
+      -webkit-text-fill-color: #b45309 !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .leaderboard-item.rank-1 {
+      background: #fffbf2 !important;
+      border-color: #f1dcb4 !important;
+      box-shadow: 0 6px 18px -14px rgba(180, 83, 9, 0.3) !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .leaderboard-item.rank-1:hover {
+      background: #fffdf8 !important;
+      border-color: #e6c88f !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .leaderboard-item.rank-2 {
+      background: #fbfbf9 !important;
+      border-color: #e5e1d8 !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .leaderboard-item.rank-3 {
+      background: #fdf7ef !important;
+      border-color: #efd9bf !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .leaderboard-item.rank-1 .rank-number {
+      background: linear-gradient(135deg, #e8b94e, #bd7a12) !important;
+      color: #ffffff !important;
+      font-size: 0.92rem !important;
+      box-shadow: 0 6px 14px -8px rgba(180, 83, 9, 0.55) !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .leaderboard-item.rank-2 .rank-number {
+      background: linear-gradient(135deg, #c9d0d8, #8d99a6) !important;
+      color: #ffffff !important;
+      box-shadow: 0 6px 14px -8px rgba(100, 116, 139, 0.45) !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .leaderboard-item.rank-3 .rank-number {
+      background: linear-gradient(135deg, #e2a56e, #bd6a25) !important;
+      color: #ffffff !important;
+      box-shadow: 0 6px 14px -8px rgba(180, 83, 9, 0.4) !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .leaderboard-item.rank-1 .dept-name {
+      color: #0f172a !important;
+      font-weight: 700 !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .leaderboard-item.rank-1 .score-value {
+      color: #b45309 !important;
+      -webkit-text-fill-color: #b45309 !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .leaderboard-item > i.fa-chevron-right {
+      color: #b8b2a5 !important;
+      font-size: 0.62rem !important;
+      margin-left: 0.1rem !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .skeleton-loader {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.6rem !important;
+      width: 100% !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .skeleton-item {
+      height: 54px !important;
+      background: #f4efe6 !important;
+      border: 1px solid #ede4d6 !important;
+      border-radius: 15px !important;
+      opacity: 1 !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content .skeleton-item::after {
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent) !important;
+    }
+
+    #leaderboard-panel .portal-leaderboard-footer {
+      padding: 0.95rem 1.75rem 1.5rem !important;
+      border-top: 1px solid #efe8dc !important;
+      background: #fffdf9 !important;
+    }
+
+    #leaderboard-panel .portal-leaderboard-footer .portal-btn-primary {
+      width: 100% !important;
+      height: 48px !important;
+      border: none !important;
+      border-radius: 15px !important;
+      background: #17332a !important;
+      color: #ffffff !important;
+      font-family: 'Outfit', sans-serif !important;
+      font-size: 0.92rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.005em !important;
+      box-shadow: 0 12px 24px -12px rgba(23, 51, 42, 0.55) !important;
+      gap: 0.5rem !important;
+      transition: background 160ms ease, transform 160ms ease !important;
+    }
+
+    #leaderboard-panel .portal-leaderboard-footer .portal-btn-primary:hover {
+      background: #1e4538 !important;
+      transform: translateY(-1px) !important;
+      box-shadow: 0 14px 26px -12px rgba(23, 51, 42, 0.6) !important;
+    }
+
+    #leaderboard-panel .portal-leaderboard-footer .portal-btn-primary:active,
+    #leaderboard-panel #back-to-login-btn:active {
+      background: #122820 !important;
+      transform: scale(0.98) !important;
+    }
+
+    #leaderboard-panel .portal-leaderboard-credit {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.2rem 0.45rem !important;
+      margin: 0.7rem 0 0 !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 0.66rem !important;
+      font-weight: 500 !important;
+      line-height: 1.45 !important;
+      color: #7a766c !important;
+      text-align: center !important;
+    }
+
+    #leaderboard-panel .portal-leaderboard-credit a {
+      color: #17332a !important;
+      font-weight: 700 !important;
+      text-decoration: none !important;
+    }
+
+    #leaderboard-panel .portal-leaderboard-credit a:hover {
+      color: #b45309 !important;
+      text-decoration: underline !important;
+      text-underline-offset: 2px !important;
+    }
+
+    #leaderboard-panel .portal-leaderboard-empty {
+      padding: 2.25rem 0.75rem !important;
+      color: #5d6b64 !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 0.88rem !important;
+      line-height: 1.5 !important;
+    }
+
+    #leaderboard-panel .portal-leaderboard-error i {
+      color: #b45309 !important;
+    }
+
+    #leaderboard-panel .portal-leaderboard-retry {
+      margin-top: 0.2rem !important;
+      padding: 0.55rem 1rem !important;
+      border: 1px solid #b7d3c3 !important;
+      border-radius: 12px !important;
+      background: #f1f7f3 !important;
+      color: #17332a !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 0.8rem !important;
+      font-weight: 600 !important;
+      cursor: pointer !important;
+      transition: background 160ms ease, border-color 160ms ease !important;
+    }
+
+    #leaderboard-panel .portal-leaderboard-retry:hover {
+      background: #e7f2ea !important;
+      border-color: #96bda6 !important;
+    }
+
+    @media (max-width: 480px) {
+      #leaderboard-panel .portal-leaderboard-panel-header {
+        padding: 1.15rem 20px 0.65rem !important;
+      }
+
+      #leaderboard-panel .portal-leaderboard-heading .portal-auth-title {
+        font-size: 1.72rem !important;
+      }
+
+      #leaderboard-panel #public-leaderboard-content {
+        padding: 0.5rem 20px 0.75rem !important;
+      }
+
+      #leaderboard-panel .portal-leaderboard-footer {
+        padding: 0.85rem 20px 1.25rem !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      #leaderboard-panel {
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+        max-height: 100dvh !important;
+        margin: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+        box-shadow: none !important;
+      }
+
+      #leaderboard-panel .portal-leaderboard-panel-header {
+        padding: max(1.15rem, env(safe-area-inset-top)) 20px 0.65rem !important;
+      }
+
+      #leaderboard-panel .portal-leaderboard-panel-header .portal-brand-header {
+        margin-bottom: 1rem !important;
+      }
+
+      #leaderboard-panel .portal-leaderboard-heading .portal-auth-title {
+        font-size: 1.75rem !important;
+        line-height: 1.08 !important;
+      }
+
+      #leaderboard-panel #public-leaderboard-content {
+        flex: 1 1 auto !important;
+        max-height: none !important;
+        min-height: 0 !important;
+        padding: 0.5rem 20px 0.75rem !important;
+      }
+
+      #leaderboard-panel .portal-leaderboard-footer {
+        padding: 0.85rem 20px max(1.25rem, calc(0.85rem + env(safe-area-inset-bottom))) !important;
       }
     }
   </style>
@@ -4441,69 +4892,96 @@
   </button>
 
   <!-- Auth Overlay -->
-  <div id="auth-overlay" class="portal-auth-wrapper">
-    <div class="portal-auth-card" id="auth-flip-card">
+  <div id="auth-overlay" class="aos-login" role="dialog" aria-modal="true" aria-labelledby="aos-login-title">
+    <div class="aos-login__shell" id="auth-flip-card">
 
-      <!-- Left Hero Showcase -->
-      <div class="portal-auth-hero">
-        <img src="assets/college.jpg" alt="Pazhassiraja College, Pulpally" class="hero-bg"
-          style="object-position: 34% 48%;"
+      <!-- College hero -->
+      <section class="aos-login__hero" aria-label="Pazhassiraja College">
+        <img src="assets/college.jpg" alt="" class="aos-login__photo"
           onerror="this.onerror=null; this.src='assets/Pazhassiraja_College_Pulpally_Logo.png'; this.style.objectFit='contain'; this.style.padding='3rem';">
-        <div class="portal-auth-hero-overlay">
-          <div class="portal-auth-hero-caption">
-            <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="PRC Logo" class="portal-auth-hero-logo">
-            <div class="portal-auth-hero-caption-text">
-              <h2 class="portal-auth-hero-title">Pazhassiraja College</h2>
-              <p class="portal-auth-hero-desc">Pulpally, Wayanad</p>
-            </div>
-          </div>
+        <div class="aos-login__scrim" aria-hidden="true"></div>
+        <div class="aos-login__identity">
+          <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="Pazhassiraja College crest"
+            class="aos-login__crest">
+          <h2 class="aos-login__college">Pazhassiraja College</h2>
+          <p class="aos-login__place">Pulpally, Wayanad</p>
         </div>
-      </div>
+      </section>
 
-      <!-- Right Auth Form -->
-      <div class="portal-auth-form-container portal-sheet--refined">
-        <div class="portal-sheet-head">
-          <h2 class="portal-sheet-brand">College Union Fine Arts</h2>
+      <!-- Sign in -->
+      <section class="aos-login__panel" aria-label="Sign in">
+        <div class="aos-login__mark" aria-hidden="true">
+          <svg class="aos-login__emblem" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="aosEmblemBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#21503f"/>
+                <stop offset="1" stop-color="#112d23"/>
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="22" fill="url(#aosEmblemBg)"/>
+            <circle cx="24" cy="24" r="20.2" fill="none" stroke="#d9a94f" stroke-width="1" stroke-opacity="0.8"/>
+            <!-- tragedy mask -->
+            <g transform="translate(29.6 25) rotate(10)">
+              <path d="M0 -7.5 C4.6 -7.5 7.2 -4.6 7.2 0 C7.2 4.8 4.2 8.2 0 8.2 C-4.2 8.2 -7.2 4.8 -7.2 0 C-7.2 -4.6 -4.6 -7.5 0 -7.5 Z" fill="#f7f1e4" stroke="#112d23" stroke-width="1.1"/>
+              <ellipse cx="-2.7" cy="-1.6" rx="1.45" ry="1.1" fill="#17382c"/>
+              <ellipse cx="2.7" cy="-1.6" rx="1.45" ry="1.1" fill="#17382c"/>
+              <path d="M-3.1 5 Q0 2.2 3.1 5" fill="none" stroke="#17382c" stroke-width="1.35" stroke-linecap="round"/>
+            </g>
+            <!-- comedy mask sits in front of the tragedy mask -->
+            <g transform="translate(18.4 23) rotate(-10)">
+              <path d="M0 -7.5 C4.6 -7.5 7.2 -4.6 7.2 0 C7.2 4.8 4.2 8.2 0 8.2 C-4.2 8.2 -7.2 4.8 -7.2 0 C-7.2 -4.6 -4.6 -7.5 0 -7.5 Z" fill="#e6b65c"/>
+              <ellipse cx="-2.7" cy="-1.6" rx="1.45" ry="1.1" fill="#17382c"/>
+              <ellipse cx="2.7" cy="-1.6" rx="1.45" ry="1.1" fill="#17382c"/>
+              <path d="M-3.1 3 Q0 5.9 3.1 3" fill="none" stroke="#17382c" stroke-width="1.35" stroke-linecap="round"/>
+            </g>
+          </svg>
         </div>
+        <p class="aos-login__eyebrow">College Union Fine Arts</p>
+        <h1 class="aos-login__title" id="aos-login-title">Welcome to Arts OS</h1>
+        <p class="aos-login__subtitle">Events, results, and union updates</p>
 
-        <h1 class="portal-auth-title">Welcome to Arts OS</h1>
-        <p class="portal-auth-subtitle">Events, results, and union updates</p>
-
-        <button id="google-signin-btn" class="portal-btn-google">
-          <span class="portal-google-chip" aria-hidden="true">
+        <button id="google-signin-btn" class="aos-login__google" type="button" aria-busy="false">
+          <span class="aos-login__google-chip" aria-hidden="true">
             <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
           </span>
-          <span>Continue with Google</span>
+          <span id="google-signin-label">Continue with Google</span>
         </button>
 
-        <div id="auth-status" class="portal-auth-status"></div>
+        <div id="auth-status" role="status" aria-live="polite" aria-atomic="true"></div>
 
-        <button id="view-standings-btn" class="portal-btn-secondary">
+        <button id="view-standings-btn" class="aos-login__leaderboard" type="button"
+          aria-label="View live public leaderboard, no sign-in required">
           <i class="fas fa-trophy" aria-hidden="true"></i>
           <span>View live leaderboard</span>
-          <i class="fas fa-arrow-right portal-btn-arrow" aria-hidden="true"></i>
+          <i class="fas fa-arrow-right aos-login__arrow" aria-hidden="true"></i>
         </button>
 
-        <div class="portal-auth-footer-note">
-          <div class="portal-managed-by">
-            <img src="assets/JY%20Logos/yellow.png" alt="Jesus Youth Logo" class="portal-managed-logo">
-            <span class="portal-managed-text">
-              <span class="portal-managed-label">Managed by</span>
-              <span class="portal-managed-name">Jesus Youth Pazhassiraja College</span>
-            </span>
+        <footer class="aos-login__footer">
+          <div class="aos-login__managed">
+            <img src="assets/JY%20Logos/yellow.png" alt="Jesus Youth logo" class="aos-login__jy jy-details-trigger"
+              data-jy-details-trigger role="button" tabindex="0" aria-label="About Jesus Youth">
+            <p><span>Managed by</span> <strong><button type="button" class="jy-details-trigger"
+                  data-jy-details-trigger>Jesus Youth Pazhassiraja College</button></strong></p>
           </div>
-          <div class="portal-powered-by">
-            <span class="portal-powered-label">Powered by</span>
-            <a href="https://techsiah.web.app/" target="_blank" rel="noopener noreferrer" class="techsiah-brand-link"
+          <p class="aos-login__powered">
+            <span>Powered by</span>
+            <a href="https://techsiah.web.app/" target="_blank" rel="noopener noreferrer" class="aos-login__techsiah"
               aria-label="Powered by Techsiah">
-              <span class="techsiah-brand-badge">
-                <img src="assets/techsiah-icon-mark.png" alt="" class="techsiah-logo-mark" aria-hidden="true">
-                <strong>Techsiah</strong>
-              </span>
+              <img src="assets/techsiah-icon-mark.png" alt="" aria-hidden="true">
+              <strong>Techsiah</strong>
             </a>
+          </p>
+          <div class="aos-login__legal" role="navigation" aria-label="Legal and privacy">
+            <a href="legal.html">Legal</a>
+            <span aria-hidden="true">·</span>
+            <a href="privacy.html">Privacy</a>
+            <span aria-hidden="true">·</span>
+            <a href="terms.html">Terms</a>
+            <span aria-hidden="true">·</span>
+            <a href="cookies.html">Cookies</a>
           </div>
-        </div>
-      </div>
+        </footer>
+      </section>
     </div>
 
     <!-- Public Leaderboard Panel (shown when View Standings is clicked) -->
@@ -4546,6 +5024,11 @@
           <i class="fas fa-arrow-left"></i>
           <span>Return to Gateway</span>
         </button>
+        <p class="portal-leaderboard-credit">
+          <span>Managed by <button type="button" class="jy-details-trigger" data-jy-details-trigger>Jesus Youth PRC</button></span>
+          <span aria-hidden="true">·</span>
+          <a href="https://techsiah.web.app/" target="_blank" rel="noopener noreferrer">Powered by Techsiah</a>
+        </p>
       </div>
     </div>
   </div>
@@ -5118,9 +5601,11 @@
               <h4 class="footer-heading">Managed By</h4>
               <div style="display: flex; align-items: center; gap: 0.85rem; margin-top: 0.35rem;">
                 <img src="assets/yellow%20svg.svg" alt="Jesus Youth Logo"
+                  class="jy-details-trigger" data-jy-details-trigger role="button" tabindex="0"
+                  aria-label="About Jesus Youth"
                   style="width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.35)); flex-shrink: 0;">
                 <div style="display: flex; flex-direction: column; line-height: 1.35;">
-                  <span style="font-weight: 700; font-size: 0.98rem; color: #0f172a;">Jesus Youth</span>
+                  <button type="button" class="jy-details-trigger footer-jy-trigger" data-jy-details-trigger>Jesus Youth</button>
                   <span style="font-size: 0.82rem; color: var(--text-secondary);">Pazhassiraja College</span>
                 </div>
               </div>
@@ -5149,6 +5634,13 @@
             <div class="footer-copyright">
               &copy; 2026 College Union PRC. All rights reserved.
             </div>
+
+            <nav class="footer-legal-links" aria-label="Legal and privacy">
+              <a href="privacy.html">Privacy Policy</a>
+              <a href="terms.html">Terms &amp; Conditions</a>
+              <a href="cookies.html">Cookie Policy</a>
+              <a href="legal.html">Legal Center</a>
+            </nav>
 
             <a href="https://techsiah.web.app/" target="_blank" rel="noopener noreferrer"
               class="footer-dev-tag techsiah-brand-link" aria-label="Designed and built by Techsiah">
@@ -5202,17 +5694,15 @@
   <!-- Registration Modal -->
   <div id="reg-modal" role="dialog" aria-modal="true" aria-labelledby="reg-modal-title" tabindex="-1"
     style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.45); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(8px);">
-    <div class="auth-container" tabindex="-1"
-      style="max-width: 500px; width: 95%; position: relative; animation: slideUp 0.3s ease-out; max-height: 90vh; overflow-y: auto;">
-      <button id="close-modal" aria-label="Close registration"
-        style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer;">&times;</button>
+    <div class="auth-container reg-sheet" tabindex="-1">
+      <div class="reg-sheet-bar">
+        <span class="reg-sheet-grab" aria-hidden="true"></span>
+        <p id="modal-category">Category</p>
+        <h2 id="reg-modal-title">Registration</h2>
+        <button id="close-modal" aria-label="Close registration">&times;</button>
+      </div>
 
-      <h2 id="reg-modal-title" style="margin-top: 0; margin-bottom: 0.5rem; font-size: 1.75rem;">Registration</h2>
-      <p id="modal-category"
-        style="color: var(--accent-color); margin-bottom: 2rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.8rem; background: rgba(180, 83, 9, 0.08); padding: 0.4rem 1rem; border-radius: 2rem; display: inline-block; border: 1px solid rgba(180, 83, 9, 0.18);">
-        Category</p>
-
-      <form id="reg-form" style="display: flex; flex-direction: column; gap: 1rem; width: 100%;">
+      <form id="reg-form" class="reg-sheet-body">
 
         <!-- Registration Type (Only for On Stage) -->
         <div id="reg-type-container" class="hidden">
@@ -5251,7 +5741,7 @@
 
         <!-- Group Members Section (Hidden by default) -->
         <div id="group-members-container" class="hidden"
-          style="margin-top: 0.5rem; border: 1px solid #e2e8f0; padding: 1.25rem; border-radius: 1rem; background: #f8fafc;">
+          style="margin-top: 0.25rem; border: 1px solid #dfe8e0; padding: 1rem; border-radius: 13px; background: #f6faf7;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
             <label
               style="display: block; color: var(--text-secondary); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Group
@@ -5262,7 +5752,7 @@
             <!-- Dynamic members will be added here -->
           </div>
           <button type="button" id="add-member-btn" class="form-input"
-            style="margin-top: 1rem; background: rgba(180, 83, 9, 0.05); color: var(--accent-secondary); border: 1px dashed rgba(180, 83, 9, 0.3); width: 100%; cursor: pointer; padding: 0.75rem; font-weight: 600; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+            style="margin-top: 0.85rem; background: #ffffff; color: #17332a; border: 1px dashed #c6d6c9; border-radius: 13px; width: 100%; min-height: 46px; cursor: pointer; padding: 0.6rem 0.75rem; font-weight: 600; font-size: 0.82rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
             <i class="fas fa-plus-circle"></i> Add Member Detail
           </button>
         </div>
@@ -5354,21 +5844,20 @@
             autocomplete="tel" maxlength="16" style="box-sizing: border-box;">
         </div>
 
-        <!-- Gender Dropdown -->
+        <!-- Gender: in-app segmented choice (radio group) -->
         <div id="gender-selection-container">
           <label
             style="display: block; color: var(--text-secondary); margin-bottom: 0.5rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Gender</label>
-          <div class="custom-dropdown-container">
+          <div class="reg-choice-group" role="radiogroup" aria-label="Gender">
             <input type="hidden" id="reg-gender" required>
-            <div class="custom-dropdown-trigger" id="gender-trigger" style="box-sizing: border-box;">
-              <span id="gender-selected-text">Select Gender</span>
-              <span class="custom-dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
-            </div>
-            <div class="custom-dropdown-menu" id="gender-menu">
-              <div class="custom-dropdown-item" data-value="Male">Male</div>
-              <div class="custom-dropdown-item" data-value="Female">Female</div>
-              <div class="custom-dropdown-item" data-value="Other">Other</div>
-            </div>
+            <label class="reg-choice">
+              <input type="radio" name="reg-gender-choice" value="Male">
+              <span>Male</span>
+            </label>
+            <label class="reg-choice">
+              <input type="radio" name="reg-gender-choice" value="Female">
+              <span>Female</span>
+            </label>
           </div>
         </div>
 
@@ -5389,12 +5878,15 @@
           </div>
         </div>
 
-        <button type="submit" class="cta-btn"
-          style="border: none; cursor: pointer; margin-top: 1rem; width: 100%; font-size: 0.95rem; padding: 1rem; box-sizing: border-box;">Complete
-          Registration</button>
       </form>
-      <div id="reg-status" role="status" aria-live="polite"
-        style="margin-top: 1rem; font-size: 0.875rem; min-height: 1.25rem;"></div>
+      <div class="reg-sheet-cta">
+        <div id="reg-status" role="status" aria-live="polite"></div>
+        <button type="submit" form="reg-form" class="cta-btn"
+          style="border: none; cursor: pointer; width: 100%; box-sizing: border-box;">
+          <span class="cta-btn-spinner" aria-hidden="true"></span>
+          <span class="cta-btn-label">Complete Registration</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -5562,36 +6054,29 @@
 
   <!-- Success Modal -->
   <div id="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-modal-title" tabindex="-1"
-    style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.45); z-index: 10010; justify-content: center; align-items: center; backdrop-filter: blur(8px);">
-    <div class="auth-container" tabindex="-1"
-      style="max-width: 450px; width: 90%; text-align: center; position: relative; animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); max-height: 90vh; overflow-y: auto;">
-      <div
-        style="width: 80px; height: 80px; background: rgba(5, 150, 105, 0.10); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; border: 2px solid #059669;">
-        <svg style="width: 40px; height: 40px; color: #059669;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 10010; justify-content: center; align-items: center;">
+    <div class="auth-container success-card" tabindex="-1">
+      <div class="success-badge" aria-hidden="true">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
         </svg>
       </div>
 
-      <h2 id="success-modal-title"
-        style="margin-top: 0; margin-bottom: 0.5rem; color: #0f172a; font-family: var(--font-heading);">Registration
-        Confirmed!</h2>
-      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 2rem;">Please take a screenshot of these
-        details for your reference.</p>
+      <h2 id="success-modal-title" class="success-title">Registration Confirmed!</h2>
+      <p class="success-subtitle">Please take a screenshot of these details for your reference.</p>
 
-      <div id="success-details"
-        style="text-align: left; background: #f8fafc; padding: 1.5rem; border-radius: 1rem; border: 1px solid #e2e8f0; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.8rem;">
+      <div id="success-details" class="success-receipt">
         <!-- Filled by JS -->
       </div>
 
-      <button id="close-success-btn" class="cta-btn" style="width: 100%; border: none; cursor: pointer;">Done</button>
+      <button id="close-success-btn" class="cta-btn success-done">Done</button>
 
-      <div style="display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin-top: 1.25rem;">
-        <img src="assets/JY%20Logos/yellow.png" alt="Jesus Youth Logo"
-          style="width: 34px; height: 34px; object-fit: contain; flex-shrink: 0;">
-        <div style="text-align: left; line-height: 1.3;">
-          <span style="display: block; font-size: 0.7rem; color: var(--text-secondary);">Managed by</span>
-          <span style="display: block; font-size: 0.82rem; font-weight: 700; color: #0f172a;">Jesus Youth Pazhassiraja
-            College</span>
+      <div class="success-footer">
+        <img src="assets/JY%20Logos/yellow.png" alt="Jesus Youth Logo" class="jy-details-trigger"
+          data-jy-details-trigger role="button" tabindex="0" aria-label="About Jesus Youth">
+        <div>
+          <span class="success-footer-label">Managed by</span>
+          <button type="button" class="jy-details-trigger success-footer-name" data-jy-details-trigger>Jesus Youth Pazhassiraja College</button>
         </div>
       </div>
     </div>
@@ -5626,26 +6111,361 @@
     </div>
   </div>
 
+  <div id="jy-details-modal" class="jy-details-modal" role="dialog" aria-modal="true"
+    aria-labelledby="jy-details-title" aria-describedby="jy-details-description" tabindex="-1">
+    <section class="jy-details-card">
+      <button type="button" id="close-jy-details" class="jy-details-close" aria-label="Close Jesus Youth details">&times;</button>
+      <img src="assets/JY%20Logos/yellow.png" alt="" class="jy-details-logo">
+      <p class="jy-details-eyebrow">ABOUT THE ORGANIZERS</p>
+      <h2 id="jy-details-title">Jesus Youth</h2>
+      <p id="jy-details-description" class="jy-details-description">
+        Jesus Youth Pazhassiraja College manages the PRC Union Fine Arts portal and supports its arts events.
+      </p>
+      <div class="jy-details-contact">
+        <h3>Contact the portal team</h3>
+        <a href="mailto:collageunionprc@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> collageunionprc@gmail.com</a>
+        <a href="tel:+918281430208"><i class="fas fa-phone" aria-hidden="true"></i> +91 82814 30208</a>
+        <p><i class="fas fa-location-dot" aria-hidden="true"></i> Pazhassiraja College, Pulpally, Wayanad, Kerala - 673579</p>
+      </div>
+      <button type="button" id="jy-details-done" class="jy-details-done">Done</button>
+    </section>
+  </div>
+
   <style>
-    .success-detail-row {
+    .jy-details-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100010;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+    }
+
+    .jy-details-modal.is-open {
       display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      font-size: 0.9rem;
     }
 
-    .success-detail-label {
-      color: var(--text-secondary);
-      font-weight: 500;
-      font-size: 0.75rem;
+    .jy-details-card {
+      position: relative;
+      width: min(100%, 430px);
+      max-height: min(90vh, 680px);
+      overflow-y: auto;
+      padding: 2rem 1.5rem 1.5rem;
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 24px;
+      background: #fff;
+      color: #172033;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      animation: successPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .jy-details-close {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.8rem;
+      width: 2.4rem;
+      height: 2.4rem;
+      border: 0;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 1.65rem;
+      cursor: pointer;
+    }
+
+    .jy-details-logo {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      margin-bottom: 0.6rem;
+    }
+
+    .jy-details-eyebrow {
+      margin: 0;
+      color: #a16207;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+
+    #jy-details-title {
+      margin: 0.25rem 0 0.65rem;
+      color: #172033;
+      font: 800 1.8rem/1.2 var(--font-heading);
+    }
+
+    .jy-details-description {
+      margin: 0 auto 1.25rem;
+      max-width: 34ch;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    .jy-details-contact {
+      display: grid;
+      gap: 0.75rem;
+      padding: 1rem;
+      border-radius: 16px;
+      background: #f8fafc;
+      text-align: left;
+    }
+
+    .jy-details-contact h3 {
+      margin: 0 0 0.15rem;
+      color: #172033;
+      font-size: 0.95rem;
+    }
+
+    .jy-details-contact a,
+    .jy-details-contact p {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      margin: 0;
+      color: #334155;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .jy-details-contact i {
+      width: 1rem;
+      margin-top: 0.2rem;
+      color: #a16207;
+      text-align: center;
+    }
+
+    .jy-details-done {
+      width: 100%;
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+      border: 0;
+      border-radius: 12px;
+      background: #a16207;
+      color: #fff;
+      font: 700 0.95rem var(--font-body);
+      cursor: pointer;
+    }
+
+    .jy-details-trigger {
+      cursor: pointer;
+    }
+
+    button.jy-details-trigger {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: inherit;
+    }
+
+    button.jy-details-trigger:hover,
+    button.jy-details-trigger:focus-visible {
+      text-decoration: underline;
+      text-decoration-color: #a16207;
+      text-underline-offset: 3px;
+    }
+
+    .footer-jy-trigger {
+      font-weight: 700 !important;
+      font-size: 0.98rem !important;
+      color: #0f172a !important;
+    }
+
+    /* ==========================================================================
+       Success modal — a clean registration receipt
+       ========================================================================== */
+    #success-modal {
+      background: rgba(15, 23, 42, 0.5) !important;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 1rem;
+      box-sizing: border-box;
+    }
+
+    #success-modal .success-card {
+      width: 100% !important;
+      max-width: 430px !important;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.9rem 1.5rem 1.5rem !important;
+      border: none !important;
+      border-radius: 26px !important;
+      background: #ffffff !important;
+      box-shadow: 0 30px 70px -30px rgba(23, 51, 42, 0.48) !important;
+      text-align: center;
+      animation: successPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes successPop {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: none; }
+    }
+
+    #success-modal .success-badge {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #17332a;
+      background: #e7f2ea;
+      border: 1px solid #c9e2d3;
+      box-shadow: 0 12px 26px -14px rgba(23, 51, 42, 0.55);
+      animation: successBadgePop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #success-modal .success-badge svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    @keyframes successBadgePop {
+      0% { transform: scale(0.4); opacity: 0; }
+      60% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    #success-modal .success-title {
+      margin: 0 0 0.35rem;
+      color: #12261e;
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    #success-modal .success-subtitle {
+      margin: 0 0 1.3rem;
+      color: #56675d;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    #success-modal .success-receipt {
+      text-align: left;
+      background: #f6faf7;
+      border: 1px solid #e2ebe4;
+      border-radius: 18px;
+      padding: 0.15rem 1rem;
+      margin-bottom: 1.3rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #success-modal .success-detail-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.7rem 0;
+      border-top: 1px solid #e6efe8;
+    }
+
+    #success-modal .success-detail-row:first-child {
+      border-top: none;
+    }
+
+    #success-modal .success-detail-label {
+      color: #8a988f;
+      font-weight: 700;
+      font-size: 0.62rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.09em;
     }
 
-    .success-detail-value {
-      color: #0f172a;
+    #success-modal .success-detail-value {
+      color: #17332a;
       font-weight: 600;
-      text-align: right;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    #success-modal .success-group {
+      margin-top: 0.15rem;
+      padding: 0.75rem 0.85rem;
+      background: #ffffff;
+      border: 1px solid #e2ebe4;
+      border-radius: 12px;
+    }
+
+    #success-modal .success-group-name {
+      color: #9a5a1e;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.5rem;
+    }
+
+    #success-modal .success-group-members {
+      display: grid;
+      gap: 0.2rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid #eef4ef;
+      font-size: 0.78rem;
+      color: #17332a;
+      line-height: 1.4;
+    }
+
+    #success-modal .success-group-members-title {
+      color: #8a988f;
+      font-weight: 700;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    #success-modal .success-done {
+      width: 100% !important;
+      min-height: 52px !important;
+      border: none !important;
+      border-radius: 14px !important;
+      font-size: 0.95rem !important;
+      font-weight: 700 !important;
+    }
+
+    #success-modal .success-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 1.2rem;
+    }
+
+    #success-modal .success-footer img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    #success-modal .success-footer > div {
+      text-align: left;
+      line-height: 1.3;
+    }
+
+    #success-modal .success-footer-label {
+      display: block;
+      font-size: 0.68rem;
+      color: #8a988f;
+    }
+
+    #success-modal .success-footer-name {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #17332a;
     }
   </style>
 
@@ -5821,6 +6641,7 @@
     let systemYearReady = false;
     let systemYearFetchPromise = null;
     let publicLeaderboardListener = null;
+    let publicLeaderboardLoadFailed = false;
     let leaderboardListener = null;
 
     // Fetch system year from Firestore
@@ -6336,7 +7157,106 @@
     const mainContent = document.getElementById('main-content');
     const authStatus = document.getElementById('auth-status');
     const signinBtn = document.getElementById('google-signin-btn');
+    const googleSigninLabel = document.getElementById('google-signin-label');
     const logoutBtn = document.getElementById('logout-btn');
+
+    const AUTH_BUTTON_DEFAULT_LABEL = 'Continue with Google';
+    let authIsLoading = false;
+    let authStatusPersistent = false;
+    let authPendingUser = null;
+    let authOfflineNoticeShown = false;
+    let presenceInitializedForUid = null;
+
+    const setAuthButtonState = ({ loading = false, label = AUTH_BUTTON_DEFAULT_LABEL, disabled = false } = {}) => {
+      authIsLoading = loading;
+      if (!signinBtn) return;
+      signinBtn.disabled = loading || disabled;
+      signinBtn.classList.toggle('is-loading', loading);
+      signinBtn.setAttribute('aria-busy', loading ? 'true' : 'false');
+      if (googleSigninLabel) googleSigninLabel.textContent = label;
+      // The spinning button already narrates its own progress, so clear the
+      // status pill underneath it — otherwise the same line ("Connecting to
+      // Google…", "Checking your access…") renders twice and the pill reads
+      // like a second, dead button.
+      if (loading) setAuthFeedback('');
+    };
+
+    const setAuthFeedback = (message = '', type = 'info') => {
+      if (!authStatus) return;
+      // While the button is spinning it owns the progress message; suppress the
+      // duplicate info line. Errors/warnings still surface below the button.
+      if (authIsLoading && message && type !== 'error' && type !== 'warning') return;
+      const normalizedType = type === 'loading' ? 'info' : type;
+      authStatus.className = 'portal-auth-status' + (message ? ` ${normalizedType}` : '');
+      authStatus.textContent = message;
+      authStatus.style.display = message ? 'block' : 'none';
+    };
+
+    const getAuthErrorMessage = (error) => {
+      const code = error?.code || '';
+      const offline = !navigator.onLine;
+      switch (code) {
+        case 'auth/popup-closed-by-user':
+        case 'auth/cancelled-popup-request':
+          return {
+            type: 'info',
+            message: 'Sign-in was cancelled. You can continue whenever you are ready.',
+            label: AUTH_BUTTON_DEFAULT_LABEL
+          };
+        case 'auth/popup-blocked':
+          return {
+            type: 'warning',
+            message: 'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.',
+            label: 'Try again'
+          };
+        case 'auth/network-request-failed':
+          return {
+            type: 'error',
+            message: 'Network problem. Check your internet connection and try again.',
+            label: 'Try again'
+          };
+        case 'auth/too-many-requests':
+          return {
+            type: 'error',
+            message: 'Too many sign-in attempts. Please wait a few minutes and try again.',
+            label: 'Try again'
+          };
+        case 'auth/user-disabled':
+          return {
+            type: 'error',
+            message: 'This Google account has been disabled. Contact the administrator.',
+            label: 'Try again'
+          };
+        case 'auth/account-exists-with-different-credential':
+          return {
+            type: 'error',
+            message: 'An account already exists with a different sign-in method. Contact the administrator.',
+            label: 'Try again'
+          };
+        case 'auth/operation-not-allowed':
+        case 'auth/unauthorized-domain':
+        case 'auth/invalid-api-key':
+        case 'auth/configuration-not-found':
+          return {
+            type: 'error',
+            message: 'Google sign-in is not available right now. Please contact the administrator.',
+            label: 'Try again'
+          };
+        default:
+          if (offline) {
+            return {
+              type: 'warning',
+              message: "You're offline. Reconnect to the internet, then try again.",
+              label: 'Retry connection'
+            };
+          }
+          return {
+            type: 'error',
+            message: "We couldn't sign you in with Google. Please try again.",
+            label: 'Try again'
+          };
+      }
+    };
 
 
     const ADMIN_EMAILS = ["collageunionprc@gmail.com", "collegeunionprc@gmail.com", "artsfest@prc.ac.in", "angeljose54695@gmail.com", "capthedonsankar@gmail.com", "shobinmcj@gmail.com"];
@@ -6446,7 +7366,12 @@
         return { authorized: false };
       } catch (error) {
         console.error("Whitelist check failed:", error);
-        return { authorized: false };
+        const message = String(error?.message || '');
+        const code = String(error?.code || '');
+        const hasNetworkIssue = !navigator.onLine ||
+          /network|offline|unavailable|failed to fetch|timeout|timed out/i.test(message) ||
+          /unavailable|network-request-failed|deadline-exceeded/i.test(code);
+        return { authorized: false, reason: hasNetworkIssue ? 'network' : 'lookup-failed' };
       }
     };
 
@@ -6454,55 +7379,78 @@
       try {
         if (user) {
           console.log("Auth state changed: Logged in as", user.email);
-          if (authStatus) authStatus.textContent = "Verifying access...";
+          authPendingUser = user;
+          authStatusPersistent = false;
+          authOfflineNoticeShown = false;
+          setAuthButtonState({ loading: true, label: 'Checking your access…' });
+          setAuthFeedback("Verifying your access…", 'info');
 
-          // Presence Tracking
-          const userStatusRef = ref(rtdb, 'status/' + user.uid);
-          const isOfflineForDatabase = {
-            state: 'offline',
-            last_changed: serverTimestamp(),
-            email: user.email,
-            displayName: user.displayName,
-            role: userDepartment || 'User'
-          };
-          const isOnlineForDatabase = {
-            state: 'online',
-            last_changed: serverTimestamp(),
-            email: user.email,
-            displayName: user.displayName,
-            role: userDepartment || 'User'
-          };
-
-          try {
-            onValue(ref(rtdb, '.info/connected'), (snapshot) => {
-              if (snapshot.val() === false) return;
-              onDisconnect(userStatusRef).set(isOfflineForDatabase)
-                .then(() => {
-                  set(userStatusRef, isOnlineForDatabase)
-                    .then(() => {
-                      // Record history
-                      push(ref(rtdb, 'status_history/' + user.uid), {
-                        state: 'online',
-                        timestamp: serverTimestamp(),
-                        email: user.email
-                      }).catch(err => console.warn('Status history write failed:', err));
-                    })
-                    .catch(err => console.warn('User status write failed:', err));
-                })
-                .catch(err => console.warn('OnDisconnect setup failed:', err));
-            }, (error) => {
-              // Error handler for onValue listener
-              console.warn('Presence tracking unavailable:', error);
-            });
-          } catch (error) {
-            console.warn('Failed to initialize presence tracking:', error);
+          if (!navigator.onLine) {
+            setAuthButtonState({ loading: false, label: 'Retry connection' });
+            setAuthFeedback("You're offline. Reconnect to verify your account.", 'warning');
+            return;
           }
 
+          // Presence Tracking
+          if (presenceInitializedForUid !== user.uid) {
+            presenceInitializedForUid = user.uid;
+            const userStatusRef = ref(rtdb, 'status/' + user.uid);
+            const isOfflineForDatabase = {
+              state: 'offline',
+              last_changed: serverTimestamp(),
+              email: user.email,
+              displayName: user.displayName,
+              role: userDepartment || 'User'
+            };
+            const isOnlineForDatabase = {
+              state: 'online',
+              last_changed: serverTimestamp(),
+              email: user.email,
+              displayName: user.displayName,
+              role: userDepartment || 'User'
+            };
 
+            try {
+              onValue(ref(rtdb, '.info/connected'), (snapshot) => {
+                if (snapshot.val() === false) return;
+                onDisconnect(userStatusRef).set(isOfflineForDatabase)
+                  .then(() => {
+                    set(userStatusRef, isOnlineForDatabase)
+                      .then(() => {
+                        // Record history
+                        push(ref(rtdb, 'status_history/' + user.uid), {
+                          state: 'online',
+                          timestamp: serverTimestamp(),
+                          email: user.email
+                        }).catch(err => console.warn('Status history write failed:', err));
+                      })
+                      .catch(err => console.warn('User status write failed:', err));
+                  })
+                  .catch(err => console.warn('OnDisconnect setup failed:', err));
+              }, (error) => {
+                // Error handler for onValue listener
+                console.warn('Presence tracking unavailable:', error);
+              });
+            } catch (error) {
+              console.warn('Failed to initialize presence tracking:', error);
+            }
+          }
 
           // Ensure year is loaded before checking whitelist
           await fetchSystemYear();
           const authResult = await checkWhitelistStatus(user.email);
+
+          if (authResult.reason === 'network' || authResult.reason === 'lookup-failed') {
+            const isOffline = authResult.reason === 'network' && !navigator.onLine;
+            setAuthButtonState({ loading: false, label: isOffline ? 'Retry connection' : 'Try again' });
+            setAuthFeedback(
+              isOffline
+                ? "You're offline. Reconnect to verify your account."
+                : "We couldn't verify your access right now. Please try again.",
+              isOffline ? 'warning' : 'error'
+            );
+            return;
+          }
 
           // Check for true Firestore admin status and role authorization
           try {
@@ -6523,7 +7471,10 @@
             // Access Control: Only allow Main, Sub, and hardcoded Admins
             if (!allowedRoles_portal.includes(userRoleFromDb)) {
               console.warn("Restricted Access Denied for role/user:", userRoleFromDb || "Secretary/User");
-              if (authStatus) authStatus.textContent = `Access Denied: Only Main and Sub Access accounts are authorized for this portal.`;
+              authPendingUser = null;
+              authStatusPersistent = true;
+              setAuthFeedback("Access denied: this account does not have Main or Sub staff access. Contact the administrator if you need access.", 'error');
+              setAuthButtonState({ loading: false, disabled: true });
               setTimeout(() => {
                 push(ref(rtdb, 'status_history/' + user.uid), {
                   state: 'offline',
@@ -6540,6 +7491,10 @@
           }
 
           if (authResult.authorized) {
+            authPendingUser = null;
+            authStatusPersistent = false;
+            setAuthFeedback('');
+            setAuthButtonState({ loading: false, label: AUTH_BUTTON_DEFAULT_LABEL });
             if (authOverlay) authOverlay.classList.add('hidden');
             if (mainContent) mainContent.classList.remove('hidden');
 
@@ -6670,7 +7625,10 @@
             }
           } else {
             console.warn("Unauthorized user:", user.email);
-            if (authStatus) authStatus.textContent = `Access Denied: ${user.email} is not whitelisted.`;
+            authPendingUser = null;
+            authStatusPersistent = true;
+            setAuthFeedback(`Access denied: ${user.email} is not on the authorized list. Ask an administrator to add your account.`, 'error');
+            setAuthButtonState({ loading: false, disabled: true });
             setTimeout(() => {
               push(ref(rtdb, 'status_history/' + user.uid), {
                 state: 'offline',
@@ -6685,15 +7643,55 @@
           window.endDashboardTour?.();
           if (authOverlay) authOverlay.classList.remove('hidden');
           if (mainContent) mainContent.classList.add('hidden');
-          if (authStatus) authStatus.textContent = "";
+          authPendingUser = null;
+          const pendingRedirect = sessionStorage.getItem('prc_auth_redirect') === '1';
+          if (!authStatusPersistent && !pendingRedirect) {
+            setAuthFeedback('');
+          }
+          if (!pendingRedirect) {
+            setAuthButtonState({ loading: false, label: AUTH_BUTTON_DEFAULT_LABEL });
+          }
         }
       } catch (err) {
         console.error("Auth handler critical error:", err);
-        if (authStatus) authStatus.textContent = "An error occurred during sign-in. Please refresh.";
+        authPendingUser = null;
+        authStatusPersistent = true;
+        setAuthButtonState({ loading: false, label: 'Try again' });
+        setAuthFeedback("We couldn't complete sign-in. Please try again in a moment.", 'error');
       }
     };
 
     onAuthStateChanged(auth, handleAuthChange);
+
+    // Keep the sign-in surface honest about connectivity and recover cleanly
+    // when an existing session could not be verified while offline.
+    const syncAuthConnectivityUI = () => {
+      if (!authOverlay || authOverlay.classList.contains('hidden')) return;
+      if (!navigator.onLine) {
+        if (authStatusPersistent) return;
+        authOfflineNoticeShown = true;
+        if (authIsLoading) {
+          setAuthFeedback("Connection lost while signing in. Reconnect and try again.", 'error');
+        } else if (authPendingUser && auth.currentUser) {
+          setAuthButtonState({ loading: false, label: 'Retry connection' });
+          setAuthFeedback("You're offline. Reconnect to verify your account.", 'warning');
+        } else {
+          setAuthButtonState({ loading: false, label: AUTH_BUTTON_DEFAULT_LABEL });
+          setAuthFeedback("You're offline. Sign-in is unavailable until you reconnect.", 'warning');
+        }
+        return;
+      }
+
+      if (authOfflineNoticeShown) {
+        authOfflineNoticeShown = false;
+        if (!authStatusPersistent) setAuthFeedback('');
+      }
+      if (authPendingUser && auth.currentUser) {
+        handleAuthChange(auth.currentUser);
+      }
+    };
+    window.addEventListener('online', syncAuthConnectivityUI);
+    window.addEventListener('offline', syncAuthConnectivityUI);
 
     // ===== Arts OS App Shell wiring =====
     (function initAppShell() {
@@ -6970,38 +7968,80 @@
     }
 
     // Check if user is returning from a redirect sign-in
-    getRedirectResult(auth).catch((error) => {
+    const hasPendingRedirect = sessionStorage.getItem('prc_auth_redirect') === '1';
+    if (hasPendingRedirect) {
+      authStatusPersistent = false;
+      setAuthButtonState({ loading: true, label: 'Completing sign-in…' });
+      setAuthFeedback('Completing sign-in…', 'info');
+    }
+    getRedirectResult(auth).then((result) => {
+      const wasRedirecting = sessionStorage.getItem('prc_auth_redirect') === '1';
+      sessionStorage.removeItem('prc_auth_redirect');
+      if (!result || !result.user) {
+        if (wasRedirecting && !auth.currentUser) {
+          setAuthButtonState({ loading: false, label: AUTH_BUTTON_DEFAULT_LABEL });
+          setAuthFeedback('Sign-in was not completed. You can try again whenever you are ready.', 'info');
+        }
+      }
+    }).catch((error) => {
       console.warn("Redirect sign-in check:", error);
+      sessionStorage.removeItem('prc_auth_redirect');
+      const info = getAuthErrorMessage(error);
+      if (info.type === 'warning' && !navigator.onLine) {
+        authOfflineNoticeShown = true;
+      }
+      setAuthButtonState({ loading: false, label: info.label });
+      setAuthFeedback(info.message, info.type);
     });
 
     if (signinBtn) {
       signinBtn.onclick = async () => {
-        if (authStatus) {
-          authStatus.className = "portal-auth-status";
-          authStatus.textContent = "Signing in...";
-          authStatus.style.display = "block";
+        authStatusPersistent = false;
+        authOfflineNoticeShown = false;
+
+        // An existing session may only need its access check retried.
+        if (authPendingUser && auth.currentUser && authPendingUser.uid === auth.currentUser.uid) {
+          setAuthFeedback('Checking your access…', 'info');
+          setAuthButtonState({ loading: true, label: 'Checking your access…' });
+          const userToCheck = auth.currentUser;
+          await handleAuthChange(userToCheck);
+          return;
         }
+
+        if (!navigator.onLine) {
+          authOfflineNoticeShown = true;
+          setAuthButtonState({ loading: false, label: 'Try again' });
+          setAuthFeedback("You're offline. Reconnect to the internet, then try again.", 'warning');
+          return;
+        }
+
+        setAuthFeedback('Connecting to Google…', 'info');
+        setAuthButtonState({ loading: true, label: 'Connecting to Google…' });
         try {
           await signInWithPopup(auth, provider);
         } catch (error) {
           console.warn("Popup sign-in notice:", error);
-          if (error.code === 'auth/popup-blocked' || error.code === 'auth/popup-closed-by-user' || error.code === 'auth/cancelled-popup-request') {
+          if (error?.code === 'auth/popup-blocked') {
             try {
-              if (authStatus) authStatus.textContent = "Opening Google Sign-in...";
+              setAuthFeedback('Redirecting to Google sign-in…', 'info');
+              setAuthButtonState({ loading: true, label: 'Redirecting to Google…' });
+              sessionStorage.setItem('prc_auth_redirect', '1');
               await signInWithRedirect(auth, provider);
               return;
             } catch (redirErr) {
-              if (authStatus) {
-                authStatus.className = "portal-auth-status error";
-                authStatus.textContent = `Login failed: ${redirErr.message}`;
-              }
-            }
-          } else {
-            if (authStatus) {
-              authStatus.className = "portal-auth-status error";
-              authStatus.textContent = `Login failed: ${error.message}`;
+              sessionStorage.removeItem('prc_auth_redirect');
+              const redirectInfo = getAuthErrorMessage(redirErr);
+              setAuthButtonState({ loading: false, label: redirectInfo.label });
+              setAuthFeedback(redirectInfo.message, redirectInfo.type);
+              return;
             }
           }
+          const info = getAuthErrorMessage(error);
+          if (info.type === 'warning' && !navigator.onLine) {
+            authOfflineNoticeShown = true;
+          }
+          setAuthButtonState({ loading: false, label: info.label });
+          setAuthFeedback(info.message, info.type);
         }
       };
     }
@@ -7149,14 +8189,54 @@
     });
     */
 
-    function startPublicLeaderboardListener() {
+    function stopPublicLeaderboardListener() {
+      if (typeof publicLeaderboardListener === 'function') {
+        try {
+          publicLeaderboardListener();
+        } catch (err) {
+          console.warn('Failed to stop public leaderboard listener:', err);
+        }
+      }
+      publicLeaderboardListener = null;
+    }
+
+    function renderPublicLeaderboardError(message) {
+      publicLeaderboardLoadFailed = true;
+      if (!publicLeaderboardContent) return;
+      publicLeaderboardContent.innerHTML = `
+        <div class="portal-leaderboard-empty portal-leaderboard-error">
+          <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+          <span>${escapeHtml(message)}</span>
+          <button type="button" class="portal-leaderboard-retry" id="retry-public-leaderboard">Try again</button>
+        </div>`;
+      const retryBtn = document.getElementById('retry-public-leaderboard');
+      if (retryBtn) {
+        retryBtn.onclick = () => {
+          stopPublicLeaderboardListener();
+          startPublicLeaderboardListener({ showLoading: true });
+        };
+      }
+    }
+
+    function startPublicLeaderboardListener({ showLoading = false } = {}) {
       if (publicLeaderboardListener) return;
+
+      if (!navigator.onLine) {
+        renderPublicLeaderboardError("You're offline. Reconnect to load live standings.");
+        return;
+      }
+
+      publicLeaderboardLoadFailed = false;
+      if (showLoading && publicLeaderboardContent) {
+        publicLeaderboardContent.innerHTML = '<div class="portal-leaderboard-empty">Loading live standings…</div>';
+      }
 
       console.log(`Starting Public Leaderboard Listener for ${systemYear}...`);
       const q = query(collection(db, "leaderboard"), where("academicYear", "==", systemYear));
 
       publicLeaderboardListener = watchCachedQuery(q, (snapshot) => {
         if (!publicLeaderboardContent) return;
+        publicLeaderboardLoadFailed = false;
 
         if (snapshot.empty) {
           publicLeaderboardContent.innerHTML = '<div class="portal-leaderboard-empty">No scores yet.</div>';
@@ -7233,11 +8313,24 @@
         publicLeaderboardContent.innerHTML = html;
       }, (error) => {
         console.error("Public Leaderboard Listener Error:", error);
-        if (publicLeaderboardContent) {
-          publicLeaderboardContent.innerHTML = '<div style="padding:2rem; text-align:center; color:#ef4444;">Error loading scores.</div>';
-        }
+        const offline = !navigator.onLine ||
+          /offline|network|unavailable|failed to fetch/i.test(`${error?.code || ''} ${error?.message || ''}`);
+        renderPublicLeaderboardError(
+          offline
+            ? "You're offline. Reconnect to load live standings."
+            : "We couldn't load live standings right now."
+        );
       }, { ttl: 60 * 1000 });
     }
+
+    window.addEventListener('online', () => {
+      if (!navigator.onLine) return;
+      const panelOpen = leaderboardPanel && leaderboardPanel.style.display !== 'none';
+      if (panelOpen && publicLeaderboardLoadFailed) {
+        stopPublicLeaderboardListener();
+        startPublicLeaderboardListener({ showLoading: true });
+      }
+    });
 
     async function initApp() {
       console.log("Initializing App...");
@@ -7349,6 +8442,14 @@
           });
         }
 
+        // Gender radios keep the hidden input (used by the submit logic) in sync
+        const regGenderInput = document.getElementById('reg-gender');
+        document.querySelectorAll('input[name="reg-gender-choice"]').forEach(radio => {
+          radio.addEventListener('change', () => {
+            if (radio.checked && regGenderInput) regGenderInput.value = radio.value;
+          });
+        });
+
         const regGroupNameInput = document.getElementById('reg-group-name');
         if (regGroupNameInput) {
           regGroupNameInput.addEventListener('input', () => {
@@ -7380,23 +8481,12 @@
 
               deptMenu.innerHTML = html;
 
-              // Auto-select if only one option
-              if (userCourses.length === 1) {
-                const singleCourse = userCourses[0];
-                const deptInput = document.getElementById('reg-dept');
-                const deptText = document.getElementById('dept-selected-text');
-                const deptTrigger = document.getElementById('dept-trigger');
-
-                if (deptInput && deptText && deptTrigger) {
-                  deptInput.value = singleCourse;
-                  deptText.textContent = singleCourse;
-                  deptText.style.color = "#0f172a";
-                  deptTrigger.classList.add('has-value');
-                }
-              }
+              // Auto-select when only one course is available
+              autoSelectSingleOption('dept-menu');
             } else {
               // Fallback: if department not mapped, show a message
               deptMenu.innerHTML = `<div class="custom-dropdown-item" data-value="${userDepartment}">${userDepartment}</div>`;
+              autoSelectSingleOption('dept-menu');
             }
           }
         }
@@ -7516,6 +8606,15 @@
             if (modalCategory) modalCategory.textContent = "Registering for: " + title;
             if (regModal) {
               regModal.style.display = 'flex';
+              document.body.style.overflow = 'hidden';
+              syncRegSheetViewport();
+              // Keep the department pre-selected on every open — the department
+              // name for group events, the single course otherwise.
+              if ((document.getElementById('reg-type')?.value || "Individual") === "Group") {
+                applyGroupDepartmentDefault();
+              } else {
+                autoSelectSingleOption('dept-menu');
+              }
               const dialogCard = regModal.querySelector('.auth-container');
               if (dialogCard) {
                 try { dialogCard.focus({ preventScroll: true }); } catch (_) { dialogCard.focus(); }
@@ -7696,9 +8795,78 @@
           items[next].scrollIntoView({ block: 'nearest' });
         };
 
+        // Open the menu upward when there isn't enough room below the trigger
+        // inside its nearest scroll container (e.g. the registration sheet body).
+        const positionDropdownMenu = (menu, trigger) => {
+          menu.classList.remove('drop-up');
+          menu.style.maxHeight = '';
+          const scrollParent = menu.closest('.reg-sheet-body') || menu.closest('.custom-dropdown-container') || null;
+          const triggerRect = trigger.getBoundingClientRect();
+          const menuHeight = menu.offsetHeight || 0;
+          const gap = 8;
+          // Use the visual viewport when available so the keyboard is respected
+          const vv = window.visualViewport;
+          let topLimit = vv ? vv.offsetTop : 0;
+          let bottomLimit = vv ? vv.offsetTop + vv.height : window.innerHeight;
+          if (scrollParent) {
+            const parentRect = scrollParent.getBoundingClientRect();
+            topLimit = Math.max(topLimit, parentRect.top);
+            bottomLimit = Math.min(bottomLimit, parentRect.bottom);
+          }
+          const spaceBelow = bottomLimit - triggerRect.bottom - gap;
+          const spaceAbove = triggerRect.top - topLimit - gap;
+          const goUp = spaceBelow < menuHeight && spaceAbove > spaceBelow;
+          if (goUp) menu.classList.add('drop-up');
+          // Never let the menu spill out of the visible area (e.g. behind the
+          // on-screen keyboard) — cap it and let it scroll internally instead.
+          const available = Math.max(goUp ? spaceAbove : spaceBelow, 96);
+          if (available < menuHeight) {
+            menu.style.maxHeight = Math.floor(available) + 'px';
+          }
+        };
+
+        // Remember which menu is open so it can re-flow when the keyboard appears
+        let activeDropdownMenu = null;
+        let activeDropdownTrigger = null;
+        // Timestamp of the last focus on an in-menu search field (see below)
+        let lastDropdownSearchFocusAt = 0;
+        // While this is in the future, "outside tap" handlers must NOT close an
+        // open dropdown. When the on-screen keyboard slides up, iOS relayouts
+        // the page and the *same* tap gets re-delivered as a late synthetic
+        // click at the new coordinates — landing on the overlay/body instead of
+        // the field. Treating that as a real outside tap is what was closing
+        // the item list the moment the keyboard appeared.
+        let dropdownOutsideCloseGuardUntil = 0;
+        const armDropdownOutsideGuard = (ms = 800) => {
+          dropdownOutsideCloseGuardUntil = Math.max(dropdownOutsideCloseGuardUntil, Date.now() + ms);
+        };
+        const dropdownOutsideCloseGuarded = () => Date.now() < dropdownOutsideCloseGuardUntil;
+        const repositionActiveDropdown = () => {
+          if (activeDropdownMenu && activeDropdownTrigger && activeDropdownMenu.classList.contains('show')) {
+            positionDropdownMenu(activeDropdownMenu, activeDropdownTrigger);
+          }
+        };
+        // Move the open dropdown to the top of the scroll area so its list (which
+        // renders below the trigger/search field) has the whole space above the
+        // keyboard instead of being pushed off-screen.
+        const pinActiveDropdownToTop = () => {
+          const menu = activeDropdownMenu;
+          if (!menu || !menu.classList.contains('show')) return;
+          const container = menu.closest('.custom-dropdown-container');
+          const sheetBody = menu.closest('.reg-sheet-body');
+          if (container && sheetBody) {
+            const delta = container.getBoundingClientRect().top - sheetBody.getBoundingClientRect().top;
+            sheetBody.scrollTop += delta - 8;
+          }
+          positionDropdownMenu(menu, activeDropdownTrigger);
+        };
+
         const openDropdown = (container, trigger, menu, startIndex = null) => {
           document.querySelectorAll('.custom-dropdown-menu').forEach(m => {
-            if (m !== menu) m.classList.remove('show');
+            if (m !== menu) {
+              m.classList.remove('show');
+              m.classList.remove('drop-up');
+            }
           });
           document.querySelectorAll('.custom-dropdown-trigger').forEach(t => {
             if (t !== trigger) {
@@ -7707,9 +8875,29 @@
             }
           });
           decorateDropdownMenu(menu, trigger);
+          menu.classList.remove('drop-up');
           menu.classList.add('show');
           trigger.classList.add('active');
           trigger.setAttribute('aria-expanded', 'true');
+          // Just-opened menus ignore "outside tap" for a moment so the opening
+          // tap itself can never bounce back and close the list.
+          armDropdownOutsideGuard(500);
+          positionDropdownMenu(menu, trigger);
+          activeDropdownMenu = menu;
+          activeDropdownTrigger = trigger;
+          // If the list opened upward, tuck the trigger low in the scrollport so
+          // the list has as much room as possible (vital once the keyboard is up)
+          const sheetBody = menu.closest('.reg-sheet-body');
+          if (sheetBody && menu.classList.contains('drop-up')) {
+            try { trigger.scrollIntoView({ block: 'end', behavior: 'auto' }); } catch (_) { trigger.scrollIntoView(false); }
+            positionDropdownMenu(menu, trigger);
+          }
+          // Reset any search filter so every open starts from the full list
+          const searchField = menu.querySelector('.dropdown-search');
+          if (searchField && searchField.value) {
+            searchField.value = '';
+            searchField.dispatchEvent(new Event('input'));
+          }
           const items = Array.from(menu.querySelectorAll('.custom-dropdown-item'));
           if (!items.length) return;
           let idx = items.findIndex(item => item.getAttribute('aria-selected') === 'true');
@@ -7723,6 +8911,10 @@
             menu.classList.remove('show');
             menu._activeIndex = -1;
             menu.querySelectorAll('.custom-dropdown-item').forEach(item => item.classList.remove('keyboard-active'));
+            if (activeDropdownMenu === menu) {
+              activeDropdownMenu = null;
+              activeDropdownTrigger = null;
+            }
           }
           if (trigger) {
             trigger.classList.remove('active');
@@ -7734,6 +8926,66 @@
 
         document.querySelectorAll('.custom-dropdown-container').forEach(initializeDropdownTrigger);
 
+        // Apply a chosen option: fill the hidden input + the trigger label, mark
+        // it selected and close the menu. Shared by the click path (desktop) and
+        // the touch path (mobile — see below).
+        const selectDropdownItem = (item) => {
+          const container = item.closest('.custom-dropdown-container');
+          if (!container) return;
+          const trigger = container.querySelector('.custom-dropdown-trigger');
+          const input = container.querySelector('input[type="hidden"]');
+          const textSpan = trigger.querySelector('span:first-child');
+          const menu = container.querySelector('.custom-dropdown-menu');
+
+          input.value = item.getAttribute('data-value');
+          textSpan.textContent = item.textContent;
+          trigger.classList.add('has-value');
+          menu.querySelectorAll('.custom-dropdown-item').forEach(opt => {
+            opt.setAttribute('aria-selected', opt === item ? 'true' : 'false');
+          });
+          // Visual feedback
+          textSpan.style.color = "#0f172a";
+          closeDropdown(trigger, menu);
+          // Trigger change event for listeners
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        };
+
+        // On iOS, the first tap on a result while the in-menu search box has the
+        // keyboard up is swallowed by the keyboard dismissal — the click event
+        // never fires, so tapping a search result felt like it did nothing.
+        // Select on touchend instead (when the finger didn't scroll the list) so
+        // a single tap picks the item. `touchSelectAt` stops the follow-up
+        // synthetic click from selecting twice.
+        let dropdownTouch = null;
+        let touchSelectAt = 0;
+        document.addEventListener('touchstart', (e) => {
+          const item = e.target.closest && e.target.closest('.custom-dropdown-item');
+          if (!item) { dropdownTouch = null; return; }
+          const t = e.touches[0];
+          dropdownTouch = { x: t.clientX, y: t.clientY, item };
+        }, { passive: true });
+        document.addEventListener('touchend', (e) => {
+          const pending = dropdownTouch;
+          dropdownTouch = null;
+          if (!pending || !pending.item.isConnected) return;
+          const t = e.changedTouches[0];
+          // Ignore if the finger moved — that was a scroll, not a tap.
+          if (Math.hypot(t.clientX - pending.x, t.clientY - pending.y) > 12) return;
+          // Only select if the touch ended on the same item it started on.
+          if (e.target.closest && e.target.closest('.custom-dropdown-item') !== pending.item) return;
+          touchSelectAt = Date.now();
+          selectDropdownItem(pending.item);
+        }, { passive: true });
+
+        // Any touch that starts on a dropdown (its trigger or its list/search)
+        // renews the outside-close guard. This runs before focus/keyboard, so it
+        // reliably covers the relayout window that follows.
+        document.addEventListener('touchstart', (e) => {
+          if (e.target.closest && e.target.closest('.custom-dropdown-container')) {
+            armDropdownOutsideGuard(1000);
+          }
+        }, { passive: true });
+
         document.addEventListener('click', (e) => {
           // 1. Handle Trigger Click (Open/Close)
           const trigger = e.target.closest('.custom-dropdown-trigger');
@@ -7744,41 +8996,36 @@
 
             e.stopPropagation();
             initializeDropdownTrigger(container);
-            if (menu.classList.contains('show')) closeDropdown(trigger, menu);
-            else openDropdown(container, trigger, menu);
+            // A selection made via touchend just collapsed the list — a stray
+            // synthetic click must not immediately re-open it.
+            if (Date.now() - touchSelectAt < 600) return;
+            if (menu.classList.contains('show')) {
+              // When focusing the search box opened the keyboard, iOS may
+              // re-target that same tap onto the trigger once the layout
+              // shifts. That is not a real "tap again to close" — ignore it.
+              if (menu.querySelector('.dropdown-search') && (Date.now() - lastDropdownSearchFocusAt) < 700) return;
+              closeDropdown(trigger, menu);
+            } else openDropdown(container, trigger, menu);
             return;
           }
 
           // 2. Handle Item Click (Selection)
           const item = e.target.closest('.custom-dropdown-item');
           if (item) {
-            const container = item.closest('.custom-dropdown-container');
-            if (container) {
-              const trigger = container.querySelector('.custom-dropdown-trigger');
-              const input = container.querySelector('input[type="hidden"]');
-              const textSpan = trigger.querySelector('span:first-child');
-              const menu = container.querySelector('.custom-dropdown-menu');
-
-              e.stopPropagation();
-              input.value = item.getAttribute('data-value');
-              textSpan.textContent = item.textContent;
-              trigger.classList.add('has-value');
-
-              menu.querySelectorAll('.custom-dropdown-item').forEach(opt => {
-                opt.setAttribute('aria-selected', opt === item ? 'true' : 'false');
-              });
-              closeDropdown(trigger, menu);
-
-              // Visual feedback
-              textSpan.style.color = "#0f172a";
-
-              // Trigger change event for listeners
-              input.dispatchEvent(new Event('change', { bubbles: true }));
-            }
+            e.stopPropagation();
+            // Already handled by the touchend path just above — don't select twice.
+            if (Date.now() - touchSelectAt < 600) return;
+            selectDropdownItem(item);
             return;
           }
 
+          // 2b. Any other click inside an open menu (e.g. the search field) keeps it open
+          if (e.target.closest('.custom-dropdown-menu')) return;
+
           // 3. Handle Outside Click (Close)
+          // Skip while the keyboard-triggered relayout is still settling: the
+          // opening tap can be re-delivered outside the menu and must not close it.
+          if (dropdownOutsideCloseGuarded()) return;
           document.querySelectorAll('.custom-dropdown-menu').forEach(menu => {
             if (menu.classList.contains('show')) {
               const container = menu.closest('.custom-dropdown-container');
@@ -7845,6 +9092,92 @@
         // Deprecated helper but kept simple for initial setup if needed elsewhere
         function setupDropdown(triggerId, menuId, inputId, textId) {
           // Now handled by global event delegation based on classes
+        }
+
+        // If a dropdown offers exactly one option, choose it up-front so the user
+        // never has to open a list that contains a single choice. Safe to call
+        // repeatedly — it only fills an empty field.
+        function autoSelectSingleOption(menuId) {
+          const menu = document.getElementById(menuId);
+          if (!menu) return false;
+          const items = Array.from(menu.querySelectorAll('.custom-dropdown-item'))
+            .filter(el => el.style.display !== 'none');
+          if (items.length !== 1) return false;
+          const item = items[0];
+          const container = item.closest('.custom-dropdown-container');
+          if (!container) return false;
+          const trigger = container.querySelector('.custom-dropdown-trigger');
+          const input = container.querySelector('input[type="hidden"]');
+          const textSpan = trigger ? trigger.querySelector('span:first-child') : null;
+          if (!input || !textSpan) return false;
+          if (input.value) return false; // a choice already exists
+
+          input.value = item.getAttribute('data-value');
+          textSpan.textContent = item.textContent;
+          trigger.classList.add('has-value');
+          textSpan.style.color = "#0f172a";
+          menu.querySelectorAll('.custom-dropdown-item').forEach(opt => {
+            opt.setAttribute('aria-selected', opt === item ? 'true' : 'false');
+          });
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+          return true;
+        }
+
+        // Group events are entered by department, so when a department offers
+        // several courses the "Course" becomes the department name itself. The
+        // department is added to the list (if missing) and selected by default;
+        // individual events keep using the real course list.
+        function applyGroupDepartmentDefault() {
+          if (!userDepartment || userDepartment === "User" || userDepartment === "Main Admin") return false;
+          const menu = document.getElementById('dept-menu');
+          const input = document.getElementById('reg-dept');
+          const trigger = document.getElementById('dept-trigger');
+          const textSpan = document.getElementById('dept-selected-text');
+          if (!menu || !input || !textSpan) return false;
+          // Only relevant when the department has more than one course
+          if (menu.querySelectorAll('.custom-dropdown-item').length <= 1) return false;
+
+          let deptItem = Array.from(menu.querySelectorAll('.custom-dropdown-item'))
+            .find(el => el.getAttribute('data-value') === userDepartment);
+          if (!deptItem) {
+            deptItem = document.createElement('div');
+            deptItem.className = 'custom-dropdown-item';
+            deptItem.setAttribute('data-value', userDepartment);
+            deptItem.textContent = userDepartment;
+            menu.insertBefore(deptItem, menu.firstChild);
+          }
+
+          input.value = userDepartment;
+          textSpan.textContent = userDepartment;
+          textSpan.style.color = "#0f172a";
+          if (trigger) trigger.classList.add('has-value');
+          menu.querySelectorAll('.custom-dropdown-item').forEach(opt => {
+            opt.setAttribute('aria-selected', opt === deptItem ? 'true' : 'false');
+          });
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+          return true;
+        }
+
+        // Undo the group default when switching back to an individual event.
+        function clearGroupDepartmentDefault() {
+          if (!userDepartment) return;
+          const menu = document.getElementById('dept-menu');
+          const input = document.getElementById('reg-dept');
+          const textSpan = document.getElementById('dept-selected-text');
+          const trigger = document.getElementById('dept-trigger');
+
+          if (input && input.value === userDepartment) {
+            input.value = '';
+            if (textSpan) { textSpan.textContent = "Select Course"; textSpan.style.color = ''; }
+            if (trigger) trigger.classList.remove('has-value');
+          }
+          // Drop the department shortcut so individual events only list courses
+          if (menu && menu.querySelectorAll('.custom-dropdown-item').length > 1) {
+            Array.from(menu.querySelectorAll('.custom-dropdown-item'))
+              .filter(el => el.getAttribute('data-value') === userDepartment)
+              .forEach(el => el.remove());
+          }
+          autoSelectSingleOption('dept-menu');
         }
 
         async function initSecretaryHub() {
@@ -8461,6 +9794,9 @@
                   membersList.appendChild(createMemberRow());
                   updateMemberCount();
                 }
+
+                // Group events: use the department name as the course
+                applyGroupDepartmentDefault();
               } else {
                 if (groupContainer) groupContainer.classList.add('hidden');
                 if (genderContainer) genderContainer.classList.remove('hidden');
@@ -8485,6 +9821,9 @@
                 const membersListRef = document.getElementById('members-list');
                 if (membersListRef) membersListRef.innerHTML = '';
                 updateMemberCount();
+
+                // Individual events: drop the department-name default
+                clearGroupDepartmentDefault();
               }
 
               // Refresh programs dropdown if On Stage is selected
@@ -8755,11 +10094,12 @@
             const finalProgramList = [...new Set(eventsToShow)].sort();
 
             if (finalProgramList.length > 0) {
-              let html = '';
+              let html = '<div class="dropdown-search-wrap"><input type="text" class="dropdown-search" placeholder="Search item" autocomplete="off" spellcheck="false" aria-label="Search items"></div><div class="dropdown-empty">No items match your search</div>';
               finalProgramList.forEach(item => {
                 html += `<div class="custom-dropdown-item" data-value="${item}">${item}</div>`;
               });
               progMenu.innerHTML = html;
+              wireProgramSearch();
             } else {
               progMenu.innerHTML = '<div class="custom-dropdown-item" data-value="General Entry">General Entry</div>';
             }
@@ -8772,9 +10112,110 @@
           }
         }
 
+        // Live filter for the Program / Item dropdown
+        function wireProgramSearch() {
+          if (!progMenu) return;
+          const searchInput = progMenu.querySelector('.dropdown-search');
+          if (!searchInput) return;
+          const emptyState = progMenu.querySelector('.dropdown-empty');
+          const filterItems = () => {
+            const query = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+            progMenu.querySelectorAll('.custom-dropdown-item').forEach(item => {
+              const matches = !query || item.textContent.toLowerCase().includes(query);
+              item.style.display = matches ? '' : 'none';
+              if (matches) visibleCount++;
+            });
+            if (emptyState) emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+          };
+          searchInput.addEventListener('input', filterItems);
+          // Typing in the field must not close the dropdown
+          searchInput.addEventListener('click', (e) => e.stopPropagation());
+          // When the search field is focused the keyboard rises and iOS scrolls
+          // the field into view — which parks it mid-screen and pushes the
+          // results (they render *below* the field) behind the keyboard. So we
+          // re-pin the dropdown to the top of the scroll area. The outside-close
+          // guard set here keeps that scroll from being mis-read as a dismissing
+          // tap.
+          searchInput.addEventListener('focus', () => {
+            lastDropdownSearchFocusAt = Date.now();
+            // The keyboard is about to open and relayout the page — protect the
+            // list from the resulting synthetic "outside tap" for a while.
+            armDropdownOutsideGuard(1800);
+            // Run after iOS's own reveal-scroll (twice, to beat its animation).
+            setTimeout(pinActiveDropdownToTop, 300);
+            setTimeout(pinActiveDropdownToTop, 560);
+          });
+          searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              e.stopPropagation();
+              const container = searchInput.closest('.custom-dropdown-container');
+              closeDropdown(container?.querySelector('.custom-dropdown-trigger'), progMenu);
+            } else if (e.key === 'Enter') {
+              e.preventDefault();
+              e.stopPropagation();
+              const firstVisible = Array.from(progMenu.querySelectorAll('.custom-dropdown-item'))
+                .find(item => item.style.display !== 'none');
+              if (firstVisible) firstVisible.click();
+            }
+          });
+        }
+
+        // --- Keep the sheet above the on-screen keyboard -------------------------
+        // iOS does not shrink the layout viewport when the keyboard opens, so we
+        // bind the sheet to the visual viewport (Android Chrome already resizes).
+        const syncRegSheetViewport = () => {
+          if (!regModal) return;
+          const root = document.documentElement;
+          const vv = window.visualViewport;
+          const isPhone = window.matchMedia('(max-width: 900px)').matches;
+          if (!vv || !isPhone) {
+            root.style.removeProperty('--reg-vvh');
+            root.style.removeProperty('--reg-vvtop');
+            root.classList.remove('kb-open');
+            return;
+          }
+          root.style.setProperty('--reg-vvh', vv.height + 'px');
+          root.style.setProperty('--reg-vvtop', vv.offsetTop + 'px');
+          // Give the sheet the whole visible area while the keyboard is up
+          const kbOpen = (window.innerHeight - vv.height) > 140;
+          root.classList.toggle('kb-open', kbOpen);
+          // A menu may be open — let it re-flow around the keyboard
+          repositionActiveDropdown();
+          // While the keyboard is up, keep the open list pinned above it.
+          // Debounced because the visual viewport fires a burst of events
+          // during the keyboard animation.
+          if (kbOpen && activeDropdownMenu) {
+            clearTimeout(kbPinTimer);
+            kbPinTimer = setTimeout(pinActiveDropdownToTop, 140);
+          }
+        };
+        let kbPinTimer = 0;
+
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', syncRegSheetViewport);
+          window.visualViewport.addEventListener('scroll', syncRegSheetViewport);
+        }
+        window.addEventListener('resize', syncRegSheetViewport);
+
+        // Reveal the focused control above the keyboard and the footer.
+        // (The in-menu search box is left alone on purpose — see its focus handler.)
+        if (regModal) {
+          regModal.addEventListener('focusin', (e) => {
+            const field = e.target && e.target.closest ? e.target.closest('.form-input') : null;
+            if (!field) return;
+            setTimeout(() => {
+              try { field.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (_) { field.scrollIntoView(); }
+            }, 320);
+          });
+        }
+
         // Close Modal
         function closeAll() {
           if (regModal) regModal.style.display = 'none';
+          document.body.style.overflow = '';
+          document.documentElement.style.removeProperty('--reg-vvh');
+          document.documentElement.style.removeProperty('--reg-vvtop');
           document.querySelectorAll('.custom-dropdown-menu').forEach(m => m.classList.remove('show'));
           document.querySelectorAll('.custom-dropdown-trigger').forEach(t => {
             t.classList.remove('active');
@@ -8786,10 +10227,14 @@
 
         if (closeModalBtn) closeModalBtn.addEventListener('click', closeAll);
         if (regModal) regModal.addEventListener('click', (e) => {
-          if (e.target === regModal) closeAll();
+          // Ignore backdrop taps that are really the keyboard relayout echoing
+          // the tap back at the overlay coordinates.
+          if (e.target === regModal && !dropdownOutsideCloseGuarded()) closeAll();
         });
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape' && regModal && regModal.style.display === 'flex') {
+            // Let the open dropdown handle Escape (e.g. close its search) first
+            if (e.target && e.target.closest && e.target.closest('.custom-dropdown-menu')) return;
             e.preventDefault();
             closeAll();
           }
@@ -8799,10 +10244,20 @@
         if (regForm) regForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const regStatus = document.getElementById('reg-status');
-          const btn = regForm.querySelector('button[type="submit"]');
+          const btn = document.querySelector('.reg-sheet-cta button[type="submit"]');
+          const setRegLoading = (loading) => {
+            if (btn) {
+              btn.disabled = loading;
+              btn.classList.toggle('is-loading', loading);
+              const label = btn.querySelector('.cta-btn-label');
+              if (label) label.textContent = loading ? "Registering…" : "Complete Registration";
+            }
+          };
 
           try {
-            if (regStatus) regStatus.textContent = "Checking connection...";
+            // Show the loading state straight away so the tap feels responsive.
+            if (regStatus) { regStatus.textContent = ""; regStatus.style.color = ""; }
+            setRegLoading(true);
             await validateConnection();
 
             const name = document.getElementById('reg-name').value;
@@ -8820,12 +10275,6 @@
               showCustomAlert("Heads Up!", errorMsg, "warning");
               return;
             }
-
-            if (regStatus) {
-              regStatus.textContent = "Registering...";
-              regStatus.style.color = "var(--text-secondary)";
-            }
-            if (btn) btn.disabled = true;
 
             // --- Bulletproof Registration Limit Checks ---
             if (!systemYear) await fetchSystemYear();
@@ -9054,12 +10503,12 @@
               successHtml += `<div class="success-detail-row"><span class="success-detail-label">Category</span><span class="success-detail-value">${escapeHtml(currentCategory)}</span></div>`;
               if (regData.regType === "Group") {
                 successHtml += `
-                  <div class="success-detail-row" style="flex-direction: column; align-items: flex-start; gap: 0.25rem;">
+                  <div class="success-detail-row">
                     <span class="success-detail-label">Group Details</span>
-                    <div style="width: 100%; background: #ffffff; padding: 0.75rem; border-radius: 0.5rem; margin-top: 0.25rem; border: 1px solid #e2e8f0;">
-                      <div style="color: #b45309; font-weight: 700; margin-bottom: 0.5rem; font-size: 0.9rem;">${escapeHtml(regData.groupName)}</div>
-                      <div style="display: grid; gap: 0.25rem; font-size: 0.75rem; border-top: 1px solid #e2e8f0; padding-top: 0.5rem;">
-                        <div style="color: var(--text-secondary); font-weight: 600;">Members:</div>
+                    <div class="success-group">
+                      <div class="success-group-name">${escapeHtml(regData.groupName)}</div>
+                      <div class="success-group-members">
+                        <div class="success-group-members-title">Members</div>
                         ${regData.groupMembers.map(m => {
                   const mYearText = m.year === "1" ? "1st Year" : m.year === "2" ? "2nd Year" : m.year === "3" ? "3rd Year" : m.year === "4" ? "4th Year" : m.year;
                   return `<div>\u2022 ${escapeHtml(m.name)} ${m.roll ? `(${escapeHtml(m.roll)})` : ''} - ${escapeHtml(mYearText)}</div>`;
@@ -9094,18 +10543,19 @@
               if (textSpan) {
                 if (t.id === 'dept-trigger') textSpan.textContent = "Select Course";
                 if (t.id === 'year-trigger') textSpan.textContent = "Select Year";
-                if (t.id === 'gender-trigger') textSpan.textContent = "Select Gender";
                 if (t.id === 'prog-trigger') textSpan.textContent = "Select Program / Item";
                 if (t.id === 'type-trigger') textSpan.textContent = "Individual";
               }
             });
+            // A single-course user must never be forced to re-pick after reset
+            autoSelectSingleOption('dept-menu');
           } catch (error) {
             console.error("Registration Error:", error);
             const errorMsg = error.code === 'permission-denied' ? "Registration is currently paused. Please check back later!" : error.message;
             showCustomAlert("Registration Update", errorMsg, "info");
             if (regStatus) regStatus.textContent = "";
           } finally {
-            if (btn) btn.disabled = false;
+            setRegLoading(false);
           }
         });
 
@@ -12733,6 +14183,419 @@
         border-bottom-color: #dfe8e0;
       }
     }
+
+    /* ==========================================================================
+       Registration sheet — native in-app panel
+       App-bar header, edge-to-edge bottom sheet on phones, persistent action.
+       ========================================================================== */
+    .reg-sheet {
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+      max-width: 500px !important;
+      max-height: 90vh !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      border: none !important;
+      border-radius: 22px !important;
+      box-shadow: 0 24px 56px -24px rgba(23, 51, 42, 0.34) !important;
+      animation: regSheetIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    @keyframes regSheetIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* App bar — grab handle, category chip, then title + close */
+    .reg-sheet-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 1rem;
+      row-gap: 0.3rem;
+      flex-shrink: 0;
+      padding: 0.7rem 1rem 1rem;
+      background: #ffffff;
+      border-bottom: 1px solid #e6ece7;
+    }
+
+    .reg-sheet-grab {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      justify-self: center;
+      width: 38px;
+      height: 4px;
+      margin-bottom: 0.45rem;
+      border-radius: 999px;
+      background: #d3ded6;
+    }
+
+    #reg-modal #modal-category {
+      grid-row: 2;
+      grid-column: 1;
+      justify-self: start;
+      max-width: 100%;
+      margin: 0 !important;
+      padding: 0.3rem 0.65rem !important;
+      background: #eef4ef !important;
+      border: 1px solid #d9e6dc !important;
+      border-radius: 999px !important;
+      color: #4f6158 !important;
+      font-family: var(--font-body) !important;
+      font-size: 0.6rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.1em !important;
+      line-height: 1.2 !important;
+      text-transform: uppercase !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #reg-modal #reg-modal-title {
+      grid-row: 3;
+      grid-column: 1;
+      margin: 0 !important;
+      color: #12261e !important;
+      font-family: var(--font-heading) !important;
+      font-size: 1.5rem !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.03em !important;
+      line-height: 1.1 !important;
+    }
+
+    #reg-modal #close-modal {
+      grid-row: 2 / span 2;
+      grid-column: 2;
+      align-self: center;
+      justify-self: end;
+      position: static !important;
+      top: auto !important;
+      right: auto !important;
+      flex-shrink: 0;
+      width: 38px !important;
+      height: 38px !important;
+      background: #f2f7f3 !important;
+      border: 1px solid #e6ece7 !important;
+      border-radius: 50% !important;
+      color: #17332a !important;
+      font-size: 1.35rem !important;
+      font-weight: 400 !important;
+      line-height: 1 !important;
+    }
+
+    #reg-modal #close-modal:hover {
+      background: #e6efe8 !important;
+      border-color: #c6d6c9 !important;
+      color: #0f1f18 !important;
+    }
+
+    /* Scrolling form body — fields share one gutter, labels stay quiet */
+    #reg-modal .reg-sheet-body {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.85rem !important;
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      width: 100% !important;
+      padding: 0.95rem 0 0.6rem !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      scroll-padding-bottom: 1rem;
+      scrollbar-width: thin;
+      scrollbar-color: #c6d6c9 transparent;
+    }
+
+    #reg-modal .reg-sheet-body > div {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    #reg-modal .reg-sheet-body label {
+      display: block !important;
+      margin-bottom: 0.4rem !important;
+      color: #56675d !important;
+      font-family: var(--font-body) !important;
+      font-size: 0.78rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.01em !important;
+      text-transform: none !important;
+    }
+
+    /* Quietly flag the fields that must be filled in */
+    #reg-modal .reg-sheet-body label:has(+ .form-input[required])::after,
+    #reg-modal .reg-sheet-body label:has(+ .custom-dropdown-container input[required])::after {
+      content: " *";
+      color: #b4542f;
+    }
+
+    /* Gender: two bordered segments, evergreen when selected */
+    #reg-modal .reg-choice-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    #reg-modal .reg-choice-group > .reg-choice {
+      position: relative;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      margin: 0 !important;
+      padding: 0 0.75rem;
+      background: #ffffff;
+      border: 1px solid #dfe8e0;
+      border-radius: 13px;
+      color: #4f6158 !important;
+      font-family: var(--font-body) !important;
+      font-size: 0.92rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0 !important;
+      line-height: 1.2 !important;
+      text-transform: none !important;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 170ms ease, border-color 170ms ease, color 170ms ease;
+    }
+
+    #reg-modal .reg-choice-group input[type="radio"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #reg-modal .reg-choice-group > .reg-choice:has(input:checked) {
+      background: #17332a;
+      border-color: #17332a;
+      color: #f1f7f2 !important;
+    }
+
+    #reg-modal .reg-choice-group input[type="radio"]:focus-visible + span {
+      outline: 2px solid #2c6b4c;
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+
+      #reg-modal .reg-choice-group > .reg-choice:not(:has(input:checked)):hover {
+        background: #f6faf7;
+        border-color: #c6d6c9;
+        color: #17332a !important;
+      }
+    }
+
+    /* Search field pinned to the top of the Program / Item list */
+    #reg-modal .dropdown-search-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding: 0.5rem 0.5rem 0.45rem;
+      background: #ffffff;
+      border-bottom: 1px solid #eef2ee;
+    }
+
+    #reg-modal .dropdown-search {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 40px;
+      padding: 0.5rem 0.75rem;
+      background: #f6faf7;
+      border: 1px solid #dfe8e0;
+      border-radius: 10px;
+      color: #17332a;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.2;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    #reg-modal .dropdown-search::placeholder {
+      color: #8a988f;
+    }
+
+    #reg-modal .dropdown-search:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: #17332a;
+      box-shadow: 0 0 0 3px rgba(23, 51, 42, 0.08);
+    }
+
+    #reg-modal .dropdown-empty {
+      display: none;
+      padding: 1rem;
+      text-align: center;
+      color: #8a988f;
+      font-size: 0.85rem;
+    }
+
+    /* Comfortable native tap targets — one border + radius token for every control */
+    #reg-modal .reg-sheet-body > div:not(#group-members-container) .form-input,
+    #reg-modal .reg-sheet-body > div:not(#group-members-container) .custom-dropdown-trigger {
+      box-sizing: border-box !important;
+      min-height: 48px !important;
+      padding: 0.8rem 0.95rem !important;
+      background: #ffffff !important;
+      border: 1px solid #dfe8e0 !important;
+      border-radius: 13px !important;
+      font-size: 1rem !important;
+      /* 16px keeps iOS from zooming the page on focus */
+      line-height: 1.25 !important;
+      color: #17332a !important;
+    }
+
+    #reg-modal .reg-sheet-body .form-input::placeholder,
+    #reg-modal .reg-sheet-body .custom-dropdown-trigger::placeholder {
+      color: #8a988f !important;
+    }
+
+    #reg-modal .reg-sheet-body > div:not(#group-members-container) .form-input:focus,
+    #reg-modal .reg-sheet-body > div:not(#group-members-container) .custom-dropdown-trigger.active {
+      border-color: #17332a !important;
+      box-shadow: 0 0 0 3px rgba(23, 51, 42, 0.08) !important;
+    }
+
+    /* Fixed footer — the scroll area ends above it, so no field is ever covered */
+    #reg-modal .reg-sheet-cta {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+      background: #ffffff;
+      border-top: 1px solid #e6ece7;
+    }
+
+    #reg-modal .reg-sheet-cta .cta-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.55rem !important;
+      width: 100% !important;
+      min-height: 52px !important;
+      padding: 0 1.25rem !important;
+      border-radius: 14px !important;
+      font-family: var(--font-body) !important;
+      font-size: 0.95rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.01em !important;
+      box-shadow: 0 10px 20px -16px rgba(23, 51, 42, 0.7) !important;
+    }
+
+    /* Button loading state — a real spinner replaces the tiny "Registering…" text */
+    #reg-modal .reg-sheet-cta .cta-btn-spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      border: 2px solid rgba(241, 247, 242, 0.35);
+      border-top-color: #f1f7f2;
+      border-radius: 50%;
+      animation: regBtnSpin 0.7s linear infinite;
+    }
+
+    #reg-modal .reg-sheet-cta .cta-btn.is-loading .cta-btn-spinner {
+      display: inline-block;
+    }
+
+    #reg-modal .reg-sheet-cta .cta-btn.is-loading {
+      cursor: progress !important;
+    }
+
+    #reg-modal .reg-sheet-cta .cta-btn:disabled {
+      cursor: default !important;
+      opacity: 0.92;
+    }
+
+    @keyframes regBtnSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    #reg-modal #reg-status {
+      flex-shrink: 0;
+      margin: 0 0 0.6rem !important;
+      padding: 0 !important;
+      font-size: 0.85rem !important;
+      font-weight: 500;
+      line-height: 1.4;
+      text-align: center;
+      color: #17332a;
+    }
+
+    #reg-modal #reg-status:empty {
+      display: none !important;
+    }
+
+    @media (hover: none) {
+
+      #reg-modal .custom-dropdown-trigger:hover {
+        background: #ffffff;
+        border-color: #dfe8e0;
+      }
+    }
+
+    /* Phones: the panel becomes an edge-to-edge sheet rising from the bottom */
+    @media (max-width: 900px) {
+      #reg-modal {
+        align-items: flex-end !important;
+        /* Track the visible area so the keyboard never covers the form */
+        top: var(--reg-vvtop, 0px) !important;
+        height: var(--reg-vvh, 100%) !important;
+        background: rgba(15, 23, 42, 0.42) !important;
+        backdrop-filter: blur(2px) !important;
+        -webkit-backdrop-filter: blur(2px) !important;
+      }
+
+      #reg-modal .reg-sheet {
+        max-width: 100% !important;
+        max-height: calc(var(--reg-vvh, 100dvh) - env(safe-area-inset-top) - 48px) !important;
+        border: none !important;
+        border-radius: 24px 24px 0 0 !important;
+        box-shadow: 0 -22px 48px -24px rgba(23, 51, 42, 0.35) !important;
+        animation: regSheetUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      }
+
+      /* Keyboard up: reclaim the extra space so fields and lists stay visible */
+      html.kb-open #reg-modal .reg-sheet {
+        max-height: calc(var(--reg-vvh, 100dvh) - env(safe-area-inset-top) - 8px) !important;
+      }
+
+      @keyframes regSheetUp {
+        from {
+          transform: translateY(100%);
+        }
+
+        to {
+          transform: translateY(0);
+        }
+      }
+
+      .reg-sheet-bar {
+        padding: 0.85rem 1rem 1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #reg-modal .reg-sheet {
+        animation: none !important;
+      }
+    }
+
   </style>
   <script>
     (function () {
@@ -13645,6 +15508,50 @@
           window.setTimeout(() => maybeAutoStartTour('secretary'), 700);
         }
       }, true);
+    })();
+  </script>
+  <script>
+    (() => {
+      const modal = document.getElementById('jy-details-modal');
+      const closeButton = document.getElementById('close-jy-details');
+      const doneButton = document.getElementById('jy-details-done');
+      if (!modal || !closeButton || !doneButton) return;
+
+      let previousFocus = null;
+      let previousBodyOverflow = '';
+      const close = () => {
+        modal.classList.remove('is-open');
+        document.body.style.overflow = previousBodyOverflow;
+        if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+        previousFocus = null;
+      };
+      const open = (trigger) => {
+        previousFocus = trigger;
+        previousBodyOverflow = document.body.style.overflow;
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        closeButton.focus();
+      };
+
+      document.addEventListener('click', (event) => {
+        const trigger = event.target.closest('[data-jy-details-trigger]');
+        if (trigger) open(trigger);
+        else if (event.target === modal) close();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+          event.preventDefault();
+          close();
+          return;
+        }
+        if ((event.key === 'Enter' || event.key === ' ') && event.target instanceof Element &&
+            event.target.matches('[data-jy-details-trigger][role="button"]')) {
+          event.preventDefault();
+          open(event.target);
+        }
+      });
+      closeButton.addEventListener('click', close);
+      doneButton.addEventListener('click', close);
     })();
   </script>
 </body>
