@@ -1,0 +1,793 @@
+/* ==========================================================================
+   Arts OS - login screen
+   Standalone styles for the main portal sign-in view (#auth-overlay).
+   Mobile-first: college photo hero with a warm-white login card riding
+   over its lower edge. Desktop: centred card, photo left, form right.
+   Only the login elements use the .aos-login* classes; the public
+   leaderboard panel inside the same overlay keeps its own styles.
+   ========================================================================== */
+
+#auth-overlay.aos-login {
+    --aos-green-900: #112d23;
+    --aos-green-800: #17382c;
+    --aos-green-700: #1d4637;
+    --aos-green-600: #2b7554;
+    --aos-green-100: #edf5f0;
+    --aos-green-200: #d5e6db;
+    --aos-green-hover: #e5f0e9;
+    --aos-ink: #12241c;
+    --aos-ink-soft: #254838;
+    --aos-muted: #5d6f65;
+    --aos-muted-soft: #6e8176;
+    --aos-paper: #fffdfa;
+    --aos-line: #e8efe9;
+    --aos-line-warm: #ebe5d9;
+    --aos-gold: #8a7a5c;
+
+    position: fixed;
+    inset: 0;
+    z-index: 100003;
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--aos-paper);
+    color: var(--aos-ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#auth-overlay.aos-login.hidden {
+    display: none !important;
+}
+
+/* The PWA install pill must not cover the sign-in screen */
+body:has(#auth-overlay:not(.hidden)) .pwa-install-wrap {
+    display: none !important;
+}
+
+#auth-overlay .aos-login__shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background: var(--aos-paper);
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   Hero - college photo and identity
+   ========================================================================== */
+#auth-overlay .aos-login__hero {
+    position: relative;
+    flex: 0 0 clamp(300px, 55dvh, 620px);
+    width: 100%;
+    overflow: hidden;
+    background: #12251d;
+    z-index: 1;
+}
+
+#auth-overlay .aos-login__photo {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 34% 42%;
+}
+
+#auth-overlay .aos-login__scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg,
+            rgba(9, 20, 15, 0.22) 0%,
+            rgba(9, 20, 15, 0.34) 46%,
+            rgba(8, 18, 14, 0.74) 100%);
+}
+
+#auth-overlay .aos-login__identity {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: max(1.25rem, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 28px max(22px, env(safe-area-inset-left));
+    color: #ffffff;
+    text-align: center;
+}
+
+#auth-overlay .aos-login__crest {
+    display: block;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+}
+
+#auth-overlay .aos-login__college {
+    margin: 0;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+#auth-overlay .aos-login__place {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.88);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   Login card
+   ========================================================================== */
+#auth-overlay .aos-login__panel {
+    position: relative;
+    z-index: 2;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: -28px 0 0 0;
+    padding: 18px max(clamp(20px, 5.4vw, 22px), env(safe-area-inset-right)) max(22px, calc(8px + env(safe-area-inset-bottom))) max(clamp(20px, 5.4vw, 22px), env(safe-area-inset-left));
+    background: var(--aos-paper);
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -12px 28px -20px rgba(12, 28, 21, 0.55);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    text-align: left;
+}
+
+#auth-overlay .aos-login__panel::-webkit-scrollbar {
+    display: none;
+}
+
+/* Never squeeze the card content: let the panel scroll on very small screens */
+#auth-overlay .aos-login__panel > * {
+    flex-shrink: 0;
+}
+
+/* Spare height goes below the footer, so the footer stays under the buttons */
+#auth-overlay .aos-login__panel::after {
+    content: '';
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Arts OS emblem (theatre masks medallion), centred at the top of the card */
+#auth-overlay .aos-login__mark {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 0 0 6px 0;
+}
+
+#auth-overlay .aos-login__emblem {
+    display: block;
+    width: 36px;
+    height: 36px;
+    filter: drop-shadow(0 5px 10px rgba(17, 45, 35, 0.22));
+}
+
+#auth-overlay .aos-login__eyebrow {
+    display: none;
+    margin: 0 0 14px 0;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--aos-gold);
+    text-align: center;
+}
+
+#auth-overlay .aos-login__title {
+    margin: 0 0 4px 0;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: clamp(24px, 6.5vw, 26px);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    color: var(--aos-ink);
+    text-align: center;
+}
+
+#auth-overlay .aos-login__subtitle {
+    margin: 0 0 18px 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--aos-muted);
+    text-align: center;
+}
+
+/* Primary action - Google */
+#auth-overlay .aos-login__google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    height: 52px;
+    margin: 0;
+    padding: 0 16px;
+    border: none;
+    border-radius: 15px;
+    background: var(--aos-green-800);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 12px 22px -14px rgba(23, 56, 44, 0.75);
+    transition: background-color 160ms ease, transform 140ms ease, box-shadow 180ms ease;
+}
+
+#auth-overlay .aos-login__google:hover {
+    background: var(--aos-green-700);
+}
+
+#auth-overlay .aos-login__google:active {
+    background: var(--aos-green-900);
+    transform: scale(0.985);
+}
+
+#auth-overlay .aos-login__google:focus-visible {
+    outline: 2px solid var(--aos-green-600);
+    outline-offset: 2px;
+}
+
+#auth-overlay .aos-login__google:disabled {
+    cursor: progress;
+    opacity: 0.94;
+}
+
+#auth-overlay .aos-login__google-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: #ffffff;
+    transition: background-color 160ms ease;
+}
+
+#auth-overlay .aos-login__google-chip img {
+    display: block;
+    width: 15px;
+    height: 15px;
+    transition: opacity 120ms ease;
+}
+
+#auth-overlay .aos-login__google.is-loading .aos-login__google-chip {
+    background: transparent;
+}
+
+#auth-overlay .aos-login__google.is-loading .aos-login__google-chip img {
+    opacity: 0;
+}
+
+#auth-overlay .aos-login__google.is-loading .aos-login__google-chip::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: aosLoginSpin 0.7s linear infinite;
+}
+
+@keyframes aosLoginSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Status message (text and classes are set by the sign-in script) */
+#auth-overlay #auth-status {
+    display: none;
+    width: 100%;
+    margin: 12px 0 0 0;
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+#auth-overlay #auth-status.info,
+#auth-overlay #auth-status.loading {
+    background: rgba(23, 56, 44, 0.06);
+    border: 1px solid rgba(44, 107, 76, 0.16);
+    color: #2c6b4c;
+}
+
+#auth-overlay #auth-status.warning {
+    background: rgba(180, 83, 9, 0.08);
+    border: 1px solid rgba(180, 83, 9, 0.18);
+    color: #92540f;
+}
+
+#auth-overlay #auth-status.error {
+    background: rgba(239, 68, 68, 0.09);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #c53030;
+}
+
+#auth-overlay #auth-status.success {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    color: #047857;
+}
+
+/* Secondary action - live leaderboard */
+#auth-overlay .aos-login__leaderboard {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    height: 46px;
+    margin: 12px 0 0 0;
+    padding: 0 16px;
+    border: 1px solid var(--aos-green-200);
+    border-radius: 14px;
+    background: var(--aos-green-100);
+    color: var(--aos-ink-soft);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 140ms ease;
+}
+
+#auth-overlay .aos-login__leaderboard:hover {
+    background: var(--aos-green-hover);
+    border-color: #c3dbce;
+}
+
+#auth-overlay .aos-login__leaderboard:active {
+    background: #dcebe2;
+    transform: scale(0.985);
+}
+
+#auth-overlay .aos-login__leaderboard:focus-visible {
+    outline: 2px solid var(--aos-green-600);
+    outline-offset: 2px;
+}
+
+#auth-overlay .aos-login__leaderboard > i:first-child {
+    font-size: 15px;
+    line-height: 1;
+    color: var(--aos-green-600);
+}
+
+#auth-overlay .aos-login__arrow {
+    font-size: 12px;
+    color: #6d8879;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#auth-overlay .aos-login__leaderboard:hover .aos-login__arrow {
+    transform: translateX(3px);
+}
+
+/* ==========================================================================
+   Footer - centred credits and legal links, same as desktop
+   ========================================================================== */
+#auth-overlay .aos-login__footer {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 18px 0 0 0;
+    padding: 14px 0 0 0;
+    border-top: 1px solid var(--aos-line);
+}
+
+#auth-overlay .aos-login__managed {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0 0 10px 0;
+    min-width: 0;
+}
+
+#auth-overlay .aos-login__jy {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+#auth-overlay .aos-login__managed p {
+    margin: 0;
+    min-width: 0;
+    font-size: 0.74rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--aos-muted-soft);
+    text-align: center;
+}
+
+#auth-overlay .aos-login__managed strong {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #2c4a3c;
+}
+
+#auth-overlay .aos-login__powered {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    margin: 0;
+    padding-top: 8px;
+    font-size: 0.74rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--aos-muted-soft);
+}
+
+#auth-overlay .aos-login__techsiah {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #2c4a3c;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+#auth-overlay .aos-login__techsiah:hover {
+    color: var(--aos-green-800);
+}
+
+#auth-overlay .aos-login__techsiah:focus-visible {
+    outline: 2px solid var(--aos-green-600);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+#auth-overlay .aos-login__techsiah img {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+}
+
+#auth-overlay .aos-login__legal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 4px;
+    width: 100%;
+    margin: 4px 0 0 0;
+}
+
+#auth-overlay .aos-login__legal a {
+    padding: 6px 5px;
+    font-size: 0.74rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #5f7268;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+#auth-overlay .aos-login__legal a:hover {
+    color: var(--aos-green-800);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+#auth-overlay .aos-login__legal a:focus-visible {
+    outline: 2px solid var(--aos-green-600);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+#auth-overlay .aos-login__legal span {
+    font-size: 0.58rem;
+    line-height: 1;
+    color: #c0ccc5;
+}
+
+/* ==========================================================================
+   Short phones - more room for the card
+   ========================================================================== */
+@media (max-width: 900px) and (max-height: 720px) {
+    #auth-overlay .aos-login__hero {
+        flex-basis: 50dvh;
+    }
+
+    #auth-overlay .aos-login__panel {
+        padding-top: 18px;
+        padding-bottom: max(20px, calc(8px + env(safe-area-inset-bottom)));
+    }
+
+    #auth-overlay .aos-login__title {
+        margin-bottom: 2px;
+    }
+
+    #auth-overlay .aos-login__subtitle {
+        margin-bottom: 14px;
+    }
+
+    #auth-overlay .aos-login__footer {
+        margin-top: 12px;
+        padding-top: 10px;
+    }
+
+    #auth-overlay .aos-login__legal a {
+        padding-top: 4px;
+        padding-bottom: 4px;
+    }
+}
+
+/* ==========================================================================
+   Tablets - narrow centred column under the wide photo
+   ========================================================================== */
+@media (min-width: 601px) and (max-width: 900px) {
+    #auth-overlay .aos-login__panel {
+        padding-left: max(32px, env(safe-area-inset-left));
+        padding-right: max(32px, env(safe-area-inset-right));
+    }
+
+    #auth-overlay .aos-login__panel > * {
+        width: 100%;
+        max-width: 460px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* ==========================================================================
+   Desktop - centred card, photograph left, sign-in panel right
+   ========================================================================== */
+@media (min-width: 901px) {
+    #auth-overlay.aos-login {
+        align-items: center;
+        justify-content: center;
+        padding: clamp(20px, 3vw, 44px);
+        background:
+            radial-gradient(900px 600px at 8% 8%, rgba(229, 185, 92, 0.16), transparent 60%),
+            radial-gradient(820px 620px at 94% 94%, rgba(23, 56, 44, 0.14), transparent 62%),
+            linear-gradient(160deg, #faf7f1 0%, #f4efe6 55%, #efe9dd 100%);
+        overflow: auto;
+    }
+
+    #auth-overlay .aos-login__shell {
+        flex-direction: row;
+        width: min(1080px, 100%);
+        height: min(680px, 100%);
+        border: 1px solid rgba(23, 56, 44, 0.08);
+        border-radius: 32px;
+        box-shadow:
+            0 48px 90px -40px rgba(18, 36, 28, 0.5),
+            0 20px 40px -24px rgba(120, 90, 30, 0.18);
+    }
+
+    #auth-overlay .aos-login__hero {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    #auth-overlay .aos-login__photo {
+        object-position: 50% 46%;
+    }
+
+    #auth-overlay .aos-login__scrim {
+        background: linear-gradient(to top,
+                rgba(7, 17, 12, 0.9) 0%,
+                rgba(7, 17, 12, 0.52) 30%,
+                rgba(7, 17, 12, 0.08) 62%,
+                rgba(7, 17, 12, 0.3) 100%);
+    }
+
+    #auth-overlay .aos-login__identity {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto auto;
+        align-content: end;
+        align-items: center;
+        justify-items: start;
+        justify-content: start;
+        column-gap: 16px;
+        row-gap: 2px;
+        padding: 40px 44px;
+        text-align: left;
+    }
+
+    #auth-overlay .aos-login__crest {
+        grid-row: 1 / span 2;
+        width: 60px;
+        height: 60px;
+        filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.4));
+    }
+
+    #auth-overlay .aos-login__college {
+        align-self: end;
+        font-size: 2rem;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    #auth-overlay .aos-login__place {
+        align-self: start;
+        font-size: 0.92rem;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    #auth-overlay .aos-login__panel {
+        flex: 0 0 min(42%, 440px);
+        margin: 0;
+        padding: 44px;
+        border-left: 1px solid rgba(23, 56, 44, 0.08);
+        border-radius: 0;
+        box-shadow: none;
+        justify-content: center;
+        text-align: center;
+        overflow-y: auto;
+    }
+
+    #auth-overlay .aos-login__panel::after {
+        display: none;
+    }
+
+    #auth-overlay .aos-login__mark {
+        margin-bottom: 10px;
+    }
+
+    #auth-overlay .aos-login__emblem {
+        width: 44px;
+        height: 44px;
+    }
+
+    #auth-overlay .aos-login__eyebrow {
+        display: block;
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto 14px auto;
+    }
+
+    #auth-overlay .aos-login__title {
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto 8px auto;
+        font-size: 2rem;
+        line-height: 1.15;
+        text-align: center;
+    }
+
+    #auth-overlay .aos-login__subtitle {
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto 26px auto;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        text-align: center;
+    }
+
+    #auth-overlay .aos-login__google,
+    #auth-overlay .aos-login__leaderboard {
+        width: 100%;
+        max-width: 360px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    #auth-overlay .aos-login__google:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 16px 26px -16px rgba(23, 56, 44, 0.7);
+    }
+
+    #auth-overlay .aos-login__google:active {
+        transform: translateY(0) scale(0.99);
+    }
+
+    #auth-overlay .aos-login__leaderboard {
+        height: 48px;
+        margin-top: 10px;
+        font-size: 0.9rem;
+    }
+
+    #auth-overlay #auth-status {
+        width: 100%;
+        max-width: 360px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    #auth-overlay .aos-login__footer {
+        width: 100%;
+        max-width: 360px;
+        margin: 24px auto 0 auto;
+        padding-top: 14px;
+        border-top-color: var(--aos-line-warm);
+        align-items: center;
+    }
+
+    #auth-overlay .aos-login__managed {
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    #auth-overlay .aos-login__managed p {
+        font-size: 0.74rem;
+    }
+
+    #auth-overlay .aos-login__managed strong {
+        font-size: 0.8rem;
+    }
+
+    #auth-overlay .aos-login__powered {
+        justify-content: center;
+        margin-left: 0;
+        padding-top: 8px;
+    }
+
+    #auth-overlay .aos-login__legal {
+        justify-content: center;
+        margin-top: 4px;
+    }
+
+    #auth-overlay .aos-login__legal a {
+        padding: 5px 5px;
+        font-size: 0.72rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #auth-overlay .aos-login__google,
+    #auth-overlay .aos-login__leaderboard,
+    #auth-overlay .aos-login__arrow,
+    #auth-overlay .aos-login__google-chip,
+    #auth-overlay .aos-login__google-chip img {
+        transition: none !important;
+    }
+
+    #auth-overlay .aos-login__google.is-loading .aos-login__google-chip::after {
+        animation-duration: 1.6s;
+    }
+}
