@@ -1328,6 +1328,23 @@
     display: block;
 }
 
+/* Loading on the solid evergreen button: the white chip reads as a blob on the
+   dark fill, so hide it and show a clean light spinner that matches the text.
+   Kept at 16px with -8px margins so the spin animation stays perfectly centred
+   (a transform-based centring would be wiped out by the rotate keyframes). */
+.portal-sheet--refined .portal-btn-google.is-loading .portal-google-chip {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.portal-sheet--refined .portal-btn-google.is-loading .portal-google-chip::after {
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+}
+
 /* Secondary action: crafted sage button with a trophy badge. Keeps the
    primary evergreen Google action dominant, but reads as an intentional
    live destination rather than a muted disabled control. */

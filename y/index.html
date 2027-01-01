@@ -80,7 +80,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="assets/core/portal-login.css?v=56">
+  <link rel="stylesheet" href="assets/core/portal-login.css?v=57">
   <title>Pazhassiraja College Fine Arts | PRC Union</title>
   <style>
     * {
@@ -6988,10 +6988,18 @@
       signinBtn.classList.toggle('is-loading', loading);
       signinBtn.setAttribute('aria-busy', loading ? 'true' : 'false');
       if (googleSigninLabel) googleSigninLabel.textContent = label;
+      // The spinning button already narrates its own progress, so clear the
+      // status pill underneath it — otherwise the same line ("Connecting to
+      // Google…", "Checking your access…") renders twice and the pill reads
+      // like a second, dead button.
+      if (loading) setAuthFeedback('');
     };
 
     const setAuthFeedback = (message = '', type = 'info') => {
       if (!authStatus) return;
+      // While the button is spinning it owns the progress message; suppress the
+      // duplicate info line. Errors/warnings still surface below the button.
+      if (authIsLoading && message && type !== 'error' && type !== 'warning') return;
       const normalizedType = type === 'loading' ? 'info' : type;
       authStatus.className = 'portal-auth-status' + (message ? ` ${normalizedType}` : '');
       authStatus.textContent = message;
