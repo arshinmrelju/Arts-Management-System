@@ -6,21 +6,21 @@
    ========================================================================== */
 
 #login-view.aos-login {
-    --aos-green-900: #112d23;
-    --aos-green-800: #17382c;
-    --aos-green-700: #1d4637;
-    --aos-green-600: #2b7554;
-    --aos-green-100: #edf5f0;
-    --aos-green-200: #d5e6db;
-    --aos-green-hover: #e5f0e9;
-    --aos-ink: #12241c;
-    --aos-ink-soft: #254838;
-    --aos-muted: #5d6f65;
-    --aos-muted-soft: #6e8176;
-    --aos-paper: #fffdfa;
-    --aos-line: #e8efe9;
-    --aos-line-warm: #ebe5d9;
-    --aos-gold: #8a7a5c;
+    --aos-green-900: #331e12;
+    --aos-green-800: #4f3220;
+    --aos-green-700: #63402a;
+    --aos-green-600: #7c5135;
+    --aos-green-100: #f4ece3;
+    --aos-green-200: #e0d0be;
+    --aos-green-hover: #ebe0d2;
+    --aos-ink: #261810;
+    --aos-ink-soft: #4f3220;
+    --aos-muted: #6b5648;
+    --aos-muted-soft: #7f6b5d;
+    --aos-paper: #fffcfa;
+    --aos-line: #ede4da;
+    --aos-line-warm: #e6dacb;
+    --aos-gold: #9a7446;
 
     position: fixed;
     inset: 0;
@@ -65,7 +65,7 @@ body:has(#login-view:not(.hidden)) .pwa-install-wrap {
     flex: 0 0 clamp(220px, 34dvh, 320px);
     width: 100%;
     overflow: hidden;
-    background: #12251d;
+    background: #23150e;
     z-index: 1;
 }
 
@@ -84,9 +84,9 @@ body:has(#login-view:not(.hidden)) .pwa-install-wrap {
     inset: 0;
     pointer-events: none;
     background: linear-gradient(180deg,
-            rgba(9, 20, 15, 0.22) 0%,
-            rgba(9, 20, 15, 0.34) 46%,
-            rgba(8, 18, 14, 0.74) 100%);
+            rgba(30, 17, 10, 0.24) 0%,
+            rgba(30, 17, 10, 0.36) 46%,
+            rgba(26, 14, 8, 0.78) 100%);
 }
 
 #login-view .aos-login__identity {
@@ -504,9 +504,9 @@ body:has(#login-view:not(.hidden)) .pwa-install-wrap {
     font-size: 0.82rem;
     line-height: 1.4;
     text-align: center;
-    background: rgba(23, 56, 44, 0.06);
-    border: 1px solid rgba(44, 107, 76, 0.16);
-    color: #2c6b4c;
+    background: rgba(79, 50, 32, 0.06);
+    border: 1px solid rgba(124, 81, 53, 0.18);
+    color: #5c3a24;
 }
 
 #login-view #status-message:not(:empty) {
@@ -671,9 +671,9 @@ body:has(#login-view:not(.hidden)) .pwa-install-wrap {
         justify-content: center;
         padding: clamp(20px, 3vw, 44px);
         background:
-            radial-gradient(900px 600px at 8% 8%, rgba(229, 185, 92, 0.16), transparent 60%),
-            radial-gradient(820px 620px at 94% 94%, rgba(23, 56, 44, 0.14), transparent 62%),
-            linear-gradient(160deg, #faf7f1 0%, #f4efe6 55%, #efe9dd 100%);
+            radial-gradient(900px 600px at 8% 8%, rgba(212, 165, 104, 0.18), transparent 60%),
+            radial-gradient(820px 620px at 94% 94%, rgba(99, 64, 42, 0.14), transparent 62%),
+            linear-gradient(160deg, #faf5ef 0%, #f3eae0 55%, #e9dccd 100%);
         overflow: auto;
     }
 
@@ -681,11 +681,11 @@ body:has(#login-view:not(.hidden)) .pwa-install-wrap {
         flex-direction: row;
         width: min(1080px, 100%);
         height: min(680px, 100%);
-        border: 1px solid rgba(23, 56, 44, 0.08);
+        border: 1px solid rgba(79, 50, 32, 0.1);
         border-radius: 32px;
         box-shadow:
-            0 48px 90px -40px rgba(18, 36, 28, 0.5),
-            0 20px 40px -24px rgba(120, 90, 30, 0.18);
+            0 48px 90px -40px rgba(40, 22, 12, 0.45),
+            0 20px 40px -24px rgba(120, 82, 42, 0.2);
     }
 
     #login-view .aos-login__hero {
@@ -700,10 +700,10 @@ body:has(#login-view:not(.hidden)) .pwa-install-wrap {
 
     #login-view .aos-login__scrim {
         background: linear-gradient(to top,
-                rgba(7, 17, 12, 0.9) 0%,
-                rgba(7, 17, 12, 0.52) 30%,
-                rgba(7, 17, 12, 0.08) 62%,
-                rgba(7, 17, 12, 0.3) 100%);
+                rgba(24, 13, 8, 0.9) 0%,
+                rgba(24, 13, 8, 0.54) 30%,
+                rgba(24, 13, 8, 0.08) 62%,
+                rgba(24, 13, 8, 0.3) 100%);
     }
 
     #login-view .aos-login__identity {
@@ -745,7 +745,7 @@ body:has(#login-view:not(.hidden)) .pwa-install-wrap {
         flex: 0 0 min(44%, 460px);
         margin: 0;
         padding: 36px 42px;
-        border-left: 1px solid rgba(23, 56, 44, 0.08);
+        border-left: 1px solid rgba(79, 50, 32, 0.08);
         border-radius: 0;
         box-shadow: none;
         justify-content: center;
@@ -803,7 +803,7 @@ body:has(#login-view:not(.hidden)) .pwa-install-wrap {
 
     #login-view .aos-login__submit:hover {
         transform: translateY(-1px);
-        box-shadow: 0 16px 26px -16px rgba(23, 56, 44, 0.7);
+        box-shadow: 0 16px 26px -16px rgba(61, 38, 24, 0.72);
     }
 
     #login-view .aos-login__submit:active {
