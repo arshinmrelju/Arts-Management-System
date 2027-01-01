@@ -1,0 +1,826 @@
+/* ==========================================================================
+   Arts OS - Command Center (coreadmin.html) login screen
+   Matches index.html's .aos-login design system with email/password + Google.
+   Mobile-first: college photo hero with a warm-white login card riding
+   over its lower edge. Desktop: centred card, photo left, form right.
+   ========================================================================== */
+
+#login-view.aos-login {
+    --aos-green-900: #112d23;
+    --aos-green-800: #17382c;
+    --aos-green-700: #1d4637;
+    --aos-green-600: #2b7554;
+    --aos-green-100: #edf5f0;
+    --aos-green-200: #d5e6db;
+    --aos-green-hover: #e5f0e9;
+    --aos-ink: #12241c;
+    --aos-ink-soft: #254838;
+    --aos-muted: #5d6f65;
+    --aos-muted-soft: #6e8176;
+    --aos-paper: #fffdfa;
+    --aos-line: #e8efe9;
+    --aos-line-warm: #ebe5d9;
+    --aos-gold: #8a7a5c;
+
+    position: fixed;
+    inset: 0;
+    z-index: 100003;
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--aos-paper);
+    color: var(--aos-ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#login-view.aos-login.hidden {
+    display: none !important;
+}
+
+/* The PWA install pill must not cover the sign-in screen */
+body:has(#login-view:not(.hidden)) .pwa-install-wrap {
+    display: none !important;
+}
+
+#login-view .aos-login__shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background: var(--aos-paper);
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   Hero - college photo and identity
+   ========================================================================== */
+#login-view .aos-login__hero {
+    position: relative;
+    flex: 0 0 clamp(220px, 34dvh, 320px);
+    width: 100%;
+    overflow: hidden;
+    background: #12251d;
+    z-index: 1;
+}
+
+#login-view .aos-login__photo {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 34% 42%;
+}
+
+#login-view .aos-login__scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg,
+            rgba(9, 20, 15, 0.22) 0%,
+            rgba(9, 20, 15, 0.34) 46%,
+            rgba(8, 18, 14, 0.74) 100%);
+}
+
+#login-view .aos-login__identity {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: max(1rem, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) 28px max(22px, env(safe-area-inset-left));
+    color: #ffffff;
+    text-align: center;
+}
+
+#login-view .aos-login__crest {
+    display: block;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+}
+
+#login-view .aos-login__college {
+    margin: 0;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+#login-view .aos-login__place {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.88);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   Login card
+   ========================================================================== */
+#login-view .aos-login__panel {
+    position: relative;
+    z-index: 2;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: -28px 0 0 0;
+    padding: 20px max(clamp(20px, 5.4vw, 24px), env(safe-area-inset-right)) max(22px, calc(10px + env(safe-area-inset-bottom))) max(clamp(20px, 5.4vw, 24px), env(safe-area-inset-left));
+    background: var(--aos-paper);
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -12px 28px -20px rgba(12, 28, 21, 0.55);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    text-align: left;
+}
+
+#login-view .aos-login__panel::-webkit-scrollbar {
+    display: none;
+}
+
+#login-view .aos-login__panel > * {
+    flex-shrink: 0;
+}
+
+#login-view .aos-login__panel::after {
+    content: '';
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+#login-view .aos-login__mark {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 0 0 8px 0;
+}
+
+#login-view .aos-login__emblem {
+    display: block;
+    width: 38px;
+    height: 38px;
+    filter: drop-shadow(0 5px 10px rgba(17, 45, 35, 0.22));
+}
+
+#login-view .aos-login__eyebrow {
+    display: block;
+    margin: 0 0 6px 0;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--aos-gold);
+    text-align: center;
+}
+
+#login-view .aos-login__title {
+    margin: 0 0 4px 0;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: clamp(23px, 6.2vw, 26px);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    color: var(--aos-ink);
+    text-align: center;
+}
+
+#login-view .aos-login__subtitle {
+    margin: 0 0 18px 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--aos-muted);
+    text-align: center;
+}
+
+/* ==========================================================================
+   Form fields
+   ========================================================================== */
+#login-view .aos-login__form {
+    width: 100%;
+    margin: 0;
+}
+
+#login-view .aos-login__field {
+    margin-bottom: 10px;
+}
+
+#login-view .aos-login__input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+#login-view .aos-login__input-icon {
+    position: absolute;
+    left: 14px;
+    color: #7b8e83;
+    font-size: 0.9rem;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 160ms ease;
+    z-index: 2;
+}
+
+#login-view .aos-login__input-wrap:focus-within .aos-login__input-icon {
+    color: var(--aos-green-600);
+}
+
+#login-view .aos-login__input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px 0 40px;
+    background: #ffffff;
+    border: 1px solid var(--aos-green-200);
+    border-radius: 13px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--aos-ink);
+    box-sizing: border-box;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+#login-view .aos-login__input.has-toggle {
+    padding-right: 44px;
+}
+
+#login-view .aos-login__input::placeholder {
+    color: #8b9b92;
+}
+
+#login-view .aos-login__input:hover {
+    border-color: #b7cfc0;
+}
+
+#login-view .aos-login__input:focus {
+    outline: none;
+    border-color: var(--aos-green-600);
+    box-shadow: 0 0 0 3px rgba(43, 117, 84, 0.14);
+}
+
+#login-view .aos-login__toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #7b8e83;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 160ms ease, background-color 160ms ease;
+    z-index: 3;
+}
+
+#login-view .aos-login__toggle:hover {
+    color: var(--aos-ink-soft);
+    background: var(--aos-green-100);
+}
+
+#login-view .aos-login__options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4px 2px 14px 2px;
+    font-size: 0.82rem;
+}
+
+#login-view .aos-login__remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    color: var(--aos-muted);
+    font-weight: 500;
+}
+
+#login-view .aos-login__remember:hover {
+    color: var(--aos-ink);
+}
+
+#login-view .aos-login__checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid #b7cfc0;
+    border-radius: 5px;
+    background: #ffffff;
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+    margin: 0;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+#login-view .aos-login__checkbox::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: #ffffff;
+    transform: scale(0);
+    transition: transform 120ms ease;
+}
+
+#login-view .aos-login__checkbox:checked {
+    background: var(--aos-green-800);
+    border-color: var(--aos-green-800);
+}
+
+#login-view .aos-login__checkbox:checked::before {
+    transform: scale(1);
+}
+
+#login-view .aos-login__forgot {
+    color: var(--aos-green-600);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+#login-view .aos-login__forgot:hover {
+    color: var(--aos-green-800);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Primary action - Email sign in */
+#login-view .aos-login__submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    border: none;
+    border-radius: 14px;
+    background: var(--aos-green-800);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 12px 22px -14px rgba(23, 56, 44, 0.75);
+    transition: background-color 160ms ease, transform 140ms ease, box-shadow 180ms ease;
+}
+
+#login-view .aos-login__submit:hover {
+    background: var(--aos-green-700);
+}
+
+#login-view .aos-login__submit:active {
+    background: var(--aos-green-900);
+    transform: scale(0.985);
+}
+
+#login-view .aos-login__submit:focus-visible {
+    outline: 2px solid var(--aos-green-600);
+    outline-offset: 2px;
+}
+
+/* Divider */
+#login-view .aos-login__divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 14px 0;
+    color: var(--aos-muted-soft);
+    font-size: 0.76rem;
+    font-weight: 500;
+    text-transform: lowercase;
+}
+
+#login-view .aos-login__divider::before,
+#login-view .aos-login__divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--aos-line-warm);
+}
+
+/* Secondary action - Google */
+#login-view .aos-login__google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 46px;
+    margin: 0;
+    padding: 0 16px;
+    border: 1px solid var(--aos-green-200);
+    border-radius: 14px;
+    background: var(--aos-green-100);
+    color: var(--aos-ink-soft);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 140ms ease;
+}
+
+#login-view .aos-login__google:hover {
+    background: var(--aos-green-hover);
+    border-color: #c3dbce;
+}
+
+#login-view .aos-login__google:active {
+    background: #dcebe2;
+    transform: scale(0.985);
+}
+
+#login-view .aos-login__google:focus-visible {
+    outline: 2px solid var(--aos-green-600);
+    outline-offset: 2px;
+}
+
+#login-view .aos-login__google-chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: #ffffff;
+}
+
+#login-view .aos-login__google-chip img {
+    display: block;
+    width: 14px;
+    height: 14px;
+}
+
+/* Status message (classes toggled by portal-auth-helper.js) */
+#login-view #status-message {
+    display: none;
+    width: 100%;
+    margin: 12px 0 0 0;
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    text-align: center;
+    background: rgba(23, 56, 44, 0.06);
+    border: 1px solid rgba(44, 107, 76, 0.16);
+    color: #2c6b4c;
+}
+
+#login-view #status-message:not(:empty) {
+    display: block;
+}
+
+#login-view #status-message.warning {
+    background: rgba(180, 83, 9, 0.08);
+    border: 1px solid rgba(180, 83, 9, 0.18);
+    color: #92540f;
+}
+
+#login-view #status-message.error {
+    background: rgba(239, 68, 68, 0.09);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #c53030;
+}
+
+#login-view #status-message.success {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    color: #047857;
+}
+
+/* ==========================================================================
+   Footer - matches index.html
+   ========================================================================== */
+#login-view .aos-login__footer {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 16px 0 0 0;
+    padding: 12px 0 0 0;
+    border-top: 1px solid var(--aos-line);
+}
+
+#login-view .aos-login__managed {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0 0 6px 0;
+    min-width: 0;
+}
+
+#login-view .aos-login__jy {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+#login-view .aos-login__managed p {
+    margin: 0;
+    min-width: 0;
+    font-size: 0.74rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--aos-muted-soft);
+    text-align: center;
+}
+
+#login-view .aos-login__managed strong {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #2c4a3c;
+}
+
+#login-view .aos-login__powered {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    margin: 0;
+    padding-top: 4px;
+    font-size: 0.74rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--aos-muted-soft);
+}
+
+#login-view .aos-login__techsiah {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #2c4a3c;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+#login-view .aos-login__techsiah:hover {
+    color: var(--aos-green-800);
+}
+
+#login-view .aos-login__techsiah img {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+}
+
+#login-view .aos-login__legal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 4px;
+    width: 100%;
+    margin: 4px 0 0 0;
+}
+
+#login-view .aos-login__legal a {
+    padding: 5px 5px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #5f7268;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+#login-view .aos-login__legal a:hover {
+    color: var(--aos-green-800);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+#login-view .aos-login__legal span {
+    font-size: 0.58rem;
+    line-height: 1;
+    color: #c0ccc5;
+}
+
+/* ==========================================================================
+   Tablets - narrow centred column under the wide photo
+   ========================================================================== */
+@media (min-width: 601px) and (max-width: 900px) {
+    #login-view .aos-login__panel {
+        padding-left: max(32px, env(safe-area-inset-left));
+        padding-right: max(32px, env(safe-area-inset-right));
+    }
+
+    #login-view .aos-login__panel > * {
+        width: 100%;
+        max-width: 460px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* ==========================================================================
+   Desktop - centred card, photograph left, sign-in panel right
+   ========================================================================== */
+@media (min-width: 901px) {
+    #login-view.aos-login {
+        align-items: center;
+        justify-content: center;
+        padding: clamp(20px, 3vw, 44px);
+        background:
+            radial-gradient(900px 600px at 8% 8%, rgba(229, 185, 92, 0.16), transparent 60%),
+            radial-gradient(820px 620px at 94% 94%, rgba(23, 56, 44, 0.14), transparent 62%),
+            linear-gradient(160deg, #faf7f1 0%, #f4efe6 55%, #efe9dd 100%);
+        overflow: auto;
+    }
+
+    #login-view .aos-login__shell {
+        flex-direction: row;
+        width: min(1080px, 100%);
+        height: min(680px, 100%);
+        border: 1px solid rgba(23, 56, 44, 0.08);
+        border-radius: 32px;
+        box-shadow:
+            0 48px 90px -40px rgba(18, 36, 28, 0.5),
+            0 20px 40px -24px rgba(120, 90, 30, 0.18);
+    }
+
+    #login-view .aos-login__hero {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: auto;
+    }
+
+    #login-view .aos-login__photo {
+        object-position: 50% 46%;
+    }
+
+    #login-view .aos-login__scrim {
+        background: linear-gradient(to top,
+                rgba(7, 17, 12, 0.9) 0%,
+                rgba(7, 17, 12, 0.52) 30%,
+                rgba(7, 17, 12, 0.08) 62%,
+                rgba(7, 17, 12, 0.3) 100%);
+    }
+
+    #login-view .aos-login__identity {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto auto;
+        align-content: end;
+        align-items: center;
+        justify-items: start;
+        justify-content: start;
+        column-gap: 16px;
+        row-gap: 2px;
+        padding: 40px 44px;
+        text-align: left;
+    }
+
+    #login-view .aos-login__crest {
+        grid-row: 1 / span 2;
+        width: 60px;
+        height: 60px;
+        filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.4));
+    }
+
+    #login-view .aos-login__college {
+        align-self: end;
+        font-size: 2rem;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    #login-view .aos-login__place {
+        align-self: start;
+        font-size: 0.92rem;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    #login-view .aos-login__panel {
+        flex: 0 0 min(44%, 460px);
+        margin: 0;
+        padding: 36px 42px;
+        border-left: 1px solid rgba(23, 56, 44, 0.08);
+        border-radius: 0;
+        box-shadow: none;
+        justify-content: center;
+        text-align: left;
+        overflow-y: auto;
+    }
+
+    #login-view .aos-login__panel::after {
+        display: none;
+    }
+
+    #login-view .aos-login__mark {
+        margin-bottom: 10px;
+    }
+
+    #login-view .aos-login__emblem {
+        width: 44px;
+        height: 44px;
+    }
+
+    #login-view .aos-login__eyebrow {
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto 10px auto;
+    }
+
+    #login-view .aos-login__title {
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto 6px auto;
+        font-size: 1.9rem;
+        line-height: 1.15;
+        text-align: center;
+    }
+
+    #login-view .aos-login__subtitle {
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto 20px auto;
+        font-size: 0.9rem;
+        line-height: 1.45;
+        text-align: center;
+    }
+
+    #login-view .aos-login__form,
+    #login-view .aos-login__divider,
+    #login-view .aos-login__google,
+    #login-view #status-message,
+    #login-view .aos-login__footer {
+        width: 100%;
+        max-width: 360px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    #login-view .aos-login__submit:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 16px 26px -16px rgba(23, 56, 44, 0.7);
+    }
+
+    #login-view .aos-login__submit:active {
+        transform: translateY(0) scale(0.99);
+    }
+
+    #login-view .aos-login__footer {
+        margin-top: 20px;
+        padding-top: 14px;
+        border-top-color: var(--aos-line-warm);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #login-view .aos-login__submit,
+    #login-view .aos-login__google,
+    #login-view .aos-login__input {
+        transition: none !important;
+    }
+}

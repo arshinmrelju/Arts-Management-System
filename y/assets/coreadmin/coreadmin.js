@@ -163,7 +163,7 @@ window.fetchSystemYear = async function () {
 
             let extraInfo = "";
             if (prevYear) {
-                extraInfo = ` &nbsp;|&nbsp; <span style="color: #38bdf8;"><i class="fas fa-archive"></i> Archived: <strong>${prevYear}</strong>${recordsWrapped ? ` (${recordsWrapped} records)` : ''}</span>`;
+                extraInfo = ` &nbsp;|&nbsp; <span style="color: #41718e;"><i class="fas fa-archive"></i> Archived: <strong>${prevYear}</strong>${recordsWrapped ? ` (${recordsWrapped} records)` : ''}</span>`;
             }
 
             yearStatus.innerHTML = `<i class="fas fa-check-circle" style="color: var(--accent-color);"></i> Active: <strong>${year}</strong> &nbsp;·&nbsp; Updated by ${updatedBy} on ${updatedAt}${extraInfo}`;
@@ -398,14 +398,14 @@ window.auditLegacyData = async function () {
             totalUntagged += untaggedCount;
 
             rowsHtml += `
-                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                <tr style="border-bottom: 1px solid rgba(23,51,42,0.08);">
                     <td style="padding: 0.75rem 1rem; font-weight: 600;">${collName}</td>
-                    <td style="padding: 0.75rem 1rem; color: #93c5fd;">${currentYearCount}</td>
-                    <td style="padding: 0.75rem 1rem; color: #38bdf8;">${otherYearCount}</td>
-                    <td style="padding: 0.75rem 1rem; font-weight: 700; color: ${untaggedCount > 0 ? '#fca5a5' : 'var(--success)'}">${untaggedCount}</td>
+                    <td style="padding: 0.75rem 1rem; color: #2c6b4c; font-weight: 600;">${currentYearCount}</td>
+                    <td style="padding: 0.75rem 1rem; color: #41718e; font-weight: 600;">${otherYearCount}</td>
+                    <td style="padding: 0.75rem 1rem; font-weight: 700; color: ${untaggedCount > 0 ? '#b2525e' : 'var(--success)'}">${untaggedCount}</td>
                     <td style="padding: 0.75rem 1rem;">
                         ${untaggedCount > 0 
-                            ? '<span style="color: #f87171; display: inline-flex; align-items: center; gap: 4px;"><i class="fas fa-exclamation-circle"></i> Untagged</span>' 
+                            ? '<span style="color: #b2525e; display: inline-flex; align-items: center; gap: 4px;"><i class="fas fa-exclamation-circle"></i> Untagged</span>' 
                             : '<span style="color: var(--success); display: inline-flex; align-items: center; gap: 4px;"><i class="fas fa-check-circle"></i> Protected</span>'}
                     </td>
                 </tr>

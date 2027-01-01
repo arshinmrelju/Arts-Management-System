@@ -33,6 +33,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/coreadmin/coreadmin.css?v=5">
     <link rel="stylesheet" href="assets/core/portal-login.css">
+    <link rel="stylesheet" href="assets/core/portal-app-shell.css?v=37">
+    <link rel="stylesheet" href="assets/coreadmin/coreadmin-login.css?v=1">
+    <link rel="stylesheet" href="assets/coreadmin/coreadmin-theme.css?v=5">
 
 
 
@@ -49,79 +52,121 @@
 
 <body>
     <!-- Login View -->
-    <div id="login-view" class="portal-auth-wrapper">
-        <div class="portal-auth-card">
-            <!-- Left Hero Showcase -->
-            <div class="portal-auth-hero">
-                <img src="assets/college.jpg" alt="Pazhassiraja College, Pulpally" class="hero-bg" style="object-position: 34% 48%;" onerror="this.onerror=null; this.src='assets/Pazhassiraja_College_Pulpally_Logo.png'; this.style.objectFit='contain'; this.style.padding='3rem';">
-                <div class="portal-auth-hero-overlay">
-                    <div class="portal-auth-hero-badge"><i class="fas fa-crown"></i> Super Admin Control</div>
-                    <div class="portal-auth-hero-caption">
-                        <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="PRC Logo" class="portal-auth-hero-logo">
-                        <div class="portal-auth-hero-caption-text">
-                            <h2 class="portal-auth-hero-title">Command Center</h2>
-                            <p class="portal-auth-hero-desc">Sovereign administrator gateway for live arts system configuration, audit logs, and global permissions.</p>
+    <div id="login-view" class="aos-login" role="dialog" aria-modal="true" aria-labelledby="aos-login-title">
+        <div class="aos-login__shell">
+            <!-- College hero -->
+            <section class="aos-login__hero" aria-label="Pazhassiraja College">
+                <img src="assets/college.jpg" alt="" class="aos-login__photo"
+                    onerror="this.onerror=null; this.src='assets/Pazhassiraja_College_Pulpally_Logo.png'; this.style.objectFit='contain'; this.style.padding='3rem';">
+                <div class="aos-login__scrim" aria-hidden="true"></div>
+                <div class="aos-login__identity">
+                    <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="Pazhassiraja College crest"
+                        class="aos-login__crest">
+                    <h2 class="aos-login__college">Pazhassiraja College</h2>
+                    <p class="aos-login__place">Pulpally, Wayanad</p>
+                </div>
+            </section>
+
+            <!-- Sign in -->
+            <section class="aos-login__panel" aria-label="Super Admin Sign in">
+                <div class="aos-login__mark" aria-hidden="true">
+                    <svg class="aos-login__emblem" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="aosEmblemBg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#21503f" />
+                                <stop offset="1" stop-color="#112d23" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="24" cy="24" r="22" fill="url(#aosEmblemBg)" />
+                        <circle cx="24" cy="24" r="20.2" fill="none" stroke="#d9a94f" stroke-width="1" stroke-opacity="0.8" />
+                        <!-- tragedy mask -->
+                        <g transform="translate(29.6 25) rotate(10)">
+                            <path d="M0 -7.5 C4.6 -7.5 7.2 -4.6 7.2 0 C7.2 4.8 4.2 8.2 0 8.2 C-4.2 8.2 -7.2 4.8 -7.2 0 C-7.2 -4.6 -4.6 -7.5 0 -7.5 Z" fill="#f7f1e4" stroke="#112d23" stroke-width="1.1" />
+                            <ellipse cx="-2.7" cy="-1.6" rx="1.45" ry="1.1" fill="#17382c" />
+                            <ellipse cx="2.7" cy="-1.6" rx="1.45" ry="1.1" fill="#17382c" />
+                            <path d="M-3.1 5 Q0 2.2 3.1 5" fill="none" stroke="#17382c" stroke-width="1.35" stroke-linecap="round" />
+                        </g>
+                        <!-- comedy mask sits in front of the tragedy mask -->
+                        <g transform="translate(18.4 23) rotate(-10)">
+                            <path d="M0 -7.5 C4.6 -7.5 7.2 -4.6 7.2 0 C7.2 4.8 4.2 8.2 0 8.2 C-4.2 8.2 -7.2 4.8 -7.2 0 C-7.2 -4.6 -4.6 -7.5 0 -7.5 Z" fill="#e6b65c" />
+                            <ellipse cx="-2.7" cy="-1.6" rx="1.45" ry="1.1" fill="#17382c" />
+                            <ellipse cx="2.7" cy="-1.6" rx="1.45" ry="1.1" fill="#17382c" />
+                            <path d="M-3.1 3 Q0 5.9 3.1 3" fill="none" stroke="#17382c" stroke-width="1.35" stroke-linecap="round" />
+                        </g>
+                    </svg>
+                </div>
+                <p class="aos-login__eyebrow">Super Admin Control</p>
+                <h1 class="aos-login__title" id="aos-login-title">Command Center</h1>
+                <p class="aos-login__subtitle">Sign in with your administrator credentials</p>
+
+                <form id="email-auth-form" class="aos-login__form" onsubmit="return false;">
+                    <div class="aos-login__field">
+                        <div class="aos-login__input-wrap">
+                            <span class="aos-login__input-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                            <input type="email" id="auth-email-input" class="aos-login__input" placeholder="Admin Email / Username" required autocomplete="email">
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <!-- Right Auth Form -->
-            <div class="portal-auth-form-container">
-                <div class="portal-sheet-head">
-                    <h2 class="portal-sheet-brand">Arts OS</h2>
-                    <div class="portal-sheet-divider"><span>Super Admin Portal</span></div>
-                </div>
-
-                <h1 class="portal-auth-title">Login to continue</h1>
-                <p class="portal-auth-subtitle">Sign in with your administrator credentials. Super-admin privileges required.</p>
-
-                <form id="email-auth-form" onsubmit="return false;">
-                    <div class="portal-form-group">
-                        <div class="portal-input-pill-wrapper">
-                            <span class="portal-input-icon-left"><i class="fa-solid fa-envelope"></i></span>
-                            <input type="email" id="auth-email-input" class="portal-form-input" placeholder="Admin Email / Username" required autocomplete="email">
-                        </div>
-                    </div>
-
-                    <div class="portal-form-group">
-                        <div class="portal-input-pill-wrapper">
-                            <span class="portal-input-icon-left"><i class="fa-solid fa-lock"></i></span>
-                            <input type="password" id="auth-password-input" class="portal-form-input has-toggle" placeholder="Password" required autocomplete="current-password">
-                            <button type="button" class="portal-password-toggle-btn" data-target="auth-password-input" aria-label="Toggle password visibility">
-                                <i class="fa-solid fa-eye"></i>
+                    <div class="aos-login__field">
+                        <div class="aos-login__input-wrap">
+                            <span class="aos-login__input-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+                            <input type="password" id="auth-password-input" class="aos-login__input has-toggle" placeholder="Password" required autocomplete="current-password">
+                            <button type="button" class="aos-login__toggle portal-password-toggle-btn" data-target="auth-password-input" aria-label="Toggle password visibility">
+                                <i class="fa-solid fa-eye" aria-hidden="true"></i>
                             </button>
                         </div>
                     </div>
 
-                    <div class="portal-options-row">
-                        <label class="portal-checkbox-label">
-                            <input type="checkbox" id="remember-me-checkbox" class="portal-checkbox-input">
+                    <div class="aos-login__options">
+                        <label class="aos-login__remember">
+                            <input type="checkbox" id="remember-me-checkbox" class="aos-login__checkbox">
                             <span>Remember me</span>
                         </label>
-                        <a id="forgot-password-link" href="#" class="portal-forgot-link">Forgot password?</a>
+                        <a id="forgot-password-link" href="#" class="aos-login__forgot">Forgot password?</a>
                     </div>
 
-                    <button type="submit" id="email-signin-btn" class="portal-btn-primary">
+                    <button type="submit" id="email-signin-btn" class="aos-login__submit">
                         Login
                     </button>
                 </form>
 
-                <div class="portal-divider">
-                    <span>or sign in using</span>
+                <div class="aos-login__divider" aria-hidden="true">
+                    <span>or</span>
                 </div>
 
-                <button type="button" id="google-login-btn" class="portal-btn-google">
-                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                <button type="button" id="google-login-btn" class="aos-login__google">
+                    <span class="aos-login__google-chip" aria-hidden="true">
+                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
+                    </span>
                     <span>Continue with Google</span>
                 </button>
 
-                <div id="status-message" class="portal-auth-status"></div>
+                <div id="status-message" class="portal-auth-status" role="status" aria-live="polite" aria-atomic="true"></div>
 
-                <div class="portal-auth-footer-note">
-                    Need help? Contact system architecture team for credentials.
-                </div>
-            </div>
+                <footer class="aos-login__footer">
+                    <div class="aos-login__managed">
+                        <img src="assets/JY%20Logos/yellow.png" alt="Jesus Youth logo" class="aos-login__jy">
+                        <p><span>Managed by</span> <strong>Jesus Youth Pazhassiraja College</strong></p>
+                    </div>
+                    <p class="aos-login__powered">
+                        <span>Powered by</span>
+                        <a href="https://techsiah.web.app/" target="_blank" rel="noopener noreferrer" class="aos-login__techsiah"
+                            aria-label="Powered by Techsiah">
+                            <img src="assets/techsiah-icon-mark.png" alt="" aria-hidden="true">
+                            <strong>Techsiah</strong>
+                        </a>
+                    </p>
+                    <div class="aos-login__legal" role="navigation" aria-label="Legal and privacy">
+                        <a href="legal.html">Legal</a>
+                        <span aria-hidden="true">·</span>
+                        <a href="privacy.html">Privacy</a>
+                        <span aria-hidden="true">·</span>
+                        <a href="terms.html">Terms</a>
+                        <span aria-hidden="true">·</span>
+                        <a href="cookies.html">Cookies</a>
+                    </div>
+                </footer>
+            </section>
         </div>
     </div>
 
@@ -143,470 +188,536 @@
     </div>
 
     <div id="dashboard-wrapper" class="hidden">
-        <div class="dashboard-container">
-                    <header class="dashboard-header">
-                <div class="brand">
-                    <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="PRC Logo">
-                    <div>
-                        <h1>Command Center</h1>
-                        <span class="brand-subtitle">Fine Arts Administration Portal</span>
+        <div id="main-content">
+            <div class="app-shell">
+                <!-- Workspace Sidebar (matches index.html & developer.html) -->
+                <aside class="app-sidebar">
+                    <div class="app-sidebar-brand">
+                        <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="PRC Logo">
+                        <div class="app-sidebar-brand-text">
+                            <strong>PRC Fine Arts</strong>
+                            <span>College Union Portal</span>
+                        </div>
                     </div>
-                </div>
-                    <div class="system-status">
-                        <a href="developer.html" class="dev-mode-toggle-wrap" style="text-decoration: none;">
-                            <i class="fas fa-terminal" style="font-size: 0.9rem; color: #34d399;"></i>
-                            <span class="toggle-label" style="color: #34d399;">Terminal</span>
-                        </a>
-                        <div class="status-pill online">
-                            <span class="pulse-dot"></span>
-                            <i class="fas fa-network-wired"></i>
-                            <span>System Live</span>
+
+                    <div class="app-nav" role="navigation" aria-label="Command Center">
+                        <span class="app-nav-label">Command</span>
+                        <a href="#overview" class="app-nav-item is-active" data-ca-nav="overview"><i class="fas fa-grip"></i><span>Overview</span></a>
+                        <a href="#access" class="app-nav-item" data-ca-nav="access"><i class="fas fa-user-shield"></i><span>Admin Access</span></a>
+                        <a href="#config" class="app-nav-item" data-ca-nav="config"><i class="fas fa-sliders"></i><span>System Config</span></a>
+                        <a href="#certificates" class="app-nav-item" data-ca-nav="certificates"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+                        <a href="#monitor" class="app-nav-item" data-ca-nav="monitor"><i class="fas fa-users-viewfinder"></i><span>Active Users</span></a>
+                        <a href="#capacity" class="app-nav-item" data-ca-nav="capacity"><i class="fas fa-server"></i><span>Capacity</span></a>
+
+                        <span class="app-nav-label" style="margin-top:0.45rem;">Portal</span>
+                        <a href="developer.html" class="app-nav-item"><i class="fas fa-terminal"></i><span>Developer Console</span></a>
+                        <a href="index.html" class="app-nav-item"><i class="fas fa-house"></i><span>Back to Home</span></a>
+                    </div>
+
+                    <div class="app-sidebar-foot">
+                        <div class="app-user">
+                            <span class="app-user-avatar" aria-hidden="true">CA</span>
+                            <div class="app-user-meta">
+                                <strong>Command Center</strong>
+                                <span>Super Admin</span>
+                            </div>
                         </div>
-                        <div class="clock-wrap">
-                            <i class="far fa-clock"></i>
-                            <span id="clock">00:00:00</span>
-                        </div>
-                        <button id="logout-btn" class="logout-btn-premium" title="Secure Logout">
-                            <i class="fas fa-power-off"></i>
-                            <span>Logout</span>
+                        <button id="logout-btn" type="button" class="app-logout" title="Secure Logout">
+                            <i class="fas fa-arrow-right-from-bracket"></i> Logout
                         </button>
                     </div>
-            </header>
+                </aside>
 
-            <div class="dashboard-grid">
-                <!-- Top Row: Premium Stats -->
-                <div class="stats-grid">
-                    <div class="stat-card-premium">
-                        <div class="stat-icon-wrap status-active">
-                            <i class="fas fa-shield-halved"></i>
+                <div class="app-body">
+                    <!-- Sticky Top Bar (matches index.html & developer.html) -->
+                    <div class="app-topbar">
+                        <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="" class="app-topbar-logo">
+                        <div class="app-topbar-title">
+                            <h1>Command Center</h1>
+                            <span>PRC ARTS · Super Admin</span>
                         </div>
-                        <div class="stat-content">
-                            <span class="stat-label">Core Status</span>
-                            <div class="stat-value-row">
-                                <span class="stat-value">OPERATIONAL</span>
-                                <span class="stat-trend positive">Stable</span>
+                        <div class="app-topbar-actions ca-top-actions">
+                            <div class="status-pill online ca-top-pill">
+                                <span class="pulse-dot"></span>
+                                <span>System Live</span>
                             </div>
-                        </div>
-                    </div>
-
-                    <div class="stat-card-premium" id="resource-usage-stat">
-                        <div class="stat-icon-wrap status-info">
-                            <i class="fas fa-database"></i>
-                        </div>
-                        <div class="stat-content">
-                            <span class="stat-label">Cloud Storage</span>
-                            <div class="stat-value-row">
-                                <span class="stat-value" id="usage-percentage">0%</span>
-                                <span class="stat-trend info">Tier 1</span>
+                            <div class="clock-wrap ca-top-clock">
+                                <i class="far fa-clock"></i>
+                                <span id="clock">00:00:00</span>
                             </div>
-                        </div>
-                        <div class="stat-progress-bar">
-                            <div id="usage-progress-fill" class="progress-fill"></div>
-                        </div>
-                    </div>
-
-                    <div class="stat-card-premium">
-                        <div class="stat-icon-wrap status-warning">
-                            <i class="fas fa-microchip"></i>
-                        </div>
-                        <div class="stat-content">
-                            <span class="stat-label">API Latency</span>
-                            <div class="stat-value-row">
-                                <span class="stat-value">24ms</span>
-                                <span class="stat-trend positive">-2ms</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Left Column: Primary Management (Span 8) -->
-                <div class="main-content-column">
-
-                    <!-- Admin Management Section -->
-                    <div class="admin-management-card">
-                        <div class="card-header">
-                            <h2 class="card-title">
-                                <i class="fas fa-user-shield"></i>
-                                Admin Access Control
-                            </h2>
-                        </div>
-
-                        <div class="admin-form">
-                            <div class="form-group">
-                                <label>Admin Email</label>
-                                <input type="email" id="new-admin-email" placeholder="user@gmail.com">
-                            </div>
-                            <div class="form-group">
-                                <label>Access Level</label>
-                                <select id="new-admin-role">
-                                    <option value="Admin">Administrator</option>
-                                    <option value="Main">Main Admin</option>
-                                    <option value="Sub">Sub Admin</option>
-                                    <option value="Leaderboard">Leaderboard View</option>
-                                    <option value="Chest">Chest Manager</option>
-                                    <option value="Stage Manager">Stage Manager</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <button class="btn-primary-glow" onclick="addAdmin()">
-                                    <i class="fas fa-plus"></i>
-                                    <span>Grant Access</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div id="admins-list-container" class="admin-list">
-                            <!-- Admins will be listed here -->
-                            <div style="text-align: center; color: var(--text-secondary); padding: 1rem;">
-                                <i class="fas fa-spinner fa-spin"></i> Loading access list...
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <!-- System Configuration Section -->
-                    <div class="admin-management-card">
-                        <div class="card-header">
-                            <h2 class="card-title">
-                                <i class="fas fa-calendar-alt"></i>
-                                System Configuration
-                            </h2>
-                        </div>
-
-                        <div class="config-wrapper">
-                            <div id="sys-config-content" class="blur-locked config-content">
-                                <div style="margin-bottom: 1.5rem;">
-                                    <div
-                                        style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
-                                        Academic Year & Palette Configuration
-                                    </div>
-                                    <div style="display: flex; flex-direction: column; gap: 1rem;">
-                                        <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
-                                            <div style="flex: 1; min-width: 140px;">
-                                                <select id="system-year-input" class="system-year-select">
-                                                    <option value="2024-25">2024-25</option>
-                                                    <option value="2025-26" selected>2025-26</option>
-                                                    <option value="2026-27">2026-27</option>
-                                                    <option value="2027-28">2027-28</option>
-                                                    <option value="2028-29">2028-29</option>
-                                                    <option value="2029-30">2029-30</option>
-                                                    <option value="2030-31">2030-31</option>
-                                                </select>
-                                            </div>
-
-                                            <button class="btn-primary config-save-btn" onclick="updateSystemYear()">
-                                                <i class="fas fa-save"></i>
-                                                Save Config
-                                            </button>
-                                        </div>
-
-                                        <div id="year-status"
-                                            style="font-size: 0.8rem; color: var(--text-secondary); background: rgba(0,0,0,0.2); padding: 0.75rem; border-radius: 0.5rem; border: 1px dashed rgba(255,255,255,0.1);">
-                                            <i class="fas fa-spinner fa-spin"></i> Loading current year...
-                                        </div>
-                                    </div>
-                                </div>
-
-
-                                <!-- Data Audit & Recovery Section -->
-                                <div class="audit-section" style="margin-top: 0; padding-top: 0; border-top: none;">
-                                    <div
-                                        style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
-                                        <div>
-                                            <h3><i class="fas fa-microscope"></i> Data Audit & Recovery</h3>
-                                            <p>Scan and restore legacy records that are missing academic year tags.</p>
-                                        </div>
-                                        <button class="btn-primary" onclick="auditLegacyData()" id="audit-btn"
-                                            style="background: rgba(255, 255, 255, 0.1); color: white; height: 32px; font-size: 0.75rem; border: 1px solid rgba(255, 255, 255, 0.1); padding: 0 1rem;">
-                                            <i class="fas fa-search"></i> Scan Database
-                                        </button>
-                                    </div>
-
-                                    <div id="audit-results" style="display: none; margin-bottom: 1.5rem;">
-                                        <table
-                                            style="width: 100%; border-collapse: collapse; font-size: 0.8rem; background: rgba(0,0,0,0.2); border-radius: 0.5rem; overflow: hidden;">
-                                            <thead>
-                                                <tr style="background: rgba(255,255,255,0.05); text-align: left;">
-                                                    <th style="padding: 0.6rem 1rem; color: var(--text-secondary);">Collection</th>
-                                                    <th style="padding: 0.6rem 1rem; color: #93c5fd;">Active Year</th>
-                                                    <th style="padding: 0.6rem 1rem; color: #38bdf8;">Archived</th>
-                                                    <th style="padding: 0.6rem 1rem; color: #fca5a5;">Untagged</th>
-                                                    <th style="padding: 0.6rem 1rem; color: var(--text-secondary);">Status</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="audit-table-body">
-                                                <!-- Results injected here -->
-                                            </tbody>
-                                        </table>
-                                    </div>
-
-                                    <div id="migration-controls" style="display: none;">
-                                        <div
-                                            style="background: rgba(239, 68, 68, 0.1); padding: 1rem; border-radius: 0.5rem; border: 1px solid rgba(239, 68, 68, 0.2); margin-bottom: 1rem;">
-                                            <div
-                                                style="font-size: 0.8rem; font-weight: 600; color: #fca5a5; margin-bottom: 0.5rem;">
-                                                <i class="fas fa-exclamation-triangle"></i> Untagged Records Found
-                                            </div>
-                                            <p style="font-size: 0.75rem; color: #fecaca; margin: 0 0 0.75rem 0;">
-                                                Found <strong id="total-untagged-count">0</strong> untagged records.
-                                                Choose a year to archive them to:
-                                            </p>
-                                            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-                                                <label style="font-size: 0.75rem; color: #fecaca; white-space: nowrap;">Wrap to Year:</label>
-                                                <select id="wrap-target-year-select"
-                                                    style="flex: 1; min-width: 120px; background: rgba(0,0,0,0.3); color: white; border: 1px solid rgba(239,68,68,0.3); border-radius: 0.5rem; padding: 0.4rem 0.75rem; font-size: 0.8rem; outline: none;">
-                                                    <option value="2024-25">2024-25</option>
-                                                    <option value="2025-26" selected>2025-26</option>
-                                                    <option value="2026-27">2026-27</option>
-                                                    <option value="2027-28">2027-28</option>
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                        <button class="btn-primary" onclick="migrateLegacyData()" id="migrate-btn"
-                                            style="background: #ef4444; color: white; height: 44px; font-size: 0.9rem; width: 100%; font-weight: 700;">
-                                            <i class="fas fa-tag"></i>
-                                            Wrap All Untagged Records
-                                        </button>
-                                    </div>
-
-                                    <div id="migration-status"
-                                        style="margin-top: 1rem; font-size: 0.8rem; color: var(--success); text-align: center;">
-                                    </div>
-                                </div>
-
-                                <div
-                                    style="padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.8rem; color: var(--text-secondary);">
-                                    <i class="fas fa-info-circle"></i> This year will be used across all system reports
-                                    and
-                                    documents. Format: YYYY-YY (e.g., 2025-26)
-                                </div>
-                            </div>
-
-                            <!-- Lock Overlay -->
-                            <div id="config-lock-overlay" class="lock-overlay">
-                                <div class="pin-input-container">
-                                    <div style="font-size: 1.5rem; color: var(--error); margin-bottom: 0.5rem;">
-                                        <i class="fas fa-lock"></i>
-                                    </div>
-                                    <div style="text-align: center; margin-bottom: 0.5rem;">
-                                        <div style="font-weight: 700; font-size: 1.1rem; color: var(--text-primary);">
-                                            Restricted
-                                            Area</div>
-                                        <div style="font-size: 0.8rem; color: var(--text-secondary);">System Config is
-                                            locked
-                                        </div>
-                                    </div>
-
-                                    <input type="password" id="config-pin-input" class="pin-input-field" maxlength="6"
-                                        placeholder="******">
-
-                                    <div id="pin-error-display" class="pin-error-msg">
-                                        <i class="fas fa-circle-exclamation"></i> Incorrect PIN
-                                    </div>
-
-                                    <button class="btn-primary" onclick="unlockSystemConfig()" style="width: 100%;">
-                                        Unlock
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Certificate Customization Section -->
-                    <div class="admin-management-card">
-                        <div class="card-header">
-                            <h2 class="card-title">
-                                <i class="fas fa-certificate"></i>
-                                Certificate Customization
-                            </h2>
-                        </div>
-
-                        <div class="grid-2-col">
-                            <div class="form-group">
-                                <label>EVENT NAME</label>
-                                <input type="text" id="cert-event-name" placeholder="NAVARANG">
-                            </div>
-                            <div class="form-group">
-                                <label>ACADEMIC YEAR</label>
-                                <input type="text" id="cert-event-year" placeholder="2025-26">
-                            </div>
-                        </div>
-
-                        <div class="form-group" style="margin-top: 1.5rem;">
-                            <label>FESTIVAL SUBTITLE</label>
-                            <input type="text" id="cert-fest-subtitle" placeholder="Fine Arts Fest">
-                        </div>
-
-                        <div class="cert-signatures" style="margin-top: 1.5rem;">
-                            <label
-                                style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; margin-bottom: 1rem; display: block; text-transform: uppercase; letter-spacing: 0.05em;">Official
-                                Signatures (Max 4)</label>
-
-                            <div class="grid-2-col">
-                                <!-- Sig 1 -->
-                                <div class="signature-card">
-                                    <input type="text" id="cert-sig1-title" placeholder="SECRETARY" class="sig-title">
-                                    <input type="text" id="cert-sig1-name" placeholder="Name of Official"
-                                        class="sig-name">
-                                    <input type="text" id="cert-sig1-org" placeholder="FINE ARTS COMMITTEE"
-                                        class="sig-org">
-                                </div>
-                                <!-- Sig 2 -->
-                                <div class="signature-card">
-                                    <input type="text" id="cert-sig2-title" placeholder="CONVENOR" class="sig-title">
-                                    <input type="text" id="cert-sig2-name" placeholder="Name of Official"
-                                        class="sig-name">
-                                    <input type="text" id="cert-sig2-org" placeholder="FINE ARTS COMMITTEE"
-                                        class="sig-org">
-                                </div>
-                                <!-- Sig 3 -->
-                                <div class="signature-card">
-                                    <input type="text" id="cert-sig3-title" placeholder="CONVENOR" class="sig-title">
-                                    <input type="text" id="cert-sig3-name" placeholder="Name of Official"
-                                        class="sig-name">
-                                    <input type="text" id="cert-sig3-org" placeholder="FINE ARTS COMMITTEE"
-                                        class="sig-org">
-                                </div>
-                                <!-- Sig 4 -->
-                                <div class="signature-card">
-                                    <input type="text" id="cert-sig4-title" placeholder="PRINCIPAL" class="sig-title">
-                                    <input type="text" id="cert-sig4-name" placeholder="Name of Official"
-                                        class="sig-name">
-                                    <input type="text" id="cert-sig4-org" placeholder="PAZHASSIRAJA COLLEGE"
-                                        class="sig-org">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div
-                            style="display: flex; justify-content: flex-end; align-items: center; margin-top: 2rem; gap: 1.5rem;">
-                            <div id="cert-save-status" style="font-size: 0.85rem; color: var(--accent);"></div>
-                            <button class="btn-primary-glow" onclick="saveCertificateSettings()">
-                                <i class="fas fa-check-double"></i>
-                                <span>Deploy Changes</span>
+                            <a href="developer.html" class="app-icon-btn" aria-label="Developer Console" title="Developer Console">
+                                <i class="fas fa-terminal"></i>
+                            </a>
+                            <a href="index.html" class="app-icon-btn" aria-label="Back to Home" title="Back to Home">
+                                <i class="fas fa-house"></i>
+                            </a>
+                            <button type="button" class="app-icon-btn ca-topbar-logout" onclick="document.getElementById('logout-btn')?.click()" aria-label="Logout" title="Logout">
+                                <i class="fas fa-arrow-right-from-bracket"></i>
                             </button>
                         </div>
                     </div>
-                    <!-- End Left Column -->
 
-                    <!-- Right Column: Monitoring & Capacity (Span 4) -->
-                    <div class="side-content-column">
-
-                        <!-- Active Users Monitor (Moved from sidebar) -->
-                        <div class="card">
-                            <div class="card-header">
-                                <h2 class="card-title">
-                                    <i class="fas fa-users-viewfinder"></i>
-                                    Active Users
-                                </h2>
-                                <span class="badge-count" id="user-count">0</span>
+                    <div class="app-main ca-app-main">
+                        <!-- Hero Section -->
+                        <section id="overview" class="home-id ca-hero" aria-label="Overview">
+                            <div class="home-id-text">
+                                <h2 class="home-greeting">Command Center</h2>
+                                <div class="ca-hero-meta">
+                                    <span class="ca-hero-chip"><i class="fas fa-shield-halved"></i> Super Admin Control</span>
+                                    <span class="ca-hero-chip"><i class="fas fa-circle-check"></i> System Operational</span>
+                                    <span class="ca-hero-date" id="coreadmin-today"></span>
+                                </div>
                             </div>
-                            <div id="users-list">
-                                <!-- Users injected here -->
-                                <div
-                                    style="text-align:center; padding: 2rem; color: var(--text-secondary); font-size: 0.9rem;">
-                                    <i class="fas fa-spinner fa-spin"
-                                        style="margin-bottom: 1rem; display: block; font-size: 1.5rem;"></i>
-                                    Scanning for nodes...
+                        </section>
+
+                        <!-- Top Row: Premium Stats -->
+                        <div class="stats-grid">
+                            <div class="stat-card-premium">
+                                <div class="stat-icon-wrap status-active">
+                                    <i class="fas fa-shield-halved"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <span class="stat-label">Core Status</span>
+                                    <div class="stat-value-row">
+                                        <span class="stat-value">OPERATIONAL</span>
+                                        <span class="stat-trend positive">Stable</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stat-card-premium" id="resource-usage-stat">
+                                <div class="stat-icon-wrap status-info">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <span class="stat-label">Cloud Storage</span>
+                                    <div class="stat-value-row">
+                                        <span class="stat-value" id="usage-percentage">0%</span>
+                                        <span class="stat-trend info">Tier 1</span>
+                                    </div>
+                                </div>
+                                <div class="stat-progress-bar">
+                                    <div id="usage-progress-fill" class="progress-fill"></div>
+                                </div>
+                            </div>
+
+                            <div class="stat-card-premium">
+                                <div class="stat-icon-wrap status-warning">
+                                    <i class="fas fa-microchip"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <span class="stat-label">API Latency</span>
+                                    <div class="stat-value-row">
+                                        <span class="stat-value">24ms</span>
+                                        <span class="stat-trend positive">-2ms</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="admin-management-card">
+
+                        <!-- Admin Management Section -->
+                        <section id="access" class="admin-management-card ca-section">
                             <div class="card-header">
                                 <h2 class="card-title">
-                                    <i class="fas fa-server"></i>
-                                    Project Capacity & Quotas
+                                    <i class="fas fa-user-shield"></i>
+                                    Admin Access Control
                                 </h2>
-                                <button class="btn-icon" onclick="calculateProjectUsage()" title="Refresh Usage Data">
-                                    <i class="fas fa-sync-alt"></i>
+                            </div>
+
+                            <div class="admin-form">
+                                <div class="form-group">
+                                    <label>Admin Email</label>
+                                    <input type="email" id="new-admin-email" placeholder="user@gmail.com">
+                                </div>
+                                <div class="form-group">
+                                    <label>Access Level</label>
+                                    <select id="new-admin-role">
+                                        <option value="Admin">Administrator</option>
+                                        <option value="Main">Main Admin</option>
+                                        <option value="Sub">Sub Admin</option>
+                                        <option value="Leaderboard">Leaderboard View</option>
+                                        <option value="Chest">Chest Manager</option>
+                                        <option value="Stage Manager">Stage Manager</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <button class="btn-primary-glow" onclick="addAdmin()">
+                                        <i class="fas fa-plus"></i>
+                                        <span>Grant Access</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="admins-list-container" class="admin-list">
+                                <!-- Admins will be listed here -->
+                                <div style="text-align: center; color: var(--text-secondary); padding: 1rem;">
+                                    <i class="fas fa-spinner fa-spin"></i> Loading access list...
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- System Configuration Section -->
+                        <section id="config" class="admin-management-card ca-section">
+                            <div class="card-header">
+                                <h2 class="card-title">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    System Configuration
+                                </h2>
+                            </div>
+
+                            <div class="config-wrapper">
+                                <div id="sys-config-content" class="blur-locked config-content">
+                                    <div style="margin-bottom: 1.5rem;">
+                                        <div
+                                            style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+                                            Academic Year & Palette Configuration
+                                        </div>
+                                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                                                <div style="flex: 1; min-width: 140px;">
+                                                    <select id="system-year-input" class="system-year-select">
+                                                        <option value="2024-25">2024-25</option>
+                                                        <option value="2025-26" selected>2025-26</option>
+                                                        <option value="2026-27">2026-27</option>
+                                                        <option value="2027-28">2027-28</option>
+                                                        <option value="2028-29">2028-29</option>
+                                                        <option value="2029-30">2029-30</option>
+                                                        <option value="2030-31">2030-31</option>
+                                                    </select>
+                                                </div>
+
+                                                <button class="btn-primary config-save-btn" onclick="updateSystemYear()">
+                                                    <i class="fas fa-save"></i>
+                                                    Save Config
+                                                </button>
+                                            </div>
+
+                                            <div id="year-status"
+                                                style="font-size: 0.8rem; color: var(--text-secondary); background: rgba(0,0,0,0.2); padding: 0.75rem; border-radius: 0.5rem; border: 1px dashed rgba(255,255,255,0.1);">
+                                                <i class="fas fa-spinner fa-spin"></i> Loading current year...
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Data Audit & Recovery Section -->
+                                    <div class="audit-section" style="margin-top: 0; padding-top: 0; border-top: none;">
+                                        <div
+                                            style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; gap: 1rem; flex-wrap: wrap;">
+                                            <div>
+                                                <h3><i class="fas fa-microscope"></i> Data Audit & Recovery</h3>
+                                                <p>Scan and restore legacy records that are missing academic year tags.</p>
+                                            </div>
+                                            <button class="btn-primary" onclick="auditLegacyData()" id="audit-btn"
+                                                style="background: rgba(255, 255, 255, 0.1); color: white; height: 32px; font-size: 0.75rem; border: 1px solid rgba(255, 255, 255, 0.1); padding: 0 1rem;">
+                                                <i class="fas fa-search"></i> Scan Database
+                                            </button>
+                                        </div>
+
+                                        <div id="audit-results" style="display: none; margin-bottom: 1.5rem; overflow-x: auto;">
+                                            <table
+                                                style="width: 100%; border-collapse: collapse; font-size: 0.8rem; background: rgba(0,0,0,0.2); border-radius: 0.5rem; overflow: hidden;">
+                                                <thead>
+                                                    <tr style="background: rgba(255,255,255,0.05); text-align: left;">
+                                                        <th style="padding: 0.6rem 1rem; color: var(--text-secondary);">Collection</th>
+                                                        <th style="padding: 0.6rem 1rem; color: #2c6b4c;">Active Year</th>
+                                                        <th style="padding: 0.6rem 1rem; color: #41718e;">Archived</th>
+                                                        <th style="padding: 0.6rem 1rem; color: #b2525e;">Untagged</th>
+                                                        <th style="padding: 0.6rem 1rem; color: var(--text-secondary);">Status</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="audit-table-body">
+                                                    <!-- Results injected here -->
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <div id="migration-controls" style="display: none;">
+                                            <div
+                                                style="background: rgba(239, 68, 68, 0.1); padding: 1rem; border-radius: 0.5rem; border: 1px solid rgba(239, 68, 68, 0.2); margin-bottom: 1rem;">
+                                                <div
+                                                    style="font-size: 0.8rem; font-weight: 600; color: #fca5a5; margin-bottom: 0.5rem;">
+                                                    <i class="fas fa-exclamation-triangle"></i> Untagged Records Found
+                                                </div>
+                                                <p style="font-size: 0.75rem; color: #fecaca; margin: 0 0 0.75rem 0;">
+                                                    Found <strong id="total-untagged-count">0</strong> untagged records.
+                                                    Choose a year to archive them to:
+                                                </p>
+                                                <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                                                    <label style="font-size: 0.75rem; color: #fecaca; white-space: nowrap;">Wrap to Year:</label>
+                                                    <select id="wrap-target-year-select"
+                                                        style="flex: 1; min-width: 120px; background: rgba(0,0,0,0.3); color: white; border: 1px solid rgba(239,68,68,0.3); border-radius: 0.5rem; padding: 0.4rem 0.75rem; font-size: 0.8rem; outline: none;">
+                                                        <option value="2024-25">2024-25</option>
+                                                        <option value="2025-26" selected>2025-26</option>
+                                                        <option value="2026-27">2026-27</option>
+                                                        <option value="2027-28">2027-28</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <button class="btn-primary" onclick="migrateLegacyData()" id="migrate-btn"
+                                                style="background: #ef4444; color: white; height: 44px; font-size: 0.9rem; width: 100%; font-weight: 700;">
+                                                <i class="fas fa-tag"></i>
+                                                Wrap All Untagged Records
+                                            </button>
+                                        </div>
+
+                                        <div id="migration-status"
+                                            style="margin-top: 1rem; font-size: 0.8rem; color: var(--success); text-align: center;">
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        style="padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.8rem; color: var(--text-secondary);">
+                                        <i class="fas fa-info-circle"></i> This year will be used across all system reports
+                                        and documents. Format: YYYY-YY (e.g., 2025-26)
+                                    </div>
+                                </div>
+
+                                <!-- Lock Overlay -->
+                                <div id="config-lock-overlay" class="lock-overlay">
+                                    <div class="pin-input-container">
+                                        <div style="font-size: 1.5rem; color: var(--error); margin-bottom: 0.5rem;">
+                                            <i class="fas fa-lock"></i>
+                                        </div>
+                                        <div style="text-align: center; margin-bottom: 0.5rem;">
+                                            <div style="font-weight: 700; font-size: 1.1rem; color: var(--text-primary);">
+                                                Restricted Area
+                                            </div>
+                                            <div style="font-size: 0.8rem; color: var(--text-secondary);">
+                                                System Config is locked
+                                            </div>
+                                        </div>
+
+                                        <input type="password" id="config-pin-input" class="pin-input-field" maxlength="6"
+                                            placeholder="******">
+
+                                        <div id="pin-error-display" class="pin-error-msg">
+                                            <i class="fas fa-circle-exclamation"></i> Incorrect PIN
+                                        </div>
+
+                                        <button class="btn-primary" onclick="unlockSystemConfig()" style="width: 100%;">
+                                            Unlock
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Certificate Customization Section -->
+                        <section id="certificates" class="admin-management-card ca-section">
+                            <div class="card-header">
+                                <h2 class="card-title">
+                                    <i class="fas fa-certificate"></i>
+                                    Certificate Customization
+                                </h2>
+                            </div>
+
+                            <div class="grid-2-col">
+                                <div class="form-group">
+                                    <label>EVENT NAME</label>
+                                    <input type="text" id="cert-event-name" placeholder="NAVARANG">
+                                </div>
+                                <div class="form-group">
+                                    <label>ACADEMIC YEAR</label>
+                                    <input type="text" id="cert-event-year" placeholder="2025-26">
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-top: 1.5rem;">
+                                <label>FESTIVAL SUBTITLE</label>
+                                <input type="text" id="cert-fest-subtitle" placeholder="Fine Arts Fest">
+                            </div>
+
+                            <div class="cert-signatures" style="margin-top: 1.5rem;">
+                                <label
+                                    style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; margin-bottom: 1rem; display: block; text-transform: uppercase; letter-spacing: 0.05em;">Official
+                                    Signatures (Max 4)</label>
+
+                                <div class="grid-2-col">
+                                    <div class="signature-card">
+                                        <input type="text" id="cert-sig1-title" placeholder="SECRETARY" class="sig-title">
+                                        <input type="text" id="cert-sig1-name" placeholder="Name of Official" class="sig-name">
+                                        <input type="text" id="cert-sig1-org" placeholder="FINE ARTS COMMITTEE" class="sig-org">
+                                    </div>
+                                    <div class="signature-card">
+                                        <input type="text" id="cert-sig2-title" placeholder="CONVENOR" class="sig-title">
+                                        <input type="text" id="cert-sig2-name" placeholder="Name of Official" class="sig-name">
+                                        <input type="text" id="cert-sig2-org" placeholder="FINE ARTS COMMITTEE" class="sig-org">
+                                    </div>
+                                    <div class="signature-card">
+                                        <input type="text" id="cert-sig3-title" placeholder="CONVENOR" class="sig-title">
+                                        <input type="text" id="cert-sig3-name" placeholder="Name of Official" class="sig-name">
+                                        <input type="text" id="cert-sig3-org" placeholder="FINE ARTS COMMITTEE" class="sig-org">
+                                    </div>
+                                    <div class="signature-card">
+                                        <input type="text" id="cert-sig4-title" placeholder="PRINCIPAL" class="sig-title">
+                                        <input type="text" id="cert-sig4-name" placeholder="Name of Official" class="sig-name">
+                                        <input type="text" id="cert-sig4-org" placeholder="PAZHASSIRAJA COLLEGE" class="sig-org">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                style="display: flex; justify-content: flex-end; align-items: center; margin-top: 2rem; gap: 1.5rem; flex-wrap: wrap;">
+                                <div id="cert-save-status" style="font-size: 0.85rem; color: var(--accent);"></div>
+                                <button class="btn-primary-glow" onclick="saveCertificateSettings()">
+                                    <i class="fas fa-check-double"></i>
+                                    <span>Deploy Changes</span>
                                 </button>
                             </div>
+                        </section>
 
-                            <div class="usage-container-premium">
-                                <!-- Firestore Usage -->
-                                <div class="usage-item">
-                                    <div class="usage-header">
-                                        <span class="usage-label">Firestore Database (Free Tier)</span>
-                                        <span id="firestore-usage-text" class="usage-value">Calculating...</span>
-                                    </div>
-                                    <div class="usage-bar-container">
-                                        <div id="firestore-usage-bar" class="usage-bar" style="width: 0%;"></div>
-                                    </div>
-                                    <div class="usage-footer">
-                                        <span>0 KB Used</span>
-                                        <span>1 GB Limit</span>
+                        <!-- Monitoring & Capacity Grid -->
+                        <div class="ca-monitor-grid">
+                            <section id="monitor" class="card ca-section">
+                                <div class="card-header">
+                                    <h2 class="card-title">
+                                        <i class="fas fa-users-viewfinder"></i>
+                                        Active Users
+                                    </h2>
+                                    <span class="badge-count" id="user-count">0</span>
+                                </div>
+                                <div id="users-list">
+                                    <div
+                                        style="text-align:center; padding: 2rem; color: var(--text-secondary); font-size: 0.9rem;">
+                                        <i class="fas fa-spinner fa-spin"
+                                            style="margin-bottom: 1rem; display: block; font-size: 1.5rem;"></i>
+                                        Scanning for nodes...
                                     </div>
                                 </div>
+                            </section>
 
-                                <div class="usage-metrics-grid">
-                                    <!-- Doc Count -->
-                                    <div class="metric-card-simple">
-                                        <span class="metric-label">Total Documents</span>
-                                        <span id="total-doc-count" class="metric-value">0</span>
-                                    </div>
-
-                                    <!-- Remaining Capacity -->
-                                    <div class="metric-card-simple">
-                                        <span class="metric-label">Remaining Space</span>
-                                        <span id="remaining-space-text" class="metric-value highlight">~99.9%</span>
-                                    </div>
+                            <section id="capacity" class="admin-management-card ca-section">
+                                <div class="card-header">
+                                    <h2 class="card-title">
+                                        <i class="fas fa-server"></i>
+                                        Project Capacity & Quotas
+                                    </h2>
+                                    <button class="btn-icon" onclick="calculateProjectUsage()" title="Refresh Usage Data">
+                                        <i class="fas fa-sync-alt"></i>
+                                    </button>
                                 </div>
 
-                                <div class="usage-info-tip">
-                                    <i class="fas fa-info-circle"></i>
-                                    Estimates based on Firestore overhead (~0.5KB/record). Firebase Free Tier includes
-                                    1GB total data.
+                                <div class="usage-container-premium">
+                                    <div class="usage-item">
+                                        <div class="usage-header">
+                                            <span class="usage-label">Firestore Database (Free Tier)</span>
+                                            <span id="firestore-usage-text" class="usage-value">Calculating...</span>
+                                        </div>
+                                        <div class="usage-bar-container">
+                                            <div id="firestore-usage-bar" class="usage-bar" style="width: 0%;"></div>
+                                        </div>
+                                        <div class="usage-footer">
+                                            <span>0 KB Used</span>
+                                            <span>1 GB Limit</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="usage-metrics-grid">
+                                        <div class="metric-card-simple">
+                                            <span class="metric-label">Total Documents</span>
+                                            <span id="total-doc-count" class="metric-value">0</span>
+                                        </div>
+
+                                        <div class="metric-card-simple">
+                                            <span class="metric-label">Remaining Space</span>
+                                            <span id="remaining-space-text" class="metric-value highlight">~99.9%</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="usage-info-tip">
+                                        <i class="fas fa-info-circle"></i>
+                                        Estimates based on Firestore overhead (~0.5KB/record). Firebase Free Tier includes
+                                        1GB total data.
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
-
-
-
-
-                    </div> <!-- End Right Column -->
-                </div> <!-- End Dashboard Grid -->
-            </div>
-
-            <!-- User Details Modal -->
-            <div id="user-details-modal" class="modal-overlay">
-                <div class="user-modal">
-                    <button class="modal-close" onclick="closeUserModal()">
-                        <i class="fas fa-times"></i>
-                    </button>
-
-                    <div class="user-profile-header">
-                        <div class="user-avatar-large">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <h3 class="user-name-large" id="modal-user-email">user@example.com</h3>
-                        <span class="user-role-badge" id="modal-user-role">Administrator</span>
-                    </div>
-
-                    <div class="stats-row">
-                        <div class="detail-card">
-                            <div class="detail-label">Current Status</div>
-                            <div class="detail-value" id="modal-user-status" style="color: var(--accent)">Online</div>
-                        </div>
-                        <div class="detail-card">
-                            <div class="detail-label">Session Duration</div>
-                            <div class="detail-value" id="modal-session-time">0m</div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-secondary);">Recent
-                            Activity
-                        </h4>
-                        <div class="history-list" id="modal-history-list">
-                            <!-- History injected here -->
+                            </section>
                         </div>
                     </div>
                 </div>
-            </div>
 
-        </div> <!-- End Dashboard Container -->
+                <!-- Mobile Bottom Tab Bar (matches index.html & developer.html) -->
+                <nav class="app-bottom-nav" aria-label="Quick navigation">
+                    <a href="#overview" class="app-bottom-item is-active" data-ca-nav="overview"><i class="fas fa-grip"></i><span>Overview</span></a>
+                    <a href="#access" class="app-bottom-item" data-ca-nav="access"><i class="fas fa-user-shield"></i><span>Access</span></a>
+                    <a href="#config" class="app-bottom-item" data-ca-nav="config"><i class="fas fa-sliders"></i><span>Config</span></a>
+                    <a href="#monitor" class="app-bottom-item" data-ca-nav="monitor"><i class="fas fa-users-viewfinder"></i><span>Users</span></a>
+                    <a href="#capacity" class="app-bottom-item" data-ca-nav="capacity"><i class="fas fa-server"></i><span>Quotas</span></a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- User Details Modal -->
+        <div id="user-details-modal" class="modal-overlay">
+            <div class="user-modal">
+                <button class="modal-close" onclick="closeUserModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+
+                <div class="user-profile-header">
+                    <div class="user-avatar-large">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 class="user-name-large" id="modal-user-email">user@example.com</h3>
+                    <span class="user-role-badge" id="modal-user-role">Administrator</span>
+                </div>
+
+                <div class="stats-row">
+                    <div class="detail-card">
+                        <div class="detail-label">Current Status</div>
+                        <div class="detail-value" id="modal-user-status" style="color: var(--accent)">Online</div>
+                    </div>
+                    <div class="detail-card">
+                        <div class="detail-label">Session Duration</div>
+                        <div class="detail-value" id="modal-session-time">0m</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-secondary);">Recent Activity</h4>
+                    <div class="history-list" id="modal-history-list">
+                        <!-- History injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
     </div> <!-- End Dashboard Wrapper -->
+    <script>
+        (function () {
+            const todayEl = document.getElementById('coreadmin-today');
+            if (todayEl) {
+                todayEl.textContent = new Date().toLocaleDateString('en-IN', {
+                    weekday: 'short',
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric'
+                });
+            }
+
+            const navItems = Array.from(document.querySelectorAll('[data-ca-nav]'));
+            const setActive = (id) => {
+                navItems.forEach((el) => {
+                    el.classList.toggle('is-active', el.getAttribute('data-ca-nav') === id);
+                });
+            };
+
+            navItems.forEach((el) => {
+                el.addEventListener('click', () => setActive(el.getAttribute('data-ca-nav')));
+            });
+
+            const sectionIds = ['overview', 'access', 'config', 'certificates', 'monitor', 'capacity'];
+            const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+            if ('IntersectionObserver' in window && sections.length) {
+                const observer = new IntersectionObserver((entries) => {
+                    const visible = entries
+                        .filter((e) => e.isIntersecting)
+                        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+                    if (visible) setActive(visible.target.id);
+                }, { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] });
+                sections.forEach((sec) => observer.observe(sec));
+            }
+        })();
+    </script>
         <script type="module" src="assets/coreadmin/coreadmin.js?v=5"></script>
 </body>
 
