@@ -4959,8 +4959,10 @@
 
         <footer class="aos-login__footer">
           <div class="aos-login__managed">
-            <img src="assets/JY%20Logos/yellow.png" alt="" class="aos-login__jy">
-            <p><span>Managed by</span> <strong>Jesus Youth Pazhassiraja College</strong></p>
+            <img src="assets/JY%20Logos/yellow.png" alt="Jesus Youth logo" class="aos-login__jy jy-details-trigger"
+              data-jy-details-trigger role="button" tabindex="0" aria-label="About Jesus Youth">
+            <p><span>Managed by</span> <strong><button type="button" class="jy-details-trigger"
+                  data-jy-details-trigger>Jesus Youth Pazhassiraja College</button></strong></p>
           </div>
           <p class="aos-login__powered">
             <span>Powered by</span>
@@ -5024,7 +5026,7 @@
           <span>Return to Gateway</span>
         </button>
         <p class="portal-leaderboard-credit">
-          <span>Managed by Jesus Youth PRC</span>
+          <span>Managed by <button type="button" class="jy-details-trigger" data-jy-details-trigger>Jesus Youth PRC</button></span>
           <span aria-hidden="true">·</span>
           <a href="https://techsiah.web.app/" target="_blank" rel="noopener noreferrer">Powered by Techsiah</a>
         </p>
@@ -5600,9 +5602,11 @@
               <h4 class="footer-heading">Managed By</h4>
               <div style="display: flex; align-items: center; gap: 0.85rem; margin-top: 0.35rem;">
                 <img src="assets/yellow%20svg.svg" alt="Jesus Youth Logo"
+                  class="jy-details-trigger" data-jy-details-trigger role="button" tabindex="0"
+                  aria-label="About Jesus Youth"
                   style="width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.35)); flex-shrink: 0;">
                 <div style="display: flex; flex-direction: column; line-height: 1.35;">
-                  <span style="font-weight: 700; font-size: 0.98rem; color: #0f172a;">Jesus Youth</span>
+                  <button type="button" class="jy-details-trigger footer-jy-trigger" data-jy-details-trigger>Jesus Youth</button>
                   <span style="font-size: 0.82rem; color: var(--text-secondary);">Pazhassiraja College</span>
                 </div>
               </div>
@@ -6069,10 +6073,11 @@
       <button id="close-success-btn" class="cta-btn success-done">Done</button>
 
       <div class="success-footer">
-        <img src="assets/JY%20Logos/yellow.png" alt="Jesus Youth Logo">
+        <img src="assets/JY%20Logos/yellow.png" alt="Jesus Youth Logo" class="jy-details-trigger"
+          data-jy-details-trigger role="button" tabindex="0" aria-label="About Jesus Youth">
         <div>
           <span class="success-footer-label">Managed by</span>
-          <span class="success-footer-name">Jesus Youth Pazhassiraja College</span>
+          <button type="button" class="jy-details-trigger success-footer-name" data-jy-details-trigger>Jesus Youth Pazhassiraja College</button>
         </div>
       </div>
     </div>
@@ -6107,7 +6112,174 @@
     </div>
   </div>
 
+  <div id="jy-details-modal" class="jy-details-modal" role="dialog" aria-modal="true"
+    aria-labelledby="jy-details-title" aria-describedby="jy-details-description" tabindex="-1">
+    <section class="jy-details-card">
+      <button type="button" id="close-jy-details" class="jy-details-close" aria-label="Close Jesus Youth details">&times;</button>
+      <img src="assets/JY%20Logos/yellow.png" alt="" class="jy-details-logo">
+      <p class="jy-details-eyebrow">ABOUT THE ORGANIZERS</p>
+      <h2 id="jy-details-title">Jesus Youth</h2>
+      <p id="jy-details-description" class="jy-details-description">
+        Jesus Youth Pazhassiraja College manages the PRC Union Fine Arts portal and supports its arts events.
+      </p>
+      <div class="jy-details-contact">
+        <h3>Contact the portal team</h3>
+        <a href="mailto:collageunionprc@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> collageunionprc@gmail.com</a>
+        <a href="tel:+918281430208"><i class="fas fa-phone" aria-hidden="true"></i> +91 82814 30208</a>
+        <p><i class="fas fa-location-dot" aria-hidden="true"></i> Pazhassiraja College, Pulpally, Wayanad, Kerala - 673579</p>
+      </div>
+      <button type="button" id="jy-details-done" class="jy-details-done">Done</button>
+    </section>
+  </div>
+
   <style>
+    .jy-details-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100010;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+    }
+
+    .jy-details-modal.is-open {
+      display: flex;
+    }
+
+    .jy-details-card {
+      position: relative;
+      width: min(100%, 430px);
+      max-height: min(90vh, 680px);
+      overflow-y: auto;
+      padding: 2rem 1.5rem 1.5rem;
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 24px;
+      background: #fff;
+      color: #172033;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      animation: successPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .jy-details-close {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.8rem;
+      width: 2.4rem;
+      height: 2.4rem;
+      border: 0;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 1.65rem;
+      cursor: pointer;
+    }
+
+    .jy-details-logo {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      margin-bottom: 0.6rem;
+    }
+
+    .jy-details-eyebrow {
+      margin: 0;
+      color: #a16207;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+
+    #jy-details-title {
+      margin: 0.25rem 0 0.65rem;
+      color: #172033;
+      font: 800 1.8rem/1.2 var(--font-heading);
+    }
+
+    .jy-details-description {
+      margin: 0 auto 1.25rem;
+      max-width: 34ch;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    .jy-details-contact {
+      display: grid;
+      gap: 0.75rem;
+      padding: 1rem;
+      border-radius: 16px;
+      background: #f8fafc;
+      text-align: left;
+    }
+
+    .jy-details-contact h3 {
+      margin: 0 0 0.15rem;
+      color: #172033;
+      font-size: 0.95rem;
+    }
+
+    .jy-details-contact a,
+    .jy-details-contact p {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      margin: 0;
+      color: #334155;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .jy-details-contact i {
+      width: 1rem;
+      margin-top: 0.2rem;
+      color: #a16207;
+      text-align: center;
+    }
+
+    .jy-details-done {
+      width: 100%;
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+      border: 0;
+      border-radius: 12px;
+      background: #a16207;
+      color: #fff;
+      font: 700 0.95rem var(--font-body);
+      cursor: pointer;
+    }
+
+    .jy-details-trigger {
+      cursor: pointer;
+    }
+
+    button.jy-details-trigger {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: inherit;
+    }
+
+    button.jy-details-trigger:hover,
+    button.jy-details-trigger:focus-visible {
+      text-decoration: underline;
+      text-decoration-color: #a16207;
+      text-underline-offset: 3px;
+    }
+
+    .footer-jy-trigger {
+      font-weight: 700 !important;
+      font-size: 0.98rem !important;
+      color: #0f172a !important;
+    }
+
     /* ==========================================================================
        Success modal — a clean registration receipt
        ========================================================================== */
@@ -15337,6 +15509,50 @@
           window.setTimeout(() => maybeAutoStartTour('secretary'), 700);
         }
       }, true);
+    })();
+  </script>
+  <script>
+    (() => {
+      const modal = document.getElementById('jy-details-modal');
+      const closeButton = document.getElementById('close-jy-details');
+      const doneButton = document.getElementById('jy-details-done');
+      if (!modal || !closeButton || !doneButton) return;
+
+      let previousFocus = null;
+      let previousBodyOverflow = '';
+      const close = () => {
+        modal.classList.remove('is-open');
+        document.body.style.overflow = previousBodyOverflow;
+        if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+        previousFocus = null;
+      };
+      const open = (trigger) => {
+        previousFocus = trigger;
+        previousBodyOverflow = document.body.style.overflow;
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        closeButton.focus();
+      };
+
+      document.addEventListener('click', (event) => {
+        const trigger = event.target.closest('[data-jy-details-trigger]');
+        if (trigger) open(trigger);
+        else if (event.target === modal) close();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+          event.preventDefault();
+          close();
+          return;
+        }
+        if ((event.key === 'Enter' || event.key === ' ') && event.target instanceof Element &&
+            event.target.matches('[data-jy-details-trigger][role="button"]')) {
+          event.preventDefault();
+          open(event.target);
+        }
+      });
+      closeButton.addEventListener('click', close);
+      doneButton.addEventListener('click', close);
     })();
   </script>
 </body>
