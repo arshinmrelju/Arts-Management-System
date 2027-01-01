@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#17332a">
+    <title>Cookie &amp; Storage Policy | Pazhassiraja College Fine Arts</title>
+    <meta name="description" content="Cookie &amp; Storage Policy for the College Union PRC Arts OS portal — essential cookies, local storage, and caches we use.">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap">
+    <link rel="stylesheet" href="assets/core/legal.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="legal-header">
+        <div class="legal-header-inner">
+            <a href="index.html" class="legal-brand" aria-label="College Union PRC — Arts OS home">
+                <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="Pazhassiraja College logo">
+                <span class="legal-brand-text">
+                    <strong>Union PRC</strong>
+                    <span>Arts OS · Legal</span>
+                </span>
+            </a>
+            <nav class="legal-nav" aria-label="Legal documents">
+                <a href="legal.html">Legal Center</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+                <a href="cookies.html" class="is-active" aria-current="page">Cookies</a>
+                <a href="data-deletion.html">Data Deletion</a>
+                <a href="index.html" class="legal-nav-portal">Back to portal</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="legal-hero">
+            <div class="legal-hero-inner">
+                <span class="legal-eyebrow">Cookie &amp; Storage Policy</span>
+                <h1>Only what is needed to keep the portal working.</h1>
+                <p>
+                    Arts OS uses essential browser storage, Firebase sign-in persistence, and an offline cache.
+                    We do not use advertising cookies, social media pixels, or cross-site tracking.
+                </p>
+                <div class="legal-meta">
+                    <span>Effective 1 January 2027</span>
+                    <span>Last updated 1 January 2027</span>
+                    <span>No advertising cookies</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="legal-shell">
+            <aside class="legal-toc" aria-label="On this page">
+                <p class="legal-toc-title">On this page</p>
+                <ol>
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#what-are">Cookies &amp; similar tech</a></li>
+                    <li><a href="#our-approach">Our approach</a></li>
+                    <li><a href="#storage-list">Storage we use</a></li>
+                    <li><a href="#third-party-storage">Third-party storage</a></li>
+                    <li><a href="#managing">Managing storage</a></li>
+                    <li><a href="#updates">Updates &amp; contact</a></li>
+                </ol>
+                <div class="legal-toc-cta">
+                    <a href="legal.html">All legal documents</a>
+                </div>
+            </aside>
+
+            <article class="legal-card">
+                <p class="legal-intro">
+                    <strong>In short:</strong> The portal stores a small amount of data in your browser to keep staff
+                    sign-in active, remember simple interface choices, avoid duplicate visitor logs, and load the app
+                    when the network is weak. You can clear it at any time, but you will be signed out.
+                </p>
+
+                <section id="overview">
+                    <h2><span class="legal-num">01</span>Overview</h2>
+                    <p>
+                        This Cookie &amp; Storage Policy explains how College Union PRC (“we”, “us”, or “our”) uses
+                        cookies and similar browser technologies on the Arts OS portal. It supplements our
+                        <a href="privacy.html">Privacy Policy</a> and should be read together with it.
+                    </p>
+                </section>
+
+                <section id="what-are">
+                    <h2><span class="legal-num">02</span>What are cookies and similar technologies?</h2>
+                    <p>
+                        Cookies are small text files placed in your browser. We also use local storage, session
+                        storage, IndexedDB, and Cache Storage (service worker cache), which work similarly but keep
+                        information in your browser rather than sending it back with every request. In this Policy,
+                        “browser storage” covers all of these technologies.
+                    </p>
+                </section>
+
+                <section id="our-approach">
+                    <h2><span class="legal-num">03</span>Our approach</h2>
+                    <ul>
+                        <li><strong>Essential only:</strong> we use storage required for authentication, security,
+                            preferences, offline support, and basic analytics. We do not use advertising or
+                            cross-site tracking cookies.</li>
+                        <li><strong>No consent banner required for essential storage:</strong> these technologies are
+                            necessary to provide the Service you request. Third-party sign-in providers may set their
+                            own cookies when you choose to sign in with Google.</li>
+                        <li><strong>No sale of data:</strong> we do not share stored identifiers with data brokers or
+                            advertisers.</li>
+                    </ul>
+                </section>
+
+                <section id="storage-list">
+                    <h2><span class="legal-num">04</span>Browser storage we use</h2>
+                    <div class="legal-table-wrap">
+                        <table class="legal-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Name / key</th>
+                                    <th scope="col">Type</th>
+                                    <th scope="col">Purpose</th>
+                                    <th scope="col">Duration</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>firebaseLocalStorageDb</code> / Firebase Auth persistence</td>
+                                    <td>IndexedDB / localStorage</td>
+                                    <td>Keeps an authorised staff member signed in with Firebase Authentication after a Google sign-in.</td>
+                                    <td>Until sign-out, account change, or browser storage is cleared</td>
+                                </tr>
+                                <tr>
+                                    <td><code>prc_auth_redirect</code></td>
+                                    <td>sessionStorage</td>
+                                    <td>Remembers that a Google redirect sign-in is in progress so the login screen can show the correct completion state.</td>
+                                    <td>Current browser tab/session</td>
+                                </tr>
+                                <tr>
+                                    <td><code>ams_visitor_logged_v1:&lt;page&gt;</code></td>
+                                    <td>sessionStorage</td>
+                                    <td>Prevents duplicate visitor-log entries for the same page during a browser session.</td>
+                                    <td>Current browser session</td>
+                                </tr>
+                                <tr>
+                                    <td><code>ams_visitor_ip_v1</code></td>
+                                    <td>localStorage</td>
+                                    <td>Caches the visitor IP address returned by the IP lookup service to avoid repeated requests and store the visit log.</td>
+                                    <td>Up to 24 hours</td>
+                                </tr>
+                                <tr>
+                                    <td><code>ams_cache_v1:*</code></td>
+                                    <td>sessionStorage / localStorage</td>
+                                    <td>Caches Firestore reads (such as system configuration) for faster loads and limited offline use.</td>
+                                    <td>Short TTL (typically 1–10 minutes) or bounded by storage limits</td>
+                                </tr>
+                                <tr>
+                                    <td><code>hideRegGuide</code></td>
+                                    <td>localStorage</td>
+                                    <td>Remembers that you dismissed the registration guide.</td>
+                                    <td>Until cleared</td>
+                                </tr>
+                                <tr>
+                                    <td><code>dismissed_app_version</code></td>
+                                    <td>localStorage</td>
+                                    <td>Remembers that you dismissed an app-update notice.</td>
+                                    <td>Until cleared or version changes</td>
+                                </tr>
+                                <tr>
+                                    <td><code>app_refresh_timestamp</code></td>
+                                    <td>sessionStorage</td>
+                                    <td>Prevents repeated automatic refresh attempts during one session.</td>
+                                    <td>Current browser session</td>
+                                </tr>
+                                <tr>
+                                    <td>Tour completion flags</td>
+                                    <td>localStorage</td>
+                                    <td>Remembers which onboarding tours you have already completed so they do not reappear.</td>
+                                    <td>Until cleared</td>
+                                </tr>
+                                <tr>
+                                    <td>Operational session flags</td>
+                                    <td>sessionStorage</td>
+                                    <td>Supports maintenance-mode and authorised access flows.</td>
+                                    <td>Current browser session</td>
+                                </tr>
+                                <tr>
+                                    <td><code>ams-pwa-static-*</code> / <code>ams-pwa-runtime-*</code></td>
+                                    <td>Cache Storage (service worker)</td>
+                                    <td>Caches the app shell, pages, and static assets for faster loading and offline fallback.</td>
+                                    <td>Until replaced on version update or cleared</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>
+                        The exact set of keys may evolve as the portal is improved. Any new storage will remain within
+                        the same essential, non-advertising purposes described here.
+                    </p>
+                </section>
+
+                <section id="third-party-storage">
+                    <h2><span class="legal-num">05</span>Third-party storage and requests</h2>
+                    <ul>
+                        <li><strong>Google sign-in and Firebase:</strong> when you choose “Continue with Google”,
+                            Google and Firebase may set cookies or similar storage on their own domains to complete
+                            authentication, prevent fraud, and maintain the session. Their use is governed by
+                            Google’s privacy policy and terms.</li>
+                        <li><strong>Google Fonts and cdnjs:</strong> loading typefaces and icon styles sends standard
+                            request data such as your IP address and user-agent to those providers. We do not use
+                            them to track you.</li>
+                        <li><strong>ipify:</strong> when the visitor log runs, your browser calls an IP lookup service
+                            to obtain your public IP address. That request is subject to the service’s own policy.</li>
+                        <li><strong>Fast2SMS and relay service:</strong> SMS notifications are initiated server-side
+                            from the portal flow using a relay service; they do not place cookies in your browser.</li>
+                    </ul>
+                </section>
+
+                <section id="managing">
+                    <h2><span class="legal-num">06</span>Managing and clearing browser storage</h2>
+                    <p>
+                        You can control cookies and browser storage through your browser settings. Most browsers let
+                        you block third-party cookies, delete stored data for a site, or clear all browsing data.
+                    </p>
+                    <div class="legal-callout legal-callout--amber">
+                        <strong>Please note:</strong> Clearing or blocking storage may sign you out of the staff
+                        portal, reset preferences and tour progress, remove offline caching, and cause visitor logging
+                        or sign-in to behave differently. The public leaderboard remains viewable without storage,
+                        except that the page may load more slowly offline.
+                    </div>
+                    <p>
+                        Because we do not use advertising or cross-site tracking cookies, there is no separate
+                        “reject optional cookies” control on the portal. Browser-level controls apply to all storage
+                        listed above.
+                    </p>
+                </section>
+
+                <section id="updates">
+                    <h2><span class="legal-num">07</span>Updates and contact</h2>
+                    <p>
+                        We may update this Policy when our storage practices change. The “Last updated” date at the
+                        top of this page will reflect the latest revision. Questions can be sent to
+                        <a href="mailto:collageunionprc@gmail.com">collageunionprc@gmail.com</a> with the subject
+                        “Cookie Policy”, or by phone at <a href="tel:+918281430208">+91 82814 30208</a>.
+                    </p>
+                    <p>
+                        Postal address: College Union PRC, Pazhassiraja College, Pulpally, Wayanad, Kerala – 673579, India.
+                    </p>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer class="legal-footer">
+        <div class="legal-footer-inner">
+            <div>
+                <div class="legal-footer-brand">
+                    <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="">
+                    <span>College Union PRC · Arts OS</span>
+                </div>
+                <p>The official arts festival portal of Pazhassiraja College, Pulpally, Wayanad. Managed by Jesus Youth Pazhassiraja College.</p>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="legal.html">Legal &amp; Trust Center</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms &amp; Conditions</a></li>
+                    <li><a href="cookies.html">Cookie &amp; Storage Policy</a></li>
+                    <li><a href="data-deletion.html">Data Deletion</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:collageunionprc@gmail.com">collageunionprc@gmail.com</a></li>
+                    <li><a href="tel:+918281430208">+91 82814 30208</a></li>
+                    <li>Pazhassiraja College, Pulpally<br>Wayanad, Kerala – 673579</li>
+                </ul>
+            </div>
+        </div>
+        <div class="legal-footer-bottom">
+            <span>&copy; 2027 College Union PRC. All rights reserved.</span>
+            <span>Designed &amp; built by <a href="https://techsiah.web.app/" target="_blank" rel="noopener noreferrer">Techsiah</a></span>
+        </div>
+    </footer>
+</body>
+
+</html>

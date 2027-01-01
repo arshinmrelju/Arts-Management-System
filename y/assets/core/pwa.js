@@ -85,18 +85,18 @@
     splash.setAttribute("aria-label", "Opening PRC Arts");
     splash.innerHTML =
       '<div class="pwa-splash-content">' +
-      '<img class="pwa-splash-crest" src="/assets/Pazhassiraja_College_Pulpally_Logo.png" alt="">' +
+      '<img class="pwa-splash-crest" src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="">' +
       '<div class="pwa-splash-title">PRC Arts</div>' +
       '<div class="pwa-splash-sub">Pazhassiraja College Pulpally</div>' +
       '<div class="pwa-splash-bar" aria-hidden="true"><span></span></div>' +
       '<div class="pwa-splash-partners">' +
       '<div class="pwa-splash-partner">' +
-      '<img class="pwa-splash-partner-logo pwa-splash-partner-logo--jy" src="/assets/JY%20Logos/yellow.png" alt="">' +
+      '<img class="pwa-splash-partner-logo pwa-splash-partner-logo--jy" src="assets/JY%20Logos/yellow.png" alt="">' +
       '<span class="pwa-splash-partner-text"><small>Managed by</small><strong>Jesus Youth PRC</strong></span>' +
       "</div>" +
       '<span class="pwa-splash-partner-divider" aria-hidden="true"></span>' +
       '<div class="pwa-splash-partner">' +
-      '<img class="pwa-splash-partner-logo pwa-splash-partner-logo--tech" src="/assets/techsiah-icon-mark.png" alt="">' +
+      '<img class="pwa-splash-partner-logo pwa-splash-partner-logo--tech" src="assets/techsiah-icon-mark.png" alt="">' +
       '<span class="pwa-splash-partner-text"><small>Powered by</small><strong>Techsiah</strong></span>' +
       "</div>" +
       "</div>" +
@@ -434,7 +434,7 @@
       '<button type="button" class="pwa-modal-close" id="pwa-modal-close" aria-label="Close install instructions">' +
       closeIconSvg +
       "</button>" +
-      '<div class="pwa-modal-icon"><img src="/assets/pwa/icon-192.png" alt="PRC Arts app icon"></div>' +
+      '<div class="pwa-modal-icon"><img src="assets/pwa/icon-192.png" alt="PRC Arts app icon"></div>' +
       '<h2 id="pwa-modal-title">Install Arts OS</h2>' +
       '<p id="pwa-modal-instructions"></p>' +
       '<button type="button" class="pwa-modal-dismiss" id="pwa-modal-dismiss">Got it</button>' +

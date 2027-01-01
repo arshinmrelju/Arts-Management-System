@@ -23,9 +23,6 @@
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: #11141c;
     overflow: hidden !important;
-    -webkit-tap-highlight-color: transparent;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
 }
 
 .portal-auth-wrapper::before,
@@ -127,15 +124,90 @@
     padding: 3rem 3.25rem;
     color: #ffffff;
     background: linear-gradient(to top,
-            rgba(11, 13, 20, 0.72) 0%,
-            rgba(11, 13, 20, 0.14) 40%,
-            rgba(11, 13, 20, 0) 100%);
+            rgba(16, 36, 28, 0.82) 0%,
+            rgba(16, 36, 28, 0.24) 42%,
+            rgba(11, 17, 32, 0.14) 100%);
     width: 100%;
     height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     box-sizing: border-box;
+}
+
+/* Top frosted credits bar pinned at top of hero photo */
+.portal-hero-credits {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    flex-wrap: wrap;
+    width: 100%;
+    padding: 0.55rem 0.9rem;
+    border-radius: 14px;
+    background: rgba(11, 17, 32, 0.42);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.6);
+    box-sizing: border-box;
+}
+
+.portal-hero-credits .portal-managed-by {
+    margin-bottom: 0;
+    justify-content: flex-start;
+}
+
+.portal-hero-credits .portal-managed-label {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.portal-hero-credits .portal-managed-name {
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.portal-hero-credits .portal-powered-by {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.portal-hero-credits .techsiah-brand-link {
+    gap: 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+}
+
+.portal-hero-credits .techsiah-brand-link:hover {
+    color: #ffffff;
+    transform: none;
+}
+
+.portal-hero-credits .techsiah-brand-badge {
+    gap: 0.3rem;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+    color: #ffffff;
+    font-family: 'Inter', inherit;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+}
+
+.portal-hero-credits .techsiah-brand-link:hover .techsiah-brand-badge {
+    background: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.32);
+    color: #ffffff;
+    box-shadow: none;
+}
+
+.portal-hero-credits .techsiah-logo-mark {
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
 }
 
 .portal-auth-hero-badge {
@@ -180,56 +252,6 @@
     margin: 0;
     color: #e2e8f0;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-}
-
-/* Hero caption: brand crest beside the college name */
-.portal-auth-hero-caption {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-}
-
-.portal-auth-hero-logo {
-    flex-shrink: 0;
-    width: 56px;
-    height: 56px;
-    object-fit: contain;
-    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
-}
-
-.portal-auth-hero-caption-text {
-    min-width: 0;
-}
-
-/* ==========================================================================
-   Sheet Brand Heading (sign-in)
-   ========================================================================== */
-.portal-sheet-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-top: auto;
-    margin-bottom: 1.6rem;
-    text-align: left;
-}
-
-.portal-sheet-brand {
-    font-family: 'Outfit', 'Inter', sans-serif;
-    font-size: 1.4rem;
-    font-weight: 800;
-    color: #0f172a;
-    letter-spacing: -0.015em;
-    line-height: 1.2;
-    margin: 0;
-}
-
-.portal-sheet-divider {
-    color: #94a3b8;
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -302,7 +324,6 @@
     font-size: 0.88rem;
     color: #64748b;
     line-height: 1.5;
-    text-wrap: pretty;
     margin: 0 0 1.75rem 0;
 }
 
@@ -487,7 +508,6 @@
     font-size: 0.95rem;
     letter-spacing: 0.015em;
     cursor: pointer;
-    touch-action: manipulation;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     display: flex;
     align-items: center;
@@ -539,7 +559,6 @@
     font-weight: 600;
     font-size: 0.92rem;
     cursor: pointer;
-    touch-action: manipulation;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -564,6 +583,40 @@
     height: 18px;
 }
 
+.portal-btn-google:disabled {
+    cursor: wait;
+    opacity: 0.94;
+    transform: none;
+}
+
+.portal-btn-google.is-loading .portal-google-chip {
+    position: relative;
+}
+
+.portal-btn-google.is-loading .portal-google-chip img {
+    opacity: 0;
+}
+
+.portal-btn-google.is-loading .portal-google-chip::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border: 2px solid rgba(44, 122, 85, 0.25);
+    border-top-color: #2c7a55;
+    border-radius: 50%;
+    animation: portalAuthSpin 0.7s linear infinite;
+}
+
+@keyframes portalAuthSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 /* Secondary Action Link (e.g. Standings) — calm, airy separation */
 .portal-btn-secondary {
     width: 100%;
@@ -578,7 +631,6 @@
     font-weight: 500;
     font-size: 0.9rem;
     cursor: pointer;
-    touch-action: manipulation;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -611,6 +663,19 @@
     display: block;
 }
 
+.portal-auth-status.info,
+.portal-auth-status.loading {
+    background: rgba(23, 51, 42, 0.06);
+    color: #2c6b4c;
+    border: 1px solid rgba(44, 107, 76, 0.16);
+}
+
+.portal-auth-status.warning {
+    background: rgba(180, 83, 9, 0.08);
+    color: #92540f;
+    border: 1px solid rgba(180, 83, 9, 0.18);
+}
+
 .portal-auth-status.error {
     background: rgba(239, 68, 68, 0.1);
     color: #dc2626;
@@ -623,119 +688,22 @@
     border: 1px solid rgba(16, 185, 129, 0.2);
 }
 
+.portal-auth-hint {
+    margin: 0.45rem 0 0;
+    color: #7b8c82;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    text-align: center;
+}
+
 .portal-auth-footer-note {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     margin-top: auto;
     padding-top: 2rem;
     font-size: 0.8rem;
     color: #6b7280;
     text-align: center;
     line-height: 1.45;
-}
-
-.portal-managed-by {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
-    margin-bottom: 0.75rem;
-}
-
-.portal-managed-logo {
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-    flex-shrink: 0;
-}
-
-.portal-managed-text {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    min-width: 0;
-    text-align: left;
-    line-height: 1.25;
-}
-
-.portal-managed-label {
-    font-size: 0.58rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #94a3b8;
-}
-
-.portal-managed-name {
-    color: #1f2937;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.005em;
-}
-
-.portal-powered-by {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    font-size: 0.68rem;
-    color: #94a3b8;
-    line-height: 1;
-}
-
-.portal-powered-label {
-    letter-spacing: 0.02em;
-}
-
-/* Match Techsiah credit to the warm, understated managed-by row */
-.portal-auth-footer-note .techsiah-brand-link {
-    gap: 0;
-    color: #94a3b8;
-    font-size: 0.68rem;
-    letter-spacing: 0.02em;
-}
-
-.portal-auth-footer-note .techsiah-brand-link:hover {
-    color: #334155;
-    transform: none;
-}
-
-.portal-auth-footer-note .techsiah-brand-badge {
-    gap: 0.3rem;
-    padding: 0;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    color: #475569;
-    font-family: 'Inter', inherit;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.005em;
-}
-
-.portal-auth-footer-note .techsiah-brand-link:hover .techsiah-brand-badge {
-    background: transparent;
-    border-color: transparent;
-    color: #17332a;
-    box-shadow: none;
-}
-
-.portal-auth-footer-note .techsiah-logo-mark {
-    width: 16px;
-    height: 16px;
-}
-
-@media (max-width: 400px) {
-    .portal-managed-by {
-        gap: 0.45rem;
-    }
-
-    .portal-managed-logo {
-        width: 22px;
-        height: 22px;
-    }
 }
 
 /* ==========================================================================
@@ -764,9 +732,9 @@
     }
 
     .portal-auth-hero {
-        flex: 1 1 auto;
-        height: auto;
-        min-height: 42vh;
+        flex: 0 0 38vh;
+        height: 38vh;
+        min-height: 220px;
     }
 
     .portal-auth-hero img.hero-bg {
@@ -774,7 +742,32 @@
     }
 
     .portal-auth-hero-overlay {
-        padding: 1.5rem 2rem 2.75rem;
+        padding: max(0.9rem, env(safe-area-inset-top)) 1rem 2.75rem;
+    }
+
+    .portal-hero-credits {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        padding: 0.55rem 0.85rem;
+        border-radius: 14px;
+    }
+
+    .portal-hero-credits .portal-managed-by {
+        justify-content: center;
+    }
+
+    .portal-hero-credits .portal-managed-text {
+        align-items: flex-start;
+    }
+
+    .portal-hero-credits .portal-managed-name {
+        font-size: 0.74rem;
+    }
+
+    .portal-hero-credits .portal-powered-by {
+        font-size: 0.64rem;
     }
 
     .portal-auth-hero-title {
@@ -787,83 +780,24 @@
         font-size: 0.88rem;
     }
 
-    .portal-auth-hero-logo {
-        width: 50px;
-        height: 50px;
-    }
-
-    .portal-sheet-head {
-        margin-top: 0.35rem;
-        margin-bottom: 1.5rem;
-        text-align: left;
-    }
-
-    .portal-sheet-brand {
-        font-size: 1.3rem;
-    }
-
-    /* Bottom-sheet form: pulled up over the hero; content centered app-style */
     .portal-auth-form-container {
-        flex: 0 0 auto;
-        position: relative;
-        z-index: 3;
-        margin-top: -26px;
-        border-left: none;
-        border-radius: 26px 26px 0 0;
-        box-shadow: 0 -14px 34px -14px rgba(15, 23, 42, 0.3);
-        padding: 2.5rem clamp(1.5rem, 7vw, 3rem) calc(1.75rem + env(safe-area-inset-bottom));
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        text-align: left;
+        flex: 1 0 auto;
+        padding: 2.25rem 2rem;
         justify-content: flex-start;
-        background: #ffffff;
-    }
-
-    /* Subtle native sheet handle bar */
-    .portal-auth-form-container::before {
-        content: '';
-        position: absolute;
-        top: 10px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 40px;
-        height: 5px;
-        border-radius: 999px;
-        background: #cbd5e1;
     }
 
     .portal-brand-header {
-        margin-top: 0.35rem;
-        margin-bottom: 1.25rem;
-        justify-content: center;
-    }
-
-    .portal-brand-header img {
-        height: 32px;
+        margin-bottom: 1.5rem;
     }
 
     .portal-auth-title {
-        font-size: 1.7rem;
-        margin-bottom: 0.4rem;
-        text-align: center;
+        font-size: 1.65rem;
+        margin-bottom: 0.35rem;
     }
 
     .portal-auth-subtitle {
         font-size: 0.9rem;
-        line-height: 1.55;
-        margin: 0 0 1.6rem;
-        text-align: center;
-    }
-
-    .portal-auth-status,
-    .portal-auth-footer-note {
-        width: 100%;
-    }
-
-    .portal-auth-footer-note {
-        margin-top: 1.25rem;
-        padding-top: 0;
+        margin-bottom: 1.5rem;
     }
 }
 
@@ -885,15 +819,14 @@
         margin: 0;
         display: flex;
         flex-direction: column;
-        overflow-y: auto !important;
-        overflow-x: hidden;
+        overflow: hidden !important;
         overscroll-behavior: none;
     }
 
     .portal-auth-hero {
-        flex: 1 1 auto;
+        flex: 1 1 42%;
         height: auto;
-        min-height: 44vh;
+        min-height: 220px;
     }
 
     .portal-auth-hero img.hero-bg {
@@ -914,39 +847,21 @@
         font-size: 0.88rem;
     }
 
-    .portal-auth-hero-logo {
-        width: 48px;
-        height: 48px;
-    }
-
-    .portal-auth-hero-caption {
-        gap: 0.3rem;
-    }
-
-    .portal-sheet-head {
-        margin-top: 0.25rem;
-        margin-bottom: 1.4rem;
-        text-align: left;
-    }
-
-    .portal-sheet-brand {
-        font-size: 1.25rem;
-    }
-
     .portal-auth-form-container {
         flex: 0 0 auto;
         min-height: 0;
         border-left: none;
-        margin-top: -24px;
-        border-radius: 28px 28px 0 0;
-        box-shadow: 0 -16px 38px -16px rgba(15, 23, 42, 0.32);
+        margin-top: -22px;
+        border-radius: 26px 26px 0 0;
+        box-shadow: 0 -12px 32px -12px rgba(15, 23, 42, 0.28);
         position: relative;
         z-index: 3;
-        padding: 2.25rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom));
+        padding: 1.65rem 1.5rem calc(1.25rem + env(safe-area-inset-bottom));
+        padding: 1.75rem 1.5rem calc(1.35rem + env(safe-area-inset-bottom));
         display: flex;
         flex-direction: column;
-        align-items: stretch;
-        text-align: left;
+        align-items: center;
+        text-align: center;
         justify-content: flex-start;
         background: #ffffff;
     }
@@ -958,14 +873,15 @@
         top: 10px;
         left: 50%;
         transform: translateX(-50%);
-        width: 40px;
-        height: 5px;
+        width: 36px;
+        height: 4px;
         border-radius: 999px;
-        background: #cbd5e1;
+        background: #e5e7eb;
     }
 
     .portal-brand-header {
         margin-top: 0.25rem;
+        margin-bottom: 1.15rem;
         margin-bottom: 1rem;
         justify-content: center;
     }
@@ -975,11 +891,13 @@
     }
 
     .portal-brand-header span {
+        font-size: 1.08rem;
         font-size: 1.05rem;
     }
 
     .portal-auth-title {
-        font-size: 1.6rem;
+        font-size: 1.55rem;
+        margin-bottom: 0.3rem;
         margin-bottom: 0.35rem;
         letter-spacing: -0.025em;
         text-align: center;
@@ -987,8 +905,11 @@
 
     .portal-auth-subtitle {
         font-size: 0.9rem;
+        line-height: 1.45;
+        margin-bottom: 1.35rem;
         line-height: 1.5;
-        margin: 0 0 1.5rem;
+        max-width: 28ch;
+        margin: 0 auto 1.5rem;
         text-align: center;
     }
 
@@ -1015,6 +936,9 @@
     }
 
     .portal-btn-secondary {
+        height: 46px;
+        margin-top: 0.95rem;
+        padding-top: 0.95rem;
         width: 100%;
         height: 44px;
         margin-top: 0.75rem;
@@ -1037,11 +961,11 @@
     }
 
     .portal-auth-footer-note {
-        width: 100%;
         margin-top: 1.25rem;
+        width: 100%;
+        margin-top: 1rem;
         padding-top: 0;
-        font-size: 0.77rem;
-        line-height: 1.55;
+        font-size: 0.76rem;
         text-align: center;
     }
 }
@@ -1094,6 +1018,7 @@
 @media (max-width: 900px) {
     .portal-sheet--refined {
         padding-top: 1.5rem;
+        padding-bottom: calc(2rem + env(safe-area-inset-bottom));
     }
 
     .portal-sheet--refined .portal-sheet-head {
@@ -1211,6 +1136,7 @@
     .portal-auth-hero-logo {
         width: 64px;
         height: 64px;
+        object-fit: contain;
     }
 
     /* Right sign-in panel */
@@ -1229,7 +1155,7 @@
         padding: 3rem clamp(2.5rem, 5vw, 4.25rem);
     }
 
-    .portal-sheet--refined > * {
+    .portal-sheet--refined>* {
         width: 100%;
         max-width: 400px;
         margin-left: auto;
@@ -1305,5 +1231,732 @@
 
     .portal-sheet--refined .portal-auth-status {
         margin-top: 0.9rem;
+    }
+}
+
+/* ==========================================================================
+   Native mobile-app polish (shared mobile + desktop refinements)
+   Clear primary/secondary button hierarchy, no fake drag handle, unified
+   evergreen Arts OS identity, quiet colophon.
+   ========================================================================== */
+.portal-sheet--refined .portal-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+}
+
+.portal-app-mark {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #2c7a55;
+    box-shadow: 0 0 0 4px rgba(44, 122, 85, 0.14);
+    flex-shrink: 0;
+}
+
+.portal-sheet--refined .portal-sheet-brand {
+    margin: 0;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: #1e5139;
+}
+
+.portal-sheet--refined .portal-auth-title {
+    margin: 0 0 0.45rem 0;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #12261e;
+    text-align: center;
+}
+
+.portal-sheet--refined .portal-auth-subtitle {
+    margin: 0 0 1.6rem 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #5f7268;
+    text-align: center;
+}
+
+/* Primary action: solid evergreen app button with white Google chip */
+.portal-sheet--refined .portal-btn-google {
+    height: 54px;
+    padding: 0 1.15rem;
+    border: none;
+    border-radius: 16px;
+    background: #17332a;
+    color: #ffffff;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.96rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    gap: 0.75rem;
+    box-shadow: 0 12px 24px -14px rgba(23, 51, 42, 0.65);
+    transition: background-color 160ms ease, transform 140ms ease, box-shadow 180ms ease;
+}
+
+.portal-sheet--refined .portal-btn-google:hover {
+    background: #1e4538;
+    border-color: transparent;
+    box-shadow: 0 16px 28px -16px rgba(23, 51, 42, 0.7);
+    transform: translateY(-1px);
+}
+
+.portal-sheet--refined .portal-btn-google:active {
+    transform: scale(0.985);
+}
+
+.portal-google-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: #ffffff;
+    flex-shrink: 0;
+}
+
+.portal-google-chip img {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+
+/* Secondary action: crafted sage button with a trophy badge. Keeps the
+   primary evergreen Google action dominant, but reads as an intentional
+   live destination rather than a muted disabled control. */
+.portal-sheet--refined .portal-btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    margin-top: 0.75rem;
+    padding: 0 1.05rem;
+    border: 1px solid #b7d3c3;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fbfdfc 0%, #e8f2ec 100%);
+    color: #17332a;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.92rem;
+    font-weight: 650;
+    letter-spacing: -0.005em;
+    gap: 0.62rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 8px 18px -14px rgba(23, 51, 42, 0.55);
+    transition: background 180ms ease, border-color 160ms ease, box-shadow 180ms ease, transform 140ms ease;
+}
+
+.portal-sheet--refined .portal-btn-secondary:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #dfeee5 100%);
+    border-color: #96bda6;
+    color: #12281f;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 12px 22px -14px rgba(23, 51, 42, 0.62);
+}
+
+.portal-sheet--refined .portal-btn-secondary:active {
+    transform: scale(0.985);
+    background: #dcebe2;
+}
+
+.portal-sheet--refined .portal-btn-secondary:focus-visible {
+    outline: 2px solid #2c7a55;
+    outline-offset: 2px;
+}
+
+.portal-sheet--refined .portal-btn-secondary > i:first-child {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: rgba(44, 122, 85, 0.14);
+    color: #1f6b4a;
+    font-size: 17px;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.portal-sheet--refined .portal-btn-secondary:hover > i:first-child {
+    background: rgba(44, 122, 85, 0.22);
+    color: #164f37;
+}
+
+.portal-sheet--refined .portal-btn-secondary .portal-btn-arrow {
+    font-size: 0.76rem;
+    color: #2c6b4c;
+    opacity: 0.85;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+}
+
+.portal-sheet--refined .portal-btn-secondary:hover .portal-btn-arrow {
+    transform: translateX(3px);
+    opacity: 1;
+}
+
+/* Unified bottom colophon: one soft footer plate holding both credits */
+.portal-sheet--refined .portal-auth-footer-note {
+    width: 100%;
+    margin-top: 1.75rem;
+    padding: 0.95rem 1rem 0.85rem;
+    border: 1px solid #e6eee9;
+    border-radius: 16px;
+    background: #f8faf9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.portal-managed-by {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.62rem;
+    width: 100%;
+    margin: 0;
+    padding-bottom: 0.78rem;
+}
+
+.portal-managed-logo {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.portal-managed-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    min-width: 0;
+    text-align: left;
+    line-height: 1.2;
+}
+
+.portal-sheet--refined .portal-managed-label {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: #73857a;
+}
+
+.portal-sheet--refined .portal-managed-name {
+    color: #17332a;
+    font-size: 0.81rem;
+    font-weight: 700;
+}
+
+.portal-powered-by,
+.portal-sheet--refined .portal-powered-by {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 100%;
+    padding-top: 0.72rem;
+    border-top: 1px solid #edf2ef;
+    color: #94a39a;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.portal-auth-footer-note .techsiah-brand-link {
+    gap: 0;
+    color: #94a39a;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 160ms ease;
+}
+
+.portal-auth-footer-note .techsiah-brand-link:hover {
+    color: #42594e;
+}
+
+.portal-auth-footer-note .techsiah-brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #5f7268;
+    font-family: 'Inter', inherit;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    text-transform: none;
+}
+
+.portal-auth-footer-note .techsiah-logo-mark {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+}
+
+.portal-legal-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    width: 100%;
+    margin-top: 0.55rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid #edf2ef;
+}
+
+.portal-legal-links a {
+    color: #6f8076;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+.portal-legal-links a:hover {
+    color: #17332a;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.portal-legal-links span {
+    color: #b3c0b8;
+    font-size: 0.62rem;
+    line-height: 1;
+}
+
+@media (max-width: 900px) {
+
+    /* Full-bleed light native mobile app welcome screen: photo owns the top
+       36% of the viewport, with a restrained edge fade into the login area. */
+    .portal-auth-wrapper {
+        background: #ffffff !important;
+    }
+
+    .portal-auth-card:not(#leaderboard-panel) {
+        display: block !important;
+        position: relative !important;
+        width: 100% !important;
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+        max-height: 100dvh !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+    }
+
+    #leaderboard-panel[style*="display:none"],
+    #leaderboard-panel[style*="display: none"] {
+        display: none !important;
+    }
+
+    .portal-auth-hero {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: auto !important;
+        width: 100% !important;
+        height: 36dvh !important;
+        min-height: 0 !important;
+        z-index: 1 !important;
+        background: #ffffff !important;
+    }
+
+    .portal-auth-hero img.hero-bg {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: 34% 48% !important;
+        transform: scale(1.32) !important;
+        transform-origin: 34% 0% !important;
+    }
+
+    .portal-auth-hero-overlay {
+        position: absolute !important;
+        inset: 0 !important;
+        padding: max(0.8rem, env(safe-area-inset-top)) 1.5rem 1.5rem !important;
+        background: linear-gradient(180deg,
+                rgba(15, 23, 42, 0.42) 0%,
+                rgba(15, 23, 42, 0.1) 24%,
+                rgba(15, 23, 42, 0) 42%,
+                rgba(255, 255, 255, 0) calc(100% - 32px),
+                rgba(255, 255, 255, 0.35) calc(100% - 21px),
+                rgba(255, 255, 255, 0.78) calc(100% - 10px),
+                #ffffff 100%) !important;
+        box-shadow: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+    }
+
+    .portal-auth-hero::after {
+        display: none !important;
+    }
+
+    /* Borderless editorial crest lockup directly over the blue sky —
+       replaces the floating pill sticker */
+    .portal-auth-hero-caption {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        align-self: flex-start !important;
+        gap: 0.34rem !important;
+        margin-top: 0 !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .portal-auth-hero-logo {
+        width: 48px !important;
+        height: 48px !important;
+        object-fit: contain !important;
+        flex-shrink: 0 !important;
+        display: block !important;
+        filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.36)) !important;
+    }
+
+    .portal-auth-hero-caption-text {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        text-align: left !important;
+        gap: 0.14rem !important;
+    }
+
+    .portal-auth-hero-title {
+        font-size: 1.14rem !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.02em !important;
+        line-height: 1.15 !important;
+        margin: 0 !important;
+        color: #ffffff !important;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.42) !important;
+    }
+
+    .portal-auth-hero-desc {
+        display: block !important;
+        font-size: 0.8rem !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.01em !important;
+        line-height: 1.2 !important;
+        margin: 0 !important;
+        color: rgba(255, 255, 255, 0.92) !important;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    /* Remove white sheet box & fake grabber completely */
+    .portal-auth-form-container::before {
+        display: none !important;
+    }
+
+    .portal-sheet--refined {
+        position: absolute !important;
+        top: 36dvh !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        z-index: 3 !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0.15rem clamp(20px, 5.4vw, 22px) max(2rem, calc(1.45rem + env(safe-area-inset-bottom))) !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        text-align: center !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain !important;
+        scrollbar-width: none !important;
+    }
+
+    .portal-sheet--refined .portal-sheet-head {
+        margin: 0 0 0.3rem 0 !important;
+        gap: 0 !important;
+    }
+
+    .portal-sheet--refined .portal-sheet-brand {
+        font-size: 0.78rem !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.02em !important;
+        color: #2c6b4c !important;
+    }
+
+    .portal-sheet--refined .portal-auth-title {
+        margin: 0 0 0.35rem 0 !important;
+        font-size: clamp(27px, 6.2vw, 29px) !important;
+        font-weight: 700 !important;
+        line-height: 1.12 !important;
+        letter-spacing: -0.03em !important;
+        color: #0f172a !important;
+    }
+
+    .portal-sheet--refined .portal-auth-subtitle {
+        margin: 0 0 clamp(0.75rem, 2.4dvh, 1.25rem) 0 !important;
+        font-size: 14px !important;
+        line-height: 1.45 !important;
+        color: #4b5863 !important;
+        max-width: 30ch !important;
+        text-wrap: balance !important;
+    }
+
+    /* Native primary button: solid PRC evergreen on crisp white */
+    .portal-sheet--refined .portal-btn-google {
+        width: 100% !important;
+        height: 48px !important;
+        border: none !important;
+        border-radius: 15px !important;
+        background: #17332a !important;
+        color: #ffffff !important;
+        font-size: 0.95rem !important;
+        font-weight: 650 !important;
+        box-shadow: 0 12px 24px -10px rgba(23, 51, 42, 0.5) !important;
+    }
+
+    .portal-sheet--refined .portal-btn-google:hover {
+        background: #1e4538 !important;
+        transform: none !important;
+    }
+
+    .portal-sheet--refined .portal-btn-google:active {
+        transform: scale(0.98) !important;
+        background: #122820 !important;
+    }
+
+    .portal-google-chip {
+        width: 26px !important;
+        height: 26px !important;
+        background: #ffffff !important;
+        border-radius: 999px !important;
+    }
+
+    .portal-google-chip img {
+        width: 15px !important;
+        height: 15px !important;
+    }
+
+    /* Secondary button: sage-tinted destination with a trophy badge.
+       Still clearly softer than the solid evergreen primary button. */
+    .portal-sheet--refined .portal-btn-secondary {
+        width: 100% !important;
+        height: 46px !important;
+        margin-top: 12px !important;
+        margin-bottom: 0 !important;
+        padding: 0 1.05rem !important;
+        border: 1px solid #b7d3c3 !important;
+        border-radius: 15px !important;
+        background: linear-gradient(180deg, #fbfdfc 0%, #e8f2ec 100%) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        color: #17332a !important;
+        font-size: 0.93rem !important;
+        font-weight: 650 !important;
+        letter-spacing: -0.005em !important;
+        gap: 0.62rem !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9),
+            0 8px 18px -14px rgba(23, 51, 42, 0.55) !important;
+    }
+
+    .portal-sheet--refined .portal-btn-secondary:active {
+        transform: scale(0.98) !important;
+        background: #dcebe2 !important;
+    }
+
+    @media (hover: hover) {
+        .portal-sheet--refined .portal-btn-secondary:hover {
+            border-color: #96bda6 !important;
+            background: linear-gradient(180deg, #ffffff 0%, #dfeee5 100%) !important;
+            color: #12281f !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                0 12px 22px -14px rgba(23, 51, 42, 0.62) !important;
+        }
+    }
+
+    .portal-sheet--refined .portal-auth-status {
+        margin-top: 0.75rem !important;
+        padding: 0.5rem 0.85rem !important;
+        font-size: 0.8rem !important;
+        line-height: 1.35 !important;
+        border-radius: 12px !important;
+    }
+
+    .portal-sheet--refined .portal-auth-status.info,
+    .portal-sheet--refined .portal-auth-status.loading {
+        background: rgba(23, 51, 42, 0.06) !important;
+        color: #2c6b4c !important;
+        border: 1px solid rgba(44, 107, 76, 0.16) !important;
+    }
+
+    .portal-sheet--refined .portal-auth-status.warning {
+        background: rgba(180, 83, 9, 0.08) !important;
+        color: #92540f !important;
+        border: 1px solid rgba(180, 83, 9, 0.18) !important;
+    }
+
+    .portal-sheet--refined .portal-auth-status.error {
+        background: rgba(239, 68, 68, 0.09) !important;
+        color: #c53030 !important;
+        border: 1px solid rgba(239, 68, 68, 0.2) !important;
+    }
+
+    .portal-sheet--refined .portal-auth-status.success {
+        background: rgba(16, 185, 129, 0.1) !important;
+        color: #047857 !important;
+        border: 1px solid rgba(16, 185, 129, 0.2) !important;
+    }
+
+    .portal-sheet--refined .portal-auth-status:empty {
+        display: none !important;
+    }
+
+    .portal-sheet--refined .portal-auth-hint {
+        margin-top: 0.4rem !important;
+        font-size: 0.7rem !important;
+    }
+
+    /* Unified colophon plate: two credited rows under one divider, with
+       breathing room above the thumb zone and safe-area clearance below. */
+    .portal-sheet--refined .portal-auth-footer-note {
+        width: 100% !important;
+        margin-top: clamp(1.4rem, 3.2dvh, 2rem) !important;
+        margin-bottom: auto !important;
+        padding: clamp(0.75rem, 2.2dvh, 1.1rem) 1.05rem clamp(0.7rem, 2dvh, 1.05rem) !important;
+        border: 1px solid #e4ece7 !important;
+        border-radius: 16px !important;
+        background: #f7faf8 !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 0 !important;
+        flex-shrink: 0 !important;
+    }
+
+    .portal-sheet--refined .portal-managed-by {
+        width: 100% !important;
+        margin-bottom: 0 !important;
+        padding-bottom: clamp(0.68rem, 1.9dvh, 0.95rem) !important;
+        gap: 0.62rem !important;
+    }
+
+    .portal-sheet--refined .portal-managed-logo {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    .portal-sheet--refined .portal-managed-label {
+        color: #73857a !important;
+        font-size: 0.62rem !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.08em !important;
+        text-transform: uppercase !important;
+    }
+
+    .portal-sheet--refined .portal-managed-name {
+        color: #17332a !important;
+        font-size: 0.81rem !important;
+        font-weight: 700 !important;
+    }
+
+    .portal-sheet--refined .portal-powered-by {
+        width: 100% !important;
+        padding-top: clamp(0.62rem, 1.8dvh, 0.9rem) !important;
+        border-top: 1px solid #edf2ef !important;
+        color: #94a39a !important;
+        font-size: 0.6rem !important;
+        letter-spacing: 0.08em !important;
+        text-transform: uppercase !important;
+    }
+
+    .portal-sheet--refined .portal-auth-footer-note .techsiah-brand-link {
+        color: #94a39a !important;
+        font-size: 0.6rem !important;
+        letter-spacing: 0.08em !important;
+        text-transform: uppercase !important;
+    }
+
+    .portal-sheet--refined .portal-auth-footer-note .techsiah-brand-badge {
+        color: #5f7268 !important;
+        font-size: 0.72rem !important;
+        font-weight: 500 !important;
+        letter-spacing: -0.005em !important;
+        text-transform: none !important;
+    }
+
+    .portal-sheet--refined .portal-legal-links {
+        margin-top: clamp(0.48rem, 1.4dvh, 0.68rem) !important;
+        padding-top: clamp(0.48rem, 1.4dvh, 0.68rem) !important;
+        gap: 0.18rem 0.36rem !important;
+        border-top-color: #e8efeb !important;
+    }
+
+    .portal-sheet--refined .portal-legal-links a {
+        padding: 0.12rem 0.14rem !important;
+        color: #61746a !important;
+        font-size: 0.66rem !important;
+        line-height: 1.35 !important;
+    }
+
+    .portal-sheet--refined .portal-legal-links span {
+        color: #a9b8af !important;
+        font-size: 0.58rem !important;
+    }
+}
+@media (max-width: 900px) {
+    /* Hide the login card reliably when the public leaderboard is open */
+    #auth-flip-card[style*="display: none"] {
+        display: none !important;
+    }
+
+    /* Public leaderboard panel becomes a full-screen native app screen */
+    #leaderboard-panel {
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+        max-height: 100dvh !important;
+        margin: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+    }
+
+    #leaderboard-panel #public-leaderboard-content {
+        flex: 1 1 auto !important;
+        max-height: none !important;
+        min-height: 0 !important;
     }
 }
