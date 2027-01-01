@@ -1977,3 +1977,289 @@
         min-height: 0 !important;
     }
 }
+
+/* ==========================================================================
+   Mobile sign-in — native app pass (main portal only)
+   The admin / stage / developer portals share the .portal-auth-* classes,
+   so every rule here is scoped to #auth-overlay and cannot reach them.
+
+   Composition: the photo is a flex child that absorbs whatever height the
+   bottom sheet does not need, and the sheet is a rounded card riding over
+   the photo's lower edge. Nothing is absolutely positioned and nothing is
+   spread with auto margins, so no device height can open a dead gap
+   between the copy and the credits.
+   ========================================================================== */
+@media (max-width: 900px) {
+    /* Card becomes a column: flexible photo on top, sheet at the foot */
+    #auth-overlay .portal-auth-card:not(#leaderboard-panel) {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
+    }
+
+    #auth-overlay .portal-auth-hero {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 190px !important;
+        background: #101c17 !important;
+    }
+
+    /* Let cover do the crop on a flexible box — the old zoom hack is gone */
+    #auth-overlay .portal-auth-hero img.hero-bg {
+        transform: none !important;
+        object-position: 34% 42% !important;
+    }
+
+    /* Brand lockup sits centred in the photo, the way the reference centres its
+       crest in the top panel, instead of hanging off the bottom-left corner.
+       The scrim is a flat vignette now: it has to hold contrast behind a
+       centred block rather than fade one corner. */
+    #auth-overlay .portal-auth-hero-overlay {
+        padding: max(1.25rem, env(safe-area-inset-top)) clamp(20px, 5.4vw, 22px) 2.5rem !important;
+        justify-content: center !important;
+        background: linear-gradient(180deg,
+                rgba(10, 20, 16, 0.34) 0%,
+                rgba(10, 20, 16, 0.42) 52%,
+                rgba(9, 18, 15, 0.62) 100%) !important;
+    }
+
+    #auth-overlay .portal-auth-hero-caption {
+        flex-direction: column !important;
+        align-items: center !important;
+        align-self: center !important;
+        gap: 0.55rem !important;
+        text-align: center !important;
+    }
+
+    #auth-overlay .portal-auth-hero-caption-text {
+        align-items: center !important;
+        text-align: center !important;
+        gap: 0.1rem !important;
+    }
+
+    #auth-overlay .portal-auth-hero-logo {
+        width: 58px !important;
+        height: 58px !important;
+    }
+
+    #auth-overlay .portal-auth-hero-title {
+        font-size: 1.1rem !important;
+        letter-spacing: -0.02em !important;
+    }
+
+    #auth-overlay .portal-auth-hero-desc {
+        font-size: 0.8rem !important;
+        color: rgba(255, 255, 255, 0.82) !important;
+    }
+
+    /* Sheet: the reference's rounded block riding over the top panel, holding
+       the heading, the supporting line and the stacked actions on a left rail */
+    #auth-overlay .portal-sheet--refined {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        flex: 0 0 auto !important;
+        z-index: 3 !important;
+        width: 100% !important;
+        margin: -22px 0 0 0 !important;
+        padding: 2rem clamp(20px, 5.4vw, 22px) max(1.35rem, calc(0.9rem + env(safe-area-inset-bottom))) !important;
+        background: #ffffff !important;
+        border: none !important;
+        border-radius: 28px 28px 0 0 !important;
+        box-shadow: 0 -14px 30px -20px rgba(15, 23, 42, 0.42) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        text-align: left !important;
+        overflow: hidden !important;
+    }
+
+    /* The crest lockup already names the college — drop the duplicate eyebrow */
+    #auth-overlay .portal-sheet--refined .portal-sheet-head {
+        display: none !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-auth-title {
+        margin: 0 0 0.35rem 0 !important;
+        font-size: clamp(25px, 7vw, 28px) !important;
+        letter-spacing: -0.032em !important;
+        text-align: left !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-auth-subtitle {
+        margin: 0 0 1.5rem 0 !important;
+        color: #64736b !important;
+        text-align: left !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-btn-google {
+        height: 52px !important;
+        border-radius: 16px !important;
+        box-shadow: 0 10px 22px -12px rgba(23, 51, 42, 0.45) !important;
+    }
+
+    /* Secondary action: a navigable row rather than a second equal-weight
+       button. Icon, label and chevron stay grouped on the left rail — pinning
+       the chevron to the right edge split the row into two fragments with a
+       dead gap between them, which is what made it look broken. */
+    #auth-overlay .portal-sheet--refined .portal-btn-secondary {
+        position: relative !important;
+        justify-content: flex-start !important;
+        height: 48px !important;
+        margin-top: 12px !important;
+        padding: 0 1.05rem !important;
+        border: 1px solid #e3ebe7 !important;
+        border-radius: 15px !important;
+        background: #f7faf8 !important;
+        color: #24463a !important;
+        font-size: 0.9rem !important;
+        font-weight: 600 !important;
+        letter-spacing: -0.005em !important;
+        gap: 0.55rem !important;
+        box-shadow: none !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-btn-secondary:active {
+        background: #eaf1ed !important;
+        transform: scale(0.985) !important;
+    }
+
+    /* Flatten the tinted badge behind the trophy icon */
+    #auth-overlay .portal-sheet--refined .portal-btn-secondary > i:first-child {
+        width: auto !important;
+        height: auto !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        color: #2c7b55 !important;
+        font-size: 14px !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-btn-secondary .portal-btn-arrow {
+        position: static !important;
+        margin: 0 0 0 -0.22rem !important;
+        color: #6f8a7c !important;
+        font-size: 0.72rem !important;
+        opacity: 0.85 !important;
+    }
+
+    /* "Open to everyone" only repeats the button label */
+    #auth-overlay .portal-sheet--refined .portal-auth-hint {
+        display: none !important;
+    }
+
+    /* Colophon: quiet left-aligned fine print tucked under the actions. Every
+       line hangs off one 48px text rail — the Jesus Youth crest sits in a 26px
+       gutter on the first line and the two lines under it are indented to
+       match, so the block reads as one managed column instead of three
+       paragraphs each starting somewhere else. */
+    #auth-overlay .portal-sheet--refined .portal-auth-footer-note {
+        margin: 1.25rem 0 0 0 !important;
+        padding: 1rem 0 0 !important;
+        border: none !important;
+        border-top: 1px solid #e9efeb !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        align-items: flex-start !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-managed-by {
+        justify-content: flex-start !important;
+        padding-bottom: 0.7rem !important;
+        gap: 0.5rem !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-managed-logo {
+        width: 18px !important;
+        height: 18px !important;
+    }
+
+    /* Colophon reads as quiet fine print rather than a labelled form: the
+       captions sit inline with the names and drop their uppercase tracking,
+       which is what made three short lines feel like a shouting block. */
+    #auth-overlay .portal-sheet--refined .portal-managed-text {
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: baseline !important;
+        gap: 0.3rem !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-managed-label {
+        text-transform: none !important;
+        letter-spacing: 0 !important;
+        font-size: 0.72rem !important;
+        font-weight: 500 !important;
+        color: #73857a !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-managed-name {
+        color: #4f635a !important;
+        font-size: 0.78rem !important;
+        font-weight: 600 !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-powered-by {
+        justify-content: flex-start !important;
+        padding-left: 26px !important;
+        gap: 0.3rem !important;
+        margin-top: 0 !important;
+        padding-top: 0.1rem !important;
+        border-top: none !important;
+        color: #73857a !important;
+        font-size: 0.72rem !important;
+        font-weight: 500 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+    }
+
+    /* Match the vendor credit to the line above it, so the two credits read
+       as one stacked pair instead of two differently-styled stamps. */
+    #auth-overlay .portal-sheet--refined .portal-auth-footer-note .techsiah-brand-link {
+        color: #73857a !important;
+        font-size: 0.72rem !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-auth-footer-note .techsiah-brand-badge,
+    #auth-overlay .portal-sheet--refined .portal-auth-footer-note .techsiah-brand-badge strong {
+        color: #4f635a !important;
+        font-size: 0.78rem !important;
+        font-weight: 600 !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-auth-footer-note .techsiah-logo-mark {
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    /* Fine-print links keep their small look but get a real tap target */
+    #auth-overlay .portal-sheet--refined .portal-legal-links {
+        justify-content: flex-start !important;
+        margin-top: 0.75rem !important;
+        padding-top: 0 !important;
+        padding-left: 26px !important;
+        border-top: none !important;
+        gap: 0 0.15rem !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-legal-links a {
+        padding: 0.4rem 0.32rem !important;
+    }
+
+    #auth-overlay .portal-sheet--refined .portal-legal-links a:first-child {
+        margin-left: -0.32rem !important;
+    }
+}
