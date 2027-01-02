@@ -22,6 +22,43 @@
     --aos-line-warm: #e6dacb;
     --aos-gold: #9a7446;
 
+    /* Themeable overlay / accent tokens (defaults: Command Center espresso) */
+    --aos-hero-bg: #23150e;
+    --aos-scrim-mobile: linear-gradient(180deg,
+            rgba(30, 17, 10, 0.24) 0%,
+            rgba(30, 17, 10, 0.36) 46%,
+            rgba(26, 14, 8, 0.78) 100%);
+    --aos-scrim-desktop: linear-gradient(to top,
+            rgba(24, 13, 8, 0.9) 0%,
+            rgba(24, 13, 8, 0.54) 30%,
+            rgba(24, 13, 8, 0.08) 62%,
+            rgba(24, 13, 8, 0.3) 100%);
+    --aos-panel-shadow: rgba(12, 28, 21, 0.55);
+    --aos-emblem-shadow: rgba(17, 45, 35, 0.22);
+    --aos-input-icon: #7b8e83;
+    --aos-placeholder: #8b9b92;
+    --aos-input-hover: #b7cfc0;
+    --aos-focus-ring: rgba(43, 117, 84, 0.14);
+    --aos-google-hover-border: #c3dbce;
+    --aos-google-active: #dcebe2;
+    --aos-button-shadow: rgba(23, 56, 44, 0.75);
+    --aos-button-shadow-hover: rgba(61, 38, 24, 0.72);
+    --aos-strong: #2c4a3c;
+    --aos-legal: #5f7268;
+    --aos-legal-sep: #c0ccc5;
+    --aos-status-bg: rgba(79, 50, 32, 0.06);
+    --aos-status-border: rgba(124, 81, 53, 0.18);
+    --aos-status-text: #5c3a24;
+    --aos-page-bg:
+        radial-gradient(900px 600px at 8% 8%, rgba(212, 165, 104, 0.18), transparent 60%),
+        radial-gradient(820px 620px at 94% 94%, rgba(99, 64, 42, 0.14), transparent 62%),
+        linear-gradient(160deg, #faf5ef 0%, #f3eae0 55%, #e9dccd 100%);
+    --aos-shell-border: rgba(79, 50, 32, 0.1);
+    --aos-shell-shadow:
+        0 48px 90px -40px rgba(40, 22, 12, 0.45),
+        0 20px 40px -24px rgba(120, 82, 42, 0.2);
+    --aos-panel-border: rgba(79, 50, 32, 0.08);
+
     position: fixed;
     inset: 0;
     z-index: 100003;
@@ -37,6 +74,116 @@
     overflow: hidden;
     overscroll-behavior: contain;
     -webkit-tap-highlight-color: transparent;
+}
+
+/* Theme: Admin Console (burgundy) */
+.aos-login--admin {
+    --aos-green-900: #3b0f1c;
+    --aos-green-800: #5a1a2e;
+    --aos-green-700: #72233c;
+    --aos-green-600: #8c2f4c;
+    --aos-green-100: #f8edf0;
+    --aos-green-200: #ead2da;
+    --aos-green-hover: #f1e0e5;
+    --aos-ink: #2a0f17;
+    --aos-ink-soft: #5a1a2e;
+    --aos-muted: #6f4b56;
+    --aos-muted-soft: #856773;
+    --aos-paper: #fffbfc;
+    --aos-line: #f0e2e6;
+    --aos-line-warm: #ebd7de;
+    --aos-gold: #9a3450;
+    --aos-hero-bg: #1f0a12;
+    --aos-scrim-mobile: linear-gradient(180deg,
+            rgba(30, 8, 16, 0.24) 0%,
+            rgba(30, 8, 16, 0.36) 46%,
+            rgba(24, 6, 12, 0.78) 100%);
+    --aos-scrim-desktop: linear-gradient(to top,
+            rgba(24, 6, 12, 0.9) 0%,
+            rgba(24, 6, 12, 0.54) 30%,
+            rgba(24, 6, 12, 0.08) 62%,
+            rgba(24, 6, 12, 0.3) 100%);
+    --aos-panel-shadow: rgba(28, 8, 16, 0.55);
+    --aos-emblem-shadow: rgba(59, 15, 28, 0.24);
+    --aos-input-icon: #8d6b75;
+    --aos-placeholder: #a48d95;
+    --aos-input-hover: #d9bcc6;
+    --aos-focus-ring: rgba(140, 47, 76, 0.16);
+    --aos-google-hover-border: #d9b9c4;
+    --aos-google-active: #f0dce2;
+    --aos-button-shadow: rgba(59, 15, 28, 0.6);
+    --aos-button-shadow-hover: rgba(59, 15, 28, 0.66);
+    --aos-strong: #5a1a2e;
+    --aos-legal: #7b5a65;
+    --aos-legal-sep: #d9c3ca;
+    --aos-status-bg: rgba(90, 26, 46, 0.06);
+    --aos-status-border: rgba(140, 47, 76, 0.18);
+    --aos-status-text: #6a2438;
+    --aos-page-bg:
+        radial-gradient(900px 600px at 8% 8%, rgba(190, 70, 100, 0.16), transparent 60%),
+        radial-gradient(820px 620px at 94% 94%, rgba(90, 26, 46, 0.14), transparent 62%),
+        linear-gradient(160deg, #fcf6f8 0%, #f6e9ee 55%, #eedae2 100%);
+    --aos-shell-border: rgba(90, 26, 46, 0.1);
+    --aos-shell-shadow:
+        0 48px 90px -40px rgba(40, 10, 20, 0.42),
+        0 20px 40px -24px rgba(120, 40, 60, 0.18);
+    --aos-panel-border: rgba(90, 26, 46, 0.08);
+}
+
+/* Theme: Command Center (espresso) uses the default tokens above. */
+
+/* Theme: Developer Portal / Central Archives (navy blue) */
+.aos-login--developer {
+    --aos-green-900: #0b1e33;
+    --aos-green-800: #123a63;
+    --aos-green-700: #1b4f85;
+    --aos-green-600: #2568ad;
+    --aos-green-100: #edf4fc;
+    --aos-green-200: #cfe0f3;
+    --aos-green-hover: #e1eefb;
+    --aos-ink: #0f2740;
+    --aos-ink-soft: #123a63;
+    --aos-muted: #4e6a84;
+    --aos-muted-soft: #68829b;
+    --aos-paper: #fbfdff;
+    --aos-line: #e3edf7;
+    --aos-line-warm: #d8e5f2;
+    --aos-gold: #2b6cb0;
+    --aos-hero-bg: #081424;
+    --aos-scrim-mobile: linear-gradient(180deg,
+            rgba(8, 20, 36, 0.24) 0%,
+            rgba(8, 20, 36, 0.36) 46%,
+            rgba(6, 15, 28, 0.78) 100%);
+    --aos-scrim-desktop: linear-gradient(to top,
+            rgba(6, 15, 28, 0.9) 0%,
+            rgba(6, 15, 28, 0.54) 30%,
+            rgba(6, 15, 28, 0.08) 62%,
+            rgba(6, 15, 28, 0.3) 100%);
+    --aos-panel-shadow: rgba(8, 20, 36, 0.55);
+    --aos-emblem-shadow: rgba(11, 30, 51, 0.24);
+    --aos-input-icon: #6f89a1;
+    --aos-placeholder: #96adc2;
+    --aos-input-hover: #b3cde6;
+    --aos-focus-ring: rgba(37, 104, 173, 0.16);
+    --aos-google-hover-border: #b9d2ea;
+    --aos-google-active: #dcebf8;
+    --aos-button-shadow: rgba(11, 30, 51, 0.6);
+    --aos-button-shadow-hover: rgba(11, 30, 51, 0.66);
+    --aos-strong: #123a63;
+    --aos-legal: #5c7791;
+    --aos-legal-sep: #c2d4e4;
+    --aos-status-bg: rgba(18, 58, 99, 0.06);
+    --aos-status-border: rgba(37, 104, 173, 0.18);
+    --aos-status-text: #1b4a78;
+    --aos-page-bg:
+        radial-gradient(900px 600px at 8% 8%, rgba(80, 140, 220, 0.16), transparent 60%),
+        radial-gradient(820px 620px at 94% 94%, rgba(30, 80, 140, 0.14), transparent 62%),
+        linear-gradient(160deg, #f4f9ff 0%, #e8f1fa 55%, #dbe8f5 100%);
+    --aos-shell-border: rgba(18, 58, 99, 0.1);
+    --aos-shell-shadow:
+        0 48px 90px -40px rgba(10, 25, 45, 0.4),
+        0 20px 40px -24px rgba(40, 90, 150, 0.18);
+    --aos-panel-border: rgba(18, 58, 99, 0.08);
 }
 
 .aos-login.hidden {
@@ -65,7 +212,7 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
     flex: 0 0 clamp(220px, 34dvh, 320px);
     width: 100%;
     overflow: hidden;
-    background: #23150e;
+    background: var(--aos-hero-bg);
     z-index: 1;
 }
 
@@ -83,10 +230,7 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(180deg,
-            rgba(30, 17, 10, 0.24) 0%,
-            rgba(30, 17, 10, 0.36) 46%,
-            rgba(26, 14, 8, 0.78) 100%);
+    background: var(--aos-scrim-mobile);
 }
 
 .aos-login .aos-login__identity {
@@ -147,7 +291,7 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
     padding: 20px max(clamp(20px, 5.4vw, 24px), env(safe-area-inset-right)) max(22px, calc(10px + env(safe-area-inset-bottom))) max(clamp(20px, 5.4vw, 24px), env(safe-area-inset-left));
     background: var(--aos-paper);
     border-radius: 28px 28px 0 0;
-    box-shadow: 0 -12px 28px -20px rgba(12, 28, 21, 0.55);
+    box-shadow: 0 -12px 28px -20px var(--aos-panel-shadow);
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -182,7 +326,7 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
     display: block;
     width: 38px;
     height: 38px;
-    filter: drop-shadow(0 5px 10px rgba(17, 45, 35, 0.22));
+    filter: drop-shadow(0 5px 10px var(--aos-emblem-shadow));
 }
 
 .aos-login .aos-login__eyebrow {
@@ -238,7 +382,7 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
 .aos-login .aos-login__input-icon {
     position: absolute;
     left: 14px;
-    color: #7b8e83;
+    color: var(--aos-input-icon);
     font-size: 0.9rem;
     pointer-events: none;
     display: flex;
@@ -271,17 +415,17 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
 }
 
 .aos-login .aos-login__input::placeholder {
-    color: #8b9b92;
+    color: var(--aos-placeholder);
 }
 
 .aos-login .aos-login__input:hover {
-    border-color: #b7cfc0;
+    border-color: var(--aos-input-hover);
 }
 
 .aos-login .aos-login__input:focus {
     outline: none;
     border-color: var(--aos-green-600);
-    box-shadow: 0 0 0 3px rgba(43, 117, 84, 0.14);
+    box-shadow: 0 0 0 3px var(--aos-focus-ring);
 }
 
 .aos-login .aos-login__toggle {
@@ -291,7 +435,7 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
     transform: translateY(-50%);
     background: transparent;
     border: none;
-    color: #7b8e83;
+    color: var(--aos-input-icon);
     cursor: pointer;
     padding: 6px;
     border-radius: 999px;
@@ -335,7 +479,7 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
     -webkit-appearance: none;
     width: 16px;
     height: 16px;
-    border: 1.5px solid #b7cfc0;
+    border: 1.5px solid var(--aos-input-hover);
     border-radius: 5px;
     background: #ffffff;
     cursor: pointer;
@@ -398,7 +542,7 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
     line-height: 1;
     cursor: pointer;
     user-select: none;
-    box-shadow: 0 12px 22px -14px rgba(23, 56, 44, 0.75);
+    box-shadow: 0 12px 22px -14px var(--aos-button-shadow);
     transition: background-color 160ms ease, transform 140ms ease, box-shadow 180ms ease;
 }
 
@@ -463,11 +607,11 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
 
 .aos-login .aos-login__google:hover {
     background: var(--aos-green-hover);
-    border-color: #c3dbce;
+    border-color: var(--aos-google-hover-border);
 }
 
 .aos-login .aos-login__google:active {
-    background: #dcebe2;
+    background: var(--aos-google-active);
     transform: scale(0.985);
 }
 
@@ -504,9 +648,9 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
     font-size: 0.82rem;
     line-height: 1.4;
     text-align: center;
-    background: rgba(79, 50, 32, 0.06);
-    border: 1px solid rgba(124, 81, 53, 0.18);
-    color: #5c3a24;
+    background: var(--aos-status-bg);
+    border: 1px solid var(--aos-status-border);
+    color: var(--aos-status-text);
 }
 
 .aos-login #status-message:not(:empty),
@@ -579,7 +723,7 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
 .aos-login .aos-login__managed strong {
     font-size: 0.8rem;
     font-weight: 600;
-    color: #2c4a3c;
+    color: var(--aos-strong);
 }
 
 .aos-login .aos-login__powered {
@@ -600,7 +744,7 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    color: #2c4a3c;
+    color: var(--aos-strong);
     font-size: 0.8rem;
     font-weight: 600;
     text-decoration: none;
@@ -632,7 +776,7 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
     font-size: 0.72rem;
     font-weight: 500;
     line-height: 1.35;
-    color: #5f7268;
+    color: var(--aos-legal);
     text-decoration: none;
     transition: color 150ms ease;
 }
@@ -646,7 +790,7 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
 .aos-login .aos-login__legal span {
     font-size: 0.58rem;
     line-height: 1;
-    color: #c0ccc5;
+    color: var(--aos-legal-sep);
 }
 
 /* ==========================================================================
@@ -674,10 +818,7 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
         align-items: center;
         justify-content: center;
         padding: clamp(20px, 3vw, 44px);
-        background:
-            radial-gradient(900px 600px at 8% 8%, rgba(212, 165, 104, 0.18), transparent 60%),
-            radial-gradient(820px 620px at 94% 94%, rgba(99, 64, 42, 0.14), transparent 62%),
-            linear-gradient(160deg, #faf5ef 0%, #f3eae0 55%, #e9dccd 100%);
+        background: var(--aos-page-bg);
         overflow: auto;
     }
 
@@ -685,11 +826,9 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
         flex-direction: row;
         width: min(1080px, 100%);
         height: min(680px, 100%);
-        border: 1px solid rgba(79, 50, 32, 0.1);
+        border: 1px solid var(--aos-shell-border);
         border-radius: 32px;
-        box-shadow:
-            0 48px 90px -40px rgba(40, 22, 12, 0.45),
-            0 20px 40px -24px rgba(120, 82, 42, 0.2);
+        box-shadow: var(--aos-shell-shadow);
     }
 
     .aos-login .aos-login__hero {
@@ -703,11 +842,7 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
     }
 
     .aos-login .aos-login__scrim {
-        background: linear-gradient(to top,
-                rgba(24, 13, 8, 0.9) 0%,
-                rgba(24, 13, 8, 0.54) 30%,
-                rgba(24, 13, 8, 0.08) 62%,
-                rgba(24, 13, 8, 0.3) 100%);
+        background: var(--aos-scrim-desktop);
     }
 
     .aos-login .aos-login__identity {
@@ -749,7 +884,7 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
         flex: 0 0 min(44%, 460px);
         margin: 0;
         padding: 36px 42px;
-        border-left: 1px solid rgba(79, 50, 32, 0.08);
+        border-left: 1px solid var(--aos-panel-border);
         border-radius: 0;
         box-shadow: none;
         justify-content: center;
@@ -807,7 +942,7 @@ body:has(.aos-login:not(.hidden)) .pwa-install-wrap {
 
     .aos-login .aos-login__submit:hover {
         transform: translateY(-1px);
-        box-shadow: 0 16px 26px -16px rgba(61, 38, 24, 0.72);
+        box-shadow: 0 16px 26px -16px var(--aos-button-shadow-hover);
     }
 
     .aos-login .aos-login__submit:active {

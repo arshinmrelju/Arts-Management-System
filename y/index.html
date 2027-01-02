@@ -8856,6 +8856,21 @@
         const positionDropdownMenu = (menu, trigger) => {
           menu.classList.remove('drop-up');
           menu.style.maxHeight = '';
+          const isSearchPanel = menu.classList.contains('has-search') &&
+            !!menu.querySelector('.dropdown-search') &&
+            window.matchMedia('(max-width: 900px)').matches;
+          if (isSearchPanel) {
+            const sheet = menu.closest('.reg-sheet');
+            const sheetBar = sheet ? sheet.querySelector('.reg-sheet-bar') : null;
+            if (sheet && sheetBar) {
+              const sheetRect = sheet.getBoundingClientRect();
+              const barRect = sheetBar.getBoundingClientRect();
+              const panelTop = Math.max(0, Math.round(barRect.bottom - sheetRect.top));
+              menu.style.setProperty('--dropdown-panel-top', panelTop + 'px');
+            }
+            return;
+          }
+          menu.style.removeProperty('--dropdown-panel-top');
           const scrollParent = menu.closest('.reg-sheet-body') || menu.closest('.custom-dropdown-container') || null;
           const triggerRect = trigger.getBoundingClientRect();
           const menuHeight = menu.offsetHeight || 0;
@@ -8908,6 +8923,10 @@
         const pinActiveDropdownToTop = () => {
           const menu = activeDropdownMenu;
           if (!menu || !menu.classList.contains('show')) return;
+          if (menu.classList.contains('has-search') && window.matchMedia('(max-width: 900px)').matches) {
+            positionDropdownMenu(menu, activeDropdownTrigger);
+            return;
+          }
           const container = menu.closest('.custom-dropdown-container');
           const sheetBody = menu.closest('.reg-sheet-body');
           if (container && sheetBody) {
@@ -8931,6 +8950,7 @@
             }
           });
           decorateDropdownMenu(menu, trigger);
+          menu.classList.toggle('has-search', !!menu.querySelector('.dropdown-search'));
           menu.classList.remove('drop-up');
           menu.classList.add('show');
           trigger.classList.add('active');
@@ -8953,6 +8973,11 @@
           if (searchField && searchField.value) {
             searchField.value = '';
             searchField.dispatchEvent(new Event('input'));
+          }
+          // On phones the search field opens with the panel so the keyboard
+          // comes up right away and suggestions fill the space below it.
+          if (searchField && window.matchMedia('(max-width: 900px)').matches) {
+            try { searchField.focus({ preventScroll: true }); } catch (_) { searchField.focus(); }
           }
           const items = Array.from(menu.querySelectorAll('.custom-dropdown-item'));
           if (!items.length) return;
@@ -10140,19 +10165,22 @@
             const finalProgramList = [...new Set(eventsToShow)].sort();
 
             if (finalProgramList.length > 0) {
-              let html = '<div class="dropdown-search-wrap"><input type="text" class="dropdown-search" placeholder="Search item" autocomplete="off" spellcheck="false" aria-label="Search items"></div><div class="dropdown-empty">No items match your search</div>';
+              let html = '<div class="dropdown-search-wrap"><input type="text" class="dropdown-search" placeholder="Search item" autocomplete="off" spellcheck="false" aria-label="Search items"><button type="button" class="dropdown-search-close" aria-label="Close program search">Cancel</button></div><div class="dropdown-empty">No items match your search</div>';
               finalProgramList.forEach(item => {
                 html += `<div class="custom-dropdown-item" data-value="${item}">${item}</div>`;
               });
               progMenu.innerHTML = html;
+              progMenu.classList.add('has-search');
               wireProgramSearch();
             } else {
+              progMenu.classList.remove('has-search');
               progMenu.innerHTML = '<div class="custom-dropdown-item" data-value="General Entry">General Entry</div>';
             }
           } catch (error) {
             console.warn('Error in fetchPrograms:', error);
             // Fallback to static list if there's an error
             if (progMenu) {
+              progMenu.classList.remove('has-search');
               progMenu.innerHTML = '<div class="custom-dropdown-item" data-value="General Entry">General Entry</div>';
             }
           }
@@ -10164,6 +10192,7 @@
           const searchInput = progMenu.querySelector('.dropdown-search');
           if (!searchInput) return;
           const emptyState = progMenu.querySelector('.dropdown-empty');
+          const closeSearchBtn = progMenu.querySelector('.dropdown-search-close');
           const filterItems = () => {
             const query = searchInput.value.trim().toLowerCase();
             let visibleCount = 0;
@@ -10177,6 +10206,15 @@
           searchInput.addEventListener('input', filterItems);
           // Typing in the field must not close the dropdown
           searchInput.addEventListener('click', (e) => e.stopPropagation());
+          if (closeSearchBtn) {
+            closeSearchBtn.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              const container = progMenu.closest('.custom-dropdown-container');
+              const trigger = container?.querySelector('.custom-dropdown-trigger');
+              closeDropdown(trigger, progMenu, true);
+            });
+          }
           // When the search field is focused the keyboard rises and iOS scrolls
           // the field into view — which parks it mid-screen and pushes the
           // results (they render *below* the field) behind the keyboard. So we
@@ -14446,6 +14484,9 @@
 
     /* Search field pinned to the top of the Program / Item list */
     #reg-modal .dropdown-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
       position: sticky;
       top: 0;
       z-index: 5;
@@ -14479,6 +14520,10 @@
       background: #ffffff;
       border-color: #17332a;
       box-shadow: 0 0 0 3px rgba(23, 51, 42, 0.08);
+    }
+
+    #reg-modal .dropdown-search-close {
+      display: none;
     }
 
     #reg-modal .dropdown-empty {
@@ -14606,12 +14651,66 @@
       }
 
       #reg-modal .reg-sheet {
+        position: relative !important;
+        /* Containing block so the search panel overlays just the sheet */
+        transform: translateZ(0);
         max-width: 100% !important;
         max-height: calc(var(--reg-vvh, 100dvh) - env(safe-area-inset-top) - 48px) !important;
         border: none !important;
         border-radius: 24px 24px 0 0 !important;
         box-shadow: 0 -22px 48px -24px rgba(23, 51, 42, 0.35) !important;
         animation: regSheetUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      }
+
+      /* Mobile: Program / Item search opens as a full-height panel under the
+         sheet header. The search field stays at the top and all matching
+         suggestions scroll visibly below it, above the keyboard. */
+      #reg-modal .custom-dropdown-menu.has-search.show {
+        position: fixed !important;
+        top: var(--dropdown-panel-top, 0px) !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: auto !important;
+        max-height: none !important;
+        margin: 0 !important;
+        border: none !important;
+        border-top: 1px solid #e6ece7 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        animation: none !important;
+        z-index: 20;
+      }
+
+      #reg-modal .custom-dropdown-menu.has-search .dropdown-search-wrap {
+        padding: 0.7rem 1rem 0.65rem;
+      }
+
+      #reg-modal .custom-dropdown-menu.has-search .dropdown-search {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      #reg-modal .custom-dropdown-menu.has-search .dropdown-search-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        min-height: 40px;
+        padding: 0 0.85rem;
+        background: #f2f7f3;
+        border: 1px solid #dfe8e0;
+        border-radius: 10px;
+        color: #17332a;
+        font-family: var(--font-body);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
       }
 
       /* Keyboard up: reclaim the extra space so fields and lists stay visible */
