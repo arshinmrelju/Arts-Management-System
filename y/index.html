@@ -5759,8 +5759,14 @@
           <h2 id="reg-modal-title">Registration</h2>
           <p class="reg-sheet-sub">Add your details to register.</p>
         </div>
-        <button type="button" id="close-modal" aria-label="Close registration"><i class="fas fa-xmark"
-            aria-hidden="true"></i></button>
+        <div class="reg-sheet-actions">
+          <button type="button" class="reg-tour-btn" id="reg-tour-btn" aria-label="Take a tour of registration"
+            title="Take a tour of registration">
+            <i class="fas fa-compass" aria-hidden="true"></i><span>Take Tour</span>
+          </button>
+          <button type="button" id="close-modal" aria-label="Close registration"><i class="fas fa-xmark"
+              aria-hidden="true"></i></button>
+        </div>
       </div>
 
       <form id="reg-form" class="reg-sheet-body">
@@ -5783,12 +5789,12 @@
           </div>
         </div>
 
-        <section class="reg-section">
+        <section class="reg-section" id="reg-participant-section">
           <div class="reg-section-head">
             <span class="reg-section-title">Participant</span>
             <span class="reg-section-meta">Required fields</span>
           </div>
-          <div class="reg-card">
+          <div class="reg-card" id="reg-participant-card">
             <div class="reg-row">
               <label for="reg-name" id="reg-name-label">Full name <span class="reg-req" aria-hidden="true">*</span></label>
               <input type="text" id="reg-name" placeholder="Enter full name" required class="form-input"
@@ -5899,11 +5905,11 @@
           </div>
         </section>
 
-        <section class="reg-section">
+        <section class="reg-section" id="reg-event-section">
           <div class="reg-section-head">
             <span class="reg-section-title">Event</span>
           </div>
-          <div class="reg-card">
+          <div class="reg-card" id="reg-event-card">
             <!-- Program/Item Dropdown -->
             <div id="prog-dropdown" class="reg-row" style="display:none;">
               <label id="prog-label">Program / item <span class="reg-req" aria-hidden="true">*</span></label>
@@ -8708,6 +8714,7 @@
               if (dialogCard) {
                 try { dialogCard.focus({ preventScroll: true }); } catch (_) { dialogCard.focus(); }
               }
+              window.setTimeout(() => window.maybeAutoStartSectionTour?.('registration'), 480);
             }
             if (regStatus) {
               regStatus.textContent = '';
@@ -10317,6 +10324,7 @@
 
         // Close Modal
         function closeAll() {
+          window.endSectionTour?.('registration');
           if (regModal) regModal.style.display = 'none';
           document.body.style.overflow = '';
           document.documentElement.style.removeProperty('--reg-vvh');
@@ -14408,6 +14416,66 @@
       line-height: 1.3;
     }
 
+    .reg-sheet-actions {
+      grid-column: 3;
+      grid-row: 2;
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    #reg-modal .reg-tour-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.32rem;
+      height: 36px;
+      padding: 0 0.5rem;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: #4c6b5d;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.005em;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 160ms ease, color 160ms ease;
+    }
+
+    #reg-modal .reg-tour-btn:hover {
+      background: #edf4ef;
+      color: #17332a;
+    }
+
+    #reg-modal .reg-tour-btn:active {
+      background: #e2eee6;
+    }
+
+    #reg-modal .reg-tour-btn:focus-visible {
+      outline: 2px solid #2c6b4c;
+      outline-offset: 2px;
+    }
+
+    #reg-modal .reg-tour-btn i {
+      font-size: 0.82rem;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 420px) {
+      #reg-modal .reg-tour-btn {
+        width: 36px;
+        padding: 0;
+      }
+
+      #reg-modal .reg-tour-btn span {
+        display: none;
+      }
+    }
+
     #reg-modal #close-modal {
       grid-column: 3;
       grid-row: 2;
@@ -14416,26 +14484,26 @@
       top: auto !important;
       right: auto !important;
       flex-shrink: 0;
-      width: 40px !important;
-      height: 40px !important;
+      width: 36px !important;
+      height: 36px !important;
       display: grid;
       place-items: center;
       padding: 0;
-      background: #f4f8f5 !important;
-      border: 1px solid #e3ebe2 !important;
-      border-radius: 50% !important;
-      color: #17332a !important;
-      font-size: 1rem !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 10px !important;
+      color: #6b7c72 !important;
+      font-size: 0.95rem !important;
       line-height: 1 !important;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
-      transition: background 160ms ease, border-color 160ms ease;
+      transition: background 160ms ease, color 160ms ease;
     }
 
     #reg-modal #close-modal:hover {
-      background: #e7f2ea !important;
-      border-color: #c6d6c9 !important;
-      color: #0f1f18 !important;
+      background: #edf4ef !important;
+      border-color: transparent !important;
+      color: #17332a !important;
     }
 
     /* Scrolling form body — soft canvas with grouped cards */
@@ -15502,7 +15570,8 @@
       const TOURS = {
         dashboard: { doneKey: 'prc_dashboard_tour_v1_done' },
         registrations: { doneKey: 'prc_registrations_tour_v1_done' },
-        secretary: { doneKey: 'prc_secretary_tour_v1_done' }
+        secretary: { doneKey: 'prc_secretary_tour_v1_done' },
+        registration: { doneKey: 'prc_registration_sheet_tour_v1_done' }
       };
 
       let root = null;
@@ -15549,6 +15618,10 @@
           const hub = document.getElementById('secretary-hub');
           return !!hub && !hub.classList.contains('hidden') && isElementVisible(hub);
         }
+        if (name === 'registration') {
+          const modal = document.getElementById('reg-modal');
+          return !!modal && isElementVisible(modal);
+        }
         return name === 'dashboard';
       };
 
@@ -15581,6 +15654,74 @@
               maxHeightRatio: 0.5,
               scrollTopGap: 100
             }
+          ];
+        }
+
+        if (name === 'registration') {
+          const isGroup = (document.getElementById('reg-type')?.value || 'Individual') === 'Group';
+          const finishStep = {
+            selector: '#reg-modal .reg-sheet-cta .cta-btn',
+            icon: 'fa-circle-check',
+            title: 'Complete registration',
+            text: isGroup
+              ? 'Review the team details and tap Complete registration. Keep a screenshot of the confirmation once it appears.'
+              : 'Review your details and tap Complete registration. Keep a screenshot of the confirmation once it appears.'
+          };
+          if (isGroup) {
+            return [
+              {
+                selector: '#reg-type-container',
+                icon: 'fa-users',
+                title: 'Individual or group',
+                text: 'Group entries let one student register a whole team. Switch between Individual and Group here before filling the form.'
+              },
+              {
+                selector: '#reg-participant-card',
+                icon: 'fa-phone',
+                title: 'Team contact & department',
+                text: 'Enter the team\'s phone number and department/course. Each member\'s name, roll number and year is added separately below.'
+              },
+              {
+                selector: '#prog-dropdown',
+                icon: 'fa-masks-theater',
+                title: 'Choose the group event',
+                text: 'Select the group program or item your team is entering.'
+              },
+              {
+                selector: '#group-name-container',
+                icon: 'fa-people-group',
+                title: 'Group name',
+                text: 'Enter the team or group name. It is saved in uppercase along with your entry.'
+              },
+              {
+                selector: '#group-members-container',
+                icon: 'fa-user-plus',
+                title: 'Group members',
+                text: 'Add every member\'s name, roll number and year. Use Add member for more people, or the remove button to take one out.'
+              },
+              finishStep
+            ];
+          }
+          return [
+            {
+              selector: '#reg-type-container',
+              icon: 'fa-users',
+              title: 'Individual or group',
+              text: 'On Stage events can be registered individually or as a group. Pick the option that matches your entry.'
+            },
+            {
+              selector: '#reg-participant-card',
+              icon: 'fa-user-pen',
+              title: 'Participant details',
+              text: 'Tell us who is registering. Complete every field marked with * — name, phone, gender, course, roll number and year.'
+            },
+            {
+              selector: '#reg-event-card',
+              icon: 'fa-masks-theater',
+              title: 'Choose your event',
+              text: 'Select the program or item you want to enter.'
+            },
+            finishStep
           ];
         }
 
@@ -15810,8 +15951,44 @@
         return false;
       };
 
+      const getScrollableAncestor = (el) => {
+        let node = el ? el.parentElement : null;
+        while (node && node !== document.body && node !== document.documentElement) {
+          const cs = window.getComputedStyle(node);
+          const overflowY = cs.overflowY;
+          if ((overflowY === 'auto' || overflowY === 'scroll' || overflowY === 'overlay') &&
+            node.scrollHeight > node.clientHeight + 2) {
+            return node;
+          }
+          node = node.parentElement;
+        }
+        return null;
+      };
+
       const scrollStepTargetIntoView = (el, step) => {
-        if (!el || isInFixedLayer(el)) return;
+        if (!el) return;
+        const scroller = getScrollableAncestor(el);
+        if (scroller) {
+          const cRect = scroller.getBoundingClientRect();
+          const r = el.getBoundingClientRect();
+          const pad = 18;
+          const visibleTop = cRect.top + pad;
+          const visibleBottom = cRect.bottom - pad;
+          if (r.top < visibleTop || r.bottom > visibleBottom) {
+            const fits = r.height <= (cRect.height - pad * 2);
+            const offset = fits
+              ? Math.max(pad, (cRect.height - r.height) / 2)
+              : pad;
+            const nextTop = Math.max(0, scroller.scrollTop + (r.top - cRect.top) - offset);
+            try {
+              scroller.scrollTo({ top: nextTop, behavior: 'smooth' });
+            } catch (e) {
+              scroller.scrollTop = nextTop;
+            }
+          }
+          return;
+        }
+        if (isInFixedLayer(el)) return;
         const rect = el.getBoundingClientRect();
         const vh = window.innerHeight || document.documentElement.clientHeight;
         const gap = typeof step.scrollTopGap === 'number' ? step.scrollTopGap : 110;
@@ -15892,16 +16069,19 @@
         if (!active) return;
         if (e.key === 'Escape') {
           e.preventDefault();
+          e.stopPropagation();
           finish(true);
           return;
         }
         if (e.key === 'ArrowRight') {
           e.preventDefault();
+          e.stopPropagation();
           if (index < steps.length - 1) goTo(index + 1);
           return;
         }
         if (e.key === 'ArrowLeft') {
           e.preventDefault();
+          e.stopPropagation();
           if (index > 0) goTo(index - 1);
           return;
         }
@@ -15944,6 +16124,10 @@
         window.addEventListener('resize', requestReposition);
         window.addEventListener('scroll', requestReposition, true);
         window.addEventListener('orientationchange', requestReposition);
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', requestReposition);
+          window.visualViewport.addEventListener('scroll', requestReposition);
+        }
 
         renderStep(true);
         const nextBtn = root.querySelector('[data-dt-next]');
@@ -15968,6 +16152,10 @@
         window.removeEventListener('resize', requestReposition);
         window.removeEventListener('scroll', requestReposition, true);
         window.removeEventListener('orientationchange', requestReposition);
+        if (window.visualViewport) {
+          window.visualViewport.removeEventListener('resize', requestReposition);
+          window.visualViewport.removeEventListener('scroll', requestReposition);
+        }
 
         if (root) {
           root.classList.remove('is-active');
@@ -15999,6 +16187,9 @@
       window.startSectionTour = (name) => startTour(name);
       window.maybeAutoStartSectionTour = (name) => maybeAutoStartTour(name);
       window.endDashboardTour = () => finish(false);
+      window.endSectionTour = (name) => {
+        if (currentTour === name) finish(false);
+      };
       window.maybeAutoStartDashboardTour = () => maybeAutoStartTour('dashboard');
 
       window.onRegGuideClosed = () => {
@@ -16018,6 +16209,7 @@
       bindTourButton('sidebar-tour-btn', 'dashboard');
       bindTourButton('registrations-tour-btn', 'registrations');
       bindTourButton('secretary-tour-btn', 'secretary');
+      bindTourButton('reg-tour-btn', 'registration');
 
       const mobileBtn = document.getElementById('mobile-tour-btn');
       if (mobileBtn) {
