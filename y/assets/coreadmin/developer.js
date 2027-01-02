@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebas
 import { getFirestore, doc, setDoc, updateDoc, serverTimestamp, collection, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 import { firebaseConfig } from "../core/firebase-config.js";
-import { handleEmailAuth, handleForgotPassword, handleGoogleAuth } from "../core/portal-auth-helper.js";
+import { handleGoogleAuth } from "../core/portal-auth-helper.js";
 import { cachedGetDoc, watchCachedDoc, watchCachedQuery, invalidateDoc, invalidateCollection } from "../core/cache.js";
 
 const app = initializeApp(firebaseConfig);
@@ -58,28 +58,7 @@ onAuthStateChanged(auth, async (user) => {
     }
 });
 
-// Auth Event Handlers
-const emailAuthForm = document.getElementById('email-auth-form');
-if (emailAuthForm) {
-    emailAuthForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const email = document.getElementById('auth-email-input')?.value.trim();
-        const password = document.getElementById('auth-password-input')?.value;
-        const status = document.getElementById('login-status');
-        await handleEmailAuth(auth, email, password, status);
-    });
-}
-
-const forgotLink = document.getElementById('forgot-password-link');
-if (forgotLink) {
-    forgotLink.addEventListener('click', async (e) => {
-        e.preventDefault();
-        const email = document.getElementById('auth-email-input')?.value.trim();
-        const status = document.getElementById('login-status');
-        await handleForgotPassword(auth, email, status);
-    });
-}
-
+// Auth Event Handlers (Google only)
 const googleBtn = document.getElementById('google-login-btn');
 if (googleBtn) {
     googleBtn.onclick = async () => {

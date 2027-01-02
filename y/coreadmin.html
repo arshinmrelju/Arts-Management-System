@@ -37,7 +37,7 @@
     <link rel="stylesheet" href="assets/coreadmin/coreadmin.css?v=5">
     <link rel="stylesheet" href="assets/core/portal-login.css">
     <link rel="stylesheet" href="assets/core/portal-app-shell.css?v=37">
-    <link rel="stylesheet" href="assets/coreadmin/coreadmin-login.css?v=2">
+    <link rel="stylesheet" href="assets/coreadmin/coreadmin-login.css?v=3">
     <link rel="stylesheet" href="assets/coreadmin/coreadmin-theme.css?v=6">
 
 
@@ -100,42 +100,7 @@
                 </div>
                 <p class="aos-login__eyebrow">Super Admin Control</p>
                 <h1 class="aos-login__title" id="aos-login-title">Command Center</h1>
-                <p class="aos-login__subtitle">Sign in with your administrator credentials</p>
-
-                <form id="email-auth-form" class="aos-login__form" onsubmit="return false;">
-                    <div class="aos-login__field">
-                        <div class="aos-login__input-wrap">
-                            <span class="aos-login__input-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
-                            <input type="email" id="auth-email-input" class="aos-login__input" placeholder="Admin Email / Username" required autocomplete="email">
-                        </div>
-                    </div>
-
-                    <div class="aos-login__field">
-                        <div class="aos-login__input-wrap">
-                            <span class="aos-login__input-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
-                            <input type="password" id="auth-password-input" class="aos-login__input has-toggle" placeholder="Password" required autocomplete="current-password">
-                            <button type="button" class="aos-login__toggle portal-password-toggle-btn" data-target="auth-password-input" aria-label="Toggle password visibility">
-                                <i class="fa-solid fa-eye" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="aos-login__options">
-                        <label class="aos-login__remember">
-                            <input type="checkbox" id="remember-me-checkbox" class="aos-login__checkbox">
-                            <span>Remember me</span>
-                        </label>
-                        <a id="forgot-password-link" href="#" class="aos-login__forgot">Forgot password?</a>
-                    </div>
-
-                    <button type="submit" id="email-signin-btn" class="aos-login__submit">
-                        Login
-                    </button>
-                </form>
-
-                <div class="aos-login__divider" aria-hidden="true">
-                    <span>or</span>
-                </div>
+                <p class="aos-login__subtitle">Sign in with your Google account to access super admin controls</p>
 
                 <button type="button" id="google-login-btn" class="aos-login__google">
                     <span class="aos-login__google-chip" aria-hidden="true">

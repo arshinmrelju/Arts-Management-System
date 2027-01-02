@@ -3,7 +3,7 @@ import { getFirestore, collection, addDoc, query, orderBy, serverTimestamp, limi
 import { getDatabase, ref, onValue, query as dbQuery, orderByChild, limitToLast } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
 import { getAuth, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 import { firebaseConfig } from "../core/firebase-config.js";
-import { handleEmailAuth, handleForgotPassword, handleGoogleAuth } from "../core/portal-auth-helper.js";
+import { handleGoogleAuth } from "../core/portal-auth-helper.js";
 import { cachedGetDoc, cachedGetDocs, watchCachedQuery, invalidateDoc, invalidateCollection, invalidateAll } from "../core/cache.js";
 
 // Config imported above
@@ -104,28 +104,7 @@ onAuthStateChanged(auth, async (user) => {
     dashboardWrapper.classList.add('hidden');
 });
 
-// Independent Login Logic
-const emailAuthForm = id('email-auth-form');
-if (emailAuthForm) {
-    emailAuthForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const email = id('auth-email-input')?.value.trim();
-        const password = id('auth-password-input')?.value;
-        const status = id('status-message');
-        await handleEmailAuth(auth, email, password, status);
-    });
-}
-
-const forgotLink = id('forgot-password-link');
-if (forgotLink) {
-    forgotLink.addEventListener('click', async (e) => {
-        e.preventDefault();
-        const email = id('auth-email-input')?.value.trim();
-        const status = id('status-message');
-        await handleForgotPassword(auth, email, status);
-    });
-}
-
+// Login Logic (Google only)
 const googleBtn = id('google-login-btn');
 if (googleBtn) {
     googleBtn.onclick = async () => {

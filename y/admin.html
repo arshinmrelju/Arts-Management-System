@@ -28,6 +28,7 @@
   <link rel="apple-touch-startup-image" href="/assets/pwa/splash/apple-splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
     <link rel="stylesheet" href="assets/admin/admin.css">
     <link rel="stylesheet" href="assets/core/portal-login.css">
+    <link rel="stylesheet" href="assets/coreadmin/coreadmin-login.css?v=3">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Great+Vibes&display=swap"
@@ -52,86 +53,86 @@
 
 
     <!-- Login View -->
-    <!-- Login View -->
-    <div id="login-view" class="portal-auth-wrapper">
-        <div class="portal-auth-card">
-            <!-- Left Hero Showcase -->
-            <div class="portal-auth-hero">
-                <img src="assets/college.jpg" alt="Pazhassiraja College, Pulpally" class="hero-bg" style="object-position: 34% 48%;"
+    <div id="login-view" class="aos-login" role="dialog" aria-modal="true" aria-labelledby="aos-login-title">
+        <div class="aos-login__shell">
+            <!-- College hero -->
+            <section class="aos-login__hero" aria-label="Pazhassiraja College">
+                <img src="assets/college.jpg" alt="" class="aos-login__photo"
                     onerror="this.onerror=null; this.src='assets/Pazhassiraja_College_Pulpally_Logo.png'; this.style.objectFit='contain'; this.style.padding='3rem';">
-                <div class="portal-auth-hero-overlay">
-                    <div class="portal-auth-hero-badge"><i class="fas fa-palette"></i> Arts Admin Gateway</div>
-                    <div class="portal-auth-hero-caption">
-                        <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="PRC Logo" class="portal-auth-hero-logo">
-                        <div class="portal-auth-hero-caption-text">
-                            <h2 class="portal-auth-hero-title">Pazhassiraja College Pulpally</h2>
-                            <p class="portal-auth-hero-desc">Union Arts OS & Administration. Orchestrating talent, stage events,
-                                and live scoring in real-time.</p>
-                        </div>
-                    </div>
+                <div class="aos-login__scrim" aria-hidden="true"></div>
+                <div class="aos-login__identity">
+                    <img src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="Pazhassiraja College crest"
+                        class="aos-login__crest">
+                    <h2 class="aos-login__college">Pazhassiraja College</h2>
+                    <p class="aos-login__place">Pulpally, Wayanad</p>
                 </div>
-            </div>
+            </section>
 
-            <!-- Right Auth Form -->
-            <div class="portal-auth-form-container">
-                <div class="portal-sheet-head">
-                    <h2 class="portal-sheet-brand">Arts OS</h2>
-                    <div class="portal-sheet-divider"><span>Administrator Portal</span></div>
+            <!-- Sign in -->
+            <section class="aos-login__panel" aria-label="Administrator Sign in">
+                <div class="aos-login__mark" aria-hidden="true">
+                    <svg class="aos-login__emblem" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="aosEmblemBg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#63402a" />
+                                <stop offset="1" stop-color="#331e12" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="24" cy="24" r="22" fill="url(#aosEmblemBg)" />
+                        <circle cx="24" cy="24" r="20.2" fill="none" stroke="#d9a94f" stroke-width="1" stroke-opacity="0.8" />
+                        <!-- tragedy mask -->
+                        <g transform="translate(29.6 25) rotate(10)">
+                            <path d="M0 -7.5 C4.6 -7.5 7.2 -4.6 7.2 0 C7.2 4.8 4.2 8.2 0 8.2 C-4.2 8.2 -7.2 4.8 -7.2 0 C-7.2 -4.6 -4.6 -7.5 0 -7.5 Z" fill="#f7f1e4" stroke="#112d23" stroke-width="1.1" />
+                            <ellipse cx="-2.7" cy="-1.6" rx="1.45" ry="1.1" fill="#4f3220" />
+                            <ellipse cx="2.7" cy="-1.6" rx="1.45" ry="1.1" fill="#4f3220" />
+                            <path d="M-3.1 5 Q0 2.2 3.1 5" fill="none" stroke="#4f3220" stroke-width="1.35" stroke-linecap="round" />
+                        </g>
+                        <!-- comedy mask sits in front of the tragedy mask -->
+                        <g transform="translate(18.4 23) rotate(-10)">
+                            <path d="M0 -7.5 C4.6 -7.5 7.2 -4.6 7.2 0 C7.2 4.8 4.2 8.2 0 8.2 C-4.2 8.2 -7.2 4.8 -7.2 0 C-7.2 -4.6 -4.6 -7.5 0 -7.5 Z" fill="#e6b65c" />
+                            <ellipse cx="-2.7" cy="-1.6" rx="1.45" ry="1.1" fill="#4f3220" />
+                            <ellipse cx="2.7" cy="-1.6" rx="1.45" ry="1.1" fill="#4f3220" />
+                            <path d="M-3.1 3 Q0 5.9 3.1 3" fill="none" stroke="#4f3220" stroke-width="1.35" stroke-linecap="round" />
+                        </g>
+                    </svg>
                 </div>
+                <p class="aos-login__eyebrow">Administrator Portal</p>
+                <h1 class="aos-login__title" id="aos-login-title">Admin Console</h1>
+                <p class="aos-login__subtitle">Sign in with your Google account to access administrative controls</p>
 
-                <h1 class="portal-auth-title">Login to continue</h1>
-                <p class="portal-auth-subtitle">Sign in with your email or Google account to access administrative
-                    controls.</p>
-
-                <form id="email-auth-form" onsubmit="return false;">
-                    <div class="portal-form-group">
-                        <div class="portal-input-pill-wrapper">
-                            <span class="portal-input-icon-left"><i class="fa-solid fa-envelope"></i></span>
-                            <input type="email" id="auth-email-input" class="portal-form-input"
-                                placeholder="Username / Email" required autocomplete="email">
-                        </div>
-                    </div>
-
-                    <div class="portal-form-group">
-                        <div class="portal-input-pill-wrapper">
-                            <span class="portal-input-icon-left"><i class="fa-solid fa-lock"></i></span>
-                            <input type="password" id="auth-password-input" class="portal-form-input has-toggle"
-                                placeholder="Password" required autocomplete="current-password">
-                            <button type="button" class="portal-password-toggle-btn" data-target="auth-password-input"
-                                aria-label="Toggle password visibility">
-                                <i class="fa-solid fa-eye"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="portal-options-row">
-                        <label class="portal-checkbox-label">
-                            <input type="checkbox" id="remember-me-checkbox" class="portal-checkbox-input">
-                            <span>Remember me</span>
-                        </label>
-                        <a id="forgot-password-link" href="#" class="portal-forgot-link">Forgot password?</a>
-                    </div>
-
-                    <button type="submit" id="email-signin-btn" class="portal-btn-primary">
-                        Login
-                    </button>
-                </form>
-
-                <div class="portal-divider">
-                    <span>or sign in using</span>
-                </div>
-
-                <button type="button" id="google-login-btn" class="portal-btn-google">
-                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                <button type="button" id="google-login-btn" class="aos-login__google">
+                    <span class="aos-login__google-chip" aria-hidden="true">
+                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
+                    </span>
                     <span>Continue with Google</span>
                 </button>
 
-                <div id="status-message" class="portal-auth-status"></div>
+                <div id="status-message" class="portal-auth-status" role="status" aria-live="polite" aria-atomic="true"></div>
 
-                <div class="portal-auth-footer-note">
-                    Need help? Contact your administrator for portal access.
-                </div>
-            </div>
+                <footer class="aos-login__footer">
+                    <div class="aos-login__managed">
+                        <img src="assets/JY%20Logos/yellow.png" alt="Jesus Youth logo" class="aos-login__jy">
+                        <p><span>Managed by</span> <strong>Jesus Youth Pazhassiraja College</strong></p>
+                    </div>
+                    <p class="aos-login__powered">
+                        <span>Powered by</span>
+                        <a href="https://techsiah.web.app/" target="_blank" rel="noopener noreferrer" class="aos-login__techsiah"
+                            aria-label="Powered by Techsiah">
+                            <img src="assets/techsiah-icon-mark.png" alt="" aria-hidden="true">
+                            <strong>Techsiah</strong>
+                        </a>
+                    </p>
+                    <div class="aos-login__legal" role="navigation" aria-label="Legal and privacy">
+                        <a href="legal.html">Legal</a>
+                        <span aria-hidden="true">·</span>
+                        <a href="privacy.html">Privacy</a>
+                        <span aria-hidden="true">·</span>
+                        <a href="terms.html">Terms</a>
+                        <span aria-hidden="true">·</span>
+                        <a href="cookies.html">Cookies</a>
+                    </div>
+                </footer>
+            </section>
         </div>
     </div>
 
