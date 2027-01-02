@@ -806,6 +806,734 @@
     .custom-alert-btn:hover {
       background: var(--ink-btn-hover);
     }
+
+    /* ==========================================================================
+       Registration sheet — matches the in-app registration flow
+       ========================================================================== */
+    .container {
+      border-top: none;
+      border-radius: 26px;
+      border: 1px solid #e3ebe2;
+      background: #f4f8f5;
+      box-shadow: 0 30px 70px -24px rgba(15, 40, 28, 0.35);
+    }
+
+    .state-brand {
+      border-bottom-color: #dfe8e0;
+    }
+
+    .container.reg-sheet {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      max-height: 90vh;
+      max-height: min(90dvh, calc(100dvh - 3.5rem));
+      background: #f4f8f5;
+      box-shadow: 0 30px 70px -24px rgba(15, 40, 28, 0.52);
+      animation: regSheetIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes regSheetIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .reg-sheet-bar {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      column-gap: 0.8rem;
+      flex-shrink: 0;
+      padding: 0.55rem 1rem 0.95rem;
+      background: #ffffff;
+      border-bottom: 1px solid #e3ebe2;
+    }
+
+    .reg-sheet-grab {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      justify-self: center;
+      width: 36px;
+      height: 4px;
+      margin-bottom: 0.65rem;
+      border-radius: 999px;
+      background: #d3ded6;
+    }
+
+    .reg-sheet-icon {
+      grid-column: 1;
+      grid-row: 2;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: #e7f2ea;
+      color: #2c6b4c;
+      box-shadow: inset 0 0 0 1px #cfe3d5;
+      font-size: 1.05rem;
+    }
+
+    .reg-sheet-icon.is-success {
+      background: #e7f2ea;
+      color: #2c6b4c;
+    }
+
+    .reg-sheet-heading {
+      grid-column: 2;
+      grid-row: 2;
+      min-width: 0;
+    }
+
+    .reg-sheet-eyebrow {
+      margin: 0 0 0.1rem;
+      color: #2c6b4c;
+      font-family: var(--font-body);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .reg-sheet-heading h2 {
+      margin: 0;
+      color: #12261e;
+      font-family: var(--font-heading);
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      text-align: left;
+    }
+
+    .reg-sheet-sub {
+      margin: 0.18rem 0 0;
+      color: #6b7c72;
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 500;
+      line-height: 1.3;
+      text-align: left;
+    }
+
+    .reg-sheet-form {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .reg-sheet-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      flex: 1 1 auto;
+      min-height: 0;
+      box-sizing: border-box;
+      padding: 0.95rem 1rem 0.85rem;
+      background: #f4f8f5;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #c6d6c9 transparent;
+    }
+
+    .reg-sheet-body::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .reg-sheet-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .reg-sheet-body::-webkit-scrollbar-thumb {
+      background: #c6d6c9;
+      border-radius: 999px;
+    }
+
+    .reg-sheet-body > * {
+      flex-shrink: 0;
+    }
+
+    .reg-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .reg-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0 0.25rem;
+    }
+
+    .reg-section-title {
+      color: #6b7c72;
+      font-family: var(--font-body);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .reg-section-meta {
+      color: #94a399;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 500;
+    }
+
+    .reg-card {
+      background: #ffffff;
+      border: 1px solid #e3ebe2;
+      border-radius: 18px;
+      box-shadow: 0 1px 2px rgba(23, 51, 42, 0.04);
+    }
+
+    .reg-sheet .reg-row {
+      position: relative;
+      padding: 0.48rem 0.95rem 0.58rem;
+      border-top: 1px solid #eef3ee;
+      transition: background 160ms ease;
+    }
+
+    .reg-card > .reg-row:first-child {
+      border-top: none;
+      border-radius: 17px 17px 0 0;
+    }
+
+    .reg-card > .reg-row:last-child {
+      border-radius: 0 0 17px 17px;
+    }
+
+    .reg-card > .reg-row:only-child {
+      border-radius: 17px;
+    }
+
+    .reg-card > .reg-row.hidden + .reg-row,
+    .reg-card > .hidden + .reg-row {
+      border-top: none;
+      border-top-left-radius: 17px;
+      border-top-right-radius: 17px;
+    }
+
+    .reg-card > .reg-row:has(+ .reg-row.hidden),
+    .reg-card > .reg-row:has(+ .hidden) {
+      border-radius: 0 0 17px 17px;
+    }
+
+    .reg-card > .reg-row:first-child:has(+ .reg-row.hidden),
+    .reg-card > .reg-row:first-child:has(+ .hidden) {
+      border-radius: 17px;
+    }
+
+    .reg-sheet .reg-row:focus-within {
+      background: #f7fbf8;
+    }
+
+    .reg-sheet .reg-row > label,
+    .reg-sheet .reg-row > .reg-field-label,
+    .reg-sheet .reg-cell > label,
+    .reg-sheet .reg-field-label {
+      display: block !important;
+      margin: 0 0 0.26rem !important;
+      color: #6b7c72 !important;
+      font-family: var(--font-body) !important;
+      font-size: 0.72rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.01em !important;
+      line-height: 1.2 !important;
+      text-transform: none !important;
+    }
+
+    .reg-req {
+      color: #b4542f;
+      font-weight: 700;
+      margin-left: 0.1rem;
+    }
+
+    .reg-sheet .reg-row .form-input {
+      box-sizing: border-box !important;
+      width: 100% !important;
+      min-height: 30px !important;
+      margin: 0 !important;
+      padding: 0.1rem 0 0.05rem !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      color: #17332a !important;
+      font-family: var(--font-body) !important;
+      font-size: 1rem !important;
+      font-weight: 600 !important;
+      line-height: 1.3 !important;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .reg-sheet .reg-row .form-input::placeholder {
+      color: #9aa9a0 !important;
+      font-weight: 500 !important;
+    }
+
+    .reg-sheet .reg-row .form-input:focus {
+      outline: none !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    .reg-sheet .reg-row .custom-dropdown-trigger {
+      box-sizing: border-box !important;
+      width: 100% !important;
+      min-height: 30px !important;
+      margin: 0 !important;
+      padding: 0.1rem 0 0.05rem !important;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      color: #9aa9a0 !important;
+      font-family: var(--font-body) !important;
+      font-size: 1rem !important;
+      font-weight: 600 !important;
+      line-height: 1.3 !important;
+    }
+
+    .reg-sheet .reg-row .custom-dropdown-trigger:hover {
+      border: none !important;
+    }
+
+    .reg-sheet .reg-row .custom-dropdown-trigger.has-value,
+    .reg-sheet .reg-row .custom-dropdown-trigger.active {
+      color: #17332a !important;
+    }
+
+    .reg-sheet .reg-row .custom-dropdown-trigger > span:first-child {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reg-sheet .reg-row .custom-dropdown-trigger .custom-dropdown-arrow {
+      flex-shrink: 0;
+      color: #8a988f;
+      font-size: 0.72rem;
+    }
+
+    .reg-sheet .reg-row .custom-dropdown-menu {
+      top: calc(100% + 4px);
+      left: 0;
+      width: 100%;
+      min-width: 0;
+      z-index: 40;
+    }
+
+    .reg-sheet .reg-row .custom-dropdown-menu.drop-up {
+      top: auto;
+      bottom: calc(100% + 4px);
+    }
+
+    .reg-sheet .reg-row--split {
+      display: flex;
+      align-items: stretch;
+      padding: 0;
+    }
+
+    .reg-sheet .reg-cell {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 0.48rem 0.95rem 0.58rem;
+    }
+
+    .reg-sheet .reg-cell + .reg-cell {
+      border-left: 1px solid #eef3ee;
+    }
+
+    .reg-sheet .reg-segmented {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 0.2rem;
+      padding: 0.22rem;
+      margin: 0.12rem 0;
+      background: #eef3ee;
+      border-radius: 12px;
+    }
+
+    .reg-sheet .reg-segment {
+      position: relative;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      margin: 0 !important;
+      padding: 0 0.6rem;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      color: #61776b !important;
+      font-family: var(--font-body) !important;
+      font-size: 0.86rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0 !important;
+      line-height: 1.2 !important;
+      text-transform: none !important;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .reg-sheet .reg-segment input[type="radio"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .reg-sheet .reg-segment:has(input:checked) {
+      background: #ffffff;
+      color: #17332a !important;
+      font-weight: 700 !important;
+      box-shadow: 0 3px 10px -4px rgba(23, 51, 42, 0.28), 0 0 0 1px rgba(23, 51, 42, 0.04);
+    }
+
+    .reg-sheet .reg-segment input[type="radio"]:focus-visible + span {
+      outline: 2px solid #2c6b4c;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .reg-sheet .reg-segment:not(:has(input:checked)):hover {
+        background: rgba(255, 255, 255, 0.55);
+        color: #17332a !important;
+      }
+    }
+
+    .reg-sheet .reg-members-row {
+      padding-bottom: 0.8rem;
+    }
+
+    .reg-sheet .reg-members-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .reg-sheet .reg-members-head .reg-field-label {
+      margin: 0 !important;
+    }
+
+    .reg-sheet .reg-members-count {
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #eef4ef;
+      color: #61776b;
+      font-size: 0.68rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .reg-sheet .reg-members-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .reg-sheet .member-row {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 34px;
+      gap: 0.45rem;
+      align-items: center;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0 !important;
+      padding: 0.55rem;
+      background: #f6faf7;
+      border: 1px solid #e6eee8;
+      border-radius: 13px;
+      animation: fadeInUp 0.25s ease-out;
+    }
+
+    .reg-sheet .member-row .member-name {
+      grid-column: 1 / 3;
+    }
+
+    .reg-sheet .member-row .member-roll {
+      grid-column: 1;
+    }
+
+    .reg-sheet .member-row .member-year {
+      grid-column: 2;
+      min-width: 0;
+    }
+
+    .reg-sheet .member-row .member-input {
+      box-sizing: border-box !important;
+      width: 100% !important;
+      min-height: 42px !important;
+      margin: 0 !important;
+      padding: 0.55rem 0.7rem !important;
+      background: #ffffff !important;
+      border: 1px solid #dfe8e0 !important;
+      border-radius: 10px !important;
+      color: #17332a !important;
+      font-family: var(--font-body) !important;
+      font-size: 0.88rem !important;
+      font-weight: 600 !important;
+      line-height: 1.2 !important;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .reg-sheet .member-row .member-input::placeholder {
+      color: #9aa9a0 !important;
+      font-weight: 500 !important;
+      text-transform: none;
+    }
+
+    .reg-sheet .member-row .member-input:focus {
+      outline: none !important;
+      border-color: #2c6b4c !important;
+      box-shadow: 0 0 0 3px rgba(44, 107, 76, 0.12) !important;
+    }
+
+    .reg-sheet .member-row .member-year {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a988f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.65rem center;
+      padding-right: 1.6rem !important;
+    }
+
+    .reg-sheet .member-row .remove-member-btn {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+      width: 34px;
+      height: 34px;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      background: #fdecec;
+      border: 1px solid #f4d5d5;
+      border-radius: 10px;
+      color: #b4542f;
+      font-size: 0.78rem;
+      cursor: pointer;
+      opacity: 1;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 160ms ease;
+    }
+
+    .reg-sheet .member-row .remove-member-btn:hover {
+      background: #f9dede;
+      opacity: 1;
+    }
+
+    .reg-sheet .reg-add-member {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 0.55rem;
+      padding: 0.55rem 0.75rem;
+      background: #ffffff;
+      color: #1e5139;
+      border: 1px dashed #bcd3c3;
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+
+    .reg-sheet .reg-add-member:hover {
+      background: #f6faf7;
+      border-color: #9dbca8;
+    }
+
+    .reg-sheet .reg-add-member i {
+      font-size: 0.75rem;
+    }
+
+    .reg-sheet .student-branding {
+      margin-top: 0.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e3ebe2;
+    }
+
+    .reg-sheet-cta {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 0.75rem 1rem calc(0.8rem + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid #e3ebe2;
+      box-shadow: 0 -12px 26px -22px rgba(23, 51, 42, 0.45);
+    }
+
+    .reg-sheet-cta .cta-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.55rem !important;
+      width: 100% !important;
+      min-height: 52px !important;
+      margin: 0 !important;
+      padding: 0 1.25rem !important;
+      border-radius: 15px !important;
+      font-family: var(--font-body) !important;
+      font-size: 0.98rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+      box-shadow: 0 12px 24px -16px rgba(23, 51, 42, 0.7) !important;
+    }
+
+    .reg-sheet-cta .cta-btn.secondary {
+      background: #ffffff !important;
+      color: #17332a !important;
+      border: 1px solid #e3ebe2 !important;
+      box-shadow: none !important;
+    }
+
+    .reg-sheet-cta .cta-btn.secondary:hover:not(:disabled) {
+      background: #f4f8f5 !important;
+      border-color: #c6d6c9 !important;
+    }
+
+    .reg-sheet-cta .cta-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .reg-sheet-cta #status-msg {
+      margin: 0 0 0.6rem;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .reg-sheet-cta #status-msg:empty {
+      display: none;
+    }
+
+    /* Success screen mirrors the sheet layout */
+    #success-screen {
+      text-align: left;
+    }
+
+    #success-screen .reg-sheet-body {
+      gap: 0.95rem;
+    }
+
+    #success-message {
+      margin: 0;
+      color: #4f6158;
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.55;
+      text-align: left;
+      max-width: none;
+    }
+
+    #success-screen .success-summary {
+      background: #ffffff;
+      border: 1px solid #e3ebe2;
+      border-radius: 18px;
+      padding: 1rem;
+      box-shadow: 0 1px 2px rgba(23, 51, 42, 0.04);
+    }
+
+    #success-screen .success-summary::before {
+      display: none;
+    }
+
+    #success-screen .student-branding {
+      margin-top: 0.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e3ebe2;
+    }
+
+    @media (max-width: 900px) {
+      body:has(#registration-screen:not(.hidden)),
+      body:has(#success-screen:not(.hidden)) {
+        height: var(--reg-vvh, 100dvh);
+        min-height: 0;
+        overflow: hidden;
+        padding: max(env(safe-area-inset-top), 0px) 0 0;
+        justify-content: flex-end;
+      }
+
+      #registration-screen,
+      #success-screen {
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(var(--reg-vvh, 100dvh) - env(safe-area-inset-top) - 48px);
+        border: none;
+        border-radius: 26px 26px 0 0;
+        box-shadow: 0 -24px 50px -24px rgba(23, 51, 42, 0.38);
+        animation: regSheetUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      html.kb-open #registration-screen,
+      html.kb-open #success-screen {
+        max-height: calc(var(--reg-vvh, 100dvh) - env(safe-area-inset-top) - 8px);
+      }
+
+      #registration-screen .reg-sheet-bar,
+      #success-screen .reg-sheet-bar {
+        padding: 0.55rem 1rem 0.9rem;
+      }
+
+      @keyframes regSheetUp {
+        from {
+          transform: translateY(100%);
+        }
+
+        to {
+          transform: translateY(0);
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reg-sheet {
+        animation: none !important;
+      }
+    }
   </style>
 
 
@@ -884,219 +1612,244 @@
     </div>
   </div>
 
-  <div class="container hidden" id="registration-screen">
-    <div class="logo">
-      <img src="/assets/Pazhassiraja_College_Pulpally_Logo.png" alt="PRC Logo">
-      <span>COLLEGE UNION PRC</span>
+  <div class="container reg-sheet hidden" id="registration-screen">
+    <div class="reg-sheet-bar">
+      <span class="reg-sheet-grab" aria-hidden="true"></span>
+      <span class="reg-sheet-icon" aria-hidden="true"><i class="fas fa-microphone-lines" id="sheet-cat-icon"></i></span>
+      <div class="reg-sheet-heading">
+        <p class="reg-sheet-eyebrow" id="sheet-category-label">On Stage</p>
+        <h2 id="sheet-title">Registration</h2>
+        <p id="dept-indicator" class="reg-sheet-sub">Add your details to register.</p>
+      </div>
     </div>
-    <h2>Student Registration</h2>
-    <p id="dept-indicator"
-      style="text-align: center; color: var(--accent-color); font-weight: 600; margin-bottom: 2.5rem; letter-spacing: 0.05em; font-size: 0.85rem; opacity: 0.9;">
-    </p>
 
-
-    <form id="student-reg-form">
-      <div id="category-container" class="form-group">
-        <label class="form-label">Event Category</label>
-        <div class="custom-dropdown-container">
-          <input type="hidden" id="reg-category" value="On Stage" required>
-          <div class="custom-dropdown-trigger has-value" id="category-trigger">
-            <span id="category-selected-text">On Stage</span>
-            <span class="custom-dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
-          </div>
-          <div class="custom-dropdown-menu" id="category-menu">
-            <div class="custom-dropdown-item" data-value="On Stage">On Stage</div>
-            <div class="custom-dropdown-item" data-value="Off Stage">Off Stage</div>
-          </div>
-        </div>
-      </div>
-
-      <div id="reg-type-container" class="form-group hidden">
-        <label class="form-label">Registration Type</label>
-        <div class="custom-dropdown-container">
-          <input type="hidden" id="reg-type" value="Individual">
-          <div class="custom-dropdown-trigger has-value" id="type-trigger">
-            <span id="type-selected-text">Individual</span>
-            <span class="custom-dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
-          </div>
-          <div class="custom-dropdown-menu" id="type-menu">
-            <div class="custom-dropdown-item" data-value="Individual">Individual</div>
-            <div class="custom-dropdown-item" data-value="Group">Group</div>
-          </div>
-        </div>
-      </div>
-
-      <div id="group-name-container" class="form-group hidden">
-
-        <label class="form-label" for="reg-group-name">Group Name</label>
-        <input type="text" id="reg-group-name" class="form-input" placeholder="e.g. MARGAMKALI ENGLISH"
-          autocomplete="organization" style="text-transform: uppercase;">
-      </div>
-
-      <div class="form-group" id="name-container">
-        <label class="form-label" for="reg-name" id="name-label">Full Name</label>
-        <input type="text" id="reg-name" required class="form-input" placeholder="ENTER YOUR FULL NAME"
-          autocomplete="name" autocapitalize="words" style="text-transform: uppercase;">
-      </div>
-
-      <div id="group-members-container" class="hidden"
-        style="margin-top: 2rem; margin-bottom: 1.75rem; border: 1px solid var(--border-color); padding: 1.25rem; border-radius: 12px; background: var(--inset-bg);">
-
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-          <label class="form-label" style="margin-bottom: 0;">Group Members <span
-              style="color: var(--error);">*</span></label>
-          <span id="member-count" style="font-size: 0.7rem; color: var(--text-secondary);">0 Members</span>
-        </div>
-        <div id="members-list" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
-        <button type="button" id="add-member-btn" class="form-input"
-          style="margin-top: 1.5rem; background: rgba(44, 107, 76, 0.06); color: var(--accent-color); border: 1px dashed rgba(44, 107, 76, 0.32); width: 100%; cursor: pointer; padding: 0.75rem; font-weight: 600; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
-          <i class="fas fa-plus-circle"></i> Add Member Detail
-        </button>
-      </div>
-
-
-      <div class="form-group">
-        <label class="form-label">Course / Program</label>
-        <div class="custom-dropdown-container">
-          <input type="hidden" id="reg-course" required>
-          <div class="custom-dropdown-trigger" id="course-trigger">
-            <span id="course-selected-text">Select Course</span>
-            <span class="custom-dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
-
-          </div>
-          <div class="custom-dropdown-menu" id="course-menu"></div>
-        </div>
-      </div>
-
-      <div style="display: flex; gap: 1.5rem;">
-
-        <div class="form-group" style="flex: 1;">
-          <label class="form-label" for="reg-roll">Roll No</label>
-          <div class="custom-dropdown-container">
-            <input type="hidden" id="reg-roll" required>
-            <div class="custom-dropdown-trigger" id="roll-trigger">
-              <span id="roll-selected-text">Roll No</span>
-              <span class="custom-dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
+    <form id="student-reg-form" class="reg-sheet-form">
+      <div class="reg-sheet-body">
+        <div class="reg-card" id="reg-setup-card">
+          <div id="category-container" class="reg-row">
+            <label class="reg-field-label" id="category-label">Event category <span class="reg-req"
+                aria-hidden="true">*</span></label>
+            <div class="custom-dropdown-container">
+              <input type="hidden" id="reg-category" value="On Stage" required>
+              <div class="custom-dropdown-trigger has-value" id="category-trigger">
+                <span id="category-selected-text">On Stage</span>
+                <span class="custom-dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
+              </div>
+              <div class="custom-dropdown-menu" id="category-menu">
+                <div class="custom-dropdown-item" data-value="On Stage">On Stage</div>
+                <div class="custom-dropdown-item" data-value="Off Stage">Off Stage</div>
+              </div>
             </div>
-            <div class="custom-dropdown-menu" id="roll-menu" style="max-height: 200px; overflow-y: auto;">
-              <!-- Generated via JS -->
+          </div>
+
+          <div id="reg-type-container" class="reg-row hidden">
+            <span class="reg-field-label" id="reg-type-label">Registration type</span>
+            <div class="reg-segmented" role="radiogroup" aria-labelledby="reg-type-label">
+              <input type="hidden" id="reg-type" value="Individual">
+              <label class="reg-segment">
+                <input type="radio" name="student-reg-type-choice" value="Individual" checked>
+                <span>Individual</span>
+              </label>
+              <label class="reg-segment">
+                <input type="radio" name="student-reg-type-choice" value="Group">
+                <span>Group</span>
+              </label>
             </div>
           </div>
         </div>
-        <div class="form-group" style="flex: 1;">
-          <label class="form-label">Year</label>
-          <div class="custom-dropdown-container">
-            <input type="hidden" id="reg-year" required>
-            <div class="custom-dropdown-trigger" id="year-trigger">
-              <span id="year-selected-text">Select Year</span>
-              <span class="custom-dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
 
+        <section class="reg-section">
+          <div class="reg-section-head">
+            <span class="reg-section-title">Participant</span>
+            <span class="reg-section-meta">Required fields</span>
+          </div>
+          <div class="reg-card">
+            <div class="reg-row" id="name-container">
+              <label for="reg-name" id="name-label">Full name <span class="reg-req" aria-hidden="true">*</span></label>
+              <input type="text" id="reg-name" required class="form-input" placeholder="Enter full name"
+                autocomplete="name" autocapitalize="words">
             </div>
-            <div class="custom-dropdown-menu" id="year-menu">
-              <div class="custom-dropdown-item" data-value="1">1st Year</div>
-              <div class="custom-dropdown-item" data-value="2">2nd Year</div>
-              <div class="custom-dropdown-item" data-value="3">3rd Year</div>
-              <div class="custom-dropdown-item" data-value="4">4th Year</div>
+
+            <div class="reg-row">
+              <label for="reg-phone">Phone number <span class="reg-req" aria-hidden="true">*</span></label>
+              <input type="tel" id="reg-phone" required class="form-input" placeholder="+91 98765 43210"
+                inputmode="tel" autocomplete="tel" maxlength="16">
+            </div>
+
+            <div class="reg-row" id="gender-container">
+              <span class="reg-field-label" id="gender-label">Gender <span class="reg-req"
+                  aria-hidden="true">*</span></span>
+              <div class="reg-segmented" role="radiogroup" aria-labelledby="gender-label">
+                <input type="hidden" id="reg-gender" required>
+                <label class="reg-segment">
+                  <input type="radio" name="student-reg-gender-choice" value="Male">
+                  <span>Male</span>
+                </label>
+                <label class="reg-segment">
+                  <input type="radio" name="student-reg-gender-choice" value="Female">
+                  <span>Female</span>
+                </label>
+                <label class="reg-segment">
+                  <input type="radio" name="student-reg-gender-choice" value="Other">
+                  <span>Other</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="reg-row">
+              <label id="course-label">Course / program <span class="reg-req" aria-hidden="true">*</span></label>
+              <div class="custom-dropdown-container">
+                <input type="hidden" id="reg-course" required>
+                <div class="custom-dropdown-trigger" id="course-trigger">
+                  <span id="course-selected-text">Select course</span>
+                  <span class="custom-dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="custom-dropdown-menu" id="course-menu"></div>
+              </div>
+            </div>
+
+            <div class="reg-row reg-row--split" id="roll-year-row">
+              <div class="reg-cell">
+                <label id="roll-label">Roll no <span class="reg-req" aria-hidden="true">*</span></label>
+                <div class="custom-dropdown-container">
+                  <input type="hidden" id="reg-roll" required>
+                  <div class="custom-dropdown-trigger" id="roll-trigger">
+                    <span id="roll-selected-text">Roll no</span>
+                    <span class="custom-dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
+                  </div>
+                  <div class="custom-dropdown-menu" id="roll-menu" style="max-height: 200px; overflow-y: auto;">
+                    <!-- Generated via JS -->
+                  </div>
+                </div>
+              </div>
+              <div class="reg-cell">
+                <label id="year-label">Year <span class="reg-req" aria-hidden="true">*</span></label>
+                <div class="custom-dropdown-container">
+                  <input type="hidden" id="reg-year" required>
+                  <div class="custom-dropdown-trigger" id="year-trigger">
+                    <span id="year-selected-text">Select year</span>
+                    <span class="custom-dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
+                  </div>
+                  <div class="custom-dropdown-menu" id="year-menu">
+                    <div class="custom-dropdown-item" data-value="1">1st Year</div>
+                    <div class="custom-dropdown-item" data-value="2">2nd Year</div>
+                    <div class="custom-dropdown-item" data-value="3">3rd Year</div>
+                    <div class="custom-dropdown-item" data-value="4">4th Year</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
+        </section>
+
+        <section class="reg-section">
+          <div class="reg-section-head">
+            <span class="reg-section-title">Event</span>
+          </div>
+          <div class="reg-card">
+            <div class="reg-row">
+              <label id="event-label">Program / event <span class="reg-req" aria-hidden="true">*</span></label>
+              <div class="custom-dropdown-container">
+                <input type="hidden" id="reg-event" required>
+                <div class="custom-dropdown-trigger" id="event-trigger">
+                  <span id="event-selected-text">Select program / event</span>
+                  <span class="custom-dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="custom-dropdown-menu" id="event-menu"></div>
+              </div>
+            </div>
+
+            <div id="group-name-container" class="reg-row hidden">
+              <label for="reg-group-name">Group name <span class="reg-req" aria-hidden="true">*</span></label>
+              <input type="text" id="reg-group-name" class="form-input" placeholder="e.g. Margamkali English"
+                autocomplete="organization">
+            </div>
+
+            <div id="group-members-container" class="reg-row reg-members-row hidden">
+              <div class="reg-members-head">
+                <span class="reg-field-label">Group members <span class="reg-req" aria-hidden="true">*</span></span>
+                <span id="member-count" class="reg-members-count">0 Members</span>
+              </div>
+              <div id="members-list" class="reg-members-list"></div>
+              <button type="button" id="add-member-btn" class="reg-add-member">
+                <i class="fas fa-plus" aria-hidden="true"></i> Add member
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="student-branding" aria-label="Credits">
+          <div class="student-managed-by">
+            <img src="/assets/JY%20Logos/yellow.png" alt="Jesus Youth Logo" class="student-managed-logo">
+            <span class="student-managed-text">
+              <span class="student-managed-label">Managed by</span>
+              <span class="student-managed-name">Jesus Youth Pazhassiraja College</span>
+            </span>
+          </div>
+          <div class="student-powered-by">
+            <span class="student-powered-label">Powered by</span>
+            <a href="https://techsiah.web.app/" target="_blank" rel="noopener noreferrer" class="student-techsiah-link"
+              aria-label="Powered by Techsiah">
+              <img src="/assets/techsiah-icon-mark.png" alt="" class="student-techsiah-logo" aria-hidden="true">
+              <span>Techsiah</span>
+            </a>
+          </div>
         </div>
       </div>
 
-      <div class="form-group">
-        <label class="form-label" for="reg-phone">Phone Number</label>
-        <input type="tel" id="reg-phone" required class="form-input" placeholder="+91 XXXXX XXXXX"
-          inputmode="tel" autocomplete="tel" maxlength="16">
+      <div class="reg-sheet-cta">
+        <div id="status-msg" role="status" aria-live="polite"></div>
+        <button type="submit" class="cta-btn" id="submit-btn">Submit for Approval</button>
       </div>
-
-      <div class="form-group" id="gender-container">
-        <label class="form-label">Gender</label>
-        <div class="custom-dropdown-container">
-          <input type="hidden" id="reg-gender" required>
-          <div class="custom-dropdown-trigger" id="gender-trigger">
-            <span id="gender-selected-text">Select Gender</span>
-            <span class="custom-dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
-          </div>
-          <div class="custom-dropdown-menu" id="gender-menu">
-            <div class="custom-dropdown-item" data-value="Male">Male</div>
-            <div class="custom-dropdown-item" data-value="Female">Female</div>
-            <div class="custom-dropdown-item" data-value="Other">Other</div>
-          </div>
-        </div>
-      </div>
-
-
-      <div class="form-group">
-        <label class="form-label">Program / Event</label>
-        <div class="custom-dropdown-container">
-          <input type="hidden" id="reg-event" required>
-          <div class="custom-dropdown-trigger" id="event-trigger">
-            <span id="event-selected-text">Select Event</span>
-            <span class="custom-dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
-
-          </div>
-          <div class="custom-dropdown-menu" id="event-menu"></div>
-        </div>
-      </div>
-
-      <button type="submit" class="cta-btn" id="submit-btn">Submit for Approval</button>
-      <div id="status-msg" role="status" aria-live="polite"></div>
     </form>
-
-    <div class="student-branding" aria-label="Credits">
-      <div class="student-managed-by">
-        <img src="/assets/JY%20Logos/yellow.png" alt="Jesus Youth Logo" class="student-managed-logo">
-        <span class="student-managed-text">
-          <span class="student-managed-label">Managed by</span>
-          <span class="student-managed-name">Jesus Youth Pazhassiraja College</span>
-        </span>
-      </div>
-      <div class="student-powered-by">
-        <span class="student-powered-label">Powered by</span>
-        <a href="https://techsiah.web.app/" target="_blank" rel="noopener noreferrer" class="student-techsiah-link"
-          aria-label="Powered by Techsiah">
-          <img src="/assets/techsiah-icon-mark.png" alt="" class="student-techsiah-logo" aria-hidden="true">
-          <span>Techsiah</span>
-        </a>
-      </div>
-    </div>
   </div>
 
-  <div class="container hidden" id="success-screen">
-    <div class="success-icon" aria-hidden="true">
-      <i class="fas fa-check"></i>
-    </div>
-    <h2 id="success-title">Registration Submitted!</h2>
-    <p id="success-message">
-      Your registration has been sent to your Department Secretary for approval.
-      You will be officially registered once they approve it.
-    </p>
-
-    <div class="success-summary">
-      <div class="success-summary-head">
-        <span class="success-summary-title">Registration Summary</span>
-        <span class="summary-status-badge" id="summary-status">Pending</span>
+  <div class="container reg-sheet hidden" id="success-screen">
+    <div class="reg-sheet-bar">
+      <span class="reg-sheet-grab" aria-hidden="true"></span>
+      <span class="reg-sheet-icon is-success" aria-hidden="true"><i class="fas fa-check"></i></span>
+      <div class="reg-sheet-heading">
+        <p class="reg-sheet-eyebrow">Registration</p>
+        <h2 id="success-title">Registration Submitted!</h2>
+        <p class="reg-sheet-sub">Your entry has been recorded.</p>
       </div>
-      <div id="summary-card" class="summary-list"></div>
     </div>
 
-    <button type="button" onclick="window.location.reload()" class="cta-btn secondary">Register Another</button>
+    <div class="reg-sheet-body">
+      <p id="success-message">
+        Your registration has been sent to your Department Secretary for approval.
+        You will be officially registered once they approve it.
+      </p>
 
-    <div class="student-branding" aria-label="Credits">
-      <div class="student-managed-by">
-        <img src="/assets/JY%20Logos/yellow.png" alt="Jesus Youth Logo" class="student-managed-logo">
-        <span class="student-managed-text">
-          <span class="student-managed-label">Managed by</span>
-          <span class="student-managed-name">Jesus Youth Pazhassiraja College</span>
-        </span>
+      <div class="success-summary">
+        <div class="success-summary-head">
+          <span class="success-summary-title">Registration Summary</span>
+          <span class="summary-status-badge" id="summary-status">Pending</span>
+        </div>
+        <div id="summary-card" class="summary-list"></div>
       </div>
-      <div class="student-powered-by">
-        <span class="student-powered-label">Powered by</span>
-        <a href="https://techsiah.web.app/" target="_blank" rel="noopener noreferrer" class="student-techsiah-link"
-          aria-label="Powered by Techsiah">
-          <img src="/assets/techsiah-icon-mark.png" alt="" class="student-techsiah-logo" aria-hidden="true">
-          <span>Techsiah</span>
-        </a>
+
+      <div class="student-branding" aria-label="Credits">
+        <div class="student-managed-by">
+          <img src="/assets/JY%20Logos/yellow.png" alt="Jesus Youth Logo" class="student-managed-logo">
+          <span class="student-managed-text">
+            <span class="student-managed-label">Managed by</span>
+            <span class="student-managed-name">Jesus Youth Pazhassiraja College</span>
+          </span>
+        </div>
+        <div class="student-powered-by">
+          <span class="student-powered-label">Powered by</span>
+          <a href="https://techsiah.web.app/" target="_blank" rel="noopener noreferrer" class="student-techsiah-link"
+            aria-label="Powered by Techsiah">
+            <img src="/assets/techsiah-icon-mark.png" alt="" class="student-techsiah-logo" aria-hidden="true">
+            <span>Techsiah</span>
+          </a>
+        </div>
       </div>
+    </div>
+
+    <div class="reg-sheet-cta">
+      <button type="button" onclick="window.location.reload()" class="cta-btn secondary">Register Another</button>
     </div>
   </div>
 
@@ -1281,14 +2034,33 @@
       showScreen('error-screen');
     }
 
+    function updateSheetHeaderCategory(category) {
+      const label = document.getElementById('sheet-category-label');
+      const icon = document.getElementById('sheet-cat-icon');
+      const cat = category === "Off Stage" ? "Off Stage" : "On Stage";
+      if (label) label.textContent = cat;
+      if (icon) icon.className = cat === "Off Stage" ? "fas fa-palette" : "fas fa-microphone-lines";
+    }
+
+    function updateSetupCardVisibility() {
+      const card = document.getElementById('reg-setup-card');
+      const catContainer = document.getElementById('category-container');
+      const typeContainer = document.getElementById('reg-type-container');
+      if (!card) return;
+      const showCategory = catContainer && !catContainer.classList.contains('hidden');
+      const showType = typeContainer && !typeContainer.classList.contains('hidden');
+      card.classList.toggle('hidden', !showCategory && !showType);
+    }
+
     function initializeRegistrationUI() {
       const deptIndicator = document.getElementById('dept-indicator');
+      const deptName = (linkData && (linkData.department || matchedDeptName)) || matchedDeptName || '';
       if (deptIndicator) {
-        deptIndicator.textContent = `${(linkData && (linkData.department || matchedDeptName)) || matchedDeptName || ''}`;
+        deptIndicator.textContent = deptName || 'Add your details to register.';
       }
       const submitBtn = document.getElementById('submit-btn');
       if (submitBtn) {
-        submitBtn.textContent = "Submit Registration";
+        submitBtn.textContent = "Submit registration";
       }
 
       // Setup Dropdowns
@@ -1326,11 +2098,15 @@
       // Legacy link specifies a fixed category: lock and hide the selector.
       if (linkData && linkData.category && !linkData.isPermanent) {
         catInput.value = linkData.category;
+        catInput.setAttribute('value', linkData.category);
         if (catText) catText.textContent = linkData.category;
         if (catContainer) catContainer.classList.add('hidden');
       } else if (catContainer) {
         catContainer.classList.remove('hidden');
       }
+
+      updateSetupCardVisibility();
+      updateSheetHeaderCategory(catInput.value);
     }
 
     function applySettingsSnapshot(settingsSnap) {
@@ -1457,25 +2233,26 @@
         const cat = catInput.value;
         const regTypeContainer = document.getElementById('reg-type-container');
         const regTypeInput = document.getElementById('reg-type');
-        const typeSelectedText = document.getElementById('type-selected-text');
+
+        updateSheetHeaderCategory(cat);
 
         // Reset Event selection on category change
         const eventInput = document.getElementById('reg-event');
         const eventText = document.getElementById('event-selected-text');
         const eventTrigger = document.getElementById('event-trigger');
         if (eventInput) eventInput.value = "";
-        if (eventText) eventText.textContent = "Select Event";
+        if (eventText) eventText.textContent = "Select program / event";
         if (eventTrigger) eventTrigger.classList.remove('has-value');
 
         if (cat === "Off Stage") {
           regTypeContainer.classList.add('hidden');
           regTypeInput.value = "Individual";
-          if (typeSelectedText) typeSelectedText.textContent = "Individual";
           regTypeInput.setAttribute('value', 'Individual');
         } else {
           regTypeContainer.classList.remove('hidden');
         }
 
+        updateSetupCardVisibility();
         updateProgramList();
         setupCourseDropdown(linkData.allowedCourses || [], linkData.department);
       };
@@ -1544,22 +2321,49 @@
         const text = document.getElementById('course-selected-text');
         const trigger = document.getElementById('course-trigger');
         input.value = "";
-        text.textContent = "Select Course";
+        text.textContent = "Select course";
         trigger.classList.remove('has-value');
       }
     }
 
     function setupGenderDropdown() {
-      setupDropdown('gender-trigger', 'gender-menu', 'reg-gender', 'gender-selected-text');
+      const genderInput = document.getElementById('reg-gender');
+      const radios = Array.from(document.querySelectorAll('input[name="student-reg-gender-choice"]'));
+      if (!genderInput) return;
+      const syncRadios = (value) => {
+        radios.forEach(radio => { radio.checked = radio.value === value; });
+      };
+      radios.forEach(radio => {
+        radio.addEventListener('change', () => {
+          if (!radio.checked) return;
+          genderInput.value = radio.value;
+          genderInput.setAttribute('value', radio.value);
+          const event = new Event('change');
+          genderInput.dispatchEvent(event);
+        });
+      });
+      syncRadios(genderInput.value || '');
     }
 
     function setupRegTypeToggle() {
       const typeInput = document.getElementById('reg-type');
-      const typeTrigger = document.getElementById('type-trigger');
-      const typeMenu = document.getElementById('type-menu');
-      const typeText = document.getElementById('type-selected-text');
+      const radios = Array.from(document.querySelectorAll('input[name="student-reg-type-choice"]'));
+      if (!typeInput) return;
 
-      setupDropdown('type-trigger', 'type-menu', 'reg-type', 'type-selected-text');
+      const syncRadios = (value) => {
+        const val = value === "Group" ? "Group" : "Individual";
+        radios.forEach(radio => { radio.checked = radio.value === val; });
+      };
+
+      radios.forEach(radio => {
+        radio.addEventListener('change', () => {
+          if (!radio.checked) return;
+          if (typeInput.value !== radio.value) {
+            typeInput.value = radio.value;
+            typeInput.setAttribute('value', radio.value);
+          }
+        });
+      });
 
       // Add listener to update UI when regType changes
       const observer = new MutationObserver(() => {
@@ -1568,29 +2372,44 @@
         const groupMembersContainer = document.getElementById('group-members-container');
         const nameContainer = document.getElementById('name-container');
         const genderContainer = document.getElementById('gender-container');
+        const rollYearRow = document.getElementById('roll-year-row');
         const nameLabel = document.getElementById('name-label');
         const nameInput = document.getElementById('reg-name');
+        const rollInput = document.getElementById('reg-roll');
+        const yearInput = document.getElementById('reg-year');
+        const genderInput = document.getElementById('reg-gender');
+
+        syncRadios(val);
 
         if (val === "Group") {
           groupNameContainer.classList.remove('hidden');
           groupMembersContainer.classList.remove('hidden');
           nameContainer.classList.add('hidden');
           genderContainer.classList.add('hidden');
+          if (rollYearRow) rollYearRow.classList.add('hidden');
           nameInput.required = false;
+          if (rollInput) rollInput.required = false;
+          if (yearInput) yearInput.required = false;
+          if (genderInput) genderInput.required = false;
           // In Group mode, we need at least one member
         } else {
           groupNameContainer.classList.add('hidden');
           groupMembersContainer.classList.add('hidden');
           nameContainer.classList.remove('hidden');
           genderContainer.classList.remove('hidden');
+          if (rollYearRow) rollYearRow.classList.remove('hidden');
           nameInput.required = true;
-          nameLabel.textContent = "Full Name";
+          if (rollInput) rollInput.required = true;
+          if (yearInput) yearInput.required = true;
+          if (genderInput) genderInput.required = true;
+          nameLabel.textContent = "Full name";
         }
         updateProgramList();
         setupCourseDropdown(linkData.allowedCourses || [], linkData.department);
       });
 
       observer.observe(typeInput, { attributes: true, attributeFilter: ['value'] });
+      syncRadios(typeInput.value || 'Individual');
     }
 
     async function updateProgramList() {
@@ -1697,7 +2516,10 @@
       };
 
       const openMenu = (start = null) => {
-        document.querySelectorAll('.custom-dropdown-menu').forEach(m => m.classList.remove('show'));
+        document.querySelectorAll('.custom-dropdown-menu').forEach(m => {
+          m.classList.remove('show');
+          m.classList.remove('drop-up');
+        });
         document.querySelectorAll('.custom-dropdown-trigger').forEach(t => {
           t.classList.remove('active');
           t.setAttribute('aria-expanded', 'false');
@@ -1707,6 +2529,16 @@
         menu.classList.add('show');
         trigger.classList.add('active');
         trigger.setAttribute('aria-expanded', 'true');
+        const triggerRect = trigger.getBoundingClientRect();
+        const menuHeight = menu.offsetHeight || 0;
+        const scrollHost = trigger.closest('.reg-sheet-body');
+        const hostRect = scrollHost ? scrollHost.getBoundingClientRect() : null;
+        const bottomLimit = hostRect ? Math.min(hostRect.bottom, window.innerHeight) : window.innerHeight;
+        const topLimit = hostRect ? Math.max(hostRect.top, 0) : 0;
+        if (triggerRect.bottom + menuHeight + 8 > bottomLimit &&
+          triggerRect.top - menuHeight - 8 > topLimit) {
+          menu.classList.add('drop-up');
+        }
         const items = getItems();
         if (!items.length) return;
         let idx = items.findIndex(item => item.dataset.value === input.value);
@@ -2279,6 +3111,26 @@
       const closeBtn = document.getElementById('close-custom-alert');
       if (closeBtn) closeBtn.focus();
     }
+
+    // Keep the mobile bottom sheet above the on-screen keyboard.
+    const syncSheetViewport = () => {
+      const root = document.documentElement;
+      const vv = window.visualViewport;
+      const isPhone = window.matchMedia('(max-width: 900px)').matches;
+      if (!vv || !isPhone) {
+        root.style.removeProperty('--reg-vvh');
+        root.classList.remove('kb-open');
+        return;
+      }
+      root.style.setProperty('--reg-vvh', vv.height + 'px');
+      root.classList.toggle('kb-open', (window.innerHeight - vv.height) > 140);
+    };
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncSheetViewport);
+      window.visualViewport.addEventListener('scroll', syncSheetViewport);
+    }
+    window.addEventListener('resize', syncSheetViewport);
+    syncSheetViewport();
 
     init();
   </script>

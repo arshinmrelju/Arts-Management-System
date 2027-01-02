@@ -3,7 +3,7 @@
 // - HTML navigation: network-first with offline cache fallback.
 // - Same-origin static assets: stale-while-revalidate.
 // - Never intercept Firestore/Firebase API calls or non-GET requests.
-const VERSION = "v71";
+const VERSION = "v72";
 const STATIC_CACHE = `ams-pwa-static-${VERSION}`;
 const RUNTIME_CACHE = `ams-pwa-runtime-${VERSION}`;
 const OFFLINE_URL = "/offline";
