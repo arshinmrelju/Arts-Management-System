@@ -1,0 +1,41 @@
+{
+  "id": "/coreadmin",
+  "name": "PRC Arts ? Command Center",
+  "short_name": "PRC Command",
+  "description": "Command center for administering the PRC Arts festival.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/coreadmin",
+  "scope": "/coreadmin",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#efe5d9",
+  "theme_color": "#0b091a",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/assets/pwa/apps/coreadmin-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/apps/coreadmin-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/apps/coreadmin-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

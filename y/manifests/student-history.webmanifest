@@ -1,0 +1,41 @@
+{
+  "id": "/history",
+  "name": "PRC Arts ? Department of History",
+  "short_name": "PRC History",
+  "description": "Student registration for the Department of History at Pazhassiraja College Pulpally.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/history",
+  "scope": "/history",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#eef3ea",
+  "theme_color": "#17332a",
+  "categories": [
+    "education",
+    "events"
+  ],
+  "icons": [
+    {
+      "src": "/assets/pwa/apps/student-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/apps/student-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/apps/student-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

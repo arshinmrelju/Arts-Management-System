@@ -1,0 +1,41 @@
+{
+  "id": "/certificate",
+  "name": "PRC Arts ? Certificates",
+  "short_name": "Certificates",
+  "description": "Generate and verify digital certificates for PRC Arts.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/certificate",
+  "scope": "/certificate",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#0b091a",
+  "theme_color": "#0b091a",
+  "categories": [
+    "education",
+    "events"
+  ],
+  "icons": [
+    {
+      "src": "/assets/pwa/apps/certificate-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/apps/certificate-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/apps/certificate-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

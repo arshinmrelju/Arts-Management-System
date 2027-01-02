@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/pwa/icon-192.png">
-  <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/assets/pwa/apps/student-apple-touch-icon.png">
   <!-- iOS launch screens -->
   <link rel="apple-touch-startup-image" href="/assets/pwa/splash/apple-splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
   <link rel="apple-touch-startup-image" href="/assets/pwa/splash/apple-splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
@@ -1850,12 +1850,56 @@
 
 
 <!-- PWA -->
-<meta name="theme-color" content="#0b091a">
+<meta name="theme-color" content="#17332a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="PRC Arts">
-<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PRC Register">
+<link rel="manifest" id="pwa-manifest" href="/manifests/student.webmanifest">
+<script>
+  (function () {
+    var aliases = { "travel-and-tourism": "tourism", "journalism-and-mass-communication": "journalism" };
+    var deptApps = {
+      english: "PRC English",
+      economics: "PRC Economics",
+      history: "PRC History",
+      microbiology: "PRC Microbiology",
+      tourism: "PRC Tourism",
+      journalism: "PRC Journalism",
+      biochemistry: "PRC Biochem",
+      commerce: "PRC Commerce"
+    };
+    var params = new URLSearchParams(window.location.search);
+    var raw = (params.get("dept") || params.get("token") || "").toLowerCase().trim();
+    if (!raw) {
+      var parts = window.location.pathname.split("/").filter(Boolean).map(function (part) {
+        return part.replace(/\.html$/i, "");
+      });
+      if (parts.length) {
+        var studentIdx = parts.indexOf("student");
+        if (studentIdx !== -1 && parts[studentIdx + 1]) {
+          raw = parts[studentIdx + 1];
+        } else {
+          var deptIdx = parts.indexOf("dept");
+          if (deptIdx !== -1 && parts[deptIdx + 1]) {
+            raw = parts[deptIdx + 1];
+          } else {
+            var last = parts[parts.length - 1];
+            if (last !== "student") raw = last;
+          }
+        }
+      }
+    }
+    raw = raw.toLowerCase();
+    if (aliases[raw]) raw = aliases[raw];
+    if (deptApps[raw]) {
+      var manifestLink = document.getElementById("pwa-manifest");
+      if (manifestLink) manifestLink.href = "/manifests/student-" + raw + ".webmanifest";
+      var appTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+      if (appTitle) appTitle.content = deptApps[raw];
+    }
+  })();
+</script>
 <link rel="stylesheet" href="/assets/core/pwa.css">
 <script src="/assets/core/pwa.js" defer></script>
 </head>
@@ -2189,6 +2233,7 @@
     let latestLinkSnap = null;
     let globalOnStageLocked = false;
     let globalOffStageLocked = false;
+    const LAST_DEPT_STORAGE_KEY = 'prc_student_last_dept_v1';
 
     const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
       "&": "&amp;",
@@ -2269,7 +2314,13 @@
       if (queryToken) return queryToken.trim();
 
       const pathParts = window.location.pathname.split('/').filter(p => p && !p.endsWith('.html'));
-      if (pathParts.length === 0) return null;
+      if (pathParts.length === 0 || (pathParts.length === 1 && pathParts[0] === 'student')) {
+        try {
+          return (localStorage.getItem(LAST_DEPT_STORAGE_KEY) || '').trim() || null;
+        } catch (_) {
+          return null;
+        }
+      }
 
       const studentIdx = pathParts.indexOf('student');
       if (studentIdx !== -1 && pathParts[studentIdx + 1]) {
@@ -2481,6 +2532,8 @@
         showError("Invalid link. Please use the permanent link provided by your Secretary.");
         return;
       }
+
+      try { localStorage.setItem(LAST_DEPT_STORAGE_KEY, token); } catch (_) { /* ignore */ }
 
       linkToken = token;
       matchedDeptName = getDepartmentFromSlug(token);

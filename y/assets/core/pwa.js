@@ -3,8 +3,52 @@
   "use strict";
 
   const SW_URL = "/sw.js";
-  const DISMISS_KEY = "ams_pwa_install_dismissed_v1";
+  const DISMISS_KEY_PREFIX = "ams_pwa_install_dismissed_v1";
   const DISMISS_DAYS = 7;
+
+  // One installable app per manifest. The manifest key is read from the
+  // page's <link rel="manifest"> so student department routes can pick their
+  // own app identity without duplicating pwa.js.
+  const APP_META = {
+    "manifest.webmanifest": { key: "home", label: "Arts OS", name: "PRC Arts", icon: "/assets/pwa/icon-192.png" },
+    "student.webmanifest": { key: "student", label: "PRC Register", name: "PRC Register", icon: "/assets/pwa/apps/student-192.png" },
+    "student-english.webmanifest": { key: "student-english", label: "PRC English", name: "PRC English", icon: "/assets/pwa/apps/student-192.png" },
+    "student-economics.webmanifest": { key: "student-economics", label: "PRC Economics", name: "PRC Economics", icon: "/assets/pwa/apps/student-192.png" },
+    "student-history.webmanifest": { key: "student-history", label: "PRC History", name: "PRC History", icon: "/assets/pwa/apps/student-192.png" },
+    "student-microbiology.webmanifest": { key: "student-microbiology", label: "PRC Microbiology", name: "PRC Microbiology", icon: "/assets/pwa/apps/student-192.png" },
+    "student-tourism.webmanifest": { key: "student-tourism", label: "PRC Tourism", name: "PRC Tourism", icon: "/assets/pwa/apps/student-192.png" },
+    "student-journalism.webmanifest": { key: "student-journalism", label: "PRC Journalism", name: "PRC Journalism", icon: "/assets/pwa/apps/student-192.png" },
+    "student-biochemistry.webmanifest": { key: "student-biochemistry", label: "PRC Biochem", name: "PRC Biochem", icon: "/assets/pwa/apps/student-192.png" },
+    "student-commerce.webmanifest": { key: "student-commerce", label: "PRC Commerce", name: "PRC Commerce", icon: "/assets/pwa/apps/student-192.png" },
+    "admin.webmanifest": { key: "admin", label: "PRC Admin", name: "PRC Admin", icon: "/assets/pwa/apps/admin-192.png" },
+    "coreadmin.webmanifest": { key: "coreadmin", label: "PRC Command", name: "PRC Command", icon: "/assets/pwa/apps/coreadmin-192.png" },
+    "stagemanager.webmanifest": { key: "stagemanager", label: "PRC Stage", name: "PRC Stage", icon: "/assets/pwa/apps/stagemanager-192.png" },
+    "developer.webmanifest": { key: "developer", label: "PRC Dev", name: "PRC Dev", icon: "/assets/pwa/apps/developer-192.png" },
+    "leaderboard.webmanifest": { key: "leaderboard", label: "Leaderboard", name: "Leaderboard", icon: "/assets/pwa/apps/leaderboard-192.png" },
+    "appeal.webmanifest": { key: "appeal", label: "PRC Appeal", name: "PRC Appeal", icon: "/assets/pwa/apps/appeal-192.png" },
+    "certificate.webmanifest": { key: "certificate", label: "Certificates", name: "Certificates", icon: "/assets/pwa/apps/certificate-192.png" }
+  };
+  const FALLBACK_APP_META = APP_META["manifest.webmanifest"];
+
+  function getManifestFile() {
+    const link = document.querySelector('link[rel="manifest"]');
+    if (!link) return "";
+    try {
+      const url = new URL(link.getAttribute("href") || link.href, window.location.href);
+      return (url.pathname.split("/").pop() || "").toLowerCase();
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function getAppMeta() {
+    return APP_META[getManifestFile()] || FALLBACK_APP_META;
+  }
+
+  function getDismissKey() {
+    const meta = getAppMeta();
+    return meta.key === "home" ? DISMISS_KEY_PREFIX : `${DISMISS_KEY_PREFIX}:${meta.key}`;
+  }
 
   let deferredPrompt = null;
   let installUi = null;
@@ -33,7 +77,7 @@
 
   const isDismissed = () => {
     try {
-      const raw = localStorage.getItem(DISMISS_KEY);
+      const raw = localStorage.getItem(getDismissKey());
       if (!raw) return false;
       const dismissedAt = Number(raw);
       if (!Number.isFinite(dismissedAt)) return false;
@@ -45,7 +89,7 @@
 
   const rememberDismiss = () => {
     try {
-      localStorage.setItem(DISMISS_KEY, String(Date.now()));
+      localStorage.setItem(getDismissKey(), String(Date.now()));
     } catch (e) {
       /* ignore storage errors */
     }
@@ -78,26 +122,27 @@
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 
   function buildSplash() {
+    const meta = getAppMeta();
     const splash = document.createElement("div");
     splash.id = "pwa-splash";
     splash.className = "pwa-splash";
     splash.setAttribute("role", "status");
     splash.setAttribute("aria-live", "polite");
-    splash.setAttribute("aria-label", "Opening PRC Arts");
+    splash.setAttribute("aria-label", "Opening " + meta.name);
     splash.innerHTML =
       '<div class="pwa-splash-content">' +
-      '<img class="pwa-splash-crest" src="assets/Pazhassiraja_College_Pulpally_Logo.png" alt="">' +
-      '<div class="pwa-splash-title">PRC Arts</div>' +
+      '<img class="pwa-splash-crest" src="/assets/Pazhassiraja_College_Pulpally_Logo.png" alt="">' +
+      '<div class="pwa-splash-title">' + meta.name + '</div>' +
       '<div class="pwa-splash-sub">Pazhassiraja College Pulpally</div>' +
       '<div class="pwa-splash-bar" aria-hidden="true"><span></span></div>' +
       '<div class="pwa-splash-partners">' +
       '<div class="pwa-splash-partner">' +
-      '<img class="pwa-splash-partner-logo pwa-splash-partner-logo--jy" src="assets/JY%20Logos/yellow.png" alt="">' +
+      '<img class="pwa-splash-partner-logo pwa-splash-partner-logo--jy" src="/assets/JY%20Logos/yellow.png" alt="">' +
       '<span class="pwa-splash-partner-text"><small>Managed by</small><strong>Jesus Youth PRC</strong></span>' +
       "</div>" +
       '<span class="pwa-splash-partner-divider" aria-hidden="true"></span>' +
       '<div class="pwa-splash-partner">' +
-      '<img class="pwa-splash-partner-logo pwa-splash-partner-logo--tech" src="assets/techsiah-icon-mark.png" alt="">' +
+      '<img class="pwa-splash-partner-logo pwa-splash-partner-logo--tech" src="/assets/techsiah-icon-mark.png" alt="">' +
       '<span class="pwa-splash-partner-text"><small>Powered by</small><strong>Techsiah</strong></span>' +
       "</div>" +
       "</div>" +
@@ -405,14 +450,15 @@
     if (installUi) return installUi;
     if (!document.body) return null;
 
+    const meta = getAppMeta();
     const wrap = document.createElement("div");
     wrap.id = "pwa-install-wrap";
     wrap.className = "pwa-install-wrap";
     wrap.hidden = true;
     wrap.innerHTML =
-      '<button type="button" class="pwa-install-btn" id="pwa-install-btn" aria-label="Install Arts OS app">' +
+      '<button type="button" class="pwa-install-btn" id="pwa-install-btn" aria-label="Install ' + meta.label + ' app">' +
       '<span class="pwa-install-icon">' + downloadIconSvg + "</span>" +
-      '<span class="pwa-install-text"><strong>Install App</strong><small>Add Arts OS to your device</small></span>' +
+      '<span class="pwa-install-text"><strong>Install ' + meta.label + '</strong><small>Add ' + meta.label + ' to your device</small></span>' +
       "</button>" +
       '<button type="button" class="pwa-install-close" id="pwa-install-close" aria-label="Dismiss install prompt">' +
       closeIconSvg +
@@ -434,6 +480,7 @@
     if (installModal) return installModal;
     if (!document.body) return null;
 
+    const meta = getAppMeta();
     const backdrop = document.createElement("div");
     backdrop.id = "pwa-install-modal";
     backdrop.className = "pwa-modal-backdrop";
@@ -443,8 +490,8 @@
       '<button type="button" class="pwa-modal-close" id="pwa-modal-close" aria-label="Close install instructions">' +
       closeIconSvg +
       "</button>" +
-      '<div class="pwa-modal-icon"><img src="assets/pwa/icon-192.png" alt="PRC Arts app icon"></div>' +
-      '<h2 id="pwa-modal-title">Install Arts OS</h2>' +
+      '<div class="pwa-modal-icon"><img src="' + meta.icon + '" alt="' + meta.label + ' app icon"></div>' +
+      '<h2 id="pwa-modal-title">Install ' + meta.label + '</h2>' +
       '<p id="pwa-modal-instructions"></p>' +
       '<button type="button" class="pwa-modal-dismiss" id="pwa-modal-dismiss">Got it</button>' +
       "</div>";

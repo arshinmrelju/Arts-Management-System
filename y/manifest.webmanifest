@@ -47,7 +47,7 @@
       "url": "/leaderboard",
       "icons": [
         {
-          "src": "/assets/pwa/icon-192.png",
+          "src": "/assets/pwa/apps/leaderboard-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -60,7 +60,7 @@
       "url": "/student",
       "icons": [
         {
-          "src": "/assets/pwa/icon-192.png",
+          "src": "/assets/pwa/apps/student-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -73,7 +73,7 @@
       "url": "/admin",
       "icons": [
         {
-          "src": "/assets/pwa/icon-192.png",
+          "src": "/assets/pwa/apps/admin-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }

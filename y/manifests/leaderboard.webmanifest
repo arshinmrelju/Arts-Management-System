@@ -1,0 +1,41 @@
+{
+  "id": "/leaderboard",
+  "name": "PRC Arts ? Leaderboard",
+  "short_name": "Leaderboard",
+  "description": "View department standings, scores and results for PRC Arts.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/leaderboard",
+  "scope": "/leaderboard",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#fbf8f1",
+  "theme_color": "#0b091a",
+  "categories": [
+    "education",
+    "events"
+  ],
+  "icons": [
+    {
+      "src": "/assets/pwa/apps/leaderboard-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/apps/leaderboard-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/apps/leaderboard-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

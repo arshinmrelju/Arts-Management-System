@@ -3,7 +3,7 @@
 // - HTML navigation: network-first with offline cache fallback.
 // - Same-origin static assets: stale-while-revalidate.
 // - Never intercept Firestore/Firebase API calls or non-GET requests.
-const VERSION = "v74";
+const VERSION = "v75";
 const STATIC_CACHE = `ams-pwa-static-${VERSION}`;
 const RUNTIME_CACHE = `ams-pwa-runtime-${VERSION}`;
 const OFFLINE_URL = "/offline";
@@ -16,6 +16,22 @@ const PRECACHE_URLS = [
   "/certificate",
   "/offline",
   "/manifest.webmanifest",
+  "/manifests/student.webmanifest",
+  "/manifests/student-english.webmanifest",
+  "/manifests/student-economics.webmanifest",
+  "/manifests/student-history.webmanifest",
+  "/manifests/student-microbiology.webmanifest",
+  "/manifests/student-tourism.webmanifest",
+  "/manifests/student-journalism.webmanifest",
+  "/manifests/student-biochemistry.webmanifest",
+  "/manifests/student-commerce.webmanifest",
+  "/manifests/admin.webmanifest",
+  "/manifests/coreadmin.webmanifest",
+  "/manifests/stagemanager.webmanifest",
+  "/manifests/developer.webmanifest",
+  "/manifests/leaderboard.webmanifest",
+  "/manifests/appeal.webmanifest",
+  "/manifests/certificate.webmanifest",
   "/assets/core/pwa.css",
   "/assets/core/pwa.js",
   "/assets/pwa/icon-192.png",
@@ -68,7 +84,7 @@ self.addEventListener("message", (event) => {
 });
 
 function isCacheableAsset(pathname) {
-  if (pathname === "/manifest.webmanifest") return true;
+  if (pathname.endsWith(".webmanifest")) return true;
   if (pathname.startsWith("/assets/")) return true;
   return /\.(?:css|js|png|jpe?g|svg|webp|ico|woff2?)$/i.test(pathname);
 }

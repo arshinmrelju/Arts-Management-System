@@ -1,0 +1,41 @@
+{
+  "id": "/stagemanager",
+  "name": "PRC Arts ? Stage Manager",
+  "short_name": "PRC Stage",
+  "description": "Live event schedule and stage management for PRC Arts.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/stagemanager",
+  "scope": "/stagemanager",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#020617",
+  "theme_color": "#0b091a",
+  "categories": [
+    "events",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/assets/pwa/apps/stagemanager-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/apps/stagemanager-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/apps/stagemanager-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

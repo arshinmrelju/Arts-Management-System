@@ -1,0 +1,41 @@
+{
+  "id": "/developer",
+  "name": "PRC Arts ? Developer Console",
+  "short_name": "PRC Dev",
+  "description": "Developer console for PRC Arts OS.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/developer",
+  "scope": "/developer",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#eef3f9",
+  "theme_color": "#eef3f9",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/assets/pwa/apps/developer-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/apps/developer-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/apps/developer-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

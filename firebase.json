@@ -103,6 +103,15 @@
           ]
         },
         {
+          "source": "/manifests/**",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/manifest+json; charset=utf-8"
+            }
+          ]
+        },
+        {
           "source": "/assets/pwa/**",
           "headers": [
             {

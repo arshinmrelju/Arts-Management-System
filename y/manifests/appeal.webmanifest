@@ -1,0 +1,41 @@
+{
+  "id": "/appeal",
+  "name": "PRC Arts ? Appeal Portal",
+  "short_name": "PRC Appeal",
+  "description": "Submit and track official appeals for PRC Arts competitions.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/appeal",
+  "scope": "/appeal",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#fbf8f1",
+  "theme_color": "#0b091a",
+  "categories": [
+    "education",
+    "events"
+  ],
+  "icons": [
+    {
+      "src": "/assets/pwa/apps/appeal-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/apps/appeal-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/apps/appeal-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
